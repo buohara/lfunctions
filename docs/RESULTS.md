@@ -112,7 +112,7 @@ tried and failed: [TRIED.md](../experiments/mesh_lfunction/TRIED.md); status: [S
 
 | Model | Quantity | L-function → result | Compared against |
 |---|---|---|---|
-| field without mass | one-loop tadpole Z0 | modular form f: (3/π²) L(f, 2) = 0.154933390 | the published decimals, which the papers give without a formula ([Capitani](https://arxiv.org/abs/hep-lat/0211036)) |
+| field without mass | one-loop tadpole Z0 | modular form f: (3/π²) L(f, 2) = 0.154933390 | the published decimals ([Capitani](https://arxiv.org/abs/hep-lat/0211036)); Laporta gives the same constant through one integral ([arXiv:0803.1007](https://arxiv.org/abs/0803.1007), equation 80) |
 | field without mass | growth of spanning trees | (162/π⁴) L(f, 4) + (14/3π²) ζ(3) = 1.99971 | direct sum |
 | random walk | chance of never returning | 1 − π²/(24 L(f, 2)) = 0.1932 | known value |
 | free massive field, M = 32 (symmetry sign +) | cross-product of two loop integrals | degree 4: −(π²/32) × cross-product = L(2), 114 digits. An instance of Deligne's conjecture (known phenomenon); this family's identity not found in the literature | direct sum |

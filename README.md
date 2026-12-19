@@ -98,7 +98,7 @@ A part that fails for a system is recorded as a result for that system.
 
 | Result | Evidence |
 |---|---|
-| Three constants enter every first-order calculation for a massless field on the 4D mesh, and the literature tabulates them as decimals. All three are determined by one L-function, 6.4.a.a. Z0 = 3 L(2)/π². F0 = γ + 4 ln 2 + (2π²/3) Z0. Z1 is related to L(1), L(2) and one further number by a single product relation. | Each identity holds to 70 digits. The literature lists F0 as an independent constant, and three literature searches found no formula for it. The formula reduces the three constants to two. |
+| Three constants enter every first-order calculation for a massless field on the 4D mesh. All three are determined by the L-function 6.4.a.a, written f, and by its partner F, the form with the same symmetry and one pole: F = 1/q + 55q + 736q² + … The constants are Z0 = 3 L(f, 2)/π², Z1 = 1/4 − 1/(3π²) − L(F, 2)/(12π²) and F0 = γ + 4 ln 2 + 2 L(f, 2). Z0 and Z1 are the values at s = 2 of the card and of its partner. | Each identity holds to 70 digits or more. The formulas for Z0 and Z1 are those that Laporta found in 2008 through two integrals ([arXiv:0803.1007](https://arxiv.org/abs/0803.1007)), and the two integrals are here identified as the two values at s = 2, at 80 digits. The formula for F0 is not in that paper, and three searches found no source for it. It reduces the three constants to two. |
 | The growth rate of the number of spanning trees of the 4D mesh equals 12 L′(6.4.a.a, 0) + (14/3) ζ(3)/π² = 1.99970764… | 60 digits |
 | A free field on a mesh of n directions contributes n numbers per prime, each of size p^((n−1)/2). | For n = 2, 3, 4, 5: 74 of 74, 48 of 48, 16 of 16 and 6 of 6 cases. A case is one prime and one mass. |
 | The rows of the meshes of 7 and 9 directions were predicted from the smaller meshes and then counted. A mesh of n = 2h + 1 directions contributes n numbers of size p^h per prime, and n − 1 at the special values M = 2(n − 2j). One of the n is ±p^h, with the sign given by the special values. The n numbers are those of a rotation in n directions, and the 2^h numbers of its rotor lie behind them. | For 7 directions: 87 of 87 cases off the special values, 56 of 56 on them, and the rotor rule in 82 of 82. For 9 directions: 73 of 73, 70 of 70 and 68 of 68. The primes are 11 to 31, and the counts are exact, over fields of up to 893,871,739 elements. |
@@ -123,9 +123,9 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 The directions are listed in order of priority, as ranked on 19 December 2026.
 
-1. The constant Z1 has no closed form. One number in its product relation, a second derivative of an integral with
-   respect to the parameter M, has no name. A rule for the value of s and for the rational factors would name it,
-   and would allow a constant to be predicted from its card and not fitted.
+1. The constant Z1 was named on 19 December 2026 as a value of the partner of the card at s = 2, and the result
+   is reported under Results. Two parts remain: a rule for the rational factors, which were fitted, and a test of
+   the same reading on a second mesh, where the card and its partner are different forms.
 2. The gluon field of SU(3) on the 4D mesh is a sum over closed surfaces of faces, and each surface contributes an
    L-function of the field Q(√−3). The mass gap is a statement about that sum. The count on the 4D mesh, where
    faces share edges, is the open step.

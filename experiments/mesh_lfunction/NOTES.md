@@ -1355,3 +1355,89 @@ H₄ = 16 Z0 − 16 A₁ + 6 A₂ − A₃ + A₄/16.
 of the free mesh with rational factors. New numbers can enter the gluon field only where faces share edges. The
 constant Z1 appears with a nonzero factor, so a name for Z1 serves the group as well as the free field.
 
+## A Name for Z1: The Partner of the Card 6.4.a.a (2026-12-19, `partner_card.py`)
+
+**The card.** f = q ∏ (1 − qⁿ)² (1 − q²ⁿ)² (1 − q³ⁿ)² (1 − q⁶ⁿ)² = q − 2q² − 3q³ + 4q⁴ + 6q⁵ + … is the modular form
+6.4.a.a. Its values are L(f, 1), L(f, 2) and L(f, 3) = (π²/3) L(f, 1).
+
+**The partner.** E = (E₄(q) + 4 E₄(q²) + 9 E₄(q³) + 36 E₄(q⁶))/50 has the same symmetry as f and starts with 1. The
+quotient E²/f has the same symmetry, the same weight and one pole, 1/q. Every form of this kind with the pole 1/q
+and no constant term is E²/f − (58/5) E plus a multiple of f. The partner is the one whose term in q is 55 q:
+
+```
+F = E²/f − (58/5) E − (1584/25) f = 1/q + 55 q + 736 q² + 7911 q³ + 44864 q⁴ + 225151 q⁵ + 830304 q⁶ + …
+```
+
+Its first 200 coefficients are whole numbers.
+
+**The values of a series at s = 3 and s = 2.** For a series g = Σ aₙ qⁿ without a constant term, G(τ) = Σ aₙ n⁻³ qⁿ.
+The symmetry τ → −1/(6τ) turns G into G plus a polynomial of degree 2, and the two numbers of the polynomial are
+the values:
+
+```
+G(τ) − 6τ² G(−1/(6τ)) = L(g, 3) (1 − 6τ²) + 2πi L(g, 2) τ
+```
+
+For f these are the values of the L-function. For F the same identity defines L(F, 3) and L(F, 2). One series at
+the fixed point τ = i/√6 gives the same numbers, with xₙ = 2πn/√6:
+
+```
+L(g, 2) = 2 Σ aₙ n⁻² (1 + xₙ) e^(−xₙ)          L(g, 3) = Σ aₙ n⁻³ (1 + xₙ + xₙ²) e^(−xₙ)
+```
+
+Checks, at 80 digits: the polynomial form holds at three further points for f and for F; the two ways of computing
+the values agree; Z0 = 3 L(f, 2)/π² and P1 = (5/4) L(f, 1) are reproduced from the series.
+
+```
+L(f, 2) = 0.509710423366722309863368085879542196325
+L(f, 1) = 0.221623915590673508246710044253
+L(F, 2) = 12.84370608564808559300378273916367394783
+L(F, 3) = 8.40872428044774798930124391579233951912
+```
+
+**Result.** The four numbers of the massless 4D mesh are the values of the card and of its partner.
+
+| Number of the mesh | Formula | Residue |
+|---|---|---|
+| Z0 | 3 L(f, 2)/π² | 4 · 10⁻⁸⁰ |
+| Z1 | 1/4 − 1/(3π²) − L(F, 2)/(12π²) | 4 · 10⁻⁸⁰ |
+| the twin P1 | (5/4) L(f, 1) | 6 · 10⁻⁸⁰ |
+| the unnamed number P1″ | 6144 P1″ = 16 − 24/π² + 80 L(f, 1) − 5 L(F, 3)/π² | 6 · 10⁻⁷⁸ |
+
+The product relation of the mesh is the product relation of the card and its partner:
+5 (L(f, 1) L(F, 2) − 3 L(f, 2) L(F, 3)/π²) = 4 + 72 L(f, 2)/π², with residue 0 at 80 digits.
+
+Controls: Z1 has no relation with 1, 1/π², L(f, 2)/π², L(f, 1) and L(f, 1)/π² with whole numbers up to 10⁶, and none
+with L(F, 3) in place of L(F, 2). The partner is needed, and at s = 2.
+
+**The rule on s.** Z0 and Z1 are the values at s = 2 of the card and of its partner. The twin numbers P1 and P1″ are
+their values at s = 1 and s = 3. The rational factors 3, 1/4, 1/3 and 1/12 were fitted, and a rule for them is the
+open part of direction 1.
+
+**Consequence.** Every constant of the massless field on the 4D mesh that reduces to Z0 and Z1 is a rational
+combination of 1, 1/π², L(f, 2)/π² and L(F, 2)/π². The average H₄ over four elements of SU(2) is one such constant.
+
+**The literature, read directly.** S. Laporta, Int. J. Mod. Phys. A 23 (2008) 5007, arXiv:0803.1007, equations 80
+and 81, found by fitting and checked to 2400 digits:
+
+```
+Z0 π³ = (3√3/8) C          Z1 π³ = −(√3/20)(3C + 7E) + π³/4 − π/3
+C = ∫₀¹ Kc(x)²/√(1 − x) dx = 7.3960995347…          E = ∫₀¹ Ec(x)²/√(1 − x) dx = 2.3768873261…
+```
+
+with Kc = (2π/√27) ₂F₁(1/3, 2/3; 1; x) and Ec = (2π/√27) ₂F₁(1/3, −1/3; 1; x). Both constants were recomputed here and
+agree with the printed 40 digits, and both equations hold at 80 digits. The formula for Z1 in this section is
+therefore Laporta's formula of 2008. The earlier statements in this repository that the literature gives Z0 and Z1
+as decimals only, and that Z1 has no closed form, were wrong, and they are corrected in the README. The earlier
+searches did not use the digits of the constants, and the search that did found the paper at once.
+
+What this section adds to that paper:
+
+- The two integrals are values at s = 2: C = (8π/√3) L(f, 2) and 3C + 7E = (5π/(3√3)) L(F, 2), both at 80 digits.
+  The first is known in kind, since the same constant C is the four-loop sunrise integral, which later work ties
+  to L(f, 2) (search results, not read: Broadhurst; Zhou, arXiv:1801.02182). The second, with the partner F written
+  out, was not found in three searches.
+- The twin numbers P1 and P1″ and their formulas at s = 1 and s = 3.
+- The formula F0 = γ + 4 ln 2 + 2 L(f, 2), which in Laporta's constant reads F0 = γ + 4 ln 2 + (√3/(4π)) C. Section 5
+  and the conclusions of the paper treat Z0 and Z1 only.
+

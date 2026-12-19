@@ -220,7 +220,7 @@ the formula for F0 only.
 
 | # | Direction | Promise | Novelty | Cost |
 |---|---|---|---|---|
-| 1 | A rule for the value of s and the rational factors, which names the constant Z1 | High. One unnamed number, the second derivative P1″, stands between the product relation and a closed form. | High | Thought and fitting |
+| 1 | A rule for the value of s and the rational factors, which names the constant Z1. Done in part on 19 December 2026: Z1 = 1/4 − 1/(3π²) − L(F, 2)/(12π²), with F the partner of the card, and the unnamed number P1″ is the value of F at s = 3 ([partner_card.py](../experiments/mesh_lfunction/partner_card.py)). The formula for Z1 is Laporta's of 2008 in other terms. The rational factors are still fitted. | High. One unnamed number, the second derivative P1″, stood between the product relation and a closed form. | Lower than estimated. The closed form of Z1 through two integrals is in the literature, and the reading as values of the card and its partner at s = 2 was not found. | Thought and fitting |
 | 2 | SU(3) on the 4D mesh as a sum over closed surfaces, each an L-function of Q(√−3) | High, with longer odds. The mass gap becomes a statement about one number field. | High. The case of a loop is classical, and the assembly on the 4D mesh in this form is not. | One script for SU(2); a method by characters for SU(3) |
 | 3 | The bridge test: the average of 1/(8 − Σ tr Uᵢ) over four elements of SU(2) against 1, Z0, Z1 and 1/π². Done on 19 December 2026: the relation holds at 100 digits, and so do the cases of two and three elements (3 of 3, [group_average.py](../experiments/mesh_lfunction/group_average.py)). | Medium. It joins the constants to the group. | Medium | Minutes |
 | 4 | A proof of the formula for F0 | Certain. 70 digits become a theorem. | The formula is the novelty, and the proof secures it. | Writing |
@@ -277,7 +277,16 @@ with shared edges has not been made.
 
 ## Closed Forms for the Constants of the 4D Mesh
 
-The constants Z0, Z1 and F0 of the massless field on the 4D mesh are read from the card 6.4.a.a. The formulas are
-in the [README](../README.md), and the measurements are in the sections of
-[NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. A proof of the formula for F0 is the next
-target, and the constants of the mesh with quarks are the next candidates.
+The constants Z0, Z1 and F0 of the massless field on the 4D mesh are read from the card 6.4.a.a, written f, and from
+its partner F, the form with the same symmetry and one pole.
+
+| Constant | Formula | Source |
+|---|---|---|
+| Z0 | 3 L(f, 2)/π² | Laporta (2008) through an integral C, which is (8π/√3) L(f, 2) |
+| Z1 | 1/4 − 1/(3π²) − L(F, 2)/(12π²) | Laporta (2008) through two integrals C and E; here 3C + 7E = (5π/(3√3)) L(F, 2) |
+| F0 | γ + 4 ln 2 + 2 L(f, 2) | this repository; no source found |
+
+The rule on s is that the constants are values at s = 2, of the card and of its partner, and that the twin numbers
+are their values at s = 1 and s = 3. The measurements are in the sections of
+[NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. The next targets are a proof of the
+formula for F0, a rule for the rational factors, and the same reading on a second mesh.
