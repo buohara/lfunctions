@@ -1441,3 +1441,165 @@ What this section adds to that paper:
 - The formula F0 = γ + 4 ln 2 + 2 L(f, 2), which in Laporta's constant reads F0 = γ + 4 ln 2 + (√3/(4π)) C. Section 5
   and the conclusions of the paper treat Z0 and Z1 only.
 
+## The Gluon Field on a Closed Surface: Faces That Share Edges (2026-12-19, `gluon_surface.py`)
+
+**Where the equation comes from.** A group element g_e sits on every edge, and the face f carries the product U_f of
+its edges in order. The equation is that the sum over the faces of τ(U_f) equals M, with τ = tr U for SU(2) and
+τ = tr U + tr U⁻¹ for SU(3). It is a level of the action of the gauge field. On a closed surface in the shape of a
+sphere, with F faces, E edges and V vertices, every edge lies in two faces. Fixing the gauge leaves the F faces
+with one relation: their product in order is 1.
+
+```
+fields with total M = |G|^(E − F + 1) × N_F(M)
+N_F(M) = number of (U₁, …, U_F) with U₁ ⋯ U_F = 1 and τ(U₁) + … + τ(U_F) = M
+```
+
+Checks: the sum of N_F(M) over M is |G|^(F − 1) in every case. For F = 2 the relation is U₂ = U₁⁻¹, and N₂ is the
+count of one element by its trace. On a tetrahedron with SL(2, Z/3), all 24⁶ = 191,102,976 fields were enumerated,
+and the counts by M equal |G|³ N₄(M) at 3 of 3 values of M.
+
+**Result.** The count is the count of a free field on the mesh whose F step factors multiply to 1.
+
+```
+SL(2):  N_F(M) = (p^(F−1)/2) [ (p + 1) T_F(M) + (−1)^F (p − 1) T′_F(M) ] + a constant
+        T_F(M)  = solutions of x₁ + 1/x₁ + … + x_F + 1/x_F = M with x₁ ⋯ x_F = 1 and the x_f in Z/p
+        T′_F(M) = the same, with the x_f among the p + 1 elements of norm 1 of the field of p² elements
+
+SL(3):  N_F(M) = (p^(3F−3)/6) [ (p+1)(p²+p+1) T^a + 3 (−1)^F (p³−1) T^b + 2 (p−1)² (p+1) T^c ] + a constant
+        T^a, T^b, T^c = the counts on the three forms of the diagonal elements: three eigenvalues in Z/p; one in
+        Z/p and two in the field of p² elements; three in the field of p³ elements
+```
+
+| Group | Cases | Passed |
+|---|---|---|
+| SL(2, Z/p), p = 3 to 23, F = 1 to 6 | 540 values of M | 540 |
+| the constant of SL(2), fixed by the total number of tuples | 48 | 48 |
+| SL(3, Z/p), p = 5 and 7, F = 2 | 10 values of M | 10, with the constant 0 |
+| SL(3, Z/p), p = 5 and 7, F = 3 | 10 values of M | 10 |
+
+The brackets are sums over the permutations of the eigenvalues, 2 for SL(2) and 6 for SL(3), each with its sign to
+the power F. The formula for SL(2) was derived by hand from the characters of the group: the principal series
+gives the sums Σ_x α(x) e(b(x + 1/x)), and the sum over all α of their F-th powers is the count with x₁ ⋯ x_F = 1.
+On a sphere the terms of the trivial and of the largest character cancel against the rest, and the free mesh of F
+independent directions drops out. The formula for SL(3) is the same statement and was tested only.
+
+Example by hand, p = 7 and F = 3: T = 6, 6, 0, 0, 8, 15, 1 and T′ = 12, 12, 6, 6, 0, 21, 7 for M = 0 to 6. The
+formula gives 49 (4T − 3T′) + 16464 = 15876, 15876, 15582, 15582, 18032, 16317, 15631, which are the counts.
+
+**The meshes.** The Bianchi identity of the surface, that the product of its faces is 1, becomes the condition that
+the step factors multiply to 1.
+
+| Faces | Mesh for SU(2) | Remark |
+|---|---|---|
+| 3 | the triangular net | the net of one face of SU(3) |
+| 4, a tetrahedron | the body-centred cubic mesh | with x₁ = s₁s₂s₃, x₂ = s₁/(s₂s₃), x₃ = s₂/(s₁s₃), x₄ = s₃/(s₁s₂) the sum is (s₁ + 1/s₁)(s₂ + 1/s₂)(s₃ + 1/s₃); 3008 of 3008 points |
+| 6, the cube of the 4D mesh | a mesh of 5 dimensions with 12 neighbours | special values, by hand: ±12, ±6, ±4 and ±4√2 |
+
+For SU(3) each face carries two step factors and the equation of the triangular net, and both products are 1.
+
+**The circle group on the same surface.** With one number x_e on every edge and U_f the product, the fields with
+total M number (p − 1)^(E − F + 1) T_F(M). The mesh is the same. SU(2) adds the second form T′ and the weights.
+
+**Reading for the mass gap.** The top value M = 2F is the massless point of the mesh of the surface, and it is
+reached by the fields with every face equal to 1, for the circle group and for SU(2) alike. The guess of this
+morning, that nothing holds a gauge field of SU(2) or SU(3) at the top value, fails in the reading by equation
+(recorded in [TRIED.md](TRIED.md)). A single closed surface does not separate the two groups. What separates them
+lies in one of two places: an edge shared by three or more faces, where the rule for combining states differs, or
+the reading by states, where the gap on a loop is 4/3.
+
+**Literature, two searches.** No source was found for the count of a gauge field over Z/p by this formula, nor for
+the SU(3) sum over states as a modular form of weight 7 and level 3. The ingredients are classical: the formula of
+Frobenius for products in a group, and the sum over states of a gauge field on a surface.
+
+**Next targets.** The card of the mesh of the cube: the number of its numbers per prime and their size, which
+needs the exact counter with the condition on the product. Two cubes that share a face, which is the first case of
+an edge in three faces. The first level by states on the 4D mesh.
+
+## Three Surfaces That Meet Along a Curve: Two Cubes That Share a Face (2026-12-19, `gluon_junction.py`)
+
+**Where the equation comes from.** Two cubes that share a face have 12 vertices, 20 edges and 11 faces, and each
+edge of the shared face lies in three faces. The complex is three discs with one boundary curve: the shared face
+(1 face) and the rest of each cube (5 faces each). Fixing the gauge on a tree of edges leaves the product W around
+the common curve, and the faces of each disc multiply to W.
+
+```
+fields with total M = |G|^(V − 1) × K(M)
+K(M) = number of (a₁ … a_F1, b₁ … b_F2, c₁ … c_F0) with a₁ ⋯ a_F1 = b₁ ⋯ b_F2 = c₁ ⋯ c_F0
+       and tr a₁ + … + tr c_F0 = M                        (F1, F2, F0 = faces of the three discs)
+```
+
+Checks: the sum of K(M) over M is |G|^(F − 2) in every case. Two discs in place of three give the sphere of
+F1 + F2 faces at 490 of 490 values of M. Eight complexes of this kind were enumerated field by field, with
+SL(2, Z/3) and SL(2, Z/5), and the counts equal the reduction in 8 of 8: chains of faces with two sides, two
+tetrahedra that share a face, and a square that carries three discs. The two cubes themselves have 24²⁰ fields at
+p = 3 and were counted through the reduction.
+
+**One disc by the element on its boundary.** The count on a disc of F faces depends on the element W on its
+boundary curve in four ways, each up to a constant in M.
+
+| Element W on the boundary | Count on the disc | Passed |
+|---|---|---|
+| eigenvalues w, 1/w in Z/p, w not 1 or −1 | p^(F−1) T_F(w) | 4736 of 4736 values of M |
+| eigenvalues z, 1/z in the field of p² elements | (−1)^(F+1) p^(F−1) T′_F(z) | 5456 of 5456 |
+| W = e, with e = 1 or −1 | (p^(F−1)/2) [ (p+1) T_F(e) + (−1)^F (p−1) T′_F(e) ] | 1440 of 1440 |
+| W = e plus a nilpotent part | (p^(F−1)/2) [ T_F(e) − (−1)^F T′_F(e) ] | 1440 of 1440 |
+
+T_F(w) is the count of the mesh whose F step factors multiply to w, and T′_F(z) is the same on the elements of
+norm 1 of the field of p² elements. The count at the two elements of the centre is larger than the count at their
+neighbours by (p^F/2) [ T_F(e) + (−1)^F T′_F(e) ]. This jump is the source of the centre term below.
+
+**Result.**
+
+```
+K(M) = p^(F−3) [ p(p+1)/2 A(M) − (−1)^F p(p−1)/2 A′(M) + p(p²−1)/8 C(M) ] + a constant
+
+A(M)  = the mesh of the circle group on the same complex: step factors x (F1 of them), y (F2), v (F0) in Z/p
+        with ∏x = ∏y = ∏v, and the sum of all x + 1/x equal to M
+A′(M) = the same on the elements of norm 1 of the field of p² elements
+C(M)  = the centre term: for e = 1 and e = −1 each disc is closed on its own with its step factors multiplying
+        to e, and the three counts are combined; a disc of F faces enters as T_F(e) + (−1)^F T′_F(e)
+```
+
+| Case | Formula | Passed |
+|---|---|---|
+| two cubes that share a face, discs of 5, 5, 1 faces, p = 3 to 23 | A and A′ only | 90 of 90 values of M |
+| six complexes with a wall of one face | A and A′ only | 540 of 540 |
+| eight complexes with a wall of two or more faces | A, A′ and C | 720 of 720 |
+| control: the same eight without C | A and A′ only | 193 of 720, and 0 of 64 cases whole |
+| the circle group on the chains of faces with two sides, enumerated | (p − 1) A(M) | 10 of 10 cases |
+
+A disc of one face has T₁(e) = T′₁(e), so the centre term is absent when the wall is a single face. Two cubes
+that share one face are therefore a free mesh again: 11 step factors with two relations, a mesh of 9 dimensions,
+in its two forms. They do not separate SU(2) from the circle group.
+
+A wall of two or more faces does. The circle group has the term A alone, in which one flux w runs through Z/p and
+is shared by the three surfaces. SU(2) has that term and the centre term, in which the flux is held at 1 or −1 and
+the three surfaces are otherwise independent. In the two cases printed at p = 7 the centre term is the largest
+part of the count that depends on M: for discs of 2, 2, 2 faces its spread over M is 3.95·10⁷ against 6.8·10⁵ for
+the two mesh terms, and for discs of 8, 8, 2 faces it is 4.95·10²⁴ against 1.12·10²⁴.
+
+Example by hand: three discs of two faces each. With the flux at −1, the two faces of a disc are U and −U⁻¹, and
+their traces cancel for every U. All |G|³ of these fields have M = 0. The centre term at p = 7 is
+C = 392 + 2744 at M = 0 and 392 elsewhere, with 2744 = (2p)³.
+
+**Derivation.** The function e(b tr U) on the group is a sum of characters, and its coefficient at the character
+of the principal series with label α is the sum of α(x) e(b(x + 1/x)) over x, divided by p − 1. This sum is a
+Kloosterman sum with a character, which takes the place over Z/p of the Bessel function I₁(2t)/t of the bridge
+test. The count on a disc follows from the rule for products in a group, the sum over α gives the condition on the
+product of the step factors, and the terms of the trivial and of the largest character cancel. At a curve where
+three discs meet, the sum over W of the three disc counts leaves the weights p(p+1)/2 and p(p−1)/2 on the two
+forms of the diagonal elements, and the eight products at the centre all carry the weight p(p²−1)/8, which is the
+order of the group divided by 8.
+
+**Prediction for SU(3), written before any count.** The centre term of SL(3, Z/p) runs over the cube roots of 1 in
+Z/p. There are three for p ≡ 1 mod 3 and one for p ≡ 2 mod 3, which is the rule for the splitting of p in the
+field Q(√−3) of the states on a loop. A further term is expected where two of the three eigenvalues are equal.
+The first test is the count at p = 5 and p = 7.
+
+**Literature, one search.** No source was found for this count. The expansion of a gauge field in characters is
+classical, and so is the reading of Kloosterman sums as Bessel functions over a finite field.
+
+**Next targets.** The count for SL(3, Z/p) at a curve where three discs meet, against the prediction above. The
+curve where five discs meet, which is a face of the 4D mesh with its four cubes. The card of the mesh of the cube,
+which is the lattice A₅* with 12 neighbours.
+

@@ -171,6 +171,15 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 | Modulo a multivector by multiplying the field on the right | invalid as first built (does not commute with the constraint); not retried with slides |
 | Each prime as a turn (the angles of its factor in the L-function) | measured: one angle per prime in the plane, two in 4D with mass; the 4D turns do not split into plane turns |
 
+## The Mass Gap Read From the Top Value of the Action (19 December 2026)
+
+- The guess: nothing holds a gauge field of SU(2) or SU(3) at the top value M = 2n of its equation, as the constant
+  wave holds a free field there. It fails in the reading by equation. On a closed surface of F faces the top value
+  M = 2F is the massless point of the mesh of the surface, and the fields with every face equal to 1 reach it, for
+  the circle group and for SU(2) alike (`gluon_surface.py`, 540 of 540 values of M for the formula behind this).
+- What this rules out: reading the gap from a level of the action on one closed surface. Not ruled out: an edge
+  shared by three or more faces, and the reading by states.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

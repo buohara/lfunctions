@@ -221,7 +221,7 @@ the formula for F0 only.
 | # | Direction | Promise | Novelty | Cost |
 |---|---|---|---|---|
 | 1 | A rule for the value of s and the rational factors, which names the constant Z1. Done in part on 19 December 2026: Z1 = 1/4 − 1/(3π²) − L(F, 2)/(12π²), with F the partner of the card, and the unnamed number P1″ is the value of F at s = 3 ([partner_card.py](../experiments/mesh_lfunction/partner_card.py)). The formula for Z1 is Laporta's of 2008 in other terms. The rational factors are still fitted. | High. One unnamed number, the second derivative P1″, stood between the product relation and a closed form. | Lower than estimated. The closed form of Z1 through two integrals is in the literature, and the reading as values of the card and its partner at s = 2 was not found. | Thought and fitting |
-| 2 | SU(3) on the 4D mesh as a sum over closed surfaces, each an L-function of Q(√−3) | High, with longer odds. The mass gap becomes a statement about one number field. | High. The case of a loop is classical, and the assembly on the 4D mesh in this form is not. | One script for SU(2); a method by characters for SU(3) |
+| 2 | SU(3) on the 4D mesh as a sum over closed surfaces, each an L-function of Q(√−3). Two steps done on 19 December 2026: the count on a closed surface is the count of a mesh whose step factors multiply to 1, for SU(2) and SU(3) ([gluon_surface.py](../experiments/mesh_lfunction/gluon_surface.py)); where three surfaces meet along a curve, SU(2) adds a term from its centre that the circle group does not have ([gluon_junction.py](../experiments/mesh_lfunction/gluon_junction.py)). | High, with longer odds. The mass gap becomes a statement about one number field. | High. The case of a loop is classical, and the assembly on the 4D mesh in this form is not. | One script for SU(2); a method by characters for SU(3) |
 | 3 | The bridge test: the average of 1/(8 − Σ tr Uᵢ) over four elements of SU(2) against 1, Z0, Z1 and 1/π². Done on 19 December 2026: the relation holds at 100 digits, and so do the cases of two and three elements (3 of 3, [group_average.py](../experiments/mesh_lfunction/group_average.py)). | Medium. It joins the constants to the group. | Medium | Minutes |
 | 4 | A proof of the formula for F0 | Certain. 70 digits become a theorem. | The formula is the novelty, and the proof secures it. | Writing |
 | 5 | The quark card on the 4D mesh, then the constants with quarks | Medium. More formulas of the same kind. | Medium | One or two agent runs |
@@ -265,15 +265,22 @@ one is a guess, and the rest is measured or done by hand.
 | The quotients of the group organise the counts. | The count at one cubic is a sum over the three characters of the permutations of the eigenvalues. The centre of 3 elements is the prime 3: it divides the norm exactly on the states where the centre acts trivially. | measured: 26 of 26 and 3000 of 3000 |
 | The special values are the special elements. | The triangular family has the special values 6, −3 and −2. They are the values at U = 1, at the two other elements of the centre, and at the three elements with eigenvalues 1, −1, −1. | by hand |
 | m = 0 needs a continuous family of elements that commute with all others. | The constant wave changes a face by g₁g₂g₁⁻¹g₂⁻¹. On the circle every element commutes with every other. In SU(3) only three isolated elements do. | by hand |
-| Nothing holds a gauge field of SU(2) or SU(3) at M = 2n. | A card that has lost numbers needs a symmetry that keeps M at the special value. | a guess, not tested |
+| A closed surface of F faces is a mesh. | The product of the faces of a closed surface is 1, and the count of the gauge field is the count of a free field on the mesh whose F step factors multiply to 1: the triangular net for 3 faces, the body-centred cubic mesh for 4, a mesh of 5 dimensions for the cube of the 4D mesh. | measured: 540 of 540 values of M for SL(2, Z/p), 20 of 20 for SL(3, Z/p) ([gluon_surface.py](../experiments/mesh_lfunction/gluon_surface.py)) |
+| The centre of the group appears where three surfaces meet. | At a curve shared by three surfaces of two or more faces each, the count for SU(2) is the mesh of the circle group, in its two forms, and one more term: the flux through the curve is held at 1 or −1 and the three surfaces close separately. The circle group has the first term alone. With a wall of one face, as for two cubes that share a face, the extra term is absent. | measured for SL(2, Z/p), p = 3 to 23: 720 of 720 values of M with the term, 193 of 720 without it, 540 of 540 for walls of one face ([gluon_junction.py](../experiments/mesh_lfunction/gluon_junction.py)) |
+| Nothing holds a gauge field of SU(2) or SU(3) at M = 2n. | A card that has lost numbers needs a symmetry that keeps M at the special value. | tested, and it fails in the reading by equation: the top value is the massless point of the mesh of the surface and is reached by the fields with every face equal to 1, for the circle group and for SU(2) alike |
 | A gap survives refinement for one copy of the group. | The first level of a circle of N points falls to 0 as N grows. The first level of the mesh with group PSL(2, Z/N) stays above 0.16 at 12 of 12 values of N up to 53. | measured ([group_gap.py](../experiments/mesh_lfunction/group_gap.py)); a lower bound for every N is a known theorem, whose proof uses the size 2√p of a card |
 
 Three steps are open: the same
 first level for SL(3, Z/N), two copies of a group joined by a face, and a gauge field on the 4D mesh. The last is
 direction 2 of the ranked list: the field on the 4D mesh is a sum over closed surfaces of faces, a surface in the
 shape of a torus contributes ζ(s) L(χ₋₃, s) − ζ(2s), and one in the shape of a sphere contributes
-(ζ(s − 3) L(χ₋₃, s − 3) − L(3.7.b.a, s))/54. The assignment of the sums to surfaces was done by hand, and the count
-with shared edges has not been made.
+(ζ(s − 3) L(χ₋₃, s − 3) − L(3.7.b.a, s))/54. The assignment of the sums to surfaces was done by hand. The count
+with shared edges was made on 19 December 2026 for closed surfaces and for three surfaces that meet along a curve.
+A closed surface does not separate the circle group from SU(2), and neither do two cubes that share one face.
+Three surfaces of two or more faces each do: SU(2) has one more term, in which the flux through the curve is held
+at an element of the centre, 1 or −1. The next targets are the same count for SL(3, Z/p), where the centre is the
+cube roots of 1 in Z/p and exists as three elements only at the primes that split in Q(√−3), the curve where five
+discs meet, the card of the mesh of the cube, and the first level by states on the 4D mesh.
 
 ## Closed Forms for the Constants of the 4D Mesh
 
