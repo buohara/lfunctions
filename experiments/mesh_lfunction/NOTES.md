@@ -2911,10 +2911,18 @@ computed. The rank of the group answers the question at the 29 points: rank 0 le
 and at rank 1 no constant has a name. For the 7 special values with nodes over Q(√−3) the character that carries
 the tie was not singled out between 1 and χ(−3).
 
-**Literature.** A search returned an Oxford thesis on the singular fibre of the quintic family, which is the cell f5
-at M = 5, that relates the conjecture of Beilinson to the vanishing at s = 2 of the L-function twisted by the
-character of 5. The thesis was not read. The rule across a table of cells, the character by counting, and the
-whole-number ties between systems were not found in one search.
+**Literature.** The thesis of W. Yang (Oxford, 2018, supervised by P. Candelas) was read on 20 December 2026. It
+treats one system, the singular fibre of the quintic family, which is the cell f5 at M = 5, and it has the
+mechanism of the rule for that system: the quadratic form of the node with determinant 5 and the character of 5;
+the count (1 − χ(p) p T)(1 − a_p T + p³ T²), quoted from Candelas, de la Ossa and Rodriguez-Villegas; the vanishing
+of L(f ⊗ χ, 2) from the sign, with L(f, 2) ≠ 0 and L′(f ⊗ χ, 2) ≠ 0 by numerics; a cycle that changes sign under
+√5 → −√5, the exceptional curve of a small resolution of the node; and a criterion (Proposition 13.4.1): under the
+conjecture of Beilinson and Bloch the cycle has infinite order exactly when (2πi/5)³ Σ (5n)!/(n!⁵ 5⁵ⁿ), the top value
+of f5, is not a rational combination of the two periods of the form. The thesis does not test the criterion with
+numbers, and it states that the construction applies to the node of any family with one parameter. The idea of
+finite order reached here is therefore the mechanism of that thesis, for the quintic. Not in the thesis: a second
+system, the rule tested in both directions over a table, special values with two parts, nodes over Q(√−3), and ties
+between systems.
 
 **Next Targets.**
 
@@ -3109,14 +3117,25 @@ the ties; the part 'fingerprint' holds for constants without a name at 4 of 4 pa
 (72.4.a.b, 200.4.a.f, 216.4.a.c, 432.4.a.l, 576.4.a.d, 576.4.a.l, 864.4.a.a). Their ranks are those of the LMFDB,
 checked by the value L(twisted card, 2) to 40 digits. A name was tried as one term, not as a sum of two.
 
-**Literature.** The 14 families and their forms at the top value are known (the table of Zudilin, arXiv:1805.00544,
-has the same 14 levels). W = 16 L(8.4.a.a, 2)/π² is proved, and Zudilin states that this relation of the plain
-series holds for that family alone, with conjectures for other solutions of the equation at the other 13. The number
-W(X2,2,2,2) is printed in Guttmann's paper on lattice sums in all dimensions (arXiv:1004.1435), and it agrees with
-the value here on the first 47 digits. The count by Gauss sums is
-that of Beukers, Cohen and Mellit. The rank of the twisted card as the reason for the one name, and the ties of the
-top values to the constants of the meshes, were not found in three searches, one of them with the digits of
-W(X3,2,2), W(X4,2), W(X4,4) and 0.714713286428.
+**Literature.** Read on 20 December 2026, with the verdict for each item of this section.
+
+| Item | Verdict | Where |
+|---|---|---|
+| The 14 families, their forms and levels at the top value | Known | Zudilin, arXiv:1805.00544; Bönisch, Klemm, Scheidegger and Zagier, arXiv:2203.09426, Table 1 |
+| The character of the node | Known: χ(p) = (κ/p) with κ the degree, the product of d over the product of w, which equals the determinant used here up to squares at 14 of 14 | arXiv:2203.09426, equation (3.3) |
+| One named top value of 14 | Known as a fact: every entry of the matrix of periods at the top value is identified for level 8 alone, and for the others the top value has 'only the obvious expression' as the series | arXiv:2203.09426, sections 2.5 and 3.1; Zudilin for 16 L(f, 2)/π² |
+| The reason, the rank of the twisted card | For the quintic alone, in one direction: the thesis of W. Yang (Oxford, 2018). Not found for the 14 as a test | see the section on the node rule |
+| The nature of a number without a name | For the quintic: the top value is (2πi)³ times the integral of a form of level 50 between two points with complex multiplication (a theorem), and a conjectured relation ties a determinant of four entries of the matrix of periods to L′(f ⊗ χ, 2) | Bönisch, Golyshev and Klemm, arXiv:2510.03939, Theorem 2 and section 5 |
+| Ties between different systems with the same twisted card | Not found; the paper on the 14 families compares no numbers across families | texts read |
+| The top values tied to lattice sums and gluon surfaces, and the 4D mesh at M = 4 | Not found, also in a search with the digits | texts and searches |
+| W(X2,2,2,2) as a lattice sum | Known; the printed value agrees with the value here on the first 47 digits | Guttmann, arXiv:1004.1435 |
+| The count by Gauss sums | Known | Beukers, Cohen and Mellit |
+
+The thesis of K. Bönisch (Bonn, 2023), which the paper of 2025 cites for the relation with L′, was not read: its
+site refuses automated requests. Its summary reports identities between entries of these matrices and central
+derivatives of L-functions for hypergeometric families, so the vanishing of L(f ⊗ χ, 2) at the 13 families is
+likely known there. The relation with L′ is quadratic in the entries, which is the form expected in step 3 of the
+proposed steps, and it replaces the linear comparison planned there.
 
 **Next Targets.**
 
