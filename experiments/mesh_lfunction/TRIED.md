@@ -309,6 +309,33 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What stands: the torus period follows the node rule at all four points. The diagram is a second number, with one
   more piece from the right-hand side of its equation, and that piece was not computed.
 
+## A Card for the Stacked Triangular Net at Five Special Values (20 December 2026)
+
+The cell K F3 has special values −5, −4, −1, 0, 4 and 8. The generator names the card at −1 alone (15.3.d.b).
+`low_dimension_scan.py` looked for the other five in three ways, and each failed at 5 of 5.
+
+- A form of weight 3 with a quadratic character, levels to 10⁶, with the count twisted by every quadratic
+  character of discriminant up to 120.
+- The square of a form of weight 2 with whole-number coefficients, levels to 10,000, with the same twists; a
+  scratch run with the 96 discriminants up to 3000 built from the primes up to 13 gave the same result.
+- The pattern of the symmetric square of any curve over Q: the count minus a constant, times a character, is a
+  square a² with |a| ≤ 2√p at every prime. No constant from −40 to 40 and no character gives the pattern.
+
+The same lookup found the card at K f3, M = 5: the symmetric square of the curve 6241.b twisted by −79. The piece
+of K F3 is therefore not the square of a curve over Q. The return sums at the five values are recorded to 40
+digits in `low_dimension_scan.json`.
+
+## The Honeycomb Net With Two Strengths for the Width of Graphene (20 December 2026)
+
+The two bands of graphene that touch at K were compared with the honeycomb net (`hopping_models.py`). The net
+with one strength puts the saddles at ±t from the touching point, and the hopping model has them 2.29 eV below and
+1.68 eV above. A second strength t′ between second neighbours fits both saddles (t = 1.983, t′ = 0.303 eV) and then
+predicts the bottom of the lower band at −8.68 eV. The source calculation has −7.63 eV. The net with two strengths
+fails for the width by 1.05 eV. The special points (touching at K, saddles at M) are those of the net.
+
+The hopping model of graphene in the dataset is itself wrong at Γ by 1.30 eV against its source, so the test used
+the energies of the source there.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

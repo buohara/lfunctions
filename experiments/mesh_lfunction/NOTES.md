@@ -3144,3 +3144,342 @@ proposed steps, and it replaces the linear comparison planned there.
   as the node rule for the parts that are pure periods.
 - The point of infinite order on 48.4.a.a exhibited, now with two systems that share its logarithm.
 - The counting test for the seven new twisted cards.
+
+## The Special Values of the Cells of Two and Three Variables (2026-12-20, `low_dimension_scan.py`)
+
+**The Question.** The node rule was tested on 53 cases, all of four variables. Real materials are nets of two and
+three dimensions. This section runs the same scan on the 13 cells of two and three variables that the generator
+lists, with their 36 special values. The guess stated before the run was that every constant has a name: in three
+variables the centre of the L-function is 3/2, which is not a whole number, so the rank of the node rule has
+nothing to act on, and in two variables the level set at a special value is a curve of genus 0.
+
+**The Cells as Nets.** K² is the square net, F3 the triangular net, K³ the simple cubic net, F4 the body-centred
+cubic net, and R4 − 4 the face-centred cubic net. The honeycomb net has energy² = 3 + F3 and the diamond net has
+energy² = R4. K F3 is the triangular net stacked along a line. The cells with Q, f3 and f4 are not nets of a
+material.
+
+**The Equations and Their Checks.** The return sum and its continuation are those of `return_sum_scan.py`. Near a
+special value M_s, with t = (M − M_s)/M,
+
+    y0 = c2 log(t)² + c1 log(t) + c0 + terms that vanish with t.
+
+| Check | Result |
+|---|---|
+| The square net at M = 5 against (2/π) K(4/5), the complete elliptic integral | equal to 49 digits |
+| The top values of the three cubic nets against the gamma values of Watson: 1.5163860591519780181, 1.3932039296856768591, 1.3446611831651442963 | 3 of 3, each to 49 digits |
+| The coefficient of the logarithm at one node in two variables is −M_s/(2π √det), with det the determinant of the second-order part of the action in the logarithms of the variables | by hand at 2 of 2: K² at 4 (det 4, −1/π) and F3 at 6 (det 12, −√3/(2π)) |
+
+**Two Variables: 9 of 9.** Every special value has the expansion of a node, and every number is a rational
+combination of logarithms of whole numbers and π, times √n and divided by π. The root √n is that of the
+determinant of the node, as in four variables.
+
+| Cell | M_s | c1 π | c0 π |
+|---|---|---|---|
+| K², the square net | ±4 | −1 | 3 log 2 |
+| K² | 0 (in u = M) | −i/2 | π/4 + 2i log 2 |
+| K Q | ±2 | −√2/2 | (5/2)√2 log 2 |
+| F3, the triangular net | −3 | −√3 | √3 log 3 |
+| F3 | −2 | 3i/2 | π − 3i log 2 |
+| F3 | 6 | −√3/2 | √3 (log 2 + (1/2) log 3) |
+| f3 | 3 | −√3/2 | √3 log 3 |
+
+**Three Variables: 20 of 20 Where the Card Is Known.** Of the 27 special values, 25 have the expansion of a node
+(c2 = c1 = 0), and the return sum is finite there. The card is a form of weight 3 with complex multiplication at
+19, and every part of the return sum is (fraction) √n L(card, 1)/π at 19 of 19 (26 parts). At one more the card is
+the symmetric square of a curve, and the part is a product of its two periods. The values are y0 = M times the
+return sum.
+
+| Cell | M_s | Card | y0 |
+|---|---|---|---|
+| K³, simple cubic | ±6 | 24.3.h.a | 3√6 L(1)/π = 1.516386059151978… |
+| K³ | ±2 | 8.3.d.a | (6√2 ± 12i) L(1)/π = 0.642882248… ± 0.909172794… i |
+| F4, body-centred cubic | ±8 | 16.3.c.a | 8 L(1)/π = 1.393203929685676… |
+| R4, face-centred cubic and diamond | 16 | 12.3.c.a | 8√3 L(1)/π = 1.792881577553525… |
+| R4 | 4 | 12.3.c.a | (4√3 + 12i) L(1)/π |
+| K F3, stacked triangular | −1 | 15.3.d.b | ((1/5)√15 − 3i) L(1)/π |
+| K² Q | −4, 0, 4 | 32.3.d.a, 16.3.c.a, 8.3.d.a | 4 L(1)/π; (2 + 2i) L(1)/π; 12√2 L(1)/π |
+| Q F3 | −3, −2, 6 | 48.3.e.a, 8.3.d.a, 24.3.h.a | 2√3 L(1)/π; (12√2 − 12i) L(1)/π; 6 L(1)/π |
+| Q f3 | 3 | 16.3.c.a | 4√3 L(1)/π |
+| f4 | ±4 | 8.3.d.a | 12√2 L(1)/π |
+| K f3 | 1 | 7.3.b.a | (2√7 + 6i) L(1)/π |
+| K f3 | 5 | symmetric square of the curve 6241.b, twisted by −79 | (5/4)√79 w1 w2/π² = 1.401746163902080… |
+
+The card at K f3, M = 5, was found by a lookup with every quadratic character of discriminant up to 120; the
+generator had used seven characters. The level 6241 is 79², and 79 is the norm of 7 − 3ω, the distance from
+M + 2 = 7 to the other critical value 3ω of f3. The curve has no complex multiplication.
+
+**Two Flat Special Values: 2 of 2.** At F4, M = 0, the centre of the band of the body-centred cubic net, and at
+R4, M = 0, the bottom of the face-centred cubic net and the centre of the diamond band, the singular set is not a
+node: the count modulo p is a constant and a character, and the expansion has a squared logarithm. Every
+coefficient is a rational combination of 1, π, log 2 and their products, divided by π². In u = M:
+
+    F4, M = 0:  π² y0/M = (i/4) log(u)² − (π/4 + 3i log 2) log(u) + (3/2)π log 2 + i (9 log² 2 − π²/16)
+    R4, M = 0:  π² y0/M = −(3/16) log(u)² + ((9/4) log 2 − (3/8)πi) log(u) + (3/16)π² − (27/4) log² 2 + (9/4)πi log 2
+
+**Five Special Values Without a Card.** The stacked triangular net K F3 has a recurrence of degree 4, one more
+than its weight, and at M = −5, −4, 0, 4 and 8 no card was found. The count is not a form of weight 3 with a
+quadratic character (levels to 10⁶, characters of discriminant up to 120), and it does not have the pattern of the
+symmetric square of any curve over Q: for every constant from −40 to 40 and every character, the number of the
+count is not a square a² with |a| ≤ 2√p at every prime (0 patterns of about 12,000 tried at each point). The
+values, to 22 digits:
+
+| M_s | y0 |
+|---|---|
+| −5 | 1.934871951733640481137 |
+| −4 | 1.642565904271183603502 − 1.328208861369572047607 i |
+| 0 | 0.2035173129533887235872 + 0.5076933805093553226822 i (the return sum) |
+| 4 | 0.8862815268915986479354 + 0.7172880939832566731569 i |
+| 8 | 1.449300605366079171856 |
+
+**What It Shows.**
+
+- The guess holds on every case that could be tested: 9 of 9 in two variables, 20 of 20 nodes with a known card in
+  three variables, and 2 of 2 flat points. No special value with a known card lacks a name. The numbers without a
+  name are specific to four variables, where the centre of the L-function is a whole number.
+- The constants of the plain nets of materials are therefore closed forms. In two dimensions they are logarithms
+  of small whole numbers. In three dimensions they are one number per card, L(card, 1)/π, with whole-number
+  factors and one square root.
+- One card serves several nets. 8.3.d.a appears at the inner special values of the simple cubic net and in three
+  other cells, 16.3.c.a at the body-centred cubic net and two other cells, 12.3.c.a at the face-centred cubic and
+  diamond nets, and 24.3.h.a at the simple cubic net and at Q F3.
+- The stacked triangular net carries a piece that is not on any card of the deck. It is a candidate new element.
+
+**Not Done.** The piece at the five special values of K F3 is not identified. A curve over a quadratic field is
+the first candidate. The honeycomb and diamond nets were not scanned as cells of their own: their return sums are
+those of F3 and R4 at energy², times the energy.
+
+**Literature.** The three top values of the cubic nets are those of Watson (1939), in the gamma form of Glasser
+and Zucker (1977), and they are the checks of this section. Their form as L(card, 1)/π was not found in one search.
+A search with the digits 1.4493006 of the top value of the stacked triangular net found nothing. The values at the
+inner special energies of the cubic nets are known as products of elliptic integrals (Joyce), stated from memory.
+
+**Next Targets.**
+
+- The card of the stacked triangular net at its five special values.
+- The return sum along M between the special values (step 4 of the practical direction).
+
+## The Return Sum Along M: The Number of States Per Unit of Energy (2026-12-20, `states_per_energy.py`)
+
+**The Question.** The scans so far read the return sum at special values. This section follows it along M between
+them, for the cells that are nets of materials. Its imaginary part is a quantity that a laboratory measures.
+
+**The Quantity.** A net with equal steps has energy E = action of its cell. The number of states per unit of
+energy at E, written ρ(E), is the share of the waves of the net whose energy lies in a unit interval at E.
+Photoemission and tunnelling measure it. The return sum at M is G(M) = y0(1/M)/M, the average of 1/(M − action),
+and on the path of the scan
+
+    ρ(M) = Im G(M) / π.
+
+Eight nets are read from six cells: the square (K²), triangular (F3), simple cubic (K³), body-centred cubic (F4),
+face-centred cubic (R4 at E + 4) and stacked triangular (K F3) nets directly, and the honeycomb and diamond nets,
+which have two vertices in the cell, through ρ(E) = |E| ρ_F3(E² − 3) and ρ(E) = |E| ρ_R4(E²).
+
+**Checks.**
+
+| Check | Result |
+|---|---|
+| The square net against the known formula K(√(1 − E²/16))/(2π²) at E = 1, 2.5, 3.9 | largest difference 3 · 10⁻²¹ |
+| ρ from the equation against a direct count of the action over 2 · 10⁷ random waves, 3 energies for each of the 6 cells | within 2% at 18 of 18 |
+| Mean and mean square of the action over the same waves against the walk numbers c₁, c₂ | 6 of 6 cells to 3 digits |
+| Each closed form of the table below against the curve at distance 10⁻⁶ from the special energy | 15 of 15 |
+
+**The Features at the Special Energies.** Each special value of a cell is a feature of the curve, and its kind
+and size follow from the expansion of the previous section. The distance from the special energy is d.
+
+| Net | E | Feature | ρ near E |
+|---|---|---|---|
+| Square | ±4 | step | 1/(4π) |
+| Square | 0 | logarithmic peak | log(16/d)/(2π²) |
+| Triangular | −3 | step | 1/(√3 π) |
+| Triangular | −2 | logarithmic peak | 3 log(8/d)/(4π²) |
+| Triangular | 6 | step | 1/(4√3 π) |
+| Honeycomb | 0 | zero with a corner | d/(√3 π) |
+| Honeycomb | ±1 | logarithmic peak | 3 log(4/d)/(4π²) |
+| Honeycomb | ±3 | step | √3/(4π) |
+| Simple cubic | ±2 | corner | 6 L(8.3.d.a, 1)/π² = 0.1446993444 |
+| Body-centred cubic | 0 | squared-logarithm peak | (log²(64/d) − π²/4)/(4π³) |
+| Face-centred cubic | −4 | logarithmic peak | 3 log(64/d)/(8π²) |
+| Face-centred cubic | 0 | corner | 3 L(12.3.c.a, 1)/π² = 0.1235584275 |
+| Diamond | 0 | zero | 3 d log(64/d²)/(8π²) |
+| Diamond | ±2 | corner | 6 L(12.3.c.a, 1)/π² = 0.2471168549 |
+| Stacked triangular | −1 | corner | 3 L(15.3.d.b, 1)/π² = 0.1649669005 |
+
+A node in two variables gives a step where the second-order part is definite and a logarithmic peak where it is a
+saddle. A node in three variables gives a corner: ρ is continuous and has a term in √d on one side. The two flat
+special values give the peaks of the body-centred and face-centred cubic nets.
+
+**At Whole-Number Energies Between the Special Values.** At a regular whole number M the level set is smooth and
+has its own card: a curve in two variables, a form of weight 3 or the symmetric square of a curve in three. The
+return sum was computed at every such M from −12 to 12 and tested as a value of that card.
+
+| Variables | Cells | Values of M | Every part a value of the card |
+|---|---|---|---|
+| 2 | K², K Q, F3, f3 | 88 | 88 of 88: (fraction) √n w/π, with w a period of the curve at M |
+| 3 | the 9 cells of weight 3 | 28 | 28 of 28: (fraction) √n L(card, 1)/π, or a product of two periods over π² |
+
+A case to check by hand: the square net at E = 1 has the curve 15.a, with real period w1 = 0.350150761…, and
+Im y0 = 4 w1/π = 0.445825794…, so ρ(1) = 4 w1/π² = 0.141910758…, equal to K(√15/4)/(2π²). In three variables the
+face-centred cubic net at E = 4 (R4 = 8) has the card 8.3.d.a, the card of the simple cubic net at E = ±2.
+
+**What It Shows.**
+
+- The curve that a laboratory measures is the imaginary part of the return sum, and the route computes it to 20
+  digits at any energy from the recurrence of the cell.
+- The special values of a cell are the features of that curve: steps, peaks and corners. Their sizes are the
+  constants of the previous section. In two dimensions they are 1/π and logarithms. In three dimensions the
+  height of the curve at a corner is a card value.
+- Between the special values, at every whole-number energy with a card, the curve and its partner (the real part)
+  are values of the card at that energy (116 of 116). The row of the table therefore gives the measured curve at
+  whole-number energies, and the special values give its shape.
+
+**Not Done.** The five special values of the stacked triangular net without a card have corners of unnamed height.
+Fractional energies were not tested: the plane curve at a fractional energy has a card of large conductor, and the
+earlier result for the plane is that the value reading fails there.
+
+**Literature.** The expansions of ρ in two dimensions and the peaks of the two cubic nets are textbook results on
+the singularities of van Hove. The heights of the corners in three dimensions as L(card, 1)/π² were not searched
+for beyond the search of the previous section.
+
+**Next Targets.**
+
+- The special energies of real hopping models, against measured spectra (step 1 of the practical direction).
+
+## The Special Energies of Real Hopping Models Against Measured Spectra (2026-12-20, `hopping_models.py`)
+
+**The Question.** The cells so far have equal steps. A real material has a hopping model: n states in the cell and
+an n-by-n array of step strengths H(R) for each lattice vector R, in electron volts. This section computes the
+special energies of four such models from the JARVIS-WTB dataset and compares them with measured energies. No
+L-function is used. The purpose is to check the bridge from a special value to a feature of a measured spectrum.
+
+**The Equation.** A wave with wave numbers k multiplies the field by exp(2πi k·R) for a step R, so its energies are
+the n eigenvalues of H(k) = Σ_R H(R) exp(2πi k·R). With X_j = exp(2πi k_j) this is the equation of the route, the
+characteristic polynomial of H(X), with strengths that are not whole numbers. An energy is special when the level
+set is singular: a band has zero slope (a bottom, a top or a saddle), or two bands touch.
+
+**The Models.** Each model is a fit to a calculation of the bands of the material (density functional theory),
+and the dataset stores the energies of that calculation along a path. Three energies are therefore compared: the
+model, its source and the measurement.
+
+| Material | JARVIS id | States in the cell | H(k) here against the stored model | Model against its source at the labelled points |
+|---|---|---|---|---|
+| Graphene | JVASP-667 | 16 | 2 · 10⁻⁷ eV | 0.003 eV at K, 0.08 eV at M, 1.30 eV at Γ |
+| Silicon | JVASP-1002 | 16 | 2 · 10⁻⁷ eV | 0.003 eV at 5 of 6 points, 0.72 eV at L (an empty state) |
+| Copper | JVASP-867 | 12 | 2 · 10⁻⁷ eV | below 0.1 eV at 6 of 6 points |
+| Fe3Sn2, a kagome magnet | JVASP-85013 | 104 | 9 · 10⁻⁸ eV | 0.01 to 0.07 eV at 10 of 10 points |
+
+**The Search.** Zeros of the slope were found by Newton steps from a grid of starting points, with the slope by
+central differences, and kept where the slope is below 10⁻⁶ eV. The search finds 40 special energies in graphene,
+63 in silicon and 209 in copper, which fall into 15, 21 and 19 groups of energies closer than 0.03 eV. The fits do
+not have the exact symmetry of the crystal, so one special energy of the crystal appears as several close ones.
+
+**Measured Energies Against Special Energies.** Energies are in electron volts, from the Fermi energy for copper
+and graphene and from the top filled state for silicon.
+
+| Material | Point | Feature | Measured | Model | Source | Model − measured |
+|---|---|---|---|---|---|---|
+| Copper | Γ | top of the d states | −2.78 | −2.02 | −2.03 | 0.76 |
+| Copper | X | top of the d states | −2.01 | −1.24 | −1.24 | 0.77 |
+| Copper | L | top of the d states | −2.25 | −1.42 | −1.42 | 0.83 |
+| Copper | Γ | bottom of the band | −8.60 | −9.21 | −9.21 | −0.61 |
+| Silicon | Γ | bottom of the filled bands | −12.5 ± 0.6 | −11.74 | −11.74 | 0.76 |
+| Silicon | L | lowest state | −9.3 ± 0.4 | −9.49 | −9.49 | −0.19 |
+| Silicon | L | second state | −6.7 ± 0.2 | −6.82 | −6.82 | −0.12 |
+| Silicon | X | top filled state | −2.9 | −2.78 | −2.78 | 0.12 |
+| Silicon | L | top filled state | −1.2 ± 0.2 | −1.17 | −1.17 | 0.03 |
+| Silicon | L | lowest empty state | 2.4 ± 0.15 | 1.40 | 1.40 | −1.00 |
+| Silicon | L | second empty state | 4.15 ± 0.1 | 4.03 | 3.33 | −0.12 |
+| Silicon | near X | gap: lowest empty bottom, found by the search | 1.17 | 0.60 | | −0.57 |
+| Graphene | M | saddle to saddle, the peak of the optical conductivity | 4.62 | 3.97 | 4.04 | −0.65 |
+| Graphene | M | saddle below the touching point, in a doped layer | −2.52 | −2.29 | −2.37 | 0.23 |
+
+The special energy of the model is within 0.3 eV of the measured energy at 6 of 14 and within 1.0 eV at 14 of 14.
+The model is within 0.1 eV of its source at 12 of 13. The differences from measurement are therefore those of the
+source calculation: the d states of copper lie 0.8 eV too high, and the empty states and the gap of silicon lie
+0.6 to 1.0 eV too low. Both are known errors of that kind of calculation. The measured peak of graphene includes
+the attraction between the electron and the place it left, which the bands do not contain.
+
+**Fe3Sn2.** The measurement reports a pair of touching points near the Fermi energy at the corner K of the kagome
+layers, opened by a gap of 0.030 eV (Ye and others, 2018; the reading is disputed by two later studies). Along the
+line through K the model has pairs of states 0.009 to 0.032 eV apart at energies from −0.15 to −0.01 eV: 15 such
+pairs over the 31 points of the line. The model follows its source to 0.05 eV, which is the size of the feature, so this is
+consistent with the measurement and is not a test of it.
+
+**The Ideal Nets Inside the Models.** Two bands of two materials were compared with a cell of equal steps.
+
+| Material | Band | Net | Result |
+|---|---|---|---|
+| Graphene | the two bands that touch at K | honeycomb, energy = ±t √(3 + F3) | The touching point is at K (F3 = −3) and the saddles are at M (F3 = −2), as in the net. The saddles lie 2.29 eV below and 1.68 eV above the touching point, and the net with one strength puts them at ±t. |
+| Graphene | the same | honeycomb with a second strength t′, energy = 3t′ ± t √(3 + F3) − t′ F3 | The energy is still a function of F3 alone, so the level sets and the special values are those of F3. The saddles give t = 1.983 and t′ = 0.303 eV. The bottom at Γ is then predicted at −8.68 eV, and the source calculation has it at −7.63 eV: a miss of 1.05 eV. |
+| Silicon | the lowest band | diamond, energy = e0 − t √R4 | With e0 and t from X and Γ (t = 1.005 eV) the net gives −9.77, −8.35 and −7.76 eV at L, K and W, and the model has −9.54, −8.18 and −7.62. Over 1728 wave numbers the root mean square difference is 0.10 eV and the largest 0.24 eV, for a band 4.02 eV wide. At X the two branches of the net touch, and the model has 4 states at one energy there. |
+| Copper | | face-centred cubic | No band of the model stands alone: the lowest band runs into the five d bands. |
+
+**What It Shows.**
+
+- The special values of a hopping model are the energies that spectra quote, at the points where they are
+  measured, and of the kind the cell predicts: touching point, saddle, bottom. The route applies to strengths that
+  are not whole numbers.
+- The size agrees with measurement to 0.03 to 1.0 eV, and that limit is set by the calculation behind the models,
+  since the model equals its source at 12 of 13 energies.
+- A real material has 12 to 104 states in the cell. A single net with equal steps describes one band of it at
+  best: the lowest band of silicon to 2.5% of its width, and the two touching bands of graphene in their special
+  points and not in their widths.
+- For graphene the label of the net survives a second strength, because the energy remains a function of the
+  cell F3. This is the first case of a rounding rule: the label is the cell whose level sets the band shares.
+
+**Not Done.** A comparison over many materials of one net, which is step 2 of the practical direction. The
+measured energies of silicon were read from a table through a summary of the page, and three of them (−12.5 ± 0.6,
+2.4 ± 0.15, 4.15 ± 0.1) and the gap were confirmed by a separate search. The dataset has no kagome metal without
+magnetic order: Fe3Sn2 and YMn6Sn6 are the two present.
+
+**A Fault of the Data.** The model of graphene departs from its source by 1.30 eV at Γ, where the band below the
+touching point sits at −6.69 and −6.33 eV in the model and at −7.63 eV in the source. The search finds 17 special
+energies within 0.2 eV of −19.5 eV near Γ that the crystal does not have. A special energy of a model is used
+here only where the model follows its source.
+
+**Sources.** The dataset: Garrity and Choudhary, Scientific Data 8, 106 (2021). Copper: averages over several
+experiments from Courths and Hüfner, Phys. Rep. 112, 53 (1984), as printed in Table I of Marini, Onida and Del
+Sole, arXiv:cond-mat/0110525. Silicon: Landolt-Börnstein, as printed in Table IV of Arnaud and Alouani,
+arXiv:cond-mat/9911313. Graphene: Mak, Shan and Heinz, Phys. Rev. Lett. 106, 046401 (2011), for the peak at
+4.62 eV, and arXiv:1012.0460 for the saddle 4.1 eV below the Fermi energy with the touching point at 1.58 eV.
+Fe3Sn2: Ye and others, Nature 555, 638 (2018), arXiv:1709.10007.
+
+**Next Targets.**
+
+- Step 2: the label of a band as the cell whose level sets it shares, measured by the difference from the net
+  over the zone, on every model of the dataset with a honeycomb, diamond, cubic or kagome net of atoms.
+- Whether materials with one label share a measured property, with the curve of states per unit of energy of the
+  net as the prediction.
+
+## The Label of a Band: The Elements With a Cubic or Diamond Net (2026-12-20, `net_labels.py`)
+
+**The Question.** Step 2 of the practical direction asks for a rule that gives a real material the label of a
+cell. The rule measured here: a band carries the label of a cell when its energy is a function of the action of
+that cell. For a net with one kind of step the function is linear, energy = e0 − t a(k), with a(k) the action
+(R4 − 4 for the face-centred cubic net, F4 for the body-centred cubic net) and energy = e0 − t √R4 for the diamond
+net. The two numbers e0 and t are fitted over 8³ wave numbers, and the label is judged by the root mean square
+difference as a share of the width of the band.
+
+**The Run.** Every element of the JARVIS-WTB dataset with one of the three nets was read: 35 models of 27
+elements. The band is the lowest one of each model. Silicon gives t = 1.065 eV and a difference of 0.084 eV, in
+line with the two-point fit of the previous section (1.005 eV and 0.101 eV).
+
+| Net | Models | Difference, share of the width | Within 5% |
+|---|---|---|---|
+| Diamond: Si, Ge, Sn (two models) | 4 | 1.2% to 2.0% | 4 of 4 |
+| Face-centred cubic: Ag, Al, Ar, Au, Ca, Cu, Ir, K, Nb, Ne, Ni, Pb, Pd, Pt, Rh, Ta, W | 20 | 3.4% to 12.1% | 3 of 20 (Ne, Ar, Pb) |
+| Body-centred cubic: Ba, Bi, Dy, Er, Mo, Nb, Ta, Tb, V, W | 11 | 6.0% to 19.0% | 0 of 11 |
+
+**A Shared Number.** The diamond net fixes a ratio for the lowest band: R4 is 16, 4 and 0 at Γ, L and X, so
+(E(L) − E(Γ))/(E(X) − E(Γ)) = 1/2. The models give 0.559 for silicon, 0.532 for germanium and 0.519 and 0.524 for
+tin.
+
+**What It Shows.** The rule separates the elements. The three elements of the diamond net form a class: their
+lowest band is the cell R4 to 2% of its width, and they share the ratio of the net to within 12%. The cubic metals
+do not form a class under this rule: their lowest band runs into the next bands (25 of 31 models), and the
+difference from the net is 3% to 19%. The label by a net with one strength therefore applies to bands that stand
+alone, and for the diamond class it is ready for a test against a measured curve.
+
+**Not Done.** A test of the class against a measured quantity. The prediction is the curve of states per unit of
+energy of the diamond net over the lowest band, with its corner at e0 − 2t of height 6 L(12.3.c.a, 1)/π² in units
+of 1/t. Bands above the lowest one, nets with two kinds of step, and compounds were not tried.
+

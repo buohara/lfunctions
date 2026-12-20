@@ -118,6 +118,17 @@ These are in `experiments/mesh_lfunction/hypergeometric_test.py`, with the check
 | The character of a node from the count: at a special value the count is a_p + χ(p) p, and χ(p) is read once the card is known | 280 of 280 primes; equal to the determinant by hand at 14 of 14 families | `main` |
 | Values of a card at a level too high for PARI's periods between cusps: L(1) and L(2) from the 1000 coefficients of the LMFDB and the sign of the mirror symmetry | 17 of 17 cards to 40 digits | `series_values` |
 
+## Techniques from the scan of two and three variables (20 December 2026)
+
+- **The pattern of a squared trace.** A piece that is the symmetric square of a curve over Q has the number
+  a_p² at each prime, whatever the conductor of the curve. The count minus a constant, times a character, is then
+  a square a² modulo p with |a| ≤ 2√p. About 2√p of the p residues qualify, so 30 primes decide the question
+  without a table of curves. The test is `square_pattern` in `low_dimension_scan.py`.
+- **Wider twists in the lookup.** The generator matches a count against the table of forms with seven quadratic
+  characters. A lookup with every discriminant up to 120 costs seconds and found one more card.
+- **Values of a form of weight 3 with a character.** PARI gives L(1) and L(2) to 60 digits from
+  `lfunmf(mfinit([N, 3, D], 0), form)`, with D the discriminant of the character. The form is picked by its a_p.
+
 ## Adding a technique
 
 An agent that finds a new technique, or finds that one of these fails for its model, records it under "Tricks" in

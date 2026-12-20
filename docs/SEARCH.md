@@ -390,6 +390,33 @@ the twist). The top values without a name are the numbers of the earlier cells w
 number at three cards and a whole-number tie at 3 of 3 others. The steps for a new system in the table above
 therefore apply to cells tied by a product, and the count for such a cell is a sum of Gauss sums.
 
+**The nets of two and three dimensions (20 December 2026,
+[low_dimension_scan.py](../experiments/mesh_lfunction/low_dimension_scan.py)).** The scan of special values was run
+on the 13 cells of two and three variables. The constants are logarithms over π in two variables (9 of 9) and
+L(card, 1)/π in three (20 of 20 with a known card), so the numbers without a name belong to four variables, where
+the centre of the L-function is a whole number. The geometry axis of the table therefore separates the meshes by
+the parity of the dimension once more: odd dimension, no rank and no unnamed constant. The triangular net stacked
+along a line has five special values with a piece that is on no card.
+
+**The measured curve (20 December 2026,
+[states_per_energy.py](../experiments/mesh_lfunction/states_per_energy.py)).** The imaginary part of the return sum
+over π is the number of states per unit of energy of a net, the curve that photoemission and tunnelling measure.
+The special values of the cell are the features of that curve, and the constants at the special values are their
+sizes (15 of 15 closed forms). At whole-number energies between them the curve is a value of the card at that
+energy (116 of 116). This is the first reading of a row as a measured curve: the row gives the values, and the
+special values give the shape.
+
+**Real hopping models (20 December 2026,
+[hopping_models.py](../experiments/mesh_lfunction/hopping_models.py)).** The special values of the hopping models
+of graphene, silicon and copper are the energies that spectra quote (14 of 14 within 1.0 eV, limited by the
+calculation behind the models). A real material has many states in the cell, and one net with equal steps
+describes one band at best. The label of a band is therefore taken as the cell whose level sets the band shares:
+graphene keeps the cell F3 when a second strength is added, because its energy stays a function of F3, and the
+lowest band of silicon is the diamond cell R4 to 2.5% of its width. Over the 35 models of elements with a cubic or diamond net
+([net_labels.py](../experiments/mesh_lfunction/net_labels.py)) the rule separates them: silicon, germanium and tin
+form a class on the diamond cell (2% of the width, 4 of 4 models), and the cubic metals do not fit their nets (3 of
+31 within 5%).
+
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed
 classes. The count with a condition on the action and its mesh were not found.
