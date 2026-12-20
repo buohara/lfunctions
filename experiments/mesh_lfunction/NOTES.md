@@ -3559,7 +3559,8 @@ were not found in the literature.
   slope, and rank 2 is not settled by one derivative.
 - Through the ties of the earlier section the formula reaches six twisted cards of the mesh scan: 25.4.a.a (f5 at
   5), 128.4.a.c (Q f4 at ±4), 64.4.a.b (Q F4 at ±8), 27.4.a.a (the gluon surface f3² at −3), 48.4.a.a (the 4D mesh
-  at ±4 and Q R4 at 4) and 32.4.a.a (K³ Q at ±2). The scan has 15 twisted cards of rank 1.
+  at ±4 and Q R4 at 4) and 32.4.a.a (K³ Q at ±2). Five of these are among the 15 twisted cards of rank 1 at points
+  of the scan with one character, and 27.4.a.a belongs to a point with nodes over Q(√−3).
 
 **Not Done.** The nine twisted cards of the scan that no hypergeometric family reaches, among them 114.4.a.d at
 the top value of the gluon surface and 150.4.a.e at the top value of R5. Their cells need the four solutions near
@@ -3583,4 +3584,102 @@ was not read: the site refuses automated requests.
   that is not hypergeometric.
 - The rule for r and the logarithms, which would turn 12 measured rows into one statement.
 - Rank 2: the two generating numbers of 864.4.a.a, with L″ against a determinant of two rows.
+
+## The Slope Formula at the Top Value of the Gluon Surface and Five Other Cells (2026-12-20, `slope_cells.py`)
+
+**The Question.** The slope formula of the previous section was measured on hypergeometric families, where the
+four constants are taken in conventions of the literature. The prediction for the gluon surface was stated
+before the run: its constant at the top value M = 18 has the card 114.4.a.d of rank 1, so the slope
+L′(114.4.a.d, 2) should be the same combination of the surface's four constants.
+
+**The Construction.** A cell of the generator comes with its recurrence and nothing else. The script takes the
+four solutions near z = 0 (the return sum P0 and the three with log z, log² z, log³ z, from the recurrence at
+n + ε) and the four near the top value, and computes the real 4 by 4 matrix S that joins them. Three numbers are
+read from S itself.
+
+| Number | How it is read | Quintic |
+|---|---|---|
+| ρ | 4π² times the coefficient of the logarithm in the return sum at the top value | √5 |
+| u, v | the solution that vanishes at the top value is P3 − (2π)² (u/24) P1 + v ζ(3) P0: two equations fix u and v, and four more are a check | 10, −40 |
+
+For a hypergeometric family ρ² is the degree κ, u = c₂/κ and v = χ/κ, with c₂ and χ the whole numbers of its
+geometry. The constants and the formula are
+
+```
+B = −(2π)³ S[0][0]                          C = −(2π)³ S[0][1]
+V = −2π S[2][0] − (2π)³ (u/24) S[0][0]      A = −2π S[2][1] − (2π)³ (u/24) S[0][1]
+X = (B A − C V) / (2π ρ V)                  Y = 2π ρ L′(g, 2) / V             1 + X + r Y + logarithms = 0
+```
+
+V here is the V of the previous section divided by κ, so the fraction r of that section is κ times this one.
+
+**The Checks.** The quintic from its recurrence alone gives ρ² = 5, u = 10 and v = −40, which are κ = 5, c₂ = 50
+and χ = −200, and its X agrees with `slope_formula.py` to 40 digits, with r = 25/6 = (125/6)/5. The top value
+W = S[0][0] agrees with the scan to 40 digits at 8 of 8. The four spare equations for u and v hold to 4 · 10⁻⁵¹
+at 9 of 9.
+
+**The Gluon Surface.**
+
+```
+B = −279.196582   A = −18.656497   C = −24.196145   V = −33.937520   ρ = 9
+X = (B A − C V) / (2π · 9 · V) = (5,208.83 − 821.16) / (−1,919.12) = −2.286292494
+L′(114.4.a.d, 2) = 2.334573104        Y = 2π · 9 · L′ / V = −3.890001408
+1 + X + (25/154) Y + (13/11) log 2 + log 3 = −1.286292 − 0.631494 + 1.917786 = 0        residue 9 · 10⁻⁵¹
+```
+
+**The Result.** The relation was searched with whole numbers up to 10⁵ at 38 digits, among 1 + X, Y and the
+logarithms of 2, 3, 5, 7 and the primes of the level.
+
+| Cell | Top value | Twisted card g | Rank | ρ² | u | v | L′(g, 2) | r | Logarithms |
+|---|---|---|---|---|---|---|---|---|---|
+| S33, the gluon surface | 18 | 114.4.a.d | 1 | 81 | 6/7 | −4/21 | 2.334573104040 | 25/154 | (13/11) log 2 + log 3 |
+| F3² | 12 | 102.4.a.c | 1 | 144 | 2/3 | −1/3 | 2.214334295883 | 1/21 | (2/7) log 2 + log 3 |
+| f3² | 6 | 54.4.a.a | 1 | 16 | 4 | −9 | 1.162226038786 | 9/8 | −(3/2) log 2 + 3 log 3 |
+| F5 | 10 | 350.4.a.r | 1 | 125 | 14/23 | −8/23 | 4.236018686919 | 45/644 | (13/7) log 2 + (1/2) log 5 |
+| R5, the four-loop banana diagram | 25 | 150.4.a.e | 1 | 3125/16 | 1 | −2/3 | 2.675078251252 | 4/21 | (20/7) log 2 |
+| K³ Q | 6 | 96.4.a.b | 1 | 27/2 | 6 | −56/3 | 1.758092105887 | 16/3 | 6 log 2 − log 3 |
+| K⁴, the 4D mesh | 8 | 6.4.a.a | 0 | 64 | 2 | −8/3 | | 0 | 2 log 2 |
+| Q R4 | 16 | 6.4.a.a | 0 | 64 | 2 | −8/3 | | 0 | 2 log 2 |
+
+| Rank of the twisted card | Outcome | Count |
+|---|---|---|
+| 1 | The slope formula holds, with residues below 10⁻⁵⁰. | 6 of 6 |
+| 0 | 1 + X is a logarithm alone. K⁴ in the variable z² and Q R4 have the same walk numbers, so this is one system. | 2 of 2 cells |
+
+With the previous section the slope formula holds at 18 of 18 systems of rank 1: 12 hypergeometric families and 6
+cells. The cells f3², K³ Q and K⁴ have walks of lengths in multiples of 3, 2 and 2 and were taken in the variable
+z³ or z².
+
+**What It Shows.**
+
+- The prediction held. The constant of the gluon surface at its top value is tied to the slope of its card:
+  L′(114.4.a.d, 2) = 2.3345731040… is computed from four constants of the surface. This is the first exact
+  statement about that constant.
+- The formula does not depend on the hypergeometric form. It holds for cells with recurrences of 2 to 10 shifts,
+  for the trivial character and for χ(5), and for the four-loop banana diagram.
+- Every cell has the three numbers ρ², u and v as fractions, and the four spare equations hold. A cell therefore
+  carries the same whole-number structure as a hypergeometric family, read here from the recurrence alone. ρ² is
+  a square for the trivial character (81, 144, 16, 64) and 5 times a square for χ(5) (125, 3125/16), at 7 of 8
+  cells. K³ Q gives 27/2 with the trivial character, in the variable z².
+- The mesh scan has 15 twisted cards of rank 1 at points with one character. The formula now covers 11 of them:
+  five through the families and their ties, and 114.4.a.d, 102.4.a.c, 54.4.a.a, 350.4.a.r, 150.4.a.e and 96.4.a.b
+  here. It also covers 27.4.a.a, which belongs to a point with nodes over Q(√−3). The four left are 22.4.a.a,
+  90.4.a.a, 342.4.a.d and 1078.4.a.f, at special values that are not top values.
+
+**Not Done.** The special values that are not top values, where the two sets of solutions are joined along a
+path past other special values. The fractions u and v were not compared with a geometry of each cell. A rule for
+r and the logarithms is still missing: the fractions carry the primes 7, 11, 13 and 23, which are not primes of
+the levels.
+
+**Literature.** Two searches on 20 December 2026: the slope of an L-function against constants at a special
+point of an equation that is not hypergeometric, and the same for the four-loop banana diagram at its top value.
+Neither found the statement. The periods of the banana diagram at other points are known in values of forms
+(Bönisch, Fischbach, Klemm, Nega and Safari, arXiv:2008.10574).
+
+**Next Targets.**
+
+- The rule for r and the logarithms over the 18 systems.
+- The special values inside the range, first the 4D mesh at M = 4 directly.
+- The whole numbers behind u and v for the gluon surface: ρ² = 81, u = 6/7 and v = −4/21 fix them up to one
+  factor.
 

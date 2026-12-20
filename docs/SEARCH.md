@@ -420,8 +420,11 @@ form a class on the diamond cell (2% of the width, 4 of 4 models), and the cubic
 **The slope formula (20 December 2026,
 [slope_formula.py](../experiments/mesh_lfunction/slope_formula.py)).** A constant without a formula belongs to a
 twisted card that vanishes at its centre, and the slope of the card there is a combination of four constants of
-the system: 12 of 12 hypergeometric families of rank 1. The three ranks 0, 1 and 2 behave in three ways. The next
-cells are the ones that are not hypergeometric, first the top value of the gluon surface.
+the system: 12 of 12 hypergeometric families of rank 1. The three ranks 0, 1 and 2 behave in three ways. The
+formula also holds at the top value of six cells that are not hypergeometric
+([slope_cells.py](../experiments/mesh_lfunction/slope_cells.py)), the gluon surface among them: 18 of 18 systems of
+rank 1. The rank of the twisted card is therefore a label of a system that counts its new constants, and the
+next step is the rule for the fraction of each system.
 
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed
