@@ -356,6 +356,17 @@ degree κ, the level and the index of the level, by hand. It fails: n over the i
 2⁸ times 25, 3, 9/8, 8, 4, 27/2, 3/8 and 3/4 at the eight others, and two families with κ = 2 give 1 and 3/8. The
 gluon surface has c = −5/n.
 
+## A Card for the 4D Mesh With a Photon Value on One Plane (20 December 2026)
+
+`flux_plane.py`. With q = -1, a cube root or a fourth root of 1 on one plane, the count at a special value was
+matched against forms of weight 4 and trivial character: whole-number coefficients (all levels of the LMFDB),
+coefficients in a field of degree 2 (levels to 6000), 3 and 4 (levels to 3000). Nothing fits at 0 of 10
+whole-number special values and 0 of 12 special values with a square root. The plain mesh passes 3 of 3 in the same
+run. The equation of the return sum has order 10 or less for q = -1 against 4 without q, so the count holds more
+than one piece, and a single lookup cannot find them. `flux_pieces.py` then computed the numbers per prime directly: the count is one piece of 6 or 8 numbers
+per prime (two of 4 at M = 0), which no table of forms of weight 4 can hold. Only M = 0 has a mirror that splits
+the count; at the other special values the symmetries of the equation act by a sign and split nothing.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

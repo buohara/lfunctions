@@ -49,13 +49,45 @@ def system(cell):
 
 
 def values(ms):
-    """-6, 6 is written ±6."""
-    ms, out = sorted(set(ms)), []
+    """-6, 6 is written ±6; an entry that is text is kept as it is."""
+    text = [m for m in ms if isinstance(m, str)]
+    ms, out = sorted(set(m for m in ms if not isinstance(m, str))), []
     for m in ms:
         if m < 0 and -m in ms:
             continue
         out.append(("±%d" % m) if m > 0 and -m in ms else str(m).replace("-", "−"))
-    return ", ".join(out)
+    return ", ".join(out + text)
+
+
+RCSR = {"ild": "net ild, 12 neighbours", "bcu-x": "body-centred net with 14 neighbours", "bct": "net bct, 10 neighbours",
+        "nbo": "NbO net", "flu": "fluorite net", "srs": "SrSi2 net", "sqp": "net sqp, 5 neighbours"}
+SKIP = ("pcu", "bcu", "fcu", "dia", "hex")                   # in low_dimension_scan.json already
+
+
+def rcsr_rows():
+    """(net, card, kind, value of M, every part has a formula) for the new nets of rcsr_scan.json with a card"""
+    from math import isqrt
+    path = os.path.join(HERE, "rcsr_scan.json")
+    if not os.path.exists(path):
+        return []
+    out = []
+    for info in json.load(open(path)):
+        if info["net"] in SKIP:
+            continue
+        for r in info.get("rows", []):
+            if not r["card"]:
+                continue
+            v = r["value"]
+            if r["variable"] == "M":
+                ms = [v]
+            elif isqrt(v) ** 2 == v:
+                ms = sorted({isqrt(v), -isqrt(v)})
+            else:
+                k = max(j for j in range(1, isqrt(v) + 1) if v % (j * j) == 0)
+                ms = ["±%s√%d" % ("" if k == 1 else k, v // (k * k))]
+            named = r["digits"] >= 20 and all(r["names"].values())
+            out.append((RCSR.get(info["net"], "net " + info["net"]), r["card"], r["kind"], ms, named))
+    return out
 
 
 def fields():
@@ -90,6 +122,11 @@ def gather():
         else:
             space.setdefault(r["card"], {}).setdefault(system(r["cell"]), []).append(r["M"])
 
+    formulas = low_count = sum(len(ms) for sy in space.values() for ms in sy.values())
+    for net, card, kind, ms, named in rcsr_rows():
+        space.setdefault(card, {}).setdefault(net, []).extend(ms)
+        formulas += named
+
     # four variables: one entry per twisted card; Q R4 has the walk numbers of K^4 and is the same system
     four = {0: OrderedDict(), 1: OrderedDict(), 2: OrderedDict()}
     two_characters = []
@@ -107,7 +144,7 @@ def gather():
 
     slope = {r["twisted"]: r["slope"] for r in load("slope_formula.json") if r["rank"] == 1}
     slope.update({r["twisted"]: r["slope"] for r in load("slope_cells.json") if r["rank"] == 1})
-    return plane, space, unmatched, flat, four, two_characters, slope
+    return plane, space, unmatched, flat, four, two_characters, slope, formulas, low_count
 
 
 def systems_html(systems):
@@ -127,7 +164,7 @@ def tile(kind, label, systems, note=""):
 
 
 def page():
-    plane, space, unmatched, flat, four, two_characters, slope = gather()
+    plane, space, unmatched, flat, four, two_characters, slope, formulas, low_count = gather()
     disc = card_fields(space)
     allowed = fields()
     used = sorted({d for d in disc.values() if d}, reverse=True)
@@ -144,11 +181,12 @@ def page():
     out.append("</div></section>")
 
     # three variables
-    count = sum(len(ms) for s in space.values() for ms in s.values())
-    out.append("<section><header><h2>Three Variables: Crystal Nets</h2><p>Every constant with a known "
-               "L-function is a multiple of its value L(1)/π: %d of %d special values. Each L-function belongs "
-               "to one number field, and only %d fields can carry one of this kind. The scan has reached %d of "
-               "them.</p></header>" % (count, count, len(allowed), len(used)))
+    count = low_count + len(rcsr_rows())
+    out.append("<section><header><h2>Three Variables: Crystal Nets</h2><p>The constant at a special value is a "
+               "multiple of the value L(1)/π of its L-function at %d of the %d special values with an L-function, "
+               "and at every one whose net has an equation of order 3. Each L-function belongs to one number "
+               "field, and only %d fields can carry one of this kind. The scan has reached %d of them.</p></header>"
+               % (formulas, count, len(allowed), len(used)))
     out.append("<h3>The %d Fields</h3><div class='slots' role='list'>" % len(allowed))
     for d in allowed:
         cards = [c for c in space if disc.get(c) == d]
@@ -178,7 +216,7 @@ def page():
     n0 = sum(max(1, len(ms)) for s in four[0].values() for ms in s.values())
     n1 = sum(max(1, len(ms)) for s in four[1].values() for ms in s.values())
     out.append("<section><header><h2>Four Variables: 4D Meshes, Gluon Surfaces, Feynman Diagrams</h2>"
-               "<p>The zeros of the L-function at its centre sort the systems. New constants occur only here."
+               "<p>The zeros of the L-function at its centre sort the systems, and each zero brings a new constant."
                "</p></header>")
     out.append("<h3>No Zero: Every Constant Is a Value of the L-Function</h3><div class='grid'>")
     for c, s in four[0].items():
@@ -203,8 +241,8 @@ def page():
 
 STATS = """<div class='stats'>
 <div><b>%d</b><span>plane constants, all logarithms</span></div>
-<div><b>%d</b><span>crystal constants, all values of L-functions</span></div>
-<div><b>%d</b><span>crystal constants without a match</span></div>
+<div><b>%d</b><span>special values of crystal nets with an L-function</span></div>
+<div><b>%d</b><span>special values of the stacked triangular net without a match</span></div>
 <div><b>%d</b><span>L-functions of four variables with no zero</span></div>
 <div><b>%d</b><span>entries with a new constant</span></div>
 <div><b>%d</b><span>entry with two zeros</span></div>
@@ -297,7 +335,7 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 </div>
 {{STATS}}
 {{BODY}}
-<footer>Drawn by experiments/mesh_lfunction/table_picture.py from the stored scans of 20 December 2026. Two flat special values of three variables are left out. The count of 65 fields is computed up to discriminant −20000 and is the complete list if the Riemann hypothesis for these fields holds.</footer>
+<footer>Drawn by experiments/mesh_lfunction/table_picture.py from the stored scans of 20 December 2026. Flat special values of three variables are left out, and so are the special values of the RCSR scan without an L-function. The count of 65 fields is computed up to discriminant −20000 and is the complete list if the Riemann hypothesis for these fields holds.</footer>
 </main>
 </body>
 </html>

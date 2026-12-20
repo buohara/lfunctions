@@ -1,0 +1,2889 @@
+{
+ "total": 2724,
+ "failed": 138,
+ "nets": [
+  {
+   "net": "acs",
+   "group": "P63/mmc",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "afw",
+   "group": "R32:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "alb",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    12
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "alb-x",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    9,
+    20
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "ast-d",
+   "group": "Fm-3m",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    18
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "bbe",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "bcg",
+   "group": "Cccm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "bcl",
+   "group": "P42nm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "bct",
+   "group": "I4/mmm",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "bcu",
+   "group": "Im-3m",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "bcu-x",
+   "group": "Im-3m",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    14
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "ben",
+   "group": "P-6m2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "bnn",
+   "group": "P6/mmm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "bpq",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "bsn",
+   "group": "I41/amd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "btu",
+   "group": "Pmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 5,
+   "bipartite": false
+  },
+  {
+   "net": "btv",
+   "group": "Pmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": true
+  },
+  {
+   "net": "cao",
+   "group": "I-4m2",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "cap",
+   "group": "I41/amd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "cbs",
+   "group": "Pmma",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    7
+   ],
+   "edge_kinds": 6,
+   "bipartite": false
+  },
+  {
+   "net": "cco",
+   "group": "Cmcm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "cdh",
+   "group": "Pm-3",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "cdl",
+   "group": "P42/mmc",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "cdq",
+   "group": "P42/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "cds",
+   "group": "P42/mmc",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "cdz",
+   "group": "Pmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 4,
+   "bipartite": true
+  },
+  {
+   "net": "chb",
+   "group": "Cmcm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "crb",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "crs",
+   "group": "Fd-3m:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 1,
+   "bipartite": false
+  },
+  {
+   "net": "crs-d",
+   "group": "Fd-3m:2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "css",
+   "group": "P-4n2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "ddi",
+   "group": "I41/amd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "deh-d",
+   "group": "I41/amd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "dia",
+   "group": "Fd-3m:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "dia-x",
+   "group": "Fd-3m:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    16
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "dmp",
+   "group": "Pnna",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "eca",
+   "group": "P63/mmc",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "eci",
+   "group": "P41212",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "eck",
+   "group": "I4/mcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ecl",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ecm",
+   "group": "I-42d",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ecn",
+   "group": "R3m:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ecu",
+   "group": "Cmcm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ecv",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "ela",
+   "group": "P42/mnm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    11
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ele",
+   "group": "Fdd2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    11
+   ],
+   "edge_kinds": 6,
+   "bipartite": false
+  },
+  {
+   "net": "epx",
+   "group": "I-4m2",
+   "vertices": 3,
+   "kinds": 3,
+   "neighbours": [
+    4,
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "est",
+   "group": "P42/n:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "fcu",
+   "group": "Fm-3m",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 1,
+   "bipartite": false
+  },
+  {
+   "net": "feb",
+   "group": "Pnma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "fee",
+   "group": "P4/mmm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "ffa",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "fit",
+   "group": "I4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "flu",
+   "group": "Fm-3m",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    8
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "fni",
+   "group": "I4122",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "fnu",
+   "group": "R-3m:H",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "fob",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "fsc",
+   "group": "P4/mmm",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "fsd",
+   "group": "P4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "fse",
+   "group": "I-4m2",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "fsf",
+   "group": "Imm2",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "fsg",
+   "group": "Pmmm",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": true
+  },
+  {
+   "net": "fsh",
+   "group": "R-3m:H",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "fsx",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "fta",
+   "group": "Amm2",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "ftb",
+   "group": "F222",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "ftw",
+   "group": "Pm-3m",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    12
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "gaf",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    5
+   ],
+   "edge_kinds": 4,
+   "bipartite": true
+  },
+  {
+   "net": "ghw",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "gpu",
+   "group": "Fddd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "gpu-x",
+   "group": "Fddd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    14
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "gra",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "hcp",
+   "group": "P63/mmc",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "hex",
+   "group": "P6/mmm",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "hms",
+   "group": "P-6m2",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "hms-e",
+   "group": "P-6m2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "htp",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "hxg",
+   "group": "Pn-3m:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "hxg-d",
+   "group": "Pn-3m:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "ilc",
+   "group": "R-3m:H",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "ild",
+   "group": "R-3m:H",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "ile",
+   "group": "Fmmm",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "irl",
+   "group": "Cccm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "jea",
+   "group": "Imm2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "jeb",
+   "group": "Cmmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "jkz",
+   "group": "Fmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    14
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "jsm",
+   "group": "I4122",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "kag",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "kag-d",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "kdd",
+   "group": "Cmc21",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "keb",
+   "group": "I4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    14
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "kty",
+   "group": "P4/mmm",
+   "vertices": 4,
+   "kinds": 3,
+   "neighbours": [
+    4,
+    6,
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "kwh",
+   "group": "R-3m:H",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "lcy",
+   "group": "P4132",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 1,
+   "bipartite": false
+  },
+  {
+   "net": "lcz",
+   "group": "P4132",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 1,
+   "bipartite": false
+  },
+  {
+   "net": "lfm",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "lhb",
+   "group": "Fdd2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "lon",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "lsz",
+   "group": "P42/nnm:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "lvt",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "mab",
+   "group": "Pmna",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "mbc",
+   "group": "Cmcm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    10,
+    12
+   ],
+   "edge_kinds": 7,
+   "bipartite": false
+  },
+  {
+   "net": "mcd",
+   "group": "Cmmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    5
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "mcf",
+   "group": "Cmmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    5
+   ],
+   "edge_kinds": 4,
+   "bipartite": true
+  },
+  {
+   "net": "mcf-d",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "mdf",
+   "group": "I4122",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "mjh",
+   "group": "Fmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    12
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "mmg",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "mmo",
+   "group": "R32:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "mob",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "moc",
+   "group": "Cmmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "mog",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "mok",
+   "group": "Cccm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "mot",
+   "group": "P4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "msw",
+   "group": "P42/nnm:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "nbo",
+   "group": "Im-3m",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "nbo-x",
+   "group": "Im-3m",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "ncb",
+   "group": "I-43m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "ncd",
+   "group": "P42/mnm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "nce",
+   "group": "I4/mmm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ncf",
+   "group": "I4/m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "nch",
+   "group": "P-1",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 7,
+   "bipartite": false
+  },
+  {
+   "net": "nci",
+   "group": "Fmmm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "ncm",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 5,
+   "bipartite": false
+  },
+  {
+   "net": "neb",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "ngc",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "nia",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "nia-d",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "nin",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    11,
+    14
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "noy",
+   "group": "Cmcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "osa",
+   "group": "Cmcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "osb",
+   "group": "Cmcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "ose",
+   "group": "Immm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "osf",
+   "group": "Cmcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "pcu",
+   "group": "Pm-3m",
+   "vertices": 1,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "pfm",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 3,
+   "neighbours": [
+    4,
+    12
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "pte",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "pts",
+   "group": "P42/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "pts-x",
+   "group": "P42/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "qtz",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "qtz-x",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "qzd",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "reo",
+   "group": "Pm-3m",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 1,
+   "bipartite": false
+  },
+  {
+   "net": "reo-d",
+   "group": "Pm-3m",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    8,
+    14
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "rgd",
+   "group": "R3m:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "roa",
+   "group": "Cccm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "rob",
+   "group": "Cccm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "scu",
+   "group": "P4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    8
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "sda",
+   "group": "I41md",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "sea",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "seb",
+   "group": "Pmmm",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    8
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "seh",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "sev",
+   "group": "Fmmm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "she-d",
+   "group": "Im-3m",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    18
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "shp",
+   "group": "P6/mmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    12
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "sit",
+   "group": "Imm2",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "skb",
+   "group": "Fmmm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 4,
+   "bipartite": true
+  },
+  {
+   "net": "skc",
+   "group": "Ibam",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "skd",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "ske",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "skf",
+   "group": "Cmcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "skg",
+   "group": "Fdd2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 5,
+   "bipartite": false
+  },
+  {
+   "net": "skh",
+   "group": "Fdd2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 5,
+   "bipartite": false
+  },
+  {
+   "net": "sma",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "smb",
+   "group": "R3m:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "smc",
+   "group": "R32:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "smm",
+   "group": "R32:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "sne",
+   "group": "I-42d",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "sni",
+   "group": "I4/mcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "snk",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "snm",
+   "group": "P4122",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "snp",
+   "group": "P42/mmc",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "snq",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "snw",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "snz",
+   "group": "R-3m:H",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "sqp",
+   "group": "I4/mmm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "sra",
+   "group": "Imma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "srs",
+   "group": "I4132",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    3
+   ],
+   "edge_kinds": 1,
+   "bipartite": true
+  },
+  {
+   "net": "stb",
+   "group": "R-3m:H",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "stc",
+   "group": "R-3m:H",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "sva",
+   "group": "I41md",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "svd",
+   "group": "P42/mmc",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "sve",
+   "group": "P4/mbm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "svf",
+   "group": "I4/mcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "svg",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "svh",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "svi",
+   "group": "I4/mcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "svi-x",
+   "group": "I4/mcm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    11
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "svk",
+   "group": "Cmmm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "swl",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "sxb",
+   "group": "Cccm",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "sxc",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "sxd",
+   "group": "Imma",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "tca",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "tcb",
+   "group": "Pnna",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "tcc",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "tcc-x",
+   "group": "P6222",
+   "vertices": 3,
+   "kinds": 1,
+   "neighbours": [
+    14
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "tcd",
+   "group": "R-3m:H",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "tce",
+   "group": "I4/m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "tcf",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 5,
+   "bipartite": false
+  },
+  {
+   "net": "tcf-x",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    14
+   ],
+   "edge_kinds": 7,
+   "bipartite": false
+  },
+  {
+   "net": "tcg",
+   "group": "Pnma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "tcg-x",
+   "group": "Pnma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    14
+   ],
+   "edge_kinds": 6,
+   "bipartite": false
+  },
+  {
+   "net": "tcj",
+   "group": "P63/mmc",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "tcl",
+   "group": "R-3m:H",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "tcm",
+   "group": "R-3m:H",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    12
+   ],
+   "edge_kinds": 5,
+   "bipartite": false
+  },
+  {
+   "net": "tco",
+   "group": "Cccm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    10
+   ],
+   "edge_kinds": 6,
+   "bipartite": false
+  },
+  {
+   "net": "tcs",
+   "group": "I4/mmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "tfa",
+   "group": "I-4m2",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "tfc",
+   "group": "Cmmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "tfo",
+   "group": "Fmmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "tfz-d",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "thj",
+   "group": "I212121",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "ths",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    3
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "tnn",
+   "group": "P-6m2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "tsi",
+   "group": "I41/amd:2",
+   "vertices": 2,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "tsj",
+   "group": "P-6m2",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "tsn",
+   "group": "P-6m2",
+   "vertices": 3,
+   "kinds": 3,
+   "neighbours": [
+    3,
+    6,
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "tsx",
+   "group": "I-42m",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "unc",
+   "group": "P4122",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "uoc",
+   "group": "I4122",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "utx",
+   "group": "I432",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "vbf",
+   "group": "Fdd2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": true
+  },
+  {
+   "net": "vbo",
+   "group": "C2221",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "vby",
+   "group": "Cccm",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "vcg",
+   "group": "Ibam",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "vck",
+   "group": "Fdd2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "vcl",
+   "group": "Fdd2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "vcs",
+   "group": "Pnma",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "wfd",
+   "group": "I4/m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "wff",
+   "group": "I-42m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "wfs",
+   "group": "I-42m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "wfy",
+   "group": "I-4",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "wky",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "wys",
+   "group": "R32:H",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "wyt",
+   "group": "R3m:H",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    3,
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "wzz",
+   "group": "Fm-3m",
+   "vertices": 4,
+   "kinds": 3,
+   "neighbours": [
+    4,
+    6,
+    14
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "xah",
+   "group": "P4/mmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "xak",
+   "group": "I4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    8
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "xal",
+   "group": "P4/mmm",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    8,
+    12
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "xan",
+   "group": "I4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    6
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "xay",
+   "group": "P-43m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    9
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "xbj",
+   "group": "I41/amd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "xbp",
+   "group": "F-43m",
+   "vertices": 3,
+   "kinds": 3,
+   "neighbours": [
+    4,
+    6,
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "xbr",
+   "group": "Fd-3m:2",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    6,
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "xbs",
+   "group": "P-43m",
+   "vertices": 2,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "xft",
+   "group": "I41md",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "xfx",
+   "group": "I-4m2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "yan",
+   "group": "I4122",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    7
+   ],
+   "edge_kinds": 4,
+   "bipartite": false
+  },
+  {
+   "net": "yav",
+   "group": "P6/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    5,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "yav-d",
+   "group": "P6/mmm",
+   "vertices": 4,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    6
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  },
+  {
+   "net": "yfx",
+   "group": "I4/m",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "zga",
+   "group": "Fddd:2",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    5
+   ],
+   "edge_kinds": 3,
+   "bipartite": false
+  },
+  {
+   "net": "zll",
+   "group": "I4/mmm",
+   "vertices": 3,
+   "kinds": 2,
+   "neighbours": [
+    4,
+    10
+   ],
+   "edge_kinds": 2,
+   "bipartite": false
+  },
+  {
+   "net": "zst",
+   "group": "Pnna",
+   "vertices": 4,
+   "kinds": 1,
+   "neighbours": [
+    4
+   ],
+   "edge_kinds": 2,
+   "bipartite": true
+  }
+ ]
+}

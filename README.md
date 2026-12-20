@@ -11,9 +11,9 @@ these L-functions in support of materials research.
 The table has a first structure. At a special value of its parameter, a crystal net of three dimensions belongs
 to one number field Q(√D) with D negative, and its L-function is built from the arithmetic of that field. The
 simple cubic net belongs to Q(√−2) at M = 2 and to Q(√−6) at M = 6. A theorem of Schütt lists the fields that can
-carry an L-function of this kind with whole-number coefficients: there are 65. The nets counted so far occupy 6 of
-them, at 19 of the 20 constants with a known L-function. In four variables the field disappears and new constants
-appear in its place.
+carry an L-function of this kind with whole-number coefficients: there are 65. The nets counted so far occupy 10
+of them. In four variables no single field remains. Each prime ℓ brings a field of its own, with a group of 2-by-2
+matrices, and a photon value switched on in one plane of the 4D mesh raises this to matrices of 6 and 8 rows.
 
 [![The extended table so far: one tile for each L-function, with the systems that carry it](docs/table.png)](docs/table.html)
 
@@ -93,12 +93,19 @@ The table has three columns so far, all read from the L-function of a system at 
 
 | Zeros at the centre | Constants of the system | Systems |
 |---|---|---|
-| 0 | Every constant is a value of the L-function. | The 4D mesh at its top value, and every net of two and three dimensions with a known L-function (29 of 29 special values). |
+| 0 | Every constant is a value of the L-function. | The 4D mesh at its top value, and the nets of two and three dimensions of the first scan (29 of 29 special values). |
 | 1 | One new constant, tied to the slope of the L-function at its centre. | 18 systems: the gluon surface, the four-loop Feynman diagram, 12 hypergeometric families and 4 further cells. |
 | 2 | Two new constants are expected. One derivative does not give them. | One family, with the L-function 864.4.a.a. |
 
-The new constants occur only in four dimensions. This is the first measured structure of the kind the conjecture
-describes: one that the regimes beyond ordinary matter have and the nets of ordinary crystals do not.
+The new constants tied to a zero occur only in four variables. This is the first measured structure of the kind
+the conjecture describes: one that the regimes beyond ordinary matter have and the nets of ordinary crystals do not.
+
+A further conjecture, the author's, concerns the number fields behind the L-functions: a free field carries a small
+extension of the rational numbers, and an interaction stacks further extensions on it. A crystal net carries one
+field of square roots. The electron is the photon with four more square roots. A photon value q on one plane, which
+is the amount by which two steps fail to commute, brings roots of 1 into the special values and enlarges the group
+of the L-function. The rows of the Results on the RCSR nets, the field of the 4D mesh, the electron and the photon value bear
+on it.
 
 ## Results
 
@@ -111,8 +118,13 @@ describes: one that the regimes beyond ordinary matter have and the nets of ordi
 | The node rule states in advance whether a constant has a formula. The singular points of a special value give a quadratic character χ, and the constant is a value of the L-function exactly when the L-function twisted by χ does not vanish at its centre. | 29 of 29 special values in four variables, and 14 of 14 hypergeometric families. |
 | Two systems that share a twisted L-function with one zero share their new constant, up to whole numbers. | 4 of 4 pairs, to 44 digits. |
 | The slope formula: where the twisted L-function g vanishes at its centre, its slope L′(g, 2) is a fixed combination of four constants of the system. It was known for one family as a conjecture of Bönisch, Golyshev and Klemm. For the gluon surface, L′(114.4.a.d, 2) = 2.3345731040 was predicted and then computed from the surface. In units without a convention the fraction of each system is 1 over a whole number made of 2, 3 and the primes of its level. | 18 of 18 systems with one zero, to 49 digits, the four-loop Feynman diagram among them. The fraction at 17 of 18. |
-| The constants of the nets of two and three dimensions all have formulas. The simple cubic net gives 3√6 L(24.3.h.a, 1)/π = 1.5163860591…, the constant of Watson. The imaginary part of the return sum over π is the number of states per unit of energy, the curve that photoemission measures. | 29 of 29 special values, and 116 of 116 whole-number energies on eight nets. |
+| The constants of the nets of two and three dimensions of the first scan all have formulas. The simple cubic net gives 3√6 L(24.3.h.a, 1)/π = 1.5163860591…, the constant of Watson. The imaginary part of the return sum over π is the number of states per unit of energy, the curve that photoemission measures. | 29 of 29 special values, and 116 of 116 whole-number energies on eight nets. |
 | The special energies of the hopping models of graphene, silicon and copper are the energies that measured spectra quote. The lowest band of silicon, germanium and tin is the diamond net. | 14 of 14 measured energies within 1.0 eV, and 4 of 4 models within 2% of the width of the band. |
+| Crystal nets of the RCSR database. The L-function of a net at a special value belongs to one of 65 number fields Q(√D), and the nets counted occupy 10 of them: D = −3, −4, −7, −8, −11, −15, −20, −24, −40, −120. The body-centred net with 14 neighbours gives (7/2)√2 L(40.3.e.a, 1)/π = 1.3058903769…. Hexagonal close packing has the walk numbers of the face-centred net, and hexagonal diamond those of diamond. Six constants have an L-function and no formula, among them the top values of the NbO net, 1.7504108599…, and of fluorite, 1.5285877184…. | 21 of 25 nets gave an equation, and the constants are known to 50 digits. Every net with an equation of order 3 has formulas throughout; the six constants belong to nets of order 4 or more. |
+| The field of an L-function of the 4D mesh. In four variables each prime ℓ has a field of its own. For 8.4.a.a, at the centre of the mesh, and ℓ = 11 it is the field of the roots of x⁴ − 2x³ − 4x² − 6x − 2: the way this polynomial factors modulo p gives a_p²/p³ modulo 11. | 428 of 428 primes below 3000. |
+| The electron is the photon with four square roots. The square of the Dirac operator of the mesh is the photon's equation in the variables Xᵢ², because (X − 1/X)² = X² + 1/X² − 2. Its 16 zeros lie at the special values M = 8, 4, 0, −4, −8 of the 4D mesh in groups of 1, 4, 6, 4, 1, the grades of the geometric algebra of four dimensions. | Exact algebra. |
+| A photon value q on one plane of the 4D mesh makes the two steps of the plane fail to commute: X₁X₂ = qX₂X₁. With q an N-th root of 1, the special values lie in fields of roots of 1 for N = 2, 3 and 4, and from N = 5 on their groups do not commute. | 8 of 8 factors for N = 2, 3, 4; N = 1 to 12 computed. |
+| With q = −1 the L-functions of two numbers per prime are gone. Each special value carries one piece of 6 or 8 numbers per prime (two of 4 at M = 0), and adjoining roots of 1 does not split it. A general M carries 10, the order of the differential equation of the return sum. | 7 special values at the primes 11 to 31. The method returns 12.4.a.a exactly on the plain mesh, at 7 of 7 primes. |
 | The knowledge base holds 114 planar systems with 128 distinct L-functions of the LMFDB, and 15 of these occur in more than one area of physics. | [kb/INDEX.md](kb/INDEX.md) |
 
 The pieces of L-functions found to date are listed in [mining/CARDS.md](mining/CARDS.md): 663 pieces, of which
@@ -122,19 +134,23 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 ## Exploration Directions
 
-1. Real crystal nets. The nets of the RCSR database are run through the method, with a prediction stated in
-   advance: every constant of a net of three dimensions has a formula, because the zeros that create new constants
-   occur only in four dimensions. Each net that passes yields an exact constant for a real crystal structure.
-2. The stacked triangular net. Five of its special values belong to no L-function of the kinds found so far, which
+1. The interacting field. One photon value on one plane takes the 4D mesh from 2 numbers per prime to 6 or 8.
+   The next cases are q a cube root of 1, the group of the large pieces, and two bubbles of a gauge field that
+   share a wall, which is the first step toward the gluon field of the mesh.
+2. Real crystal nets. Twenty nets of the RCSR database have been scanned, and 235 more have at most four vertices
+   in the cell. The prediction that every constant has a formula failed for nets whose equation has order 4 or
+   more. The next targets are a formula of a second kind for those six constants, and the 55 fields that no net
+   has reached.
+3. The stacked triangular net. Five of its special values belong to no L-function of the kinds found so far, which
    makes it the first candidate for a new entry of the table in three dimensions.
-3. The slope formula. The next cases are the special values inside the range of the parameter, the family with
+4. The slope formula. The next cases are the special values inside the range of the parameter, the family with
    two zeros, and the whole number in the fraction of each system.
-4. Gluons and exotic regimes. The gluon surface closed on an element of the centre of SU(3), a mesh with a cone
+5. Gluons and exotic regimes. The gluon surface closed on an element of the centre of SU(3), a mesh with a cone
    of curvature, and surfaces for other groups each give a new row of the table.
-5. A time direction. A net of three dimensions with a step of time is a mesh of four variables, where the new
+6. A time direction. A net of three dimensions with a step of time is a mesh of four variables, where the new
    constants occur. The guess is that a crystal driven in steps shows constants that no static crystal has. A
    gluon surface is likewise a wiring diagram, and its constant can be read on a circuit.
-6. Real materials. A band of a material carries the label of the net whose equation it follows. The test is
+7. Real materials. A band of a material carries the label of the net whose equation it follows. The test is
    whether materials with one label share a measured curve.
 
 The plan of the search and the dated lists of earlier steps are in [docs/SEARCH.md](docs/SEARCH.md).

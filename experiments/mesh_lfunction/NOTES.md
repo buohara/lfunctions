@@ -3770,3 +3770,115 @@ symmetric square in place of ⟨f, f⟩ were not tried.
   card at that prime.
 - The 5 of the gluon surface: whether the point that the surface gives is 5 times a generator.
 
+## The Scan of Crystal Nets From the RCSR (2026-12-20, `rcsr_nets.py`, `rcsr_scan.py`)
+
+The return sum of a net is `G(M) = (1/n) sum_k a_k / M^(k+1)`, where `a_k` is the number of closed walks of k steps
+from the n vertices of the primitive cell. The walks are counted exactly, a recurrence is fitted and checked on the
+walk numbers kept out of the fit, and the constant at each whole-number special value is followed to about 50 digits.
+The prediction stated before the run was that every constant has a formula `(fraction) sqrt(n) L(1)/pi` with a
+weight-3 form whose field is one of the 65.
+
+The five nets counted earlier (pcu, bcu, fcu, dia, hex) reproduce every earlier result. Of the 20 new nets, 16 give
+a recurrence. The nets bnn, kag and ths give none within the walks counted, and crs fails in the numerical step.
+
+| Result | Nets | Evidence |
+|---|---|---|
+| New fields | ild at M = -4: `3 sqrt(11) L(1)/pi` and `9 L(1)/pi` with 11.3.b.a (field -11); bcu-x at M = -6: `9 L(1)/pi` with 20.3.d.a (field -20); bcu-x at M = 14: `(7/2) sqrt(2) L(1)/pi` with 40.3.e.a (field -40); srs at M^2 = 9: card 120.3.i.a (field -120, class number 4) | 50 digits each; the fields reached rise from 6 to 10 of 65 |
+| Twins | acs and nia have the walk numbers of pcu; lon those of dia; hcp those of fcu | the same recurrence and the same constants to 50 digits |
+| Constants with a card and no formula | nbo at M^2 = 16 (1.7504108599457036, card 12.3.c.a); flu at M^2 = 32 (1.5285877183690172) and the real part at M^2 = 8 (0.9309605258511752), card 12.3.c.a; srs at M^2 = 0, 4 (15.3.d.a) and 9 (2.3465904888839617, 120.3.i.a) | 6 of 21 special values with a card; no fraction, square root or higher root of a fraction times L(1)/pi fits |
+| Order of the equation | every net with an equation of order 3 has a formula at every special value with a card (pcu, bcu, fcu, dia, bcu-x); every constant without a formula belongs to a net with an equation of order 4 or more | 0 exceptions among the 21 nets |
+
+The prediction therefore fails as stated: it holds for the nets with an equation of order 3 and fails for the others.
+
+Three defects of the scan are open. The count modulo primes finds no card for the twins acs, nia, lon and hcp, whose
+cells hold several vertices, although their constants equal those of a net with a card. At five special values
+(ild 0, bcu-x -2, qtz 4, flu 0, reo 0) the continuation diverges, which is the behaviour at a level that holds a
+finite share of all states. Two names printed at fewer than 10 digits (bct at -6, cds at 0) are not results.
+
+## The Field Behind a Card of the 4D Mesh (2026-12-20)
+
+A card of weight 4 without complex multiplication has no single field. For each prime l there is one number field
+K_l, and the number a_p modulo l is read from the way p factors in K_l. For the two cards of the free 4D mesh:
+
+| Card | l | Rule | Evidence |
+|---|---|---|---|
+| 6.4.a.a (the top value, Z0) | 2, 3, 5 | `a_p = 2`, `1 + p`, `1 + p^3` modulo l: the field of the l-th roots of 1 | 107, 107 and 106 primes below 600, no exception |
+| 6.4.a.a | 7, 11, 13 | no such rule; a_p^2/p^3 takes every value modulo l | the same primes |
+| 8.4.a.a (the centre) | 11 | the splitting field of `x^4 - 2x^3 - 4x^2 - 6x - 2` (LMFDB 4.2.21296.1), group the 24 permutations of four roots: the polynomial splits completely, has one root, or is irreducible modulo p as `a_p^2 = 4p^3, p^3, 2p^3` modulo 11, and has a quadratic factor when a_p = 0 modulo 11 | 428 of 428 primes below 3000; the other five quartic fields with bad primes 2 and 11 match at 124 to 293 |
+
+Literature: an image of this type modulo 11 for the form of level 8 and weight 4 is stated in Kiming and Verrill,
+arXiv:math/0311082. The polynomial was found here from the LMFDB by the test above.
+
+## A Photon Value on One Plane of the 4D Mesh (2026-12-20, `flux_plane.py`)
+
+The first test of an interaction. A constant photon field on the plane of steps 1 and 2 makes the two steps fail
+to commute, `X1 X2 = q X2 X1`. With q a primitive N-th root of 1 the steps act on N values, and the equation of
+the mesh becomes
+
+    P_N(M - u3 - u4) = w1 + w2,      w = Y + 1/Y,  Y1 = X1^N,  Y2 = X2^N,
+
+with `P_1 = E`, `P_2 = E^2 - 4`, `P_3 = E^3 - 6E`, `P_4 = E^4 - 8E^2 + 4`. Checks: N = 1 is the plain mesh; for
+N = 2 the uniform wave has the value `2 sqrt 2` and `P_2(2 sqrt 2) = 4`; the closed walks of four steps in the
+plane number 36, 20, 24, 28 for N = 1, 2, 3, 4, which is 28 plus the eight walks round one face weighted by q or
+1/q. The special values are `M = E* + t*` with `P_N(E*)` and `t*` in {4, 0, -4}.
+
+The guess under test (the user's, 2026-12-20, with the detail added in the session): an interacting field is a
+stack of several extensions; with q on, the field gains the N-th roots of 1 and the group stops commuting.
+
+| Measured | Result | Cases |
+|---|---|---|
+| Field of the coefficients of the equation | degree 1 for N = 1, 2, 3, 4, 6; 2 for N = 5, 8, 10, 12; 3 for N = 7, 9; 5 for N = 11: the real part of the N-th roots of 1 | N = 1 .. 12 |
+| Field of the special values, N = 2, 3, 4 | square roots only, inside the 8-th, 12-th, 24-th and 16-th roots of 1 | 8 of 8 factors of degree above 1 |
+| Field of the special values, N = 5 | inside the 5-th and 20-th roots of 1 at 5 of 8 factors; the other 3 have the group of order 8 that does not commute (the symmetries of a square) | 8 factors |
+| Field of the special values, N = 6 .. 12 | 5 of 46 factors inside roots of 1; the rest do not commute: the 6 permutations of three roots (N = 6), the group of order 8 (N = 6, 8, 12), a group of order 24 (N = 7, 9) | 46 factors |
+| The card at a whole-number special value | without q: 8.4.a.a, 12.4.a.a, 6.4.a.a at M = 0, 4, 8 (3 of 3, the check). With q: no form of weight 4 with whole-number coefficients, and none with coefficients in a field of degree 2 to 4 (levels to 3000), at 0 of 10 special values (N = 2, 3, 4) | primes 11 .. 397 |
+| The card at a special value with a square root | no form with whole-number coefficients and no form with coefficients in a quadratic field, at 0 of 12 special values (N = 2, 3, 4) | 34 to 36 primes each |
+| The equation of the return sum | order 4 with 2 shifts without q; with q = -1 the smallest order found is 10 (30 shifts, modulo a prime, 40 rows beyond the unknowns); for N = 3 none within 700 walk numbers. The plane alone stays at order 2 for every N | N = 1, 2, 3 |
+
+Reading. The groups that do not commute have one shape: square roots stacked on the field of the N-th roots of 1,
+with the roots of 1 permuting the square roots (order 8 over a field of degree 2, order 24 over a field of degree
+3). The first part of the guess holds in the fields of the special values. The L-function with q on is not one
+form of the tables, and the order of the equation says that it carries more numbers per prime than the 4 of the
+plain mesh. The group of the L-function itself was not measured.
+
+## The Pieces of the Mesh With q = -1: The Frobenius Polynomial (2026-12-20, `flux_pieces.py`)
+
+The count of `flux_plane.py` holds several pieces, so no lookup of one card could fit. This script computes the
+numbers of the system at a prime directly. Along the line of `E = M - u3 - u4` the equation is a product of two
+curves of the square net, `u3 + u4 = M - E` and `w1 + w2 = P_N(E)`, and with `a_q(t)` the number of the curve at
+t over the field of q elements,
+
+    T_q(M) = sum over E of a_q(M - E) a_q(P_N(E))  +  (1 + q) at infinity
+
+(the factor `1 + q` also at each E where both curves are singular) is minus the sum of the k-th powers of the
+numbers at p, for q = p^k. The count of the numbers is `2n - 8`, with n the number of singular points on the line:
+10 at a general M for q = -1, which is the order 10 measured from the walk numbers, and 8 or 6 at a special value.
+The polynomial follows from T_q for q = p .. p^4, and its factors over the rational numbers are the pieces.
+
+Check on the plain mesh: at M = 4 the two numbers are those of 12.4.a.a at 7 of 7 primes (11 to 31), exactly and
+not only modulo p. At the top value M = 8 the four numbers split into two cards at 7 of 7 primes: 6.4.a.a and a
+second one with a_p = 44, -26, 34, -76, -184, 174, 248 at p = 11 .. 31, which is not in the table of forms of
+weight 4 with whole-number coefficients, with or without a quadratic twist.
+
+| Special value, q = -1 | Numbers per prime | Pieces | Evidence |
+|---|---|---|---|
+| M = 0 | 8 | two pieces of 4, at every prime | 7 of 7 primes; each piece irreducible at 7 of 7 (at p = 31 the two coincide) |
+| M = 2 | 6 | one piece of 6 | irreducible at 6 of 7 primes |
+| M = 4 | 8 | one piece of 8 | irreducible at 6 of 7 primes |
+| M = 6 | 8 | one piece of 8 | irreducible at 5 of 6 primes; p = 23 is a bad prime (23 divides (M + 4)^2 - 8) |
+| M = 2 sqrt 2 | 8 | one piece of 8 | 3 of 3 primes where the root exists |
+| M = 4 + 2 sqrt 2 (the top), 4 - 2 sqrt 2 | 8 | one piece of 8 | 3 of 3 and 2 of 2 (p = 23 is bad for the second) |
+
+Two further measurements, from `flux_pieces.json` with PARI. Adjoining roots of 1 splits nothing: over
+`Q(sqrt 2)`, `Q(i)`, `Q(sqrt -2)`, the 8-th and 16-th roots of 1, `Q(sqrt 3)`, `Q(sqrt -3)` and `Q(sqrt 5)` every
+polynomial has the same factors as over the rational numbers (35 of 35 polynomials, in each of the 8 fields). The numbers of a piece come
+in pairs with product p^3, and the sums of the pairs are permuted by the full symmetric group wherever the piece
+is irreducible: order 24 for four pairs (19 of 19 polynomials), 6 for three pairs (7 of 7), 2 for two pairs
+(17 of 17). A piece is therefore as large as its size allows: none is a card of two numbers in disguise, and none
+is a form with numbers in a quadratic field.
+
+Reading. With q = -1 the cards of two numbers per prime are gone at all 7 special values tried, and the system
+carries one object of 6 or 8 numbers per prime (two of 4 at M = 0, where the equation has the mirror E -> -E).
+The step from the plain mesh is from 2-by-2 matrices to 4-by-4, 6-by-6 and 8-by-8. No table of the LMFDB holds
+objects of this size and weight, so the pieces are recorded by their polynomials in `flux_pieces.json`.
+

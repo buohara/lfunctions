@@ -1,0 +1,878 @@
+{
+ "fields": {
+  "1": {
+   "coefficient_field_degree": 1,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x - 4",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": -4,
+     "factor": "x + 4",
+     "degree": 1
+    }
+   ]
+  },
+  "2": {
+   "coefficient_field_degree": 1,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^2 - 8",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 8
+    },
+    {
+     "c": 0,
+     "factor": "x - 2",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x + 2",
+     "degree": 1
+    },
+    {
+     "c": -4,
+     "factor": "x",
+     "degree": 1
+    }
+   ]
+  },
+  "3": {
+   "coefficient_field_degree": 1,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x + 2",
+     "degree": 1
+    },
+    {
+     "c": 4,
+     "factor": "x^2 - 2*x - 2",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 12
+    },
+    {
+     "c": 0,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x^2 - 6",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 24
+    },
+    {
+     "c": -4,
+     "factor": "x - 2",
+     "degree": 1
+    },
+    {
+     "c": -4,
+     "factor": "x^2 + 2*x - 2",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 12
+    }
+   ]
+  },
+  "4": {
+   "coefficient_field_degree": 1,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 4,
+     "factor": "x^2 - 8",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 8
+    },
+    {
+     "c": 0,
+     "factor": "x^2 - 2*x - 2",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 12
+    },
+    {
+     "c": 0,
+     "factor": "x^2 + 2*x - 2",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 12
+    },
+    {
+     "c": -4,
+     "factor": "x^4 - 8*x^2 + 8",
+     "degree": 4,
+     "abelian": true,
+     "cyclotomic": 16
+    }
+   ]
+  },
+  "5": {
+   "coefficient_field_degree": 2,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^2 - 3*x + 1",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 5
+    },
+    {
+     "c": 4,
+     "factor": "x^4 - x^3 - 9*x^2 + 4*x + 16",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^4 + 4*x^3 + x^2 - 6*x + 1",
+     "degree": 4,
+     "abelian": true,
+     "cyclotomic": 20
+    },
+    {
+     "c": 0,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x^4 - 15*x^2 + 55",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^4 - 5*x^2 + 5",
+     "degree": 4,
+     "abelian": true,
+     "cyclotomic": 20
+    },
+    {
+     "c": -4,
+     "factor": "x^2 + 3*x + 1",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 5
+    },
+    {
+     "c": -4,
+     "factor": "x^4 - 4*x^3 + x^2 + 6*x + 1",
+     "degree": 4,
+     "abelian": true,
+     "cyclotomic": 20
+    },
+    {
+     "c": -4,
+     "factor": "x^4 + x^3 - 9*x^2 - 4*x + 16",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "6": {
+   "coefficient_field_degree": 1,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^2 - 2",
+     "degree": 2,
+     "abelian": true,
+     "cyclotomic": 8
+    },
+    {
+     "c": 4,
+     "factor": "x^4 - 10*x^2 + 4",
+     "degree": 4,
+     "abelian": true,
+     "cyclotomic": 168
+    },
+    {
+     "c": 0,
+     "factor": "x^3 - 2*x^2 - 4*x + 2",
+     "degree": 3,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^3 + 2*x^2 - 4*x - 2",
+     "degree": 3,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": -4,
+     "factor": "x^4 - 12*x^2 + 24",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "7": {
+   "coefficient_field_degree": 3,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^3 + 2*x^2 - x - 1",
+     "degree": 3,
+     "abelian": true,
+     "cyclotomic": 7
+    },
+    {
+     "c": 4,
+     "factor": "x^6 + 4*x^5 - 5*x^4 - 27*x^3 + 4*x^2 + 44*x + 8",
+     "degree": 6,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^12 - 6*x^11 - 8*x^10 + 102*x^9 - 57*x^8 - 576*x^7 + 665*x^6 + 1172*x^5 - 1600*x^4 - 612*x^3 + 628*x^2 + 200*x + 8",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x^6 - 14*x^4 + 63*x^2 - 91",
+     "degree": 6,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^12 - 28*x^10 + 287*x^8 - 1309*x^6 + 2548*x^4 - 1764*x^2 + 392",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^3 - 2*x^2 - x + 1",
+     "degree": 3,
+     "abelian": true,
+     "cyclotomic": 7
+    },
+    {
+     "c": -4,
+     "factor": "x^6 - 4*x^5 - 5*x^4 + 27*x^3 + 4*x^2 - 44*x + 8",
+     "degree": 6,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^12 + 6*x^11 - 8*x^10 - 102*x^9 - 57*x^8 + 576*x^7 + 665*x^6 - 1172*x^5 - 1600*x^4 + 612*x^3 + 628*x^2 - 200*x + 8",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "8": {
+   "coefficient_field_degree": 2,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x - 2",
+     "degree": 1
+    },
+    {
+     "c": 4,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 4,
+     "factor": "x + 2",
+     "degree": 1
+    },
+    {
+     "c": 4,
+     "factor": "x^4 - 16*x^2 + 56",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^4 - 8*x^2 + 8",
+     "degree": 4,
+     "abelian": true,
+     "cyclotomic": 16
+    },
+    {
+     "c": 0,
+     "factor": "x^8 - 4*x^7 - 8*x^6 + 40*x^5 + 8*x^4 - 104*x^3 + 32*x^2 + 32*x + 4",
+     "degree": 8,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^8 + 4*x^7 - 8*x^6 - 40*x^5 + 8*x^4 + 104*x^3 + 32*x^2 - 32*x + 4",
+     "degree": 8,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^16 - 32*x^14 + 400*x^12 - 2496*x^10 + 8144*x^8 - 13056*x^6 + 8320*x^4 - 1536*x^2 + 64",
+     "degree": 16,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "9": {
+   "coefficient_field_degree": 3,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^6 - 3*x^5 - 6*x^4 + 22*x^3 - 6*x^2 - 12*x + 1",
+     "degree": 6,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^9 - 3*x^8 - 18*x^7 + 48*x^6 + 114*x^5 - 234*x^4 - 309*x^3 + 348*x^2 + 288*x - 64",
+     "degree": 9,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^12 + 6*x^11 - 3*x^10 - 70*x^9 - 54*x^8 + 270*x^7 + 300*x^6 - 396*x^5 - 432*x^4 + 254*x^3 + 174*x^2 - 78*x + 1",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x^12 - 33*x^10 + 414*x^8 - 2478*x^6 + 7272*x^4 - 9720*x^2 + 4707",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^12 - 21*x^10 + 162*x^8 - 564*x^6 + 864*x^4 - 486*x^2 + 81",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^6 + 3*x^5 - 6*x^4 - 22*x^3 - 6*x^2 + 12*x + 1",
+     "degree": 6,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^9 + 3*x^8 - 18*x^7 - 48*x^6 + 114*x^5 + 234*x^4 - 309*x^3 - 348*x^2 + 288*x + 64",
+     "degree": 9,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^12 - 6*x^11 - 3*x^10 + 70*x^9 - 54*x^8 - 270*x^7 + 300*x^6 + 396*x^5 - 432*x^4 - 254*x^3 + 174*x^2 + 78*x + 1",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "10": {
+   "coefficient_field_degree": 2,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^8 - 12*x^6 + 39*x^4 - 18*x^2 + 1",
+     "degree": 8,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^12 - 28*x^10 + 275*x^8 - 1130*x^6 + 1745*x^4 - 728*x^2 + 64",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^10 - 4*x^9 - 12*x^8 + 54*x^7 + 37*x^6 - 214*x^5 - 12*x^4 + 214*x^3 + 27*x^2 - 34*x + 4",
+     "degree": 10,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^10 + 4*x^9 - 12*x^8 - 54*x^7 + 37*x^6 + 214*x^5 - 12*x^4 - 214*x^3 + 27*x^2 + 34*x + 4",
+     "degree": 10,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": -4,
+     "factor": "x^8 - 30*x^6 + 325*x^4 - 1520*x^2 + 2605",
+     "degree": 8,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^8 - 10*x^6 + 25*x^4 - 20*x^2 + 5",
+     "degree": 8,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "11": {
+   "coefficient_field_degree": 5,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x^10 + 4*x^9 - 6*x^8 - 35*x^7 + 3*x^6 + 89*x^5 + 4*x^4 - 83*x^3 + 9*x^2 + 14*x + 1",
+     "degree": 10,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^15 + 6*x^14 - 14*x^13 - 135*x^12 + 3*x^11 + 1155*x^10 + 836*x^9 - 4631*x^8 - 4983*x^7 + 8580*x^6 + 10945*x^5 - 5944*x^4 - 8648*x^3 + 56*x^2 + 672*x + 32",
+     "degree": 15,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^30 - 10*x^29 - 14*x^28 + 442*x^27 - 648*x^26 - 8130*x^25 + 22871*x^24 + 78412*x^23 - 328935*x^22 - 388256*x^21 + 2717737*x^20 + 451498*x^19 - 14101216*x^18 + 5770756*x^17 + 47094009*x^16 - 36633242*x^15 - 100566073*x^14 + 103529608*x^13 + 133781792*x^12 - 160108174*x^11 - 107179391*x^10 + 135838648*x^9 + 50138324*x^8 - 58810692*x^7 - 13078520*x^6 + 11171544*x^5 + 1945432*x^4 - 638720*x^3 - 159072*x^2 - 9088*x - 32",
+     "degree": 30,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 0,
+     "factor": "x^20 - 44*x^18 + 836*x^16 - 8987*x^14 + 60137*x^12 - 259523*x^10 + 723580*x^8 - 1269653*x^6 + 1321199*x^4 - 726726*x^2 + 159841",
+     "degree": 20,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^30 - 66*x^28 + 1936*x^26 - 33319*x^24 + 373901*x^22 - 2874685*x^20 + 15479288*x^18 - 58623653*x^16 + 154503811*x^14 - 275987932*x^12 + 318889329*x^10 - 220951324*x^8 + 82340984*x^6 - 15514136*x^4 + 1362944*x^2 - 42592",
+     "degree": 30,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^10 - 4*x^9 - 6*x^8 + 35*x^7 + 3*x^6 - 89*x^5 + 4*x^4 + 83*x^3 + 9*x^2 - 14*x + 1",
+     "degree": 10,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^15 - 6*x^14 - 14*x^13 + 135*x^12 + 3*x^11 - 1155*x^10 + 836*x^9 + 4631*x^8 - 4983*x^7 - 8580*x^6 + 10945*x^5 + 5944*x^4 - 8648*x^3 - 56*x^2 + 672*x - 32",
+     "degree": 15,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^30 + 10*x^29 - 14*x^28 - 442*x^27 - 648*x^26 + 8130*x^25 + 22871*x^24 - 78412*x^23 - 328935*x^22 + 388256*x^21 + 2717737*x^20 - 451498*x^19 - 14101216*x^18 - 5770756*x^17 + 47094009*x^16 + 36633242*x^15 - 100566073*x^14 - 103529608*x^13 + 133781792*x^12 + 160108174*x^11 - 107179391*x^10 - 135838648*x^9 + 50138324*x^8 + 58810692*x^7 - 13078520*x^6 - 11171544*x^5 + 1945432*x^4 + 638720*x^3 - 159072*x^2 + 9088*x - 32",
+     "degree": 30,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  },
+  "12": {
+   "coefficient_field_degree": 2,
+   "factors": [
+    {
+     "c": 4,
+     "factor": "x",
+     "degree": 1
+    },
+    {
+     "c": 4,
+     "factor": "x^4 - 10*x^2 + 22",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^4 - 6*x^2 + 6",
+     "degree": 4,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 4,
+     "factor": "x^8 - 22*x^6 + 142*x^4 - 288*x^2 + 96",
+     "degree": 8,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^12 - 4*x^11 - 16*x^10 + 72*x^9 + 76*x^8 - 452*x^7 - 56*x^6 + 1144*x^5 - 284*x^4 - 984*x^3 + 296*x^2 + 104*x + 4",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": 0,
+     "factor": "x^12 + 4*x^11 - 16*x^10 - 72*x^9 + 76*x^8 + 452*x^7 - 56*x^6 - 1144*x^5 - 284*x^4 + 984*x^3 + 296*x^2 - 104*x + 4",
+     "degree": 12,
+     "abelian": false,
+     "cyclotomic": null
+    },
+    {
+     "c": -4,
+     "factor": "x^24 - 48*x^22 + 984*x^20 - 11344*x^18 + 81240*x^16 - 375744*x^14 + 1127216*x^12 - 2136768*x^10 + 2395152*x^8 - 1380992*x^6 + 301248*x^4 - 16896*x^2 + 64",
+     "degree": 24,
+     "abelian": false,
+     "cyclotomic": null
+    }
+   ]
+  }
+ },
+ "whole": {
+  "1,0": {
+   "card": "8.4.a.a",
+   "character": 1,
+   "constant": -7,
+   "flat": false,
+   "orbit": null
+  },
+  "1,4": {
+   "card": "12.4.a.a",
+   "character": 1,
+   "constant": -7,
+   "flat": false,
+   "orbit": null
+  },
+  "1,8": {
+   "card": "6.4.a.a",
+   "character": 1,
+   "constant": -7,
+   "flat": false,
+   "orbit": null
+  },
+  "2,0": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "2,2": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "2,4": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "2,6": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "3,0": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "3,2": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "3,4": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "3,6": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "4,0": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  },
+  "4,4": {
+   "card": null,
+   "character": null,
+   "constant": null,
+   "flat": false,
+   "orbit": null
+  }
+ },
+ "roots": {
+  "2,(0 + -4 sqrt 2)/2": {
+   "primes": 34,
+   "equal": 34,
+   "rational": [],
+   "pair": []
+  },
+  "2,(8 + -4 sqrt 2)/2": {
+   "primes": 34,
+   "equal": 0,
+   "rational": [],
+   "pair": []
+  },
+  "3,(0 + -2 sqrt 6)/2": {
+   "primes": 36,
+   "equal": 36,
+   "rational": [],
+   "pair": []
+  },
+  "3,(2 + -2 sqrt 3)/2": {
+   "primes": 36,
+   "equal": 1,
+   "rational": [],
+   "pair": []
+  },
+  "3,(6 + -2 sqrt 3)/2": {
+   "primes": 36,
+   "equal": 1,
+   "rational": [],
+   "pair": []
+  },
+  "3,(8 + -2 sqrt 6)/2": {
+   "primes": 36,
+   "equal": 2,
+   "rational": [],
+   "pair": []
+  },
+  "3,(10 + -2 sqrt 3)/2": {
+   "primes": 36,
+   "equal": 0,
+   "rational": [],
+   "pair": []
+  },
+  "4,(0 + -4 sqrt 2)/2": {
+   "primes": 34,
+   "equal": 34,
+   "rational": [],
+   "pair": []
+  },
+  "4,(2 + -2 sqrt 3)/2": {
+   "primes": 36,
+   "equal": 0,
+   "rational": [],
+   "pair": []
+  },
+  "4,(6 + -2 sqrt 3)/2": {
+   "primes": 36,
+   "equal": 1,
+   "rational": [],
+   "pair": []
+  },
+  "4,(8 + -4 sqrt 2)/2": {
+   "primes": 34,
+   "equal": 2,
+   "rational": [],
+   "pair": []
+  },
+  "4,(10 + -2 sqrt 3)/2": {
+   "primes": 36,
+   "equal": 1,
+   "rational": [],
+   "pair": []
+  }
+ },
+ "orders": {
+  "1": {
+   "plane_walks": [
+    "1",
+    "4",
+    "36",
+    "400",
+    "4900"
+   ],
+   "mesh_walks": [
+    "1",
+    "8",
+    "168",
+    "5120",
+    "190120"
+   ],
+   "plane": [
+    1,
+    2
+   ],
+   "mesh": [
+    2,
+    4
+   ]
+  },
+  "2": {
+   "plane_walks": [
+    "1",
+    "4",
+    "20",
+    "112",
+    "676"
+   ],
+   "mesh_walks": [
+    "1",
+    "8",
+    "152",
+    "3872",
+    "113320"
+   ],
+   "plane": [
+    2,
+    2
+   ],
+   "mesh": [
+    10,
+    15
+   ]
+  },
+  "3": {
+   "plane_walks": [
+    "1",
+    "4",
+    "24",
+    "148",
+    "928"
+   ],
+   "mesh_walks": [
+    "1",
+    "8",
+    "156",
+    "4148",
+    "127684"
+   ],
+   "plane": [
+    6,
+    2
+   ],
+   "mesh": null
+  },
+  "4": {
+   "plane_walks": [
+    "1",
+    "4",
+    "28",
+    "208",
+    "1556"
+   ],
+   "mesh_walks": [
+    "1",
+    "8",
+    "160",
+    "4448",
+    "145112"
+   ],
+   "plane": [
+    7,
+    2
+   ],
+   "mesh": null
+  },
+  "6": {
+   "plane_walks": [
+    "1",
+    "4",
+    "32",
+    "292",
+    "2752"
+   ],
+   "mesh_walks": [
+    "1",
+    "8",
+    "164",
+    "4772",
+    "165796"
+   ],
+   "plane": [
+    12,
+    2
+   ],
+   "mesh": null
+  }
+ }
+}

@@ -85,8 +85,8 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 </div>
 <div class='stats'>
 <div><b>9</b><span>plane constants, all logarithms</span></div>
-<div><b>20</b><span>crystal constants, all values of L-functions</span></div>
-<div><b>5</b><span>crystal constants without a match</span></div>
+<div><b>32</b><span>special values of crystal nets with an L-function</span></div>
+<div><b>5</b><span>special values of the stacked triangular net without a match</span></div>
 <div><b>6</b><span>L-functions of four variables with no zero</span></div>
 <div><b>29</b><span>entries with a new constant</span></div>
 <div><b>1</b><span>entry with two zeros</span></div>
@@ -102,19 +102,19 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 <article class='tile log'><h4 class='plain'>triangular net</h4><div class='note'>M = 6</div><div class='const'>√3 [log 2 + (1/2) log 3]/π</div></article>
 <article class='tile log'><h4 class='plain'>cell f3</h4><div class='note'>M = 3</div><div class='const'>√3 [log 3]/π</div></article>
 </div></section>
-<section><header><h2>Three Variables: Crystal Nets</h2><p>Every constant with a known L-function is a multiple of its value L(1)/π: 20 of 20 special values. Each L-function belongs to one number field, and only 65 fields can carry one of this kind. The scan has reached 6 of them.</p></header>
+<section><header><h2>Three Variables: Crystal Nets</h2><p>The constant at a special value is a multiple of the value L(1)/π of its L-function at 25 of the 32 special values with an L-function, and at every one whose net has an equation of order 3. Each L-function belongs to one number field, and only 65 fields can carry one of this kind. The scan has reached 10 of them.</p></header>
 <h3>The 65 Fields</h3><div class='slots' role='list'>
 <span role='listitem' class='slot on' title='D = -3: 48.3.e.a, 12.3.c.a'>−3</span>
 <span role='listitem' class='slot on' title='D = -4: 16.3.c.a'>−4</span>
 <span role='listitem' class='slot on' title='D = -7: 7.3.b.a'>−7</span>
 <span role='listitem' class='slot on' title='D = -8: 8.3.d.a, 32.3.d.a'>−8</span>
-<span role='listitem' class='slot' title='D = -11: no net yet'>−11</span>
-<span role='listitem' class='slot on' title='D = -15: 15.3.d.b'>−15</span>
+<span role='listitem' class='slot on' title='D = -11: 11.3.b.a'>−11</span>
+<span role='listitem' class='slot on' title='D = -15: 15.3.d.b, 15.3.d.a'>−15</span>
 <span role='listitem' class='slot' title='D = -19: no net yet'>−19</span>
-<span role='listitem' class='slot' title='D = -20: no net yet'>−20</span>
+<span role='listitem' class='slot on' title='D = -20: 20.3.d.a'>−20</span>
 <span role='listitem' class='slot on' title='D = -24: 24.3.h.a'>−24</span>
 <span role='listitem' class='slot' title='D = -35: no net yet'>−35</span>
-<span role='listitem' class='slot' title='D = -40: no net yet'>−40</span>
+<span role='listitem' class='slot on' title='D = -40: 40.3.e.a'>−40</span>
 <span role='listitem' class='slot' title='D = -43: no net yet'>−43</span>
 <span role='listitem' class='slot' title='D = -51: no net yet'>−51</span>
 <span role='listitem' class='slot' title='D = -52: no net yet'>−52</span>
@@ -123,7 +123,7 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 <span role='listitem' class='slot' title='D = -88: no net yet'>−88</span>
 <span role='listitem' class='slot' title='D = -91: no net yet'>−91</span>
 <span role='listitem' class='slot' title='D = -115: no net yet'>−115</span>
-<span role='listitem' class='slot' title='D = -120: no net yet'>−120</span>
+<span role='listitem' class='slot on' title='D = -120: 120.3.i.a'>−120</span>
 <span role='listitem' class='slot' title='D = -123: no net yet'>−123</span>
 <span role='listitem' class='slot' title='D = -132: no net yet'>−132</span>
 <span role='listitem' class='slot' title='D = -148: no net yet'>−148</span>
@@ -172,23 +172,30 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 </div><p class='key'>A filled slot has a net. The number is the discriminant D of the field Q(√D).</p>
 <h3>The L-Functions Inside the 65 Fields</h3><div class='grid'>
 <article class='tile value'><h4>48.3.e.a</h4><div class='note'>field Q(√−3)</div><ul><li>cell Q F3 <span class='at'>M = −3</span></li></ul></article>
-<article class='tile value'><h4>12.3.c.a</h4><div class='note'>field Q(√−3)</div><ul><li>face-centred cubic and diamond nets <span class='at'>M = 4, 16</span></li></ul></article>
+<article class='tile value'><h4>12.3.c.a</h4><div class='note'>field Q(√−3)</div><ul><li>face-centred cubic and diamond nets <span class='at'>M = 4, 16</span></li><li>NbO net <span class='at'>M = ±4</span></li><li>fluorite net <span class='at'>M = ±2√2, ±4√2</span></li></ul><span class='shared'>shared by 3 systems</span></article>
 <article class='tile value'><h4>16.3.c.a</h4><div class='note'>field Q(√−4)</div><ul><li>cell K² Q <span class='at'>M = 0</span></li><li>cell Q f3 <span class='at'>M = 3</span></li><li>body-centred cubic net <span class='at'>M = ±8</span></li></ul><span class='shared'>shared by 3 systems</span></article>
 <article class='tile value'><h4>7.3.b.a</h4><div class='note'>field Q(√−7)</div><ul><li>cell K f3 <span class='at'>M = 1</span></li></ul></article>
-<article class='tile value'><h4>8.3.d.a</h4><div class='note'>field Q(√−8)</div><ul><li>simple cubic net <span class='at'>M = ±2</span></li><li>cell K² Q <span class='at'>M = 4</span></li><li>cell Q F3 <span class='at'>M = −2</span></li><li>cell f4 <span class='at'>M = ±4</span></li></ul><span class='shared'>shared by 4 systems</span></article>
+<article class='tile value'><h4>8.3.d.a</h4><div class='note'>field Q(√−8)</div><ul><li>simple cubic net <span class='at'>M = ±2</span></li><li>cell K² Q <span class='at'>M = 4</span></li><li>cell Q F3 <span class='at'>M = −2</span></li><li>cell f4 <span class='at'>M = ±4</span></li><li>net bct, 10 neighbours <span class='at'>M = −6</span></li></ul><span class='shared'>shared by 5 systems</span></article>
 <article class='tile value'><h4>32.3.d.a</h4><div class='note'>field Q(√−8)</div><ul><li>cell K² Q <span class='at'>M = −4</span></li></ul></article>
+<article class='tile value'><h4>11.3.b.a</h4><div class='note'>field Q(√−11)</div><ul><li>net ild, 12 neighbours <span class='at'>M = −4</span></li></ul></article>
 <article class='tile value'><h4>15.3.d.b</h4><div class='note'>field Q(√−15)</div><ul><li>stacked triangular net <span class='at'>M = −1</span></li></ul></article>
+<article class='tile value'><h4>15.3.d.a</h4><div class='note'>field Q(√−15)</div><ul><li>SrSi2 net <span class='at'>M = 0, ±2</span></li></ul></article>
+<article class='tile value'><h4>20.3.d.a</h4><div class='note'>field Q(√−20)</div><ul><li>body-centred net with 14 neighbours <span class='at'>M = −6</span></li></ul></article>
 <article class='tile value'><h4>24.3.h.a</h4><div class='note'>field Q(√−24)</div><ul><li>simple cubic net <span class='at'>M = ±6</span></li><li>cell Q F3 <span class='at'>M = 6</span></li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile value'><h4>40.3.e.a</h4><div class='note'>field Q(√−40)</div><ul><li>body-centred net with 14 neighbours <span class='at'>M = 14</span></li></ul></article>
+<article class='tile value'><h4>120.3.i.a</h4><div class='note'>field Q(√−120)</div><ul><li>SrSi2 net <span class='at'>M = ±3</span></li></ul></article>
 </div>
 <h3>Outside the 65 Fields</h3><div class='grid'>
 <article class='tile value'><h4>6241.2.a.b</h4><div class='note'>the square of a card of two numbers per prime</div><ul><li>cell K f3 <span class='at'>M = 5</span></li></ul></article>
+<article class='tile value'><h4>96.2.a.a</h4><div class='note'>the square of a card of two numbers per prime</div><ul><li>net sqp, 5 neighbours <span class='at'>M = ±3</span></li></ul></article>
+<article class='tile value'><h4>480.2.a.d</h4><div class='note'>the square of a card of two numbers per prime</div><ul><li>net sqp, 5 neighbours <span class='at'>M = ±5</span></li></ul></article>
 <article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = −5</div><ul><li>stacked triangular net</li></ul></article>
 <article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = −4</div><ul><li>stacked triangular net</li></ul></article>
 <article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = 0</div><ul><li>stacked triangular net</li></ul></article>
 <article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = 4</div><ul><li>stacked triangular net</li></ul></article>
 <article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = 8</div><ul><li>stacked triangular net</li></ul></article>
 </div></section>
-<section><header><h2>Four Variables: 4D Meshes, Gluon Surfaces, Feynman Diagrams</h2><p>The zeros of the L-function at its centre sort the systems. New constants occur only here.</p></header>
+<section><header><h2>Four Variables: 4D Meshes, Gluon Surfaces, Feynman Diagrams</h2><p>The zeros of the L-function at its centre sort the systems, and each zero brings a new constant.</p></header>
 <h3>No Zero: Every Constant Is a Value of the L-Function</h3><div class='grid'>
 <article class='tile value'><h4>6.4.a.a</h4><ul><li>4D mesh <span class='at'>M = ±8</span></li><li>four-loop Feynman diagram <span class='at'>M = 1</span></li></ul><span class='shared'>shared by 2 systems</span></article>
 <article class='tile value'><h4>8.4.a.a</h4><ul><li>4D mesh <span class='at'>M = 0</span></li><li>hypergeometric family X2,2,2,2</li></ul><span class='shared'>shared by 2 systems</span></article>
@@ -230,7 +237,7 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 </div><h3>Two Zeros: Open</h3><div class='grid'>
 <article class='tile open'><h4>864.4.a.a</h4><div class='note'>one derivative does not give its constants</div><ul><li>hypergeometric family X12,2</li></ul></article>
 </div></section>
-<footer>Drawn by experiments/mesh_lfunction/table_picture.py from the stored scans of 20 December 2026. Two flat special values of three variables are left out. The count of 65 fields is computed up to discriminant −20000 and is the complete list if the Riemann hypothesis for these fields holds.</footer>
+<footer>Drawn by experiments/mesh_lfunction/table_picture.py from the stored scans of 20 December 2026. Flat special values of three variables are left out, and so are the special values of the RCSR scan without an L-function. The count of 65 fields is computed up to discriminant −20000 and is the complete list if the Riemann hypothesis for these fields holds.</footer>
 </main>
 </body>
 </html>
