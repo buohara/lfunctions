@@ -5,3 +5,4 @@ sympy
 cypari
 psycopg2-binary
 numba
+ase

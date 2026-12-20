@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extended table so far</title>
+<meta name="claude:search" content="A table of L-functions of physical systems, drawn as tiles in the manner of a periodic table. Rows are the number of variables of the system (plane nets, crystal nets, four-dimensional meshes, gluon surfaces and Feynman diagrams) and each tile is one L-function label with the systems that carry it. A strip of 65 number fields shows which slots for crystal nets are filled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: three bands by number of variables; inside a band, groups of tiles; one tile per L-function */
+:root {
+  color-scheme: light;
+  --page: #f3f4f6; --surface: #ffffff; --ink: #191919; --ink-2: #5f6368; --line: #d9dce1;
+  --value: #257de0; --new: #f47230; --log: #00b894;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #121315; --surface: #1c1d20; --ink: #efefef; --ink-2: #a2a5ab; --line: #34363b;
+    --value: #338ced; --new: #e76624; --log: #00a888;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #121315; --surface: #1c1d20; --ink: #efefef; --ink-2: #a2a5ab; --line: #34363b;
+  --value: #338ced; --new: #e76624; --log: #00a888;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 15px/1.5 var(--body); }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 36px; }
+h1 { font: 600 30px/1.2 var(--body); margin: 0 0 8px; text-wrap: balance; }
+h2 { font: 600 20px/1.3 var(--body); margin: 0 0 4px; text-wrap: balance; }
+h3 { font: 600 12px/1.4 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 22px 0 10px; }
+p { margin: 0; max-width: 70ch; color: var(--ink-2); }
+.lede { color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.stats b { font: 600 26px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+section { border-top: 2px solid var(--ink); padding-top: 14px; }
+section > header { margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--ink-2); border-radius: 6px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile.value { border-left-color: var(--value); }
+.tile.new { border-left-color: var(--new); }
+.tile.log { border-left-color: var(--log); }
+.tile.open { border-left-color: var(--ink); border-left-style: double; border-left-width: 7px; }
+.tile.none { border: 1.5px dashed var(--ink-2); background: transparent; }
+.tile h4 { margin: 0; font: 600 17px/1.25 var(--mono); overflow-wrap: anywhere; }
+.tile h4.plain { font: 600 15px/1.3 var(--body); }
+.tile .note, .tile .const { font: 400 12.5px/1.4 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.tile .const { color: var(--ink); }
+.tile ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 2px; }
+.tile .at { color: var(--ink-2); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.shared { align-self: flex-start; margin-top: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.slots { display: flex; flex-wrap: wrap; gap: 4px; }
+.slot { font: 400 11px/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 46px; text-align: center; padding: 7px 4px; border: 1px dashed var(--line); border-radius: 4px; color: var(--ink-2); cursor: default; }
+.slot.on { background: var(--value); border: 1px solid var(--value); color: #fff; font-weight: 600; }
+.slot:hover { border-color: var(--ink); }
+.key { margin-top: 10px; font-size: 13px; }
+.key .slot { display: inline-block; margin: 0 6px 0 0; }
+.key .slot + .slot, .key .slot:nth-of-type(2) { margin-left: 14px; }
+footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+<div>
+<h1>The Extended Table So Far</h1>
+<p class="lede">Each tile is one L-function, named by its label in the LMFDB, with the physical systems that carry it. The bands are the number of variables of the system. M is the value of the parameter (an energy or a mass) at which the L-function was read.</p>
+<div class="legend">
+<span><i style="background:var(--log)"></i>logarithm over π</span>
+<span><i style="background:var(--value)"></i>constant is a value of the L-function</span>
+<span><i style="background:var(--new)"></i>one new constant, given by the slope</span>
+<span><i style="background:var(--ink)"></i>two zeros, open</span>
+<span><i style="border:1.5px dashed var(--ink-2)"></i>no L-function matched yet</span>
+</div>
+</div>
+<div class='stats'>
+<div><b>9</b><span>plane constants, all logarithms</span></div>
+<div><b>20</b><span>crystal constants, all values of L-functions</span></div>
+<div><b>5</b><span>crystal constants without a match</span></div>
+<div><b>6</b><span>L-functions of four variables with no zero</span></div>
+<div><b>29</b><span>entries with a new constant</span></div>
+<div><b>1</b><span>entry with two zeros</span></div>
+</div>
+<section><header><h2>Two Variables: Plane Nets</h2><p>Every constant is a logarithm of whole numbers over π. 9 of 9 special values.</p></header><div class='grid'>
+<article class='tile log'><h4 class='plain'>square net</h4><div class='note'>M = −4</div><div class='const'>(3) log 2/π</div></article>
+<article class='tile log'><h4 class='plain'>square net</h4><div class='note'>M = 0</div><div class='const'>1/4</div></article>
+<article class='tile log'><h4 class='plain'>square net</h4><div class='note'>M = 4</div><div class='const'>(3) log 2/π</div></article>
+<article class='tile log'><h4 class='plain'>cell K Q</h4><div class='note'>M = −2</div><div class='const'>√2 [(5/2) log 2]/π</div></article>
+<article class='tile log'><h4 class='plain'>cell K Q</h4><div class='note'>M = 2</div><div class='const'>√2 [(5/2) log 2]/π</div></article>
+<article class='tile log'><h4 class='plain'>triangular net</h4><div class='note'>M = −3</div><div class='const'>√3 [log 3]/π</div></article>
+<article class='tile log'><h4 class='plain'>triangular net</h4><div class='note'>M = −2</div><div class='const'>1</div></article>
+<article class='tile log'><h4 class='plain'>triangular net</h4><div class='note'>M = 6</div><div class='const'>√3 [log 2 + (1/2) log 3]/π</div></article>
+<article class='tile log'><h4 class='plain'>cell f3</h4><div class='note'>M = 3</div><div class='const'>√3 [log 3]/π</div></article>
+</div></section>
+<section><header><h2>Three Variables: Crystal Nets</h2><p>Every constant with a known L-function is a multiple of its value L(1)/π: 20 of 20 special values. Each L-function belongs to one number field, and only 65 fields can carry one of this kind. The scan has reached 6 of them.</p></header>
+<h3>The 65 Fields</h3><div class='slots' role='list'>
+<span role='listitem' class='slot on' title='D = -3: 48.3.e.a, 12.3.c.a'>−3</span>
+<span role='listitem' class='slot on' title='D = -4: 16.3.c.a'>−4</span>
+<span role='listitem' class='slot on' title='D = -7: 7.3.b.a'>−7</span>
+<span role='listitem' class='slot on' title='D = -8: 8.3.d.a, 32.3.d.a'>−8</span>
+<span role='listitem' class='slot' title='D = -11: no net yet'>−11</span>
+<span role='listitem' class='slot on' title='D = -15: 15.3.d.b'>−15</span>
+<span role='listitem' class='slot' title='D = -19: no net yet'>−19</span>
+<span role='listitem' class='slot' title='D = -20: no net yet'>−20</span>
+<span role='listitem' class='slot on' title='D = -24: 24.3.h.a'>−24</span>
+<span role='listitem' class='slot' title='D = -35: no net yet'>−35</span>
+<span role='listitem' class='slot' title='D = -40: no net yet'>−40</span>
+<span role='listitem' class='slot' title='D = -43: no net yet'>−43</span>
+<span role='listitem' class='slot' title='D = -51: no net yet'>−51</span>
+<span role='listitem' class='slot' title='D = -52: no net yet'>−52</span>
+<span role='listitem' class='slot' title='D = -67: no net yet'>−67</span>
+<span role='listitem' class='slot' title='D = -84: no net yet'>−84</span>
+<span role='listitem' class='slot' title='D = -88: no net yet'>−88</span>
+<span role='listitem' class='slot' title='D = -91: no net yet'>−91</span>
+<span role='listitem' class='slot' title='D = -115: no net yet'>−115</span>
+<span role='listitem' class='slot' title='D = -120: no net yet'>−120</span>
+<span role='listitem' class='slot' title='D = -123: no net yet'>−123</span>
+<span role='listitem' class='slot' title='D = -132: no net yet'>−132</span>
+<span role='listitem' class='slot' title='D = -148: no net yet'>−148</span>
+<span role='listitem' class='slot' title='D = -163: no net yet'>−163</span>
+<span role='listitem' class='slot' title='D = -168: no net yet'>−168</span>
+<span role='listitem' class='slot' title='D = -187: no net yet'>−187</span>
+<span role='listitem' class='slot' title='D = -195: no net yet'>−195</span>
+<span role='listitem' class='slot' title='D = -228: no net yet'>−228</span>
+<span role='listitem' class='slot' title='D = -232: no net yet'>−232</span>
+<span role='listitem' class='slot' title='D = -235: no net yet'>−235</span>
+<span role='listitem' class='slot' title='D = -267: no net yet'>−267</span>
+<span role='listitem' class='slot' title='D = -280: no net yet'>−280</span>
+<span role='listitem' class='slot' title='D = -312: no net yet'>−312</span>
+<span role='listitem' class='slot' title='D = -340: no net yet'>−340</span>
+<span role='listitem' class='slot' title='D = -372: no net yet'>−372</span>
+<span role='listitem' class='slot' title='D = -403: no net yet'>−403</span>
+<span role='listitem' class='slot' title='D = -408: no net yet'>−408</span>
+<span role='listitem' class='slot' title='D = -420: no net yet'>−420</span>
+<span role='listitem' class='slot' title='D = -427: no net yet'>−427</span>
+<span role='listitem' class='slot' title='D = -435: no net yet'>−435</span>
+<span role='listitem' class='slot' title='D = -483: no net yet'>−483</span>
+<span role='listitem' class='slot' title='D = -520: no net yet'>−520</span>
+<span role='listitem' class='slot' title='D = -532: no net yet'>−532</span>
+<span role='listitem' class='slot' title='D = -555: no net yet'>−555</span>
+<span role='listitem' class='slot' title='D = -595: no net yet'>−595</span>
+<span role='listitem' class='slot' title='D = -627: no net yet'>−627</span>
+<span role='listitem' class='slot' title='D = -660: no net yet'>−660</span>
+<span role='listitem' class='slot' title='D = -708: no net yet'>−708</span>
+<span role='listitem' class='slot' title='D = -715: no net yet'>−715</span>
+<span role='listitem' class='slot' title='D = -760: no net yet'>−760</span>
+<span role='listitem' class='slot' title='D = -795: no net yet'>−795</span>
+<span role='listitem' class='slot' title='D = -840: no net yet'>−840</span>
+<span role='listitem' class='slot' title='D = -1012: no net yet'>−1012</span>
+<span role='listitem' class='slot' title='D = -1092: no net yet'>−1092</span>
+<span role='listitem' class='slot' title='D = -1155: no net yet'>−1155</span>
+<span role='listitem' class='slot' title='D = -1320: no net yet'>−1320</span>
+<span role='listitem' class='slot' title='D = -1380: no net yet'>−1380</span>
+<span role='listitem' class='slot' title='D = -1428: no net yet'>−1428</span>
+<span role='listitem' class='slot' title='D = -1435: no net yet'>−1435</span>
+<span role='listitem' class='slot' title='D = -1540: no net yet'>−1540</span>
+<span role='listitem' class='slot' title='D = -1848: no net yet'>−1848</span>
+<span role='listitem' class='slot' title='D = -1995: no net yet'>−1995</span>
+<span role='listitem' class='slot' title='D = -3003: no net yet'>−3003</span>
+<span role='listitem' class='slot' title='D = -3315: no net yet'>−3315</span>
+<span role='listitem' class='slot' title='D = -5460: no net yet'>−5460</span>
+</div><p class='key'>A filled slot has a net. The number is the discriminant D of the field Q(√D).</p>
+<h3>The L-Functions Inside the 65 Fields</h3><div class='grid'>
+<article class='tile value'><h4>48.3.e.a</h4><div class='note'>field Q(√−3)</div><ul><li>cell Q F3 <span class='at'>M = −3</span></li></ul></article>
+<article class='tile value'><h4>12.3.c.a</h4><div class='note'>field Q(√−3)</div><ul><li>face-centred cubic and diamond nets <span class='at'>M = 4, 16</span></li></ul></article>
+<article class='tile value'><h4>16.3.c.a</h4><div class='note'>field Q(√−4)</div><ul><li>cell K² Q <span class='at'>M = 0</span></li><li>cell Q f3 <span class='at'>M = 3</span></li><li>body-centred cubic net <span class='at'>M = ±8</span></li></ul><span class='shared'>shared by 3 systems</span></article>
+<article class='tile value'><h4>7.3.b.a</h4><div class='note'>field Q(√−7)</div><ul><li>cell K f3 <span class='at'>M = 1</span></li></ul></article>
+<article class='tile value'><h4>8.3.d.a</h4><div class='note'>field Q(√−8)</div><ul><li>simple cubic net <span class='at'>M = ±2</span></li><li>cell K² Q <span class='at'>M = 4</span></li><li>cell Q F3 <span class='at'>M = −2</span></li><li>cell f4 <span class='at'>M = ±4</span></li></ul><span class='shared'>shared by 4 systems</span></article>
+<article class='tile value'><h4>32.3.d.a</h4><div class='note'>field Q(√−8)</div><ul><li>cell K² Q <span class='at'>M = −4</span></li></ul></article>
+<article class='tile value'><h4>15.3.d.b</h4><div class='note'>field Q(√−15)</div><ul><li>stacked triangular net <span class='at'>M = −1</span></li></ul></article>
+<article class='tile value'><h4>24.3.h.a</h4><div class='note'>field Q(√−24)</div><ul><li>simple cubic net <span class='at'>M = ±6</span></li><li>cell Q F3 <span class='at'>M = 6</span></li></ul><span class='shared'>shared by 2 systems</span></article>
+</div>
+<h3>Outside the 65 Fields</h3><div class='grid'>
+<article class='tile value'><h4>6241.2.a.b</h4><div class='note'>the square of a card of two numbers per prime</div><ul><li>cell K f3 <span class='at'>M = 5</span></li></ul></article>
+<article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = −5</div><ul><li>stacked triangular net</li></ul></article>
+<article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = −4</div><ul><li>stacked triangular net</li></ul></article>
+<article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = 0</div><ul><li>stacked triangular net</li></ul></article>
+<article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = 4</div><ul><li>stacked triangular net</li></ul></article>
+<article class='tile none'><h4 class='plain'>no match</h4><div class='note'>M = 8</div><ul><li>stacked triangular net</li></ul></article>
+</div></section>
+<section><header><h2>Four Variables: 4D Meshes, Gluon Surfaces, Feynman Diagrams</h2><p>The zeros of the L-function at its centre sort the systems. New constants occur only here.</p></header>
+<h3>No Zero: Every Constant Is a Value of the L-Function</h3><div class='grid'>
+<article class='tile value'><h4>6.4.a.a</h4><ul><li>4D mesh <span class='at'>M = ±8</span></li><li>four-loop Feynman diagram <span class='at'>M = 1</span></li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile value'><h4>8.4.a.a</h4><ul><li>4D mesh <span class='at'>M = 0</span></li><li>hypergeometric family X2,2,2,2</li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile value'><h4>64.4.a.c</h4><ul><li>cell Q F4 <span class='at'>M = 0</span></li></ul></article>
+<article class='tile value'><h4>14.4.a.b</h4><ul><li>two triangular nets <span class='at'>M = −4</span></li></ul></article>
+<article class='tile value'><h4>14.4.a.a</h4><ul><li>four-loop Feynman diagram <span class='at'>M = −7</span></li></ul></article>
+<article class='tile value'><h4>18.4.a.a</h4><ul><li>four-loop Feynman diagram <span class='at'>M = 9</span></li></ul></article>
+</div><h3>One Zero: One New Constant, Given by the Slope</h3><div class='grid'>
+<article class='tile new'><h4>48.4.a.a</h4><div class='note'>slope 1.2464618632</div><ul><li>4D mesh <span class='at'>M = ±4</span></li><li>hypergeometric family X3,2,2</li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile new'><h4>32.4.a.a</h4><div class='note'>slope 0.9416038320</div><ul><li>cell K³ Q <span class='at'>M = ±2</span></li><li>hypergeometric family X4,4</li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile new'><h4>64.4.a.b</h4><div class='note'>slope 1.4374561403</div><ul><li>cell Q F4 <span class='at'>M = ±8</span></li><li>hypergeometric family X4,2</li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile new'><h4>128.4.a.c</h4><div class='note'>slope 2.1991863425</div><ul><li>cell Q f4 <span class='at'>M = ±4</span></li><li>hypergeometric family X8</li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile new'><h4>54.4.a.a</h4><div class='note'>slope 1.1622260387</div><ul><li>cell f3² <span class='at'>M = 6</span></li><li>gluon surface, three faces of SU(3) <span class='at'>M = −6</span></li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile new'><h4>25.4.a.a</h4><div class='note'>slope 0.7561414592</div><ul><li>cell f5 <span class='at'>M = 5</span></li><li>hypergeometric family X5</li></ul><span class='shared'>shared by 2 systems</span></article>
+<article class='tile new'><h4>96.4.a.b</h4><div class='note'>slope 1.7580921058</div><ul><li>cell K³ Q <span class='at'>M = ±6</span></li></ul></article>
+<article class='tile new'><h4>90.4.a.a</h4><ul><li>two triangular nets <span class='at'>M = 4</span></li></ul></article>
+<article class='tile new'><h4>102.4.a.c</h4><div class='note'>slope 2.2143342958</div><ul><li>two triangular nets <span class='at'>M = 12</span></li></ul></article>
+<article class='tile new'><h4>342.4.a.d</h4><ul><li>one face of SU(5) <span class='at'>M = −6</span></li></ul></article>
+<article class='tile new'><h4>22.4.a.a</h4><ul><li>one face of SU(5) <span class='at'>M = 2</span></li></ul></article>
+<article class='tile new'><h4>350.4.a.r</h4><div class='note'>slope 4.2360186869</div><ul><li>one face of SU(5) <span class='at'>M = 10</span></li></ul></article>
+<article class='tile new'><h4>150.4.a.e</h4><div class='note'>slope 2.6750782512</div><ul><li>four-loop Feynman diagram <span class='at'>M = 25</span></li></ul></article>
+<article class='tile new'><h4>1078.4.a.f</h4><ul><li>gluon surface, three faces of SU(3) <span class='at'>M = 2</span></li></ul></article>
+<article class='tile new'><h4>114.4.a.d</h4><div class='note'>slope 2.3345731040</div><ul><li>gluon surface, three faces of SU(3) <span class='at'>M = 18</span></li></ul></article>
+<article class='tile new'><h4>200.4.a.f</h4><div class='note'>slope 2.6061919790</div><ul><li>hypergeometric family X10</li></ul></article>
+<article class='tile new'><h4>27.4.a.a</h4><div class='note'>slope 0.7316106275</div><ul><li>hypergeometric family X3,3</li></ul></article>
+<article class='tile new'><h4>432.4.a.l</h4><div class='note'>slope 3.4609903875</div><ul><li>hypergeometric family X6</li></ul></article>
+<article class='tile new'><h4>576.4.a.l</h4><div class='note'>slope 3.4111184094</div><ul><li>hypergeometric family X4,3</li></ul></article>
+<article class='tile new'><h4>576.4.a.d</h4><div class='note'>slope 3.1948098137</div><ul><li>hypergeometric family X6,4</li></ul></article>
+<article class='tile new'><h4>216.4.a.c</h4><div class='note'>slope 2.6052178838</div><ul><li>hypergeometric family X6,6</li></ul></article>
+<article class='tile new'><h4>72.4.a.b</h4><div class='note'>slope 1.6065512486</div><ul><li>hypergeometric family X6,2,2</li></ul></article>
+</div><h3>Two Characters: One New Constant</h3><div class='grid'>
+<article class='tile new'><h4>60.4.a.a + 180.4.a.d</h4><div class='note'>zeros: 1 and 1</div><ul><li>two triangular nets <span class='at'>M = −6</span></li></ul></article>
+<article class='tile new'><h4>17.4.a.a + 153.4.a.d</h4><div class='note'>zeros: 1 and 1</div><ul><li>two triangular nets <span class='at'>M = −5</span></li></ul></article>
+<article class='tile new'><h4>21.4.a.a + 63.4.a.c</h4><div class='note'>zeros: 1 and 0</div><ul><li>two triangular nets <span class='at'>M = 3</span></li></ul></article>
+<article class='tile new'><h4>27.4.a.a + 27.4.a.b</h4><div class='note'>zeros: 1 and 0</div><ul><li>cell f3² <span class='at'>M = −3</span></li></ul></article>
+<article class='tile new'><h4>7.4.a.a + 63.4.a.b</h4><div class='note'>zeros: 0 and 1</div><ul><li>one face of SU(5) <span class='at'>M = 3</span></li></ul></article>
+<article class='tile new'><h4>33.4.a.b + 99.4.a.a</h4><div class='note'>zeros: 1 and 1</div><ul><li>gluon surface, three faces of SU(3) <span class='at'>M = −9</span></li></ul></article>
+<article class='tile new'><h4>108.4.a.b + 108.4.a.b</h4><div class='note'>zeros: 1 and 1</div><ul><li>gluon surface, three faces of SU(3) <span class='at'>M = 0</span></li></ul></article>
+</div><h3>Two Zeros: Open</h3><div class='grid'>
+<article class='tile open'><h4>864.4.a.a</h4><div class='note'>one derivative does not give its constants</div><ul><li>hypergeometric family X12,2</li></ul></article>
+</div></section>
+<footer>Drawn by experiments/mesh_lfunction/table_picture.py from the stored scans of 20 December 2026. Two flat special values of three variables are left out. The count of 65 fields is computed up to discriminant −20000 and is the complete list if the Riemann hypothesis for these fields holds.</footer>
+</main>
+</body>
+</html>

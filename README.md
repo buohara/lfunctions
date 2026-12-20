@@ -8,6 +8,15 @@ gauge groups classify the particles, and the table continues into regimes that t
 such as gluon fields, Feynman diagrams and meshes of four and more dimensions. The purpose is to find and classify
 these L-functions in support of materials research.
 
+The table has a first structure. At a special value of its parameter, a crystal net of three dimensions belongs
+to one number field Q(√D) with D negative, and its L-function is built from the arithmetic of that field. The
+simple cubic net belongs to Q(√−2) at M = 2 and to Q(√−6) at M = 6. A theorem of Schütt lists the fields that can
+carry an L-function of this kind with whole-number coefficients: there are 65. The nets counted so far occupy 6 of
+them, at 19 of the 20 constants with a known L-function. In four variables the field disappears and new constants
+appear in its place.
+
+[![The extended table so far: one tile for each L-function, with the systems that carry it](docs/table.png)](docs/table.html)
+
 The work is numerical. Each identity is reported with the number of digits to which it was verified, and each
 rule with the number of cases on which it was tested.
 
@@ -122,7 +131,10 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
    two zeros, and the whole number in the fraction of each system.
 4. Gluons and exotic regimes. The gluon surface closed on an element of the centre of SU(3), a mesh with a cone
    of curvature, and surfaces for other groups each give a new row of the table.
-5. Real materials. A band of a material carries the label of the net whose equation it follows. The test is
+5. A time direction. A net of three dimensions with a step of time is a mesh of four variables, where the new
+   constants occur. The guess is that a crystal driven in steps shows constants that no static crystal has. A
+   gluon surface is likewise a wiring diagram, and its constant can be read on a circuit.
+6. Real materials. A band of a material carries the label of the net whose equation it follows. The test is
    whether materials with one label share a measured curve.
 
 The plan of the search and the dated lists of earlier steps are in [docs/SEARCH.md](docs/SEARCH.md).
@@ -152,7 +164,7 @@ The plan of the search and the dated lists of earlier steps are in [docs/SEARCH.
 | [archive](archive/) | Earlier work: hardware from algebras, integer rotors, a learning-cell chip, and two [earlier threads](archive/docs/lfunction_threads.md) of the L-function work. |
 
 ```sh
-pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary, numba
+pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary, numba, ase
 python3 -m route fetch                # download the RCSR files into data/rcsr (not kept in git)
 python3 -m route build                # run every system through the method and rewrite kb/ (about 3 minutes)
 python3 -m route check                # rebuild in a scratch folder and report every entry that differs

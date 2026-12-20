@@ -500,6 +500,60 @@ are their values at s = 1 and s = 3. The measurements are in the sections of
 [NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. The next targets are a proof of the
 formula for F0, a rule for the rational factors, and the same reading on a second mesh.
 
+## Three Proposals With Wide Reach (20 December 2026)
+
+Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the
+field. The first rests on a measured result. The second and third are guesses, and each has a first step that
+decides it.
+
+### The Strong Force on a Breadboard
+
+A gauge field on a closed surface of the mesh is a free field on another mesh (540 of 540 values for SL(2, Z/p)
+and 144 of 144 for SL(3, Z/p)). A free field on a mesh is a network of identical components wired in the pattern
+of the mesh, and the impedance at a node of such a network is its return sum, with the drive frequency in the
+place of M. The closed surface of three faces of SU(3) is therefore a wiring diagram: a mesh of 4 dimensions with
+18 neighbours. Its constant at the top value, 1.12556477…, is a number that a meter reads. Lattices of four
+dimensions have been built as electrical circuits. The statement covers one small surface and not the full theory.
+
+The first step is the list of connections of that mesh in a form a circuit can use, and the component values that
+place the top value at a convenient frequency.
+
+### A Time Direction Gives a Crystal New Constants
+
+The table so far has new constants only in four variables: the nets of two and three dimensions have none (29 of
+29 special values), and the cells of four variables have one where the twisted card vanishes at its centre (18 of
+18). The article treats time as one more direction of the mesh. A field on a net of three dimensions that is
+updated in steps of time obeys
+
+```
+(T + 1/T) + (X₁ + 1/X₁) + (X₂ + 1/X₂) + (X₃ + 1/X₃) = M
+```
+
+with T the factor for one step of time. This is the wave equation with the second difference in time,
+φ(t + 1) + φ(t − 1) + (the sum over the neighbours) = M φ, and for the simple cubic net it is the equation of the
+4D mesh. One limit: a field that does not change in time has T = 1, and the equation is that of the net at M − 2.
+
+The guess is that a crystal driven in steps shows the constants of four variables: 3 L(6.4.a.a, 2)/π² at the top
+value of the driven simple cubic net, and the constants without a formula at the inner special values, the same
+numbers that occur on gluon surfaces and in Feynman diagrams. A static crystal has none of these.
+
+The first step is on paper: a net of three dimensions from the RCSR with a time direction added, run through the
+scan, and the rank of its twisted cards read off. The second is the drive that realises the second difference in
+time. A crystal under a periodic pulse follows this equation only for a suitable pulse, and finding that pulse is
+part of the proposal.
+
+Literature, one search on 20 December 2026: physics of four dimensions has been measured in systems of two
+dimensions by a slow periodic change of the lattice (Lohse and others, and Zilberberg and others, Nature 2018), and
+with internal states of atoms as extra directions (arXiv:2210.06322). Those experiments measure a response that
+comes in whole numbers. A constant of the mesh as the measured quantity was not found.
+
+### The Second Page of the Periodic Table
+
+Eighteen systems carry one new constant each, and one constant occurs in several systems: a gluon surface, a
+Feynman diagram and a mesh of four dimensions. The proposal is a drawn table with one named entry for each twisted
+card of rank 1, its number, and the systems that share it, beside the rows of rank 0 and rank 2. It adds no
+measurement. It makes the first two proposals easy to state.
+
 ## The Directions of the README up to 20 December 2026
 
 The README carried these lists until 20 December 2026, when it was shortened. They are kept here as a dated record. Step 7 of the second list, the formula for L′, was run on 20 December and holds at 18 of 18 systems.
