@@ -118,6 +118,7 @@ A part that fails for a system is recorded as a result for that system.
 | The sum over one edge of a gauge mesh is a Kloosterman sum. For the rotors of 3D, which are the group SU(2), the number of rotors R with twice the scalar part of XR equal to m is p·k_n(m) + p² − p, where n is the norm of X and k_n(m) counts the x with x + n/x = m. Applied three times, the rule reduces the tetrahedron with a rotor on each edge to one equation in three step factors, a square net with unequal steps. That equation carries the cards of the closed surface of four faces, which was counted before from its faces. | The rule: 181,226 of 181,226 values of m, over every X at p = 3, 5, 7, 11. The tetrahedron: every field at p = 3 (3 of 3), and the reduction against the count at 39 of 39 values of M, p = 3 to 13. Cards: the same at 18 of 18 values of M. |
 | The return sum was computed at all 39 points where the generator found a card, by continuing the series of each cell with its differential equation, and each part was tested against the values of the card. At the 20 special values that lie inside the range of the action, a part of the return sum is a value of the card in every case. At the 18 outermost special values it is a value of the card in 3 cases, and those 3 are multiples of the one number Z0 of the 4D mesh. The gluon surface has three such values: the real part of its return sum is (11/8) L(22.4.a.c, 2)/π² at M = 2 and −(9/8) L(54.4.a.d, 2)/π² at M = −6, and the imaginary part is −(1/4) L(108.4.a.b, 1)/π at M = 0. The rule that the return sum has a name exactly when L(card, 2) is not zero holds at 27 of 39 points. | Values to 46 digits or more, matches to 40 digits. Checks: Z0 to 39 digits, and the two known values of the 4D mesh at M = 4 and M = 0. Interior points 20 of 20, edges 3 of 18, the point that is not special 1 of 1. At the edges, L(card, 2) = 0 goes with no name at 10 of 10, and L(card, 2) ≠ 0 with a name at 3 of 8. |
 | The name of a constant is decided by the rank of a group. A special value has singular points, each a cone over a quadratic form, and the determinant of the form gives a quadratic character χ. Every part of the return sum is a value of the card exactly when the card twisted by χ has rank 0, which means that its L-function does not vanish at s = 2. The underlying idea, proposed by the author, is that a constant has a name exactly when a point of a group has finite order. The 4D mesh at M = 8 has the trivial character and a card of rank 0, and Z0 has a name. The gluon surface at its top value has a card of rank 1, and its return sum has none. Two constants without a name that share a twisted card of rank 1 are tied by whole numbers: 20 W(f3², 6) + 5√3 Im W(S33, −6) = 324 R for 54.4.a.a, and 3 W(f3², −3) + 2 W(three faces, tr U alone) = 243 R for 27.4.a.a, with R a period of the card. Both relations involve a gluon surface. | The rule: 29 of 29 special values with nodes over Q (rank 0 at 7, rank 1 at 22). Characters by counting at 12 primes, against the determinant by hand at 15 of 15 edges. Ranks from the LMFDB. The ties: 2 of 2 pairs, to 44 digits. A product over the primes up to 200,000 of the sizes of the group modulo p separates rank 0 from rank 1 at 14 of 14 twisted cards run. |
+| The cell R5 is the four-loop banana diagram, a Feynman diagram of two points joined by five lines of equal mass in two dimensions. The action of the cell is the denominator of the diagram, and the threshold of the diagram is the top value M = 25 of the cell. At M = 1 the diagram equals π⁴/6 times Z0, the constant of the 4D mesh, since both systems reach the card 6.4.a.a. At the threshold the twisted card has rank 1, so the node rule gives no closed form there in values of the card. | The moments of the diagram obey the recurrence of R5 at 7 of 7 orders. The value at M = 1 to 44 digits; it is known in the literature. A value at M = 25 was not found in three searches. A closed form for the diagram at 1 of 4 special values. |
 | The bad primes of an L-function are the primes that divide the distance from the parameter to a special value. | 108 of 108 curves of the two shared planar families, 117 of 132 curves that belong to a single net, 94 of 94 cases in 3D and 38 of 38 cases in 4D |
 | At the massless point M = 2n the L-function has fewer numbers per prime, and its bad primes are exactly the primes up to n. | 5 of 5 cases: n = 3, 4, 5, 6, 8 |
 | In the plane, the density of states and the response at the origin are rational multiples of a period of the curve, and the free energy is a rational multiple of L′(0). | 17 of 17, 79 of 79 and 54 of 54 curves. The rule for the free energy fails at all 25 fractional parameters, and all three rules fail for the 15 curves that belong to a single net. |
@@ -187,8 +188,9 @@ after the ranking.
 
 ### Proposed Steps of 20 December 2026
 
-The following steps were proposed by the author on 20 December 2026. None has been started. The order is a
-recommendation, and the costs are estimates of working time.
+The following steps were proposed by the author on 20 December 2026. Step 1 was run on the same day and is listed
+under Results. The others have not been started. The order is a recommendation, and the costs are estimates of
+working time.
 
 | Order | Step | Group | Cost (estimate) | Reason for the place |
 |---|---|---|---|---|
@@ -203,11 +205,10 @@ recommendation, and the costs are estimates of working time.
 | 9 | Hot gluon matter: temperature as one short closed direction of the mesh, on the gluon cells already counted. The guess is that the melting point is a special value. | Exotic regimes | 2 to 3 hours after a definition | The short closed direction must be written as a cell before a count is possible. |
 | 10 | Neutron star matter and black holes. | Exotic regimes | Not estimated | Nothing is set up. |
 
-The three gaps on the way to materials are real materials, interactions and measured properties. Three statements
-behind these steps are from memory and are verified in the step they belong to: that R5 is the banana diagram, that
-Broadhurst's moments of Bessel functions give its value at M = 1, and that modular forms count the states of black
-holes. The first two agree with the scan: the special values 1, 9 and 25 of R5 are the squares of the sums of five
-signs, and the card at M = 1 is 6.4.a.a.
+The three gaps on the way to materials are real materials, interactions and measured properties. Two statements
+behind these steps were verified in step 1: R5 is the banana diagram, and the moments of Bessel functions of
+Broadhurst give its value at M = 1. A third is from memory and is to be verified in step 10: that modular forms
+count the states of black holes.
 
 Further counts of the free field at new energies or on larger meshes are not planned, because the row of the free
 field is now a rule. The full plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).

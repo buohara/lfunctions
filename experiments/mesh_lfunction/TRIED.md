@@ -297,6 +297,16 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - The setup that failed was the card without a twist. With the card twisted by the character of the node the
   rule holds at 29 of 29 (`node_rule.py`), and the idea of finite order stands.
 
+## A Card Value for the Banana Diagram at Every Special Value (20 December 2026)
+
+- The expectation: the four-loop banana diagram, which is the cell R5 integrated over the positive part of the
+  torus, is a value of the card at each special value, as it is at t = 1.
+- The test (`banana_r5.py`): the diagram to 44 digits at t = 1, 9, −7 and 25, against the values of the card,
+  whole-number combinations with π² L(2) and π³ L(1), the root of the character, ζ(3) terms and the torus period.
+  A closed form at 1 of 4: (π²/2) L(6.4.a.a, 2) at t = 1.
+- What stands: the torus period follows the node rule at all four points. The diagram is a second number, with one
+  more piece from the right-hand side of its equation, and that piece was not computed.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

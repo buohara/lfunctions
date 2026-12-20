@@ -373,6 +373,14 @@ same twisted card of rank 1 share it up to whole numbers and a period (2 of 2 pa
 The table of constants therefore has two kinds of entry: the values of cards of rank 0, and one new number for each
 twisted card of rank 1.
 
+**Feynman diagrams as cells (20 December 2026, [banana_r5.py](../experiments/mesh_lfunction/banana_r5.py)).** A
+Feynman diagram in two dimensions is an integral over one positive parameter for each line, and its denominator is
+an action minus the squared momentum t. For two points joined by five lines of equal mass the action is that of the
+cell R5, with M = t (7 of 7 moments). The cell gives the integral over the closed torus, and the diagram is the
+integral over the positive part, which obeys the same equation with a term on the right-hand side. The threshold of
+the diagram is the top value of the cell. A diagram is therefore a cell with one further number at each special
+value. At M = 1 the diagram is π⁴/6 times the constant Z0 of the 4D mesh.
+
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed
 classes. The count with a condition on the action and its mesh were not found.

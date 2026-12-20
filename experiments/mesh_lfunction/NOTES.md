@@ -2920,3 +2920,72 @@ whole-number ties between systems were not found in one search.
 - The derivative L′(card ⊗ χ, 2) of each twisted card of rank 1, compared with the constants without a name.
 - The 7 special values with nodes over Q(√−3).
 - The mixed cells of degree 6, and the rule applied to a new system before its constant is computed.
+
+## The Cell R5 Is the Four-Loop Banana Diagram (2026-12-20, `banana_r5.py`)
+
+Themes: GA (one parameter on each line of the diagram), Fourier (a line in position space is the Bessel function
+K0), primal/dual (the closed torus against its positive part), Langlands (the cards at the special values).
+
+**The question.** The banana diagram is two points joined by several lines. With five lines of equal mass in two
+dimensions it has four loops. The question is whether its integral belongs to the cell R5, what its values at the
+special values of R5 are, and whether the value at M = 25 is known.
+
+**Where the equation comes from.** With one parameter x_i on each line, mass 1 and t = p² for the momentum p that
+flows through, the integral of the diagram in two dimensions is
+
+```
+I(t) = integral over x_i > 0, up to a common scale, of  (invariant measure of the torus) / ((x₁ + … + x₅)(1/x₁ + … + 1/x₅) − t)
+I(t) = 16 B(t),      B(t) = integral over x > 0 of  x I0(√t x) K0(x)⁵
+```
+
+The denominator is the action of R5 minus M, with M = t. The return sum of R5 is the same integrand over the closed
+torus |x_i| = 1, and the diagram is the integral over the positive part. The positive part has a boundary, so the
+diagram obeys the equation of the cell with a term on the right-hand side. The closed torus gives what the
+literature on these diagrams calls the maximal cut.
+
+**Sign and limits.** On x_i > 0 the action is at least 25, by the inequality of Cauchy and Schwarz, so the integrand
+is positive for t < 25 and the threshold t = 25 is the top value of the cell. The special values 1, 9 and 25 are
+the squares of the sums of five signs. The limit by hand is two lines at t = 0: the action is (1 + x)(1 + 1/x), the
+integral of 1/(1 + x)² over x > 0 is 1, and 2 times the integral of x K0(x)² is 1.
+
+**The check.** Write B(t) = Σ b_j tʲ, with b_j the moment of x^(2j+1) K0(x)⁵ divided by 4ʲ j!². The recurrence of
+the walk numbers of R5, Σ_k P_k(n) c_(n−k) = 0, reads Σ_k P_k(−1 − m) b_(m+k) = 0 on these moments.
+
+| Check | Result |
+|---|---|
+| Two lines at t = 0, both forms | 1 and 1 |
+| The moments of the diagram obey the recurrence of R5, m = 0 to 6, to 24 digits | 7 of 7 |
+| The term on the right-hand side | −15/2 at m = −1 and 0 elsewhere; for I(t) it is −5! |
+
+**The values.** B was computed to 44 digits at the four points where R5 has a card. Each was tried as a value of
+the card, then with whole-number combinations of π² L(2), π³ L(1), the same with the square root of the character,
+ζ(3) terms, and the torus period W of the scan.
+
+| t | B(t) | Card | Twisted card | Torus period | The diagram |
+|---|---|---|---|---|---|
+| 1 | 2.51532011887066… | 6.4.a.a | 6.4.a.a, rank 0 | every part named | B = (π²/2) L(6.4.a.a, 2) = (π⁴/6) Z0 |
+| 9 | 2.69232723539525… | 6.4.a.a | 18.4.a.a, rank 0 | every part named | none found |
+| −7 | 2.38031234802159… | 14.4.a.a | no node | every part named | none found |
+| 25 | 3.56496694412254… | 30.4.a.a | 150.4.a.e, rank 1 | a part without a name | none found |
+
+**What It Shows.** The cell R5 is the four-loop banana diagram: its action is the denominator of the diagram, and
+the moments of the diagram obey its recurrence (7 of 7). At t = 1, where the momentum equals the mass, the diagram
+is π⁴/6 times Z0, the return sum of the 4D mesh at M = 8. One number is the value of both systems, because both
+reach the card 6.4.a.a with a twisted card of rank 0. At the threshold t = 25 the torus period has a twisted card
+of rank 1, so by the node rule it is the logarithm of a point of infinite order and has no closed form in values of
+the card. The diagram itself is a second number at each special value. It is a value of the card at 1 of 4 points.
+
+**Literature.** The identification of the four-loop banana with the family of R5 is known (Bönisch, Fischbach,
+Klemm, Nega and Safari, arXiv:2008.10574; Pögel, Wang and Weinzierl, arXiv:2211.04292). The value at t = 1 is
+known: it is 2M(1, 5, 1) = π² L₆(2) of Broadhurst and Mellit, proved by Zhou (arXiv:1706.08308), and it equals the
+value found here. The values of the maximal cut at the points with a form of weight 4 and one of weight 2, which
+include t = −7, are reported by Bönisch and others. A value at t = 25, a form of level 30 there, and the rank of
+its twist were not found in three searches, one of them with the digits of B(25), 16 B(25), W and B(9).
+
+**Next Targets.**
+
+- The diagram at t = 9, −7 and 25 written in the five numbers of the equation at each point: the four numbers of
+  the cell and one from the right-hand side.
+- Other diagrams as cells: a diagram in two dimensions gives a cell whose action is the ratio of its two graph
+  polynomials. The first cases are the bananas of two, three and four lines, which are cells of weight 1, 2 and 3.
+- The banana with unequal masses, which is the cell R5 with unequal coupling.
