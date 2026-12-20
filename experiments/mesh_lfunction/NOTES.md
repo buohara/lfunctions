@@ -2875,6 +2875,7 @@ of the cell gives modulo p at the 32 primes of the generator.
 | 8.4.a.a | 0 | 1.954 | 1.915 | 1.862 | 1.798 | 1.947 | 0.03 |
 | 14.4.a.b | 0 | 2.743 | 3.317 | 3.159 | 2.710 | 3.026 | −0.16 |
 | 18.4.a.a | 0 | 1.968 | 1.992 | 2.181 | 2.163 | 2.100 | 0.09 |
+| 22.4.a.a | 1 | 11.040 | 19.588 | 27.538 | 31.233 | 36.079 | 1.07 |
 | 25.4.a.a | 1 | 18.206 | 22.093 | 31.612 | 38.463 | 40.767 | 1.08 |
 | 32.4.a.a | 1 | 11.454 | 17.486 | 24.930 | 31.729 | 33.699 | 1.15 |
 | 48.4.a.a | 1 | 6.458 | 9.287 | 13.896 | 17.450 | 17.365 | 1.10 |
@@ -2883,13 +2884,17 @@ of the cell gives modulo p at the 32 primes of the generator.
 | 90.4.a.a | 1 | 3.677 | 5.171 | 8.848 | 10.564 | 10.896 | 1.31 |
 | 96.4.a.b | 1 | 4.555 | 6.821 | 9.419 | 12.101 | 13.178 | 1.16 |
 | 102.4.a.c | 1 | 8.041 | 8.948 | 14.701 | 18.121 | 19.782 | 1.39 |
+| 114.4.a.d | 1 | 6.866 | 10.023 | 17.648 | 19.220 | 16.379 | 0.86 |
 | 128.4.a.c | 1 | 3.688 | 7.298 | 8.648 | 13.680 | 14.856 | 1.25 |
 | 150.4.a.e | 1 | 5.054 | 10.368 | 13.601 | 15.339 | 18.505 | 1.02 |
+| 342.4.a.d | 1 | 5.180 | 10.580 | 12.544 | 14.735 | 15.582 | 0.68 |
+| 350.4.a.r | 1 | 3.810 | 7.683 | 9.794 | 12.960 | 12.878 | 0.91 |
+| 1078.4.a.f | 1 | 4.984 | 6.992 | 10.197 | 11.369 | 15.945 | 1.45 |
 
-The slope is below 1/2 at 4 of 4 twisted cards of rank 0 and above 1/2 at 10 of 10 of rank 1. The three edges
+The slope is below 1/2 at 4 of 4 twisted cards of rank 0 and above 1/2 at 15 of 15 of rank 1. The three edges
 chosen for the first run are K⁴ at M = 8 with 6.4.a.a (slope −0.14), R5 at M = 25 with 150.4.a.e (1.02) and f5 at
-M = 5 with 25.4.a.a (1.08). The test was run for 14 of the 19 twisted cards. The cards 22.4.a.a, 114.4.a.d,
-342.4.a.d, 350.4.a.r and 1078.4.a.f were not run.
+M = 5 with 25.4.a.a (1.08). The test was run for all 19 twisted cards, which are 24 pairs of a card and a
+character. The lowest slope of rank 1 is 0.68, at 342.4.a.d. The run took 63 minutes.
 
 **What It Shows.** The idea of finite order holds, with the group of the card twisted by the character of the
 node. Rank 0 gives a name at 7 of 7 points and rank 1 leaves a part without a name at 22 of 22. The three steps
@@ -2989,3 +2994,134 @@ its twist were not found in three searches, one of them with the digits of B(25)
 - Other diagrams as cells: a diagram in two dimensions gives a cell whose action is the ratio of its two graph
   polynomials. The first cases are the bananas of two, three and four lines, which are cells of weight 1, 2 and 3.
 - The banana with unequal masses, which is the cell R5 with unequal coupling.
+
+## The Node Rule on the 14 Hypergeometric Families (2026-12-20, `hypergeometric_test.py`)
+
+Themes: GA (blocks and their weights), Fourier (the count by Gauss sums), Galois (the character of the node),
+Langlands (cards, twists and ranks).
+
+**The question.** The node rule was found on the 39 special values of the 11 cells of weight 4. The test is whether
+it holds on the 14 hypergeometric families, from characters and ranks alone. In the literature one of their 14
+top values has a closed form.
+
+**The families as cells.** A block with whole-number weights w₁, …, w_k of sum d is the set y₁ + … + y_k = 1. A
+family is a list of blocks tied by one product:
+
+```
+product over all blocks and all i of  y_i ^ w_i  =  z
+walk numbers   A_n = product of (d n)! over the blocks / product of (w_i n)! over all weights
+series         y0(z) = sum of A_n zⁿ = ₄F₃(a₁, a₂, a₃, a₄; 1, 1, 1; M z),     M = product of d^d / product of w^w
+top value      W = y0(1/M) = ₄F₃(a₁, a₂, a₃, a₄; 1, 1, 1; 1)
+```
+
+The 11 cells of the generator tie their blocks by a sum, and these 14 tie them by a product. The name X with the
+sums of the blocks is the usual one: X3,2,2 has blocks of sums 3, 2 and 2 with all weights 1. Three of the 14 are
+cells of the generator with the same walk numbers (3 of 3): f5 = X5, Q f4 = X8 and Q F4 = X4,2. The gluon surface
+of three faces with tr U alone is X3,3. The family X2,2,2,2 is four blocks x + 1/x tied by a product, which is the
+4D body-centred lattice, and W is its return sum at the top value.
+
+**Where the equations come from, and the checks.**
+
+| Equation | Source | Check |
+|---|---|---|
+| Walk numbers | the constant term of (y₁ + … + y_k)^(dn) on a block is (dn)!/Π(w_i n)! | equal to Mⁿ Π(a_i)_n / n!⁴ for n = 1 to 5: 14 of 14 |
+| One limit by hand | the block (1, 1) alone has A_n = (2n)!/n!² and series 1/√(1 − 4z) | singular exactly at z = 1/4 = 1/M |
+| The count modulo p | the number of solutions of the cell over the whole numbers modulo p, as a sum of p − 1 products of Gauss sums (Beukers, Cohen and Mellit) | equal to the trace of PARI's Euler factor at ordinary z: 336 of 336 |
+| The node | at z = 1/M the level set has one node, at y_i = w_i/d; the second-order part of Σ w_i log y_i is −(d²/2) Σ (dy_i)²/w_i on Σ dy_i = 0 | its determinant is (product of d)(product of w) up to squares |
+| The character | the count at z = 1/M is a_p + χ(p) p | χ(p) = ±1 at 280 of 280 (20 primes each); equal to the character of the determinant: 14 of 14 |
+
+Three determinants by hand: X2,2,2,2 gives 2⁴ = 16, a square, and the character is trivial. X5 gives 5. X3,2,2 gives
+3 · 2 · 2 = 12, which is 3 up to squares, the character χ(12).
+
+Further checks: the card at the top value is one form of the LMFDB at 14 of 14, and so is the twisted card. L(1)
+and L(2) of each form, from 1000 coefficients and the sign of its mirror symmetry, agree with PARI to 40 digits at
+17 of 17 cards. Rank 0 in the LMFDB goes with L(twisted card, 2) ≠ 0 at 14 of 14. The top values were computed to
+55 digits by the equation of the family and agree with the plain sum to 25 digits.
+
+**The table.** The rank of each card is in brackets. The name was tried as (a fraction) √n πᵃ X, with X among
+L(1), L(2) of the card, of the twisted card and of their twists by χ(−4) and χ(−3), and the two periods between
+cusps where the level is at most 216: 5 to 15 numbers for each family, to 40 digits.
+
+| Family | Exponents | M | Card | Character | Twisted card | W | Name |
+|---|---|---|---|---|---|---|---|
+| X5 | 1/5, 2/5, 3/5, 4/5 | 3,125 | 25.4.a.b (0) | χ(5) | 25.4.a.a (1) | 1.070725868430155… | no name |
+| X10 | 1/10, 3/10, 7/10, 9/10 | 800,000 | 200.4.a.f (1) | 1 | 200.4.a.f (1) | 1.033797388365786… | no name |
+| X2,2,2,2 | 1/2, 1/2, 1/2, 1/2 | 256 | 8.4.a.a (0) | 1 | 8.4.a.a (0) | 1.118636387164187… | 16 L(8.4.a.a, 2)/π² |
+| X3,3 | 1/3, 1/3, 2/3, 2/3 | 729 | 27.4.a.a (1) | 1 | 27.4.a.a (1) | 1.092181913533199… | no name |
+| X3,2,2 | 1/3, 1/2, 1/2, 2/3 | 432 | 36.4.a.a (0) | χ(12) | 48.4.a.a (1) | 1.104571259310865… | no name |
+| X4,2 | 1/4, 1/2, 1/2, 3/4 | 1,024 | 16.4.a.a (0) | χ(8) | 64.4.a.b (1) | 1.087310326239675… | no name |
+| X8 | 1/8, 3/8, 5/8, 7/8 | 65,536 | 128.4.a.b (1) | χ(8) | 128.4.a.c (1) | 1.046427257680576… | no name |
+| X6 | 1/6, 1/3, 2/3, 5/6 | 11,664 | 108.4.a.a (1) | χ(12) | 432.4.a.l (1) | 1.056196516746322… | no name |
+| X12,2 | 1/12, 5/12, 7/12, 11/12 | 2,985,984 | 864.4.a.a (2) | 1 | 864.4.a.a (2) | 1.033377870707763… | no name |
+| X4,4 | 1/4, 1/4, 3/4, 3/4 | 4,096 | 32.4.a.a (1) | 1 | 32.4.a.a (1) | 1.064285288815143… | no name |
+| X4,3 | 1/4, 1/3, 2/3, 3/4 | 1,728 | 9.4.a.a (0) | χ(24) | 576.4.a.l (1) | 1.076974686281653… | no name |
+| X6,4 | 1/6, 1/4, 3/4, 5/6 | 27,648 | 144.4.a.f (0) | χ(8) | 576.4.a.d (1) | 1.046941792014333… | no name |
+| X6,6 | 1/6, 1/6, 5/6, 5/6 | 186,624 | 216.4.a.c (1) | 1 | 216.4.a.c (1) | 1.034287016964406… | no name |
+| X6,2,2 | 1/6, 1/2, 1/2, 5/6 | 6,912 | 72.4.a.b (1) | 1 | 72.4.a.b (1) | 1.063732084253105… | no name |
+
+**The tally.**
+
+| Rule | Named top values predicted | Named top values measured | Holds |
+|---|---|---|---|
+| A name exactly when the twisted card has rank 0 | 1 | 1, X2,2,2,2 | 14 of 14 |
+| A name exactly when L(card, 2) ≠ 0, without the twist | 6 | 1 | 9 of 14 |
+
+The twisted cards have rank 0 at 1 family, rank 1 at 12 and rank 2 at 1. The card 864.4.a.a of X12,2 is the first
+of rank 2 in the table. Three families are cells of the generator, and X3,3 was used before in a tie. On the 10
+other families the rule holds at 10 of 10, and the one named top value is among them.
+
+**The ties.** The rule says that a number without a name is the logarithm of a point of infinite order on the
+twisted card. A family and a point of the earlier scan with the same twisted card of rank 1 must then share their
+numbers. Six twisted cards are shared. At three the family is the cell itself and the number is the same to 44
+digits: 25.4.a.a (X5, f5 at 5), 128.4.a.c (X8, Q f4 at ±4) and 64.4.a.b (X4,2, Q F4 at ±8). At the three others the
+numbers differ, and a relation a W + b √n w + c P = 0 with one period P was searched to 40 digits with whole numbers
+up to 20,000. Tied: 3 of 3.
+
+```
+27.4.a.a:   2 W(X3,3)   + 3 w(f3², −3)     − 243 R(27.4.a.a)           = 0     residue 1.5e-45
+48.4.a.a:   4 W(X3,2,2) + 3√3 w(K⁴, 4)     − 54 L(36.4.a.a, 2)/π²      = 0     residue 1.6e-45
+32.4.a.a:  33 W(X4,4)   − 11√2 w(K³ Q, 2)  + 128 R(32.4.a.a)           = 0     residue 7.7e-45
+```
+
+Here w is the part without a name: w(f3², −3) = 0.877839615334…, w(K⁴, 4) = 0.714713286428… (the same at K⁴ at −4
+and Q R4 at 4) and w(K³ Q, 2) = 0.426360262545… (the same at −2). R is the real period between cusps,
+R(27.4.a.a) = 0.019826677666… and R(32.4.a.a) = −0.222568792247…. The first tie was found before, with X3,3 as the
+gluon surface. The second and third are new.
+
+**The 4D Mesh at M = 4.** The second tie gives the part without a name of the 4D mesh at M = 4 in closed form:
+
+```
+Im y0(4D mesh, M = 4) = ( 54 L(36.4.a.a, 2)/π² − 4 ₄F₃(1/3, 1/2, 1/2, 2/3; 1, 1, 1; 1) ) / (3√3)
+                      = ( 8.13204421206… − 4.41828503724… ) / 5.19615242270… = 0.714713286428…
+```
+
+The real part is 12 L(12.4.a.a, 2)/π², and 36.4.a.a is 12.4.a.a twisted by χ(−3). The return sum is y0/4. The
+constant is not a value of a card, as the rule states, and it is the same new number as the top value of X3,2,2.
+
+**What It Shows.** The rule holds on systems that were not used to find it, and the twist is necessary: the card
+alone predicts six names where there is one. Each twisted card of rank 1 carries one new number, and every system
+that reaches that card shares it. With the earlier pair on 54.4.a.a, the pairs of different numbers tried are tied
+at 4 of 4. For the conjecture: the part 'values' holds in the form of the rule at 29 of 29 points and 14 of 14
+families; the part 'prediction' has two properties read from the rule and then found, the one named top value and
+the ties; the part 'fingerprint' holds for constants without a name at 4 of 4 pairs.
+
+**Not Done.** The counting test over the primes was not run for the seven twisted cards that are new here
+(72.4.a.b, 200.4.a.f, 216.4.a.c, 432.4.a.l, 576.4.a.d, 576.4.a.l, 864.4.a.a). Their ranks are those of the LMFDB,
+checked by the value L(twisted card, 2) to 40 digits. A name was tried as one term, not as a sum of two.
+
+**Literature.** The 14 families and their forms at the top value are known (the table of Zudilin, arXiv:1805.00544,
+has the same 14 levels). W = 16 L(8.4.a.a, 2)/π² is proved, and Zudilin states that this relation of the plain
+series holds for that family alone, with conjectures for other solutions of the equation at the other 13. The number
+W(X2,2,2,2) is printed in Guttmann's paper on lattice sums in all dimensions (arXiv:1004.1435), and it agrees with
+the value here on the first 47 digits. The count by Gauss sums is
+that of Beukers, Cohen and Mellit. The rank of the twisted card as the reason for the one name, and the ties of the
+top values to the constants of the meshes, were not found in three searches, one of them with the digits of
+W(X3,2,2), W(X4,2), W(X4,4) and 0.714713286428.
+
+**Next Targets.**
+
+- The card 864.4.a.a of rank 2: two independent logarithms are expected at the top value of X12,2.
+- The other solutions of each equation at z = 1, which carry the parts with a name: the conjectures of Zudilin read
+  as the node rule for the parts that are pure periods.
+- The point of infinite order on 48.4.a.a exhibited, now with two systems that share its logarithm.
+- The counting test for the seven new twisted cards.

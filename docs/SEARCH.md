@@ -362,7 +362,7 @@ gives a quadratic character χ, found by counting modulo p. Every part of the re
 exactly when the card twisted by χ has rank 0, at 29 of 29 special values with nodes over Q. The idea that a
 constant has a name exactly when a point of a group has finite order is the user's, and the group is that of the
 twisted card. A constant without a name is the logarithm of a point of infinite order, and two systems with the
-same twisted card of rank 1 share it up to whole numbers and a period (2 of 2 pairs, both with a gluon surface).
+same twisted card of rank 1 share it up to whole numbers and a period (4 of 4 pairs, two with a gluon surface).
 
 | Step for a new system | What it gives |
 |---|---|
@@ -380,6 +380,15 @@ cell R5, with M = t (7 of 7 moments). The cell gives the integral over the close
 integral over the positive part, which obeys the same equation with a term on the right-hand side. The threshold of
 the diagram is the top value of the cell. A diagram is therefore a cell with one further number at each special
 value. At M = 1 the diagram is π⁴/6 times the constant Z0 of the 4D mesh.
+
+**The rule on the 14 hypergeometric families (20 December 2026,
+[hypergeometric_test.py](../experiments/mesh_lfunction/hypergeometric_test.py)).** A hypergeometric family is a cell
+whose blocks are tied by a product in place of a sum. A block with weights w of sum d is y₁ + … + y_k = 1, and the
+tie is Π y_i^(w_i) = z. The character of the node at the top value is that of (product of d)(product of w), by hand
+and by counting at 14 of 14. The rule predicts one named top value of 14 and one is named (14 of 14; 9 of 14 without
+the twist). The top values without a name are the numbers of the earlier cells with the same twisted card: the same
+number at three cards and a whole-number tie at 3 of 3 others. The steps for a new system in the table above
+therefore apply to cells tied by a product, and the count for such a cell is a sum of Gauss sums.
 
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed

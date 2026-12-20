@@ -296,6 +296,8 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What stands: at the edges L(card, 2) = 0 goes with no name at 10 of 10.
 - The setup that failed was the card without a twist. With the card twisted by the character of the node the
   rule holds at 29 of 29 (`node_rule.py`), and the idea of finite order stands.
+- On the 14 hypergeometric families (`hypergeometric_test.py`) the card without a twist predicts 6 named top
+  values and 1 is named: 9 of 14. With the twist the rule holds at 14 of 14.
 
 ## A Card Value for the Banana Diagram at Every Special Value (20 December 2026)
 

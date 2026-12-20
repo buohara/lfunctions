@@ -108,6 +108,16 @@ These are in `experiments/mesh_lfunction/cell_generator.py`, with the checks in 
 
 The match sees the piece of top weight alone. Pieces multiplied by p vanish modulo p and are not named by it.
 
+## Techniques from the hypergeometric test (20 December 2026)
+
+These are in `experiments/mesh_lfunction/hypergeometric_test.py`, with the checks in its first lines of output.
+
+| Technique | Checked example | Where |
+|---|---|---|
+| Blocks tied by a product: the count modulo p is a sum of p − 1 products of Gauss sums, with one fast Fourier transform for each prime | 14 families: equal to the trace of PARI's Euler factor at 336 of 336 values | `trace` |
+| The character of a node from the count: at a special value the count is a_p + χ(p) p, and χ(p) is read once the card is known | 280 of 280 primes; equal to the determinant by hand at 14 of 14 families | `main` |
+| Values of a card at a level too high for PARI's periods between cusps: L(1) and L(2) from the 1000 coefficients of the LMFDB and the sign of the mirror symmetry | 17 of 17 cards to 40 digits | `series_values` |
+
 ## Adding a technique
 
 An agent that finds a new technique, or finds that one of these fails for its model, records it under "Tricks" in
