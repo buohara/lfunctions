@@ -216,7 +216,7 @@ systems.
 ## Directions
 
 The directions were ranked on 19 December 2026. Promise and novelty are estimates. The literature was searched for
-the formula for F0 only. Direction 8 was added after the ranking.
+the formula for F0 only. Directions 8 and 9 were added after the ranking.
 
 | # | Direction | Promise | Novelty | Cost |
 |---|---|---|---|---|
@@ -228,6 +228,7 @@ the formula for F0 only. Direction 8 was added after the ranking.
 | 6 | The rotor numbers of the odd meshes | Unknown | Unknown | Minutes for 3 directions |
 | 7 | More free meshes, more energies, names for the 430 unnamed cards | Spent. The row of the free field is a rule, and the LMFDB has no tables for most of the unnamed sizes. | Low | Not planned |
 | 8 | Interaction as a product rule: the lines that meet at a point have step factors that multiply to 1, direction by direction. Proposed on 19 December 2026. Step 4 is counted, and steps 1 to 3 are not. The steps are in the section [Interaction as a Product Rule](#interaction-as-a-product-rule). | High for QED and electroweak, which have no L-function with an interaction in it. | Unknown. The literature is searched before the first count. | Minutes for one photon; one agent run for two |
+| 9 | The generator of cells: a system as a formula of blocks, counted by convolution and matched against the LMFDB. Run on 20 December 2026 for 32 cells of weight 2 to 4 ([cell_generator.py](../experiments/mesh_lfunction/cell_generator.py)). Next: weight 5 and 6, arrays of 3 × 4 eigenvalues, unequal coupling, the six numbers of a mixed cell. | High. It writes rows of the table before they are counted. | The blocks and the forms are known objects. The table and the rule for mixed cells were not found in the literature. | Minutes per scan, no agents |
 
 Directions 1 and 4 together make a complete account of the constants of the 4D mesh. Direction 2 is the most
 original of the seven. Direction 3 was run first. Its result is that group elements which do not share an edge produce no new constants, so the new numbers of direction 2
@@ -322,6 +323,20 @@ group, of the F-th powers of one-face sums, at 144 of 144 values of M for 1 to 6
 field is the same statement for a tie by a sum, with the Kloosterman sum K(t) raised to the number of directions.
 The one-face sums of the gauge field are products of the same sum with twists. The open piece is the 4D mesh,
 where each face lies on four cubes and the cubes are not separate surfaces.
+
+**The generator (20 December 2026,
+[cell_generator.py](../experiments/mesh_lfunction/cell_generator.py)).** A tie by a sum makes a system a list of
+blocks, written as a formula: K⁴ is the 4D mesh, and F3² is two faces of SU(3) that are not tied. The count of a
+cell is the convolution of the histograms of its blocks, and the special values of a cell are the sums of critical
+values of its blocks. Two rules were measured on 32 cells of weight 2 to 4.
+
+| Cell | Numbers Per Prime | Cards at Weight 4 |
+|---|---|---|
+| One kind of block, with or without a square direction | equal to the weight, 22 of 22 | at 38 of 39 special values |
+| Two kinds of block | above the weight, 10 of 10: 4 at weight 3 and 6 at weight 4 | at 0 of 35 special values reached in one way, and at 2 of 2 reached in two ways |
+
+A card recurs across cells: 6.4.a.a lies in K⁴, R5, Q R4 and K R4, and the three cards of K⁴ are the three cards
+of Q R4 under M → (M/2)². The tables of all 32 cells are in the notes.
 
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed

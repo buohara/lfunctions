@@ -95,6 +95,19 @@ Warnings from the same work:
 - PARI's `ellminimaltwist` returns the twist of least conductor only with the flag 1.
 - A script named `numbers.py` hides a module of the Python library and stops every import.
 
+## Techniques from the generator of cells (20 December 2026)
+
+These are in `experiments/mesh_lfunction/cell_generator.py`, with the checks in its first command.
+
+| Technique | Checked example | Where |
+|---|---|---|
+| Eigenvalues tied by a product: carry the pair (product, sum) and add one eigenvalue at a time, at a cost of n p^3 in place of p^(n-1) | 11 blocks: equal to plain enumeration at 253 of 253 values of M, p = 5, 7, 11 | `hist_tied`, `hist_roots` |
+| A system as a list of blocks tied by one sum: the count is the cyclic convolution of the histograms of the blocks | 5 cells: 60 of 60 at p = 5, 7 | `combine` |
+| A name without the split of the count: the count modulo p is c + e a_p(f), with one constant c and one sign e for all primes, tried against every form of the LMFDB of the weight of the cell at the 32 primes from 11 to 151 | cards known before: 11 of 11 | `matcher` |
+| The degree from the blocks: the series sum of c_j t^j / j! of a cell is the product of the series of its blocks, and the degree is the lowest degree of a recurrence of the c_j | 32 cells from 600 walk numbers each | `walk_numbers`, `degree` |
+
+The match sees the piece of top weight alone. Pieces multiplied by p vanish modulo p and are not named by it.
+
 ## Adding a technique
 
 An agent that finds a new technique, or finds that one of these fails for its model, records it under "Tricks" in

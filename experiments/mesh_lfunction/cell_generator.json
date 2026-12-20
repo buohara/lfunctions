@@ -1,0 +1,3838 @@
+{
+ "primes": [
+  11,
+  13,
+  17,
+  19,
+  23,
+  29,
+  31,
+  37,
+  41,
+  43,
+  47,
+  53,
+  59,
+  61,
+  67,
+  71,
+  73,
+  79,
+  83,
+  89,
+  97,
+  101,
+  103,
+  107,
+  109,
+  113,
+  127,
+  131,
+  137,
+  139,
+  149,
+  151
+ ],
+ "window": [
+  -30,
+  30
+ ],
+ "terms": 600,
+ "cells": [
+  {
+   "cell": "K^2",
+   "blocks": [
+    "K",
+    "K"
+   ],
+   "weight": 2,
+   "degree": 2,
+   "shifts": 2,
+   "special": {
+    "-4": 1,
+    "0": 1,
+    "4": 1
+   },
+   "found": {
+    "-29": {
+     "label": "4785.2.a.a",
+     "level": 4785,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-28": {
+     "label": "336.2.a.a",
+     "level": 336,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-27": {
+     "label": "2139.2.a.b",
+     "level": 2139,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-25": {
+     "label": "3045.2.a.c",
+     "level": 3045,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-24": {
+     "label": "840.2.a.j",
+     "level": 840,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-23": {
+     "label": "1311.2.a.b",
+     "level": 1311,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-22": {
+     "label": "3432.2.a.a",
+     "level": 3432,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-21": {
+     "label": "1785.2.a.e",
+     "level": 1785,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-20": {
+     "label": "240.2.a.c",
+     "level": 240,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-19": {
+     "label": "6555.2.a.b",
+     "level": 6555,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-18": {
+     "label": "1848.2.a.g",
+     "level": 1848,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-17": {
+     "label": "4641.2.a.b",
+     "level": 4641,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-16": {
+     "label": "15.2.a.a",
+     "level": 15,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-15": {
+     "label": "3135.2.a.e",
+     "level": 3135,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-14": {
+     "label": "840.2.a.f",
+     "level": 840,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-13": {
+     "label": "663.2.a.a",
+     "level": 663,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-12": {
+     "label": "48.2.a.a",
+     "level": 48,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-11": {
+     "label": "1155.2.a.e",
+     "level": 1155,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-10": {
+     "label": "840.2.a.d",
+     "level": 840,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-9": {
+     "label": "195.2.a.a",
+     "level": 195,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-8": {
+     "label": "24.2.a.a",
+     "level": 24,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-7": {
+     "label": "231.2.a.a",
+     "level": 231,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-6": {
+     "label": "120.2.a.b",
+     "level": 120,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-5": {
+     "label": "15.2.a.a",
+     "level": 15,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-3": {
+     "label": "21.2.a.a",
+     "level": 21,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-2": {
+     "label": "24.2.a.a",
+     "level": 24,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-1": {
+     "label": "15.2.a.a",
+     "level": 15,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "1": {
+     "label": "15.2.a.a",
+     "level": 15,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "2": {
+     "label": "24.2.a.a",
+     "level": 24,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "3": {
+     "label": "21.2.a.a",
+     "level": 21,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "5": {
+     "label": "15.2.a.a",
+     "level": 15,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "6": {
+     "label": "120.2.a.b",
+     "level": 120,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "7": {
+     "label": "231.2.a.a",
+     "level": 231,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "8": {
+     "label": "24.2.a.a",
+     "level": 24,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "9": {
+     "label": "195.2.a.a",
+     "level": 195,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "10": {
+     "label": "840.2.a.d",
+     "level": 840,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "11": {
+     "label": "1155.2.a.e",
+     "level": 1155,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "12": {
+     "label": "48.2.a.a",
+     "level": 48,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "13": {
+     "label": "663.2.a.a",
+     "level": 663,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "14": {
+     "label": "840.2.a.f",
+     "level": 840,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "15": {
+     "label": "3135.2.a.e",
+     "level": 3135,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "16": {
+     "label": "15.2.a.a",
+     "level": 15,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "17": {
+     "label": "4641.2.a.b",
+     "level": 4641,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "18": {
+     "label": "1848.2.a.g",
+     "level": 1848,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "19": {
+     "label": "6555.2.a.b",
+     "level": 6555,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "20": {
+     "label": "240.2.a.c",
+     "level": 240,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "21": {
+     "label": "1785.2.a.e",
+     "level": 1785,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "22": {
+     "label": "3432.2.a.a",
+     "level": 3432,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "23": {
+     "label": "1311.2.a.b",
+     "level": 1311,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "24": {
+     "label": "840.2.a.j",
+     "level": 840,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "25": {
+     "label": "3045.2.a.c",
+     "level": 3045,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "27": {
+     "label": "2139.2.a.b",
+     "level": 2139,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "28": {
+     "label": "336.2.a.a",
+     "level": 336,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "29": {
+     "label": "4785.2.a.a",
+     "level": 4785,
+     "constant": -3,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "K Q",
+   "blocks": [
+    "K",
+    "Q"
+   ],
+   "weight": 2,
+   "degree": 2,
+   "shifts": 2,
+   "special": {
+    "-2": 1,
+    "2": 1
+   },
+   "found": {
+    "-30": {
+     "label": "112.2.a.b",
+     "level": 112,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-29": {
+     "label": "744.2.a.f",
+     "level": 744,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-27": {
+     "label": "2320.2.a.f",
+     "level": 2320,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-26": {
+     "label": "672.2.a.f",
+     "level": 672,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-25": {
+     "label": "552.2.a.c",
+     "level": 552,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-24": {
+     "label": "9152.2.a.q",
+     "level": 9152,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-23": {
+     "label": "1680.2.a.t",
+     "level": 1680,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-22": {
+     "label": "480.2.a.d",
+     "level": 480,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-21": {
+     "label": "3496.2.a.d",
+     "level": 3496,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-20": {
+     "label": "2112.2.a.z",
+     "level": 2112,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-19": {
+     "label": "5712.2.a.e",
+     "level": 5712,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-18": {
+     "label": "40.2.a.a",
+     "level": 40,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-17": {
+     "label": "2280.2.a.j",
+     "level": 2280,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-16": {
+     "label": "1344.2.a.d",
+     "level": 1344,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-15": {
+     "label": "3536.2.a.h",
+     "level": 3536,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-14": {
+     "label": "48.2.a.a",
+     "level": 48,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-13": {
+     "label": "1320.2.a.g",
+     "level": 1320,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-12": {
+     "label": "2240.2.a.o",
+     "level": 2240,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-11": {
+     "label": "624.2.a.f",
+     "level": 624,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-10": {
+     "label": "96.2.a.a",
+     "level": 96,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-9": {
+     "label": "616.2.a.c",
+     "level": 616,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-8": {
+     "label": "960.2.a.o",
+     "level": 960,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-7": {
+     "label": "240.2.a.c",
+     "level": 240,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-6": {
+     "label": "32.2.a.a",
+     "level": 32,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-5": {
+     "label": "168.2.a.b",
+     "level": 168,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-4": {
+     "label": "192.2.a.a",
+     "level": 192,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-3": {
+     "label": "80.2.a.a",
+     "level": 80,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-1": {
+     "label": "24.2.a.a",
+     "level": 24,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "0": {
+     "label": "64.2.a.a",
+     "level": 64,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "1": {
+     "label": "48.2.a.a",
+     "level": 48,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "3": {
+     "label": "40.2.a.a",
+     "level": 40,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "4": {
+     "label": "192.2.a.c",
+     "level": 192,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "5": {
+     "label": "336.2.a.c",
+     "level": 336,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "6": {
+     "label": "32.2.a.a",
+     "level": 32,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "7": {
+     "label": "120.2.a.b",
+     "level": 120,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "8": {
+     "label": "960.2.a.f",
+     "level": 960,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "9": {
+     "label": "1232.2.a.f",
+     "level": 1232,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "10": {
+     "label": "96.2.a.b",
+     "level": 96,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "11": {
+     "label": "312.2.a.a",
+     "level": 312,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "12": {
+     "label": "2240.2.a.p",
+     "level": 2240,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "13": {
+     "label": "2640.2.a.s",
+     "level": 2640,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "14": {
+     "label": "24.2.a.a",
+     "level": 24,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "15": {
+     "label": "1768.2.a.d",
+     "level": 1768,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "16": {
+     "label": "1344.2.a.l",
+     "level": 1344,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "17": {
+     "label": "4560.2.a.j",
+     "level": 4560,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "18": {
+     "label": "80.2.a.a",
+     "level": 80,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "19": {
+     "label": "2856.2.a.d",
+     "level": 2856,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "20": {
+     "label": "2112.2.a.l",
+     "level": 2112,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "21": {
+     "label": "6992.2.a.k",
+     "level": 6992,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "22": {
+     "label": "480.2.a.g",
+     "level": 480,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "23": {
+     "label": "840.2.a.d",
+     "level": 840,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "24": {
+     "label": "9152.2.a.p",
+     "level": 9152,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "25": {
+     "label": "1104.2.a.h",
+     "level": 1104,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "26": {
+     "label": "672.2.a.b",
+     "level": 672,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "27": {
+     "label": "1160.2.a.b",
+     "level": 1160,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "29": {
+     "label": "1488.2.a.d",
+     "level": 1488,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "30": {
+     "label": "56.2.a.a",
+     "level": 56,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "F3",
+   "blocks": [
+    "F3"
+   ],
+   "weight": 2,
+   "degree": 2,
+   "shifts": 3,
+   "special": {
+    "-3": 1,
+    "-2": 1,
+    "6": 1
+   },
+   "found": {
+    "-30": {
+     "label": "252.2.a.b",
+     "level": 252,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-29": {
+     "label": "2730.2.a.m",
+     "level": 2730,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-28": {
+     "label": "4420.2.a.a",
+     "level": 4420,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-27": {
+     "label": "990.2.a.e",
+     "level": 990,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-26": {
+     "label": "138.2.a.b",
+     "level": 138,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-23": {
+     "label": "6090.2.a.i",
+     "level": 6090,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-22": {
+     "label": "2660.2.a.c",
+     "level": 2660,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-21": {
+     "label": "342.2.a.c",
+     "level": 342,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-20": {
+     "label": "2652.2.a.f",
+     "level": 2652,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-19": {
+     "label": "170.2.a.a",
+     "level": 170,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-18": {
+     "label": "90.2.a.b",
+     "level": 90,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-17": {
+     "label": "4830.2.a.p",
+     "level": 4830,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-16": {
+     "label": "4004.2.a.a",
+     "level": 4004,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-15": {
+     "label": "1638.2.a.e",
+     "level": 1638,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-14": {
+     "label": "660.2.a.c",
+     "level": 660,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-13": {
+     "label": "2090.2.a.b",
+     "level": 2090,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-12": {
+     "label": "180.2.a.a",
+     "level": 180,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-11": {
+     "label": "102.2.a.b",
+     "level": 102,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-10": {
+     "label": "14.2.a.a",
+     "level": 14,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-9": {
+     "label": "630.2.a.c",
+     "level": 630,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-8": {
+     "label": "420.2.a.c",
+     "level": 420,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-7": {
+     "label": "130.2.a.a",
+     "level": 130,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-6": {
+     "label": "36.2.a.a",
+     "level": 36,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-5": {
+     "label": "66.2.a.a",
+     "level": 66,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-4": {
+     "label": "20.2.a.a",
+     "level": 20,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-1": {
+     "label": "14.2.a.a",
+     "level": 14,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "0": {
+     "label": "36.2.a.a",
+     "level": 36,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "1": {
+     "label": "30.2.a.a",
+     "level": 30,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "2": {
+     "label": "20.2.a.a",
+     "level": 20,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "3": {
+     "label": "90.2.a.a",
+     "level": 90,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "4": {
+     "label": "84.2.a.b",
+     "level": 84,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "5": {
+     "label": "14.2.a.a",
+     "level": 14,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "7": {
+     "label": "30.2.a.a",
+     "level": 30,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "8": {
+     "label": "220.2.a.a",
+     "level": 220,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "9": {
+     "label": "198.2.a.b",
+     "level": 198,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "10": {
+     "label": "156.2.a.b",
+     "level": 156,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "11": {
+     "label": "910.2.a.a",
+     "level": 910,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "12": {
+     "label": "1260.2.a.d",
+     "level": 1260,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "13": {
+     "label": "210.2.a.b",
+     "level": 210,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "14": {
+     "label": "34.2.a.a",
+     "level": 34,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "15": {
+     "label": "306.2.a.a",
+     "level": 306,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "16": {
+     "label": "1140.2.a.d",
+     "level": 1140,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "17": {
+     "label": "2090.2.a.c",
+     "level": 2090,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "deck"
+    },
+    "18": {
+     "label": "1260.2.a.j",
+     "level": 1260,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "19": {
+     "label": "6006.2.a.n",
+     "level": 6006,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "20": {
+     "label": "7084.2.a.c",
+     "level": 7084,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "21": {
+     "label": "2070.2.a.a",
+     "level": 2070,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "22": {
+     "label": "30.2.a.a",
+     "level": 30,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "23": {
+     "label": "2210.2.a.a",
+     "level": 2210,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "24": {
+     "label": "468.2.a.c",
+     "level": 468,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "deck"
+    },
+    "25": {
+     "label": "798.2.a.d",
+     "level": 798,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "26": {
+     "label": "4060.2.a.b",
+     "level": 4060,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "29": {
+     "label": "1426.2.a.b",
+     "level": 1426,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "30": {
+     "label": "198.2.a.d",
+     "level": 198,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "f3",
+   "blocks": [
+    "f3"
+   ],
+   "weight": 2,
+   "degree": 2,
+   "shifts": 3,
+   "special": {
+    "3": 1
+   },
+   "found": {
+    "-29": {
+     "label": "1526.2.a.b",
+     "level": 1526,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-25": {
+     "label": "7826.2.a.b",
+     "level": 7826,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-24": {
+     "label": "171.2.a.b",
+     "level": 171,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-22": {
+     "label": "2135.2.a.d",
+     "level": 2135,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-21": {
+     "label": "2322.2.a.b",
+     "level": 2322,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-20": {
+     "label": "8027.2.a.b",
+     "level": 8027,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-19": {
+     "label": "6886.2.a.a",
+     "level": 6886,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-18": {
+     "label": "5859.2.a.f",
+     "level": 5859,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-17": {
+     "label": "2470.2.a.c",
+     "level": 2470,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-16": {
+     "label": "4123.2.a.b",
+     "level": 4123,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-15": {
+     "label": "378.2.a.d",
+     "level": 378,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-14": {
+     "label": "2771.2.a.a",
+     "level": 2771,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-13": {
+     "label": "278.2.a.a",
+     "level": 278,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-12": {
+     "label": "1755.2.a.c",
+     "level": 1755,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-11": {
+     "label": "1358.2.a.b",
+     "level": 1358,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-10": {
+     "label": "1027.2.a.a",
+     "level": 1027,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "-9": {
+     "label": "378.2.a.b",
+     "level": 378,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-8": {
+     "label": "77.2.a.b",
+     "level": 77,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-7": {
+     "label": "370.2.a.a",
+     "level": 370,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-6": {
+     "label": "27.2.a.a",
+     "level": 27,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-5": {
+     "label": "38.2.a.a",
+     "level": 38,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-4": {
+     "label": "91.2.a.b",
+     "level": 91,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-3": {
+     "label": "54.2.a.a",
+     "level": 54,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-2": {
+     "label": "35.2.a.a",
+     "level": 35,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-1": {
+     "label": "14.2.a.a",
+     "level": 14,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "0": {
+     "label": "27.2.a.a",
+     "level": 27,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "1": {
+     "label": "26.2.a.a",
+     "level": 26,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "2": {
+     "label": "19.2.a.a",
+     "level": 19,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "4": {
+     "label": "37.2.a.b",
+     "level": 37,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "5": {
+     "label": "14.2.a.a",
+     "level": 14,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "6": {
+     "label": "189.2.a.b",
+     "level": 189,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "7": {
+     "label": "158.2.a.b",
+     "level": 158,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "8": {
+     "label": "485.2.a.a",
+     "level": 485,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "9": {
+     "label": "702.2.a.d",
+     "level": 702,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "10": {
+     "label": "973.2.a.a",
+     "level": 973,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "11": {
+     "label": "326.2.a.a",
+     "level": 326,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "12": {
+     "label": "189.2.a.c",
+     "level": 189,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "13": {
+     "label": "2170.2.a.d",
+     "level": 2170,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "14": {
+     "label": "2717.2.a.b",
+     "level": 2717,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 29,
+     "kind": "form",
+     "where": "new"
+    },
+    "15": {
+     "label": "1674.2.a.c",
+     "level": 1674,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "16": {
+     "label": "4069.2.a.c",
+     "level": 4069,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "17": {
+     "label": "4886.2.a.c",
+     "level": 4886,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "18": {
+     "label": "5805.2.a.e",
+     "level": 5805,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "19": {
+     "label": "854.2.a.b",
+     "level": 854,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "20": {
+     "label": "7973.2.a.d",
+     "level": 7973,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 30,
+     "kind": "form",
+     "where": "new"
+    },
+    "21": {
+     "label": "1026.2.a.b",
+     "level": 1026,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "23": {
+     "label": "6070.2.a.a",
+     "level": 6070,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "27": {
+     "label": "4914.2.a.l",
+     "level": 4914,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "28": {
+     "label": "4385.2.a.b",
+     "level": 4385,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "30": {
+     "label": "333.2.a.b",
+     "level": 333,
+     "constant": -2,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "K^3",
+   "blocks": [
+    "K",
+    "K",
+    "K"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 4,
+   "special": {
+    "-6": 1,
+    "-2": 1,
+    "2": 1,
+    "6": 1
+   },
+   "found": {
+    "-30": {
+     "label": "168.3.e.b",
+     "level": 168,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-18": {
+     "label": "120.3.i.b",
+     "level": 120,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-10": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-6": {
+     "label": "24.3.h.a",
+     "level": 24,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-3": {
+     "label": "15.3.d.a",
+     "level": 15,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-2": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "0": {
+     "label": "48.3.e.a",
+     "level": 48,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "2": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "3": {
+     "label": "15.3.d.a",
+     "level": 15,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "6": {
+     "label": "24.3.h.a",
+     "level": 24,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "10": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "18": {
+     "label": "120.3.i.b",
+     "level": 120,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "30": {
+     "label": "168.3.e.b",
+     "level": 168,
+     "constant": 5,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "K^2 Q",
+   "blocks": [
+    "K",
+    "K",
+    "Q"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 2,
+   "special": {
+    "-4": 1,
+    "0": 1,
+    "4": 1
+   },
+   "found": {
+    "-12": {
+     "label": "24.3.h.b",
+     "level": 24,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-4": {
+     "label": "32.3.d.a",
+     "level": 32,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "0": {
+     "label": "16.3.c.a",
+     "level": 16,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "4": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "5": {
+     "label": "200.2.a.b",
+     "level": 200,
+     "constant": 1,
+     "sign": 1,
+     "character": 5,
+     "primes": 32,
+     "kind": "square",
+     "where": "new"
+    },
+    "12": {
+     "label": "96.3.h.b",
+     "level": 96,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "K F3",
+   "blocks": [
+    "K",
+    "F3"
+   ],
+   "weight": 3,
+   "degree": 4,
+   "shifts": 9,
+   "special": {
+    "-5": 1,
+    "-4": 1,
+    "-1": 1,
+    "0": 1,
+    "4": 1,
+    "8": 1
+   },
+   "found": {
+    "-1": {
+     "label": "15.3.d.b",
+     "level": 15,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "K f3",
+   "blocks": [
+    "K",
+    "f3"
+   ],
+   "weight": 3,
+   "degree": 4,
+   "shifts": 9,
+   "special": {
+    "1": 1,
+    "5": 1
+   },
+   "found": {
+    "1": {
+     "label": "7.3.b.a",
+     "level": 7,
+     "constant": 4,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "Q F3",
+   "blocks": [
+    "Q",
+    "F3"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 3,
+   "special": {
+    "-3": 1,
+    "-2": 1,
+    "6": 1
+   },
+   "found": {
+    "-30": {
+     "label": "84.3.h.d",
+     "level": 84,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-6": {
+     "label": "36.3.d.b",
+     "level": 36,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-3": {
+     "label": "48.3.e.a",
+     "level": 48,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-2": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "2": {
+     "label": "20.3.d.b",
+     "level": 20,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "6": {
+     "label": "24.3.h.a",
+     "level": 24,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "22": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "Q f3",
+   "blocks": [
+    "Q",
+    "f3"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 3,
+   "special": {
+    "3": 1
+   },
+   "found": {
+    "-24": {
+     "label": "19.3.b.a",
+     "level": 19,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-8": {
+     "label": "11.3.b.a",
+     "level": 11,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-6": {
+     "label": "864.2.a.a",
+     "level": 864,
+     "constant": 1,
+     "sign": 1,
+     "character": -3,
+     "primes": 32,
+     "kind": "square",
+     "where": "new"
+    },
+    "0": {
+     "label": "27.3.b.a",
+     "level": 27,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "notes"
+    },
+    "3": {
+     "label": "16.3.c.a",
+     "level": 16,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "5": {
+     "label": "32.3.d.a",
+     "level": 32,
+     "constant": 1,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "F4",
+   "blocks": [
+    "F4"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 2,
+   "special": {
+    "-8": 1,
+    "0": 1,
+    "8": 1
+   },
+   "found": {
+    "-28": {
+     "label": "700.2.a.f",
+     "level": 700,
+     "constant": 7,
+     "sign": 1,
+     "character": 5,
+     "primes": 32,
+     "kind": "square",
+     "where": "new"
+    },
+    "-24": {
+     "label": "768.2.a.b",
+     "level": 768,
+     "constant": 7,
+     "sign": 1,
+     "character": 8,
+     "primes": 32,
+     "kind": "square",
+     "where": "new"
+    },
+    "-17": {
+     "label": "17.2.a.a",
+     "level": 17,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 31,
+     "kind": "square",
+     "where": "deck"
+    },
+    "-16": {
+     "label": "48.3.e.a",
+     "level": 48,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-12": {
+     "label": "300.2.a.a",
+     "level": 300,
+     "constant": 7,
+     "sign": 1,
+     "character": 5,
+     "primes": 32,
+     "kind": "square",
+     "where": "deck"
+    },
+    "-10": {
+     "label": "40.2.a.a",
+     "level": 40,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "square",
+     "where": "deck"
+    },
+    "-8": {
+     "label": "16.3.c.a",
+     "level": 16,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-4": {
+     "label": "12.3.c.a",
+     "level": 12,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-1": {
+     "label": "7.3.b.a",
+     "level": 7,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "1": {
+     "label": "7.3.b.a",
+     "level": 7,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "4": {
+     "label": "12.3.c.a",
+     "level": 12,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "8": {
+     "label": "16.3.c.a",
+     "level": 16,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "10": {
+     "label": "40.2.a.a",
+     "level": 40,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "square",
+     "where": "deck"
+    },
+    "12": {
+     "label": "300.2.a.a",
+     "level": 300,
+     "constant": 7,
+     "sign": 1,
+     "character": 5,
+     "primes": 32,
+     "kind": "square",
+     "where": "deck"
+    },
+    "16": {
+     "label": "48.3.e.a",
+     "level": 48,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "17": {
+     "label": "17.2.a.a",
+     "level": 17,
+     "constant": 7,
+     "sign": 1,
+     "character": 1,
+     "primes": 31,
+     "kind": "square",
+     "where": "deck"
+    },
+    "24": {
+     "label": "768.2.a.b",
+     "level": 768,
+     "constant": 7,
+     "sign": 1,
+     "character": 8,
+     "primes": 32,
+     "kind": "square",
+     "where": "new"
+    },
+    "28": {
+     "label": "700.2.a.f",
+     "level": 700,
+     "constant": 7,
+     "sign": 1,
+     "character": 5,
+     "primes": 32,
+     "kind": "square",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "R4",
+   "blocks": [
+    "R4"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 2,
+   "special": {
+    "0": 1,
+    "4": 1,
+    "16": 1
+   },
+   "found": {
+    "-8": {
+     "label": "24.3.h.b",
+     "level": 24,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-2": {
+     "label": "12.3.c.a",
+     "level": 12,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "1": {
+     "label": "15.3.d.b",
+     "level": 15,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "4": {
+     "label": "12.3.c.a",
+     "level": 12,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "8": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "16": {
+     "label": "12.3.c.a",
+     "level": 12,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "20": {
+     "label": "20.2.a.a",
+     "level": 20,
+     "constant": 11,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "square",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "f4",
+   "blocks": [
+    "f4"
+   ],
+   "weight": 3,
+   "degree": 3,
+   "shifts": 4,
+   "special": {
+    "-4": 1,
+    "4": 1
+   },
+   "found": {
+    "-28": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-12": {
+     "label": "40.3.e.a",
+     "level": 40,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-4": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-3": {
+     "label": "7.3.b.a",
+     "level": 7,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "0": {
+     "label": "16.3.c.a",
+     "level": 16,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "3": {
+     "label": "7.3.b.a",
+     "level": 7,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "4": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "12": {
+     "label": "40.3.e.a",
+     "level": 40,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "28": {
+     "label": "8.3.d.a",
+     "level": 8,
+     "constant": 3,
+     "sign": 1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "K^4",
+   "blocks": [
+    "K",
+    "K",
+    "K",
+    "K"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 4,
+   "special": {
+    "-8": 1,
+    "-4": 1,
+    "0": 1,
+    "4": 1,
+    "8": 1
+   },
+   "found": {
+    "-8": {
+     "label": "6.4.a.a",
+     "level": 6,
+     "constant": -7,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "-4": {
+     "label": "12.4.a.a",
+     "level": 12,
+     "constant": -7,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "0": {
+     "label": "8.4.a.a",
+     "level": 8,
+     "constant": -7,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "4": {
+     "label": "12.4.a.a",
+     "level": 12,
+     "constant": -7,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "8": {
+     "label": "6.4.a.a",
+     "level": 6,
+     "constant": -7,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "K^3 Q",
+   "blocks": [
+    "K",
+    "K",
+    "K",
+    "Q"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 4,
+   "special": {
+    "-6": 1,
+    "-2": 1,
+    "2": 1,
+    "6": 1
+   },
+   "found": {
+    "-6": {
+     "label": "96.4.a.e",
+     "level": 96,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-2": {
+     "label": "32.4.a.a",
+     "level": 32,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "notes"
+    },
+    "2": {
+     "label": "32.4.a.c",
+     "level": 32,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "6": {
+     "label": "96.4.a.b",
+     "level": 96,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "K^2 F3",
+   "blocks": [
+    "K",
+    "K",
+    "F3"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 20,
+   "special": {
+    "-7": 1,
+    "-6": 1,
+    "-3": 1,
+    "-2": 1,
+    "1": 1,
+    "2": 2,
+    "6": 1,
+    "10": 1
+   },
+   "found": {
+    "2": {
+     "label": "5.4.a.a",
+     "level": 5,
+     "constant": -9,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "K^2 f3",
+   "blocks": [
+    "K",
+    "K",
+    "f3"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 20,
+   "special": {
+    "-1": 1,
+    "3": 1,
+    "7": 1
+   },
+   "found": {}
+  },
+  {
+   "cell": "K Q F3",
+   "blocks": [
+    "K",
+    "Q",
+    "F3"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 9,
+   "special": {
+    "-5": 1,
+    "-4": 1,
+    "-1": 1,
+    "0": 1,
+    "4": 1,
+    "8": 1
+   },
+   "found": {}
+  },
+  {
+   "cell": "K Q f3",
+   "blocks": [
+    "K",
+    "Q",
+    "f3"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 8,
+   "special": {
+    "1": 1,
+    "5": 1
+   },
+   "found": {}
+  },
+  {
+   "cell": "K F4",
+   "blocks": [
+    "K",
+    "F4"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 14,
+   "special": {
+    "-10": 1,
+    "-6": 1,
+    "-2": 1,
+    "2": 1,
+    "6": 1,
+    "10": 1
+   },
+   "found": {}
+  },
+  {
+   "cell": "K R4",
+   "blocks": [
+    "K",
+    "R4"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 15,
+   "special": {
+    "-2": 1,
+    "2": 2,
+    "6": 1,
+    "14": 1,
+    "18": 1
+   },
+   "found": {
+    "2": {
+     "label": "6.4.a.a",
+     "level": 6,
+     "constant": -13,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "K f4",
+   "blocks": [
+    "K",
+    "f4"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 14,
+   "special": {
+    "-6": 1,
+    "-2": 1,
+    "2": 1,
+    "6": 1
+   },
+   "found": {}
+  },
+  {
+   "cell": "Q F4",
+   "blocks": [
+    "Q",
+    "F4"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 2,
+   "special": {
+    "-8": 1,
+    "0": 1,
+    "8": 1
+   },
+   "found": {
+    "-8": {
+     "label": "64.4.a.d",
+     "level": 64,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "0": {
+     "label": "64.4.a.c",
+     "level": 64,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "8": {
+     "label": "64.4.a.b",
+     "level": 64,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "Q R4",
+   "blocks": [
+    "Q",
+    "R4"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 2,
+   "special": {
+    "0": 1,
+    "4": 1,
+    "16": 1
+   },
+   "found": {
+    "0": {
+     "label": "8.4.a.a",
+     "level": 8,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "4": {
+     "label": "12.4.a.a",
+     "level": 12,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "16": {
+     "label": "6.4.a.a",
+     "level": 6,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    }
+   }
+  },
+  {
+   "cell": "Q f4",
+   "blocks": [
+    "Q",
+    "f4"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 4,
+   "special": {
+    "-4": 1,
+    "4": 1
+   },
+   "found": {
+    "-4": {
+     "label": "128.4.a.d",
+     "level": 128,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "4": {
+     "label": "128.4.a.b",
+     "level": 128,
+     "constant": -1,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "notes"
+    }
+   }
+  },
+  {
+   "cell": "F3^2",
+   "blocks": [
+    "F3",
+    "F3"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 8,
+   "special": {
+    "-6": 1,
+    "-5": 1,
+    "-4": 1,
+    "3": 1,
+    "4": 1,
+    "12": 1
+   },
+   "found": {
+    "-6": {
+     "label": "60.4.a.a",
+     "level": 60,
+     "constant": -11,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "-5": {
+     "label": "17.4.a.a",
+     "level": 17,
+     "constant": -11,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "-4": {
+     "label": "14.4.a.b",
+     "level": 14,
+     "constant": -11,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "3": {
+     "label": "21.4.a.a",
+     "level": 21,
+     "constant": -11,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "4": {
+     "label": "10.4.a.a",
+     "level": 10,
+     "constant": -11,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "12": {
+     "label": "102.4.a.c",
+     "level": 102,
+     "constant": -11,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "F3 f3",
+   "blocks": [
+    "F3",
+    "f3"
+   ],
+   "weight": 4,
+   "degree": 6,
+   "shifts": 21,
+   "special": {
+    "0": 1,
+    "1": 1,
+    "9": 1
+   },
+   "found": {}
+  },
+  {
+   "cell": "f3^2",
+   "blocks": [
+    "f3",
+    "f3"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 6,
+   "special": {
+    "-3": 1,
+    "6": 1
+   },
+   "found": {
+    "-3": {
+     "label": "27.4.a.a",
+     "level": 27,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "notes"
+    },
+    "6": {
+     "label": "54.4.a.a",
+     "level": 54,
+     "constant": -5,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "F5",
+   "blocks": [
+    "F5"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 8,
+   "special": {
+    "-6": 1,
+    "2": 1,
+    "3": 1,
+    "10": 1
+   },
+   "found": {
+    "-6": {
+     "label": "38.4.a.a",
+     "level": 38,
+     "constant": -9,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "2": {
+     "label": "22.4.a.a",
+     "level": 22,
+     "constant": -9,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "new"
+    },
+    "3": {
+     "label": "7.4.a.a",
+     "level": 7,
+     "constant": -9,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "10": {
+     "label": "70.4.a.c",
+     "level": 70,
+     "constant": -9,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "R5",
+   "blocks": [
+    "R5"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 3,
+   "special": {
+    "0": 1,
+    "1": 1,
+    "9": 1,
+    "25": 1
+   },
+   "found": {
+    "-7": {
+     "label": "14.4.a.a",
+     "level": 14,
+     "constant": -19,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "1": {
+     "label": "6.4.a.a",
+     "level": 6,
+     "constant": -19,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "9": {
+     "label": "6.4.a.a",
+     "level": 6,
+     "constant": -19,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "deck"
+    },
+    "25": {
+     "label": "30.4.a.a",
+     "level": 30,
+     "constant": -19,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    }
+   }
+  },
+  {
+   "cell": "f5",
+   "blocks": [
+    "f5"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 5,
+   "special": {
+    "5": 1
+   },
+   "found": {
+    "5": {
+     "label": "25.4.a.b",
+     "level": 25,
+     "constant": -4,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "notes"
+    }
+   }
+  },
+  {
+   "cell": "S33",
+   "blocks": [
+    "S33"
+   ],
+   "weight": 4,
+   "degree": 4,
+   "shifts": 10,
+   "special": {
+    "-9": 1,
+    "-6": 1,
+    "0": 1,
+    "2": 1,
+    "18": 1
+   },
+   "found": {
+    "-9": {
+     "label": "33.4.a.b",
+     "level": 33,
+     "constant": -17,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "notes"
+    },
+    "-6": {
+     "label": "54.4.a.d",
+     "level": 54,
+     "constant": -17,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "notes"
+    },
+    "0": {
+     "label": "108.4.a.b",
+     "level": 108,
+     "constant": -17,
+     "sign": -1,
+     "character": 1,
+     "primes": 32,
+     "kind": "form",
+     "where": "new"
+    },
+    "2": {
+     "label": "22.4.a.c",
+     "level": 22,
+     "constant": -17,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "notes"
+    },
+    "18": {
+     "label": "114.4.a.d",
+     "level": 114,
+     "constant": -17,
+     "sign": -1,
+     "character": 1,
+     "primes": 31,
+     "kind": "form",
+     "where": "notes"
+    }
+   }
+  }
+ ]
+}

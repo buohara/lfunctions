@@ -2339,3 +2339,161 @@ and 8.4.a.a.
 which would name the return sum of the gluon surface with tr U alone. The same for 114.4.a.d, where nothing is
 known. The partner numbers themselves are the slopes at the top value, the next coefficients of the four solutions
 there.
+
+## A Generator of Cells: Blocks, Their Products and Their Cards (2026-12-20, `cell_generator.py`)
+
+Themes: Fourier (a tie by a sum is a product of transforms), Langlands (the match against the forms of the LMFDB),
+Galois (the critical values of a block are the roots of one polynomial), GC (the critical points of an action).
+
+**The question.** The power rule writes a count as a product of one-block sums. The question is whether this turns
+the search into a generator: a cell is written as a list of blocks, counted without enumeration of the whole
+system, and named from the LMFDB with no step by hand.
+
+**The rule.** A system is a list of blocks. Each block has its own variables and its own action, and the blocks
+are tied by one sum, action(block 1) + … + action(block k) = M. With ψ(a) = e^(2πi a/p),
+
+```
+count(M) = (1/p) Σ_t E₁(t) ⋯ E_k(t) ψ(−tM),        E(t) = Σ over the block of ψ(t · action)
+```
+
+The product of the sums E(t) is the cyclic convolution of the histograms of the blocks, so the count uses whole
+numbers alone. For the block K the sum E(t) is the Kloosterman sum, and its histogram at p = 5 is checked by hand:
+x + 1/x takes the values 2, 0, 0, 3 at x = 1, 2, 3, 4. A cell is written like a formula: K⁴ is the 4D mesh.
+
+| Block | Action | Weight | Critical Values | What It Is |
+|---|---|---|---|---|
+| K | x + 1/x | 1 | 2, −2 | one mesh direction; E(t) is the Kloosterman sum |
+| Q | z² | 1 | 0 | one square direction, a frequency squared; E(t) is the Gauss sum |
+| F3 | Σ(x + 1/x), three eigenvalues with product 1 | 2 | 6, −2, −3 | one face of SU(3), tr U + tr U⁻¹; the triangular net |
+| f3 | Σx, three eigenvalues with product 1 | 2 | roots of M³ − 27 | one face of SU(3), tr U alone |
+| F4 | Σ(x + 1/x), four eigenvalues with product 1 | 3 | 8, 0, −8 | one face of SU(4); the body-centred cubic net |
+| R4 | (Σx)(Σ1/x), four eigenvalues | 3 | 16, 4, 0 | one face of SU(4) with \|tr U\|²; the face-centred cubic net |
+| f4 | Σx, four eigenvalues with product 1 | 3 | roots of M⁴ − 256 | one face of SU(4), tr U alone |
+| F5 | Σ(x + 1/x), five eigenvalues with product 1 | 4 | 10, 3, 2, −6, roots of M² + 5M − 25 | one face of SU(5) |
+| R5 | (Σx)(Σ1/x), five eigenvalues | 4 | 25, 9, 1, 0 | one face of SU(5) with \|tr U\|² |
+| f5 | Σx, five eigenvalues with product 1 | 4 | roots of M⁵ − 3125 | one face of SU(5), tr U alone |
+| S33 | Σ(x + 1/x), 3 × 3 eigenvalues, rows and columns of product 1 | 4 | 18, 2, 0, −6, −9, roots of M² + 9M + 27 | the closed surface of three faces of SU(3) |
+
+The weight of a block is its number of free variables. The weight of a cell is the sum, and its cards are forms of
+that weight. A critical point of a cell is a list of critical points of its blocks, so a special value of a cell
+is a sum of critical values of its blocks.
+
+**The scan.** The cells are the lists of blocks of weight 2 to 4, with Q at most once: 32 cells. Each is counted
+at the 32 primes from 11 to 151. For each whole number M from −30 to 30 the count modulo p is compared with
+c + e·a_p(f), with one constant c and one sign e for all primes that do not divide the level, for every form f of
+the LMFDB with whole-number coefficients: 4020 forms of weight 4, 261 of weight 3, and the curves up to level
+10000. The sign may follow a quadratic character, which is a twist of the form. Cells of weight 3 are also
+compared with c + e·a_p(E)², the symmetric square of a curve. The degree of a cell is the lowest degree in j of a
+recurrence of its walk numbers c_j, from 600 of them. The series Σ c_j tʲ/j! of a cell is the product of the
+series of its blocks, which is the product rule with exp in place of ψ.
+
+| Check | Result |
+|---|---|
+| Histograms of the 11 blocks against plain enumeration, p = 5, 7, 11 | 253 of 253 values of M |
+| Product rule against enumeration of all the variables, 5 cells, p = 5, 7 | 60 of 60 |
+| The rule written with the sums E(t), 4 cells, p = 7, 13 | 80 of 80 |
+| Walk numbers of the blocks against the constant terms of the powers of the action, j ≤ 6 | 70 of 70 |
+| Critical values over Z/p by enumeration, p = 61 and 181: each is a root of the listed polynomial | 22 of 22 sets |
+| The same: each whole-number root is found | 22 of 22 sets |
+| Cards known before the scan and named again by it | 11 of 11 |
+
+The 11 known cards are 15.2.a.a for K² at M = 5, the cards 6.4.a.a, 12.4.a.a, 8.4.a.a of the 4D mesh at
+M = 8, ±4, 0, the four cards of the gluon surface, 25.4.a.b for the quintic family f5, and 14.4.a.a for R5 at
+M = −7, a value from the literature. The two roots of M² + 9M + 27 for S33 are critical values at some primes
+and not at others (both at p = 67, one at p = 61, 73 and 181, none at p = 109).
+
+**Cells of Weight 4.** A dagger marks a card at a value of M that is not a special value.
+
+| Cell | Degree (Shifts) | Special Values | Cards (M: Form) |
+|---|---|---|---|
+| K⁴ | 4 (4) | -8, -4, 0, 4, 8 | -8: 6.4.a.a; -4: 12.4.a.a; 0: 8.4.a.a; 4: 12.4.a.a; 8: 6.4.a.a |
+| K³ Q | 4 (4) | -6, -2, 2, 6 | -6: 96.4.a.e; -2: 32.4.a.a; 2: 32.4.a.c; 6: 96.4.a.b |
+| K² F3 | 6 (20) | -7, -6, -3, -2, 1, 2 (2 ways), 6, 10 | 2: 5.4.a.a |
+| K² f3 | 6 (20) | -1, 3, 7 | none |
+| K Q F3 | 6 (9) | -5, -4, -1, 0, 4, 8 | none |
+| K Q f3 | 6 (8) | 1, 5 | none |
+| K F4 | 6 (14) | -10, -6, -2, 2, 6, 10 | none |
+| K R4 | 6 (15) | -2, 2 (2 ways), 6, 14, 18 | 2: 6.4.a.a |
+| K f4 | 6 (14) | -6, -2, 2, 6 | none |
+| Q F4 | 4 (2) | -8, 0, 8 | -8: 64.4.a.d; 0: 64.4.a.c; 8: 64.4.a.b |
+| Q R4 | 4 (2) | 0, 4, 16 | 0: 8.4.a.a; 4: 12.4.a.a; 16: 6.4.a.a |
+| Q f4 | 4 (4) | -4, 4 | -4: 128.4.a.d; 4: 128.4.a.b |
+| F3² | 4 (8) | -6, -5, -4, 3, 4, 12 | -6: 60.4.a.a; -5: 17.4.a.a; -4: 14.4.a.b; 3: 21.4.a.a; 4: 10.4.a.a; 12: 102.4.a.c |
+| F3 f3 | 6 (21) | 0, 1, 9 | none |
+| f3² | 4 (6) | -3, 6 | -3: 27.4.a.a; 6: 54.4.a.a |
+| F5 | 4 (8) | -6, 2, 3, 10 | -6: 38.4.a.a; 2: 22.4.a.a; 3: 7.4.a.a; 10: 70.4.a.c |
+| R5 | 4 (3) | 0, 1, 9, 25 | -7 †: 14.4.a.a; 1: 6.4.a.a; 9: 6.4.a.a; 25: 30.4.a.a |
+| f5 | 4 (5) | 5 | 5: 25.4.a.b |
+| S33 | 4 (10) | -9, -6, 0, 2, 18 | -9: 33.4.a.b; -6: 54.4.a.d; 0: 108.4.a.b; 2: 22.4.a.c; 18: 114.4.a.d |
+
+**Cells of Weight 3.**
+
+| Cell | Degree (Shifts) | Special Values | Cards (M: Form) |
+|---|---|---|---|
+| K³ | 3 (4) | -6, -2, 2, 6 | -30 †: 168.3.e.b; -18 †: 120.3.i.b; -10 †: 8.3.d.a; -6: 24.3.h.a; -3 †: 15.3.d.a; -2: 8.3.d.a; 0 †: 48.3.e.a; 2: 8.3.d.a; 3 †: 15.3.d.a; 6: 24.3.h.a; 10 †: 8.3.d.a; 18 †: 120.3.i.b; 30 †: 168.3.e.b |
+| K² Q | 3 (2) | -4, 0, 4 | -12 †: 24.3.h.b; -4: 32.3.d.a; 0: 16.3.c.a; 4: 8.3.d.a; 5 †: Sym² of 200.2.a.b twisted by (5/p); 12 †: 96.3.h.b |
+| K F3 | 4 (9) | -5, -4, -1, 0, 4, 8 | -1: 15.3.d.b |
+| K f3 | 4 (9) | 1, 5 | 1: 7.3.b.a |
+| Q F3 | 3 (3) | -3, -2, 6 | -30 †: 84.3.h.d; -6 †: 36.3.d.b; -3: 48.3.e.a; -2: 8.3.d.a; 2 †: 20.3.d.b; 6: 24.3.h.a; 22 †: 8.3.d.a |
+| Q f3 | 3 (3) | 3 | -24 †: 19.3.b.a; -8 †: 11.3.b.a; -6 †: Sym² of 864.2.a.a twisted by (-3/p); 0 †: 27.3.b.a; 3: 16.3.c.a; 5 †: 32.3.d.a |
+| F4 | 3 (2) | -8, 0, 8 | -28 †: Sym² of 700.2.a.f twisted by (5/p); -24 †: Sym² of 768.2.a.b twisted by (8/p); -17 †: Sym² of 17.2.a.a; -16 †: 48.3.e.a; -12 †: Sym² of 300.2.a.a twisted by (5/p); -10 †: Sym² of 40.2.a.a; -8: 16.3.c.a; -4 †: 12.3.c.a; -1 †: 7.3.b.a; 1 †: 7.3.b.a; 4 †: 12.3.c.a; 8: 16.3.c.a; 10 †: Sym² of 40.2.a.a; 12 †: Sym² of 300.2.a.a twisted by (5/p); 16 †: 48.3.e.a; 17 †: Sym² of 17.2.a.a; 24 †: Sym² of 768.2.a.b twisted by (8/p); 28 †: Sym² of 700.2.a.f twisted by (5/p) |
+| R4 | 3 (2) | 0, 4, 16 | -8 †: 24.3.h.b; -2 †: 12.3.c.a; 1 †: 15.3.d.b; 4: 12.3.c.a; 8 †: 8.3.d.a; 16: 12.3.c.a; 20 †: Sym² of 20.2.a.a |
+| f4 | 3 (4) | -4, 4 | -28 †: 8.3.d.a; -12 †: 40.3.e.a; -4: 8.3.d.a; -3 †: 7.3.b.a; 0 †: 16.3.c.a; 3 †: 7.3.b.a; 4: 8.3.d.a; 12 †: 40.3.e.a; 28 †: 8.3.d.a |
+
+**Cells of Weight 2.** Each whole number M away from the special values gives a curve. The values of M with no
+match are the special values and the values where no curve of level up to 10000 fits.
+
+| Cell | Degree (Shifts) | Special Values | Curves at Whole M | Lowest Levels |
+|---|---|---|---|---|
+| K² | 2 (2) | -4, 0, 4 | 54 of 61 | 15.2.a.a at M = -16; 21.2.a.a at M = -3; 24.2.a.a at M = -8 |
+| K Q | 2 (2) | -2, 2 | 57 of 61 | 24.2.a.a at M = -1; 32.2.a.a at M = -6; 40.2.a.a at M = -18 |
+| F3 | 2 (3) | -3, -2, 6 | 54 of 61 | 14.2.a.a at M = -10; 20.2.a.a at M = -4; 30.2.a.a at M = 1 |
+| f3 | 2 (3) | 3 | 50 of 61 | 14.2.a.a at M = -1; 19.2.a.a at M = 2; 26.2.a.a at M = 1 |
+
+**Rules Measured.**
+
+| Rule | Cases |
+|---|---|
+| A cell of one kind of block, with or without Q, has degree equal to its weight. | 22 of 22 |
+| A cell of two kinds of block has a higher degree: 4 at weight 3 and 6 at weight 4. | 10 of 10 |
+| Weight 4, degree 4: a card at each special value. | 38 of 39 |
+| Weight 4, degree 6: a card at a special value reached in one way. | 0 of 35 |
+| Weight 4, degree 6: a card at a special value reached in two ways. | 2 of 2 |
+| Weight 4: a card at a whole number that is not a special value. | 1, in 19 cells |
+| The card of K⁴ at M is the card of Q R4 at (M/2)². | 3 of 3 |
+
+The one special value of degree 4 with no card is M = 0 for R5, where the action (Σx)(Σ1/x) is a product of two
+factors. The one card away from a special value is 14.4.a.a for R5 at M = −7, which is the point found by
+Candelas, de la Ossa, Elmi and van Straten. The two cards of mixed cells are 5.4.a.a for K² F3 at M = 2, which is
+both 4 − 2 and −4 + 6, and 6.4.a.a for K R4 at M = 2, which is both 2 + 0 and −2 + 4. The card 6.4.a.a appears in
+four cells: K⁴ at ±8, R5 at 1 and 9, Q R4 at 16, and K R4 at 2.
+
+**New for the Repository.** The gluon surface S33 has a fifth card, 108.4.a.b at M = 0. Two faces of SU(3) that
+are not tied, F3², carry a card at each of their six special values, and one face of SU(5), F5, at each of its
+four. The forms of weight 4 named here and not held before are 5.4.a.a, 7.4.a.a, 10.4.a.a, 14.4.a.a, 14.4.a.b, 17.4.a.a, 21.4.a.a, 22.4.a.a, 30.4.a.a, 32.4.a.c, 38.4.a.a, 54.4.a.a, 60.4.a.a, 64.4.a.b, 64.4.a.c, 64.4.a.d, 70.4.a.c, 96.4.a.e, 102.4.a.c, 108.4.a.b, 128.4.a.d. The forms of weight 3 are
+7.3.b.a, 11.3.b.a, 15.3.d.a, 19.3.b.a, 20.3.d.b, 24.3.h.b, 32.3.d.a, 36.3.d.b, 40.3.e.a, 48.3.e.a, 84.3.h.d, 96.3.h.b, 120.3.i.b, 168.3.e.b. These are new to the repository and are entries of the LMFDB.
+
+**Parts of the Conjecture.** Degree: supported, with a rule. The numbers per prime equal the weight for cells of
+one kind of block (22 of 22) and exceed it for mixed cells (10 of 10). Transitions: supported. The special values
+are the sums of critical values of the blocks, and the cards of weight 4 lie on them at 40 of 41. Fingerprint:
+the cells K⁴ and Q R4 share their three cards under M → (M/2)², which makes them a candidate pair for a duality.
+Their exact quantities were not compared. Group: each block is a group with a representation, and the cards
+change with the representation: F3², f3² and S33 are three different rows for SU(3). Conductor, values and rank:
+not computed for the new cards. Prediction: none was made before the fact. The whole-number special values were
+listed before the match. The sums of complex critical values were added after the first scan showed the card of
+f3² at M = −3, and the rule for mixed cells was read from the scan.
+
+**Literature.** Powers of the Kloosterman sum are known to carry L-functions, including 6.4.a.a (Yun,
+[arXiv:1308.3920](https://arxiv.org/abs/1308.3920); Fresán, Sabbah and Yu,
+[arXiv:2006.02702](https://arxiv.org/abs/2006.02702); Broadhurst,
+[arXiv:1604.03057](https://arxiv.org/abs/1604.03057)). The forms at the special values of a single family of
+this kind are computed family by family (Candelas, de la Ossa and van Straten,
+[arXiv:2104.07816](https://arxiv.org/abs/2104.07816)). The cell R5 is the family of Hulek and Verrill, and its
+card at M = −7 is known ([arXiv:1912.06146](https://arxiv.org/abs/1912.06146)). No source was found for a table
+generated from blocks, or for the rule that separates mixed cells. The degree of a sum of two independent families
+is a matter of the convolution of their local systems, and that literature was not searched.
+
+**Next Targets.** The new cards enter the deck through `mining/cards.py`. The six numbers per prime of a mixed
+cell are identified by counts over the fields of p² and p³ elements. The correspondence between K⁴ and Q R4 is
+written as a change of variables. The scan extends to weight 5 and 6, to arrays of 3 × 4 eigenvalues, and to
+blocks with different coupling, E(λt).

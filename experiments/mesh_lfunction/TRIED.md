@@ -263,6 +263,16 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What stands: the return sum is named by the card in two cases, 6.4.a.a and 8.4.a.a. Elsewhere it needs the
   integral of the form of the card between two points inside the upper half-plane.
 
+## A Card at Every Special Value of a Mixed Cell (20 December 2026)
+
+- The expectation: every cell of weight 4 carries a form of weight 4 at each sum of critical values of its blocks,
+  as the 4D mesh and the gluon surface do.
+- The scan (`cell_generator.py`): for the 8 cells that mix two kinds of block, a card at 0 of 35 special values
+  reached in one way. The same cells have a recurrence of degree 6 and not 4.
+- What stands: a card at 2 of 2 special values reached in two ways (5.4.a.a for K² F3 at M = 2, 6.4.a.a for K R4
+  at M = 2), and at 38 of 39 special values of the 11 cells of degree 4.
+- Not done: the six numbers per prime of a mixed cell were not identified.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).
