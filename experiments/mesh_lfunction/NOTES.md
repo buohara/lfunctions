@@ -3483,3 +3483,104 @@ alone, and for the diamond class it is ready for a test against a measured curve
 energy of the diamond net over the lowest band, with its corner at e0 − 2t of height 6 L(12.3.c.a, 1)/π² in units
 of 1/t. Bands above the lowest one, nets with two kinds of step, and compounds were not tried.
 
+## The Slope of the Twisted Card From Four Constants of the System (2026-12-20, `slope_formula.py`)
+
+**The Question.** The node rule says that a top value has no formula in card values when the twisted card g has
+rank 1, which means L(g, 2) = 0. When a function is zero at a point, the next number it has there is its slope.
+Bönisch, Golyshev and Klemm (arXiv:2510.03939) state for one family, the quintic X5, that the slope L′(g, 2) is a
+fixed combination of four constants of the family. They found it by numerical work and give no proof. This section
+reproduces that case and tests the same combination on the 13 other hypergeometric families.
+
+**The Constants.** The equation of a family has four solutions near z = 0: the return sum and three more with
+log z, log² z and log³ z. Near the top value it has another four. Each of the first four is a combination of the
+second four, and the coefficients are constants of the family. Nine of them are not fixed in advance. The
+conventions are those of arXiv:2203.09426, equation (3.6), and the docstring of the script states them. Four of
+the nine enter the formula, written here as real numbers:
+
+| Constant | What it is | Quintic |
+|---|---|---|
+| B | −(2π)³ W, with W the top value | −265.593780202 |
+| C | the coefficient of the second solution near the top in the return sum | 6.128728878 |
+| V | a period of the card, −(625/4) 2π L(25.4.a.b, 2) for the quintic | −1536.675109826 |
+| A | the partner of V in the second column | −252.169016965 |
+
+```
+X = (B A − C V) / (2π √κ V)          Y = 2π √κ L′(g, 2) / V          κ = the degree of the family
+
+quintic:   B A − C V = 66,974.5 + 9,417.9 = 76,392.4      2π √5 = 14.0496      X = −3.538369284
+           L′(25.4.a.a, 2) = 0.756141459                  Y = −0.006913307
+           1 + X + (125/6) Y + (5/3) log 5 = −2.538369 − 0.144027 + 2.682397 = 0      to 50 digits
+```
+
+**The Checks.** The matrix has the shape of equation (3.6) and satisfies two quadratic relations of that paper,
+with largest miss 2 · 10⁻⁶⁰. The nine constants of the quintic agree with the 39 digits printed in
+arXiv:2510.03939 at 9 of 9. The constants of all 14 families agree with Table 2 of arXiv:2203.09426 to 9 digits
+at 126 of 126. The top value W agrees with `hypergeometric_test.py` to 40 digits at 14 of 14. The slope
+L′(25.4.a.a, 2) agrees with PARI to 16 digits.
+
+**The Result.** The formula is 1 + X + r Y + l₂ log 2 + l₃ log 3 + l₅ log 5 = 0, searched with whole numbers up to
+10⁵ at 40 digits. The residues are below 10⁻⁴⁹.
+
+| Family | Twisted card g | Rank | L′(g, 2) | r | l₂ | l₃ | l₅ |
+|---|---|---|---|---|---|---|---|
+| X5 | 25.4.a.a | 1 | 0.756141459262 | 125/6 | 0 | 0 | 5/3 |
+| X10 | 200.4.a.f | 1 | 2.606191979081 | 250/3 | 3 | 0 | 5/3 |
+| X3,3 | 27.4.a.a | 1 | 0.731610627521 | 243/2 | 0 | 3 | 0 |
+| X3,2,2 | 48.4.a.a | 1 | 1.246461863272 | 288 | 4 | 3 | 0 |
+| X4,2 | 64.4.a.b | 1 | 1.437456140377 | 128 | 6 | 0 | 0 |
+| X8 | 128.4.a.c | 1 | 2.199186342534 | 128 | 7 | 0 | 0 |
+| X6 | 432.4.a.l | 1 | 3.460990387550 | 108 | 4 | 3 | 0 |
+| X4,4 | 32.4.a.a | 1 | 0.941603832011 | 64 | 5 | 0 | 0 |
+| X4,3 | 576.4.a.l | 1 | 3.411118409401 | 144 | 6 | 3 | 0 |
+| X6,4 | 576.4.a.d | 1 | 3.194809813761 | 144 | 6 | 3 | 0 |
+| X6,6 | 216.4.a.c | 1 | 2.605217883859 | 54 | 3 | 3 | 0 |
+| X6,2,2 | 72.4.a.b | 1 | 1.606551248639 | 216 | 3 | 3 | 0 |
+| X2,2,2,2 | 8.4.a.a | 0 | | 0 | 3 | 0 | 0 |
+| X12,2 | 864.4.a.a | 2 | 0, and L″ = 7.879897391448 | none | | | |
+
+| Rank of the twisted card | Outcome | Count |
+|---|---|---|
+| 1 | The slope formula holds with a fraction r and logarithms of the primes of the family. | 12 of 12 |
+| 0 | The same combination is a logarithm alone: 1 + X = −3 log 2. No slope enters. | 1 of 1 |
+| 2 | No relation, with the second derivative L″(g, 2) in place of the slope. | 0 of 1 |
+
+The row of X5 is the published statement, reproduced. The 11 other rows of rank 1 and the rows of rank 0 and 2
+were not found in the literature.
+
+**What It Shows.**
+
+- The formula is general for rank 1. In each family the slope of the twisted card at its centre is computed from
+  the constants of the system: L′(g, 2) = −V (1 + X + logarithms) / (2π √κ r). The mesh computes a number of
+  number theory that has no other closed description.
+- The formula is one equation among the constants B, C, A and V of a system. It does not give the top value W
+  alone. A system of rank 1 has one new number, as the ties showed, and the formula says that this number is the
+  slope.
+- The three ranks behave in three ways, in line with the node rule: rank 0 needs no slope, rank 1 needs the
+  slope, and rank 2 is not settled by one derivative.
+- Through the ties of the earlier section the formula reaches six twisted cards of the mesh scan: 25.4.a.a (f5 at
+  5), 128.4.a.c (Q f4 at ±4), 64.4.a.b (Q F4 at ±8), 27.4.a.a (the gluon surface f3² at −3), 48.4.a.a (the 4D mesh
+  at ±4 and Q R4 at 4) and 32.4.a.a (K³ Q at ±2). The scan has 15 twisted cards of rank 1.
+
+**Not Done.** The nine twisted cards of the scan that no hypergeometric family reaches, among them 114.4.a.d at
+the top value of the gluon surface and 150.4.a.e at the top value of R5. Their cells need the four solutions near
+zero in whole-number combinations, which the hypergeometric families have from the literature. A rule for the
+fraction r and for the logarithms in terms of the family was looked for by hand (r against the degree, the top
+value and the level of g) and not found. The thesis of Bönisch (Bonn), to which the quintic statement is credited,
+was not read: the site refuses automated requests.
+
+**Literature.** Read on 20 December 2026.
+
+| Item | Verdict | Where |
+|---|---|---|
+| The formula for the quintic | Known as a statement from numerical work, without proof | arXiv:2510.03939, section 5 |
+| The nine constants of the 14 families | Known | arXiv:2203.09426, Table 2 |
+| The formula on the 13 other families, with r and the logarithms | Not found | two searches; the paper above treats the quintic only |
+| The slope of an L-function of four numbers per prime against a determinant of constants, at regular points | Known, a different setting: six families at whole-number fractions, no special point | Golyshev, arXiv:2308.10813 |
+
+**Next Targets.**
+
+- The formula at the top value of the gluon surface (114.4.a.d) and of R5 (150.4.a.e): the same matrix for a cell
+  that is not hypergeometric.
+- The rule for r and the logarithms, which would turn 12 measured rows into one statement.
+- Rank 2: the two generating numbers of 864.4.a.a, with L″ against a determinant of two rows.
+

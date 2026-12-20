@@ -336,6 +336,18 @@ fails for the width by 1.05 eV. The special points (touching at K, saddles at M)
 The hopping model of graphene in the dataset is itself wrong at Γ by 1.30 eV against its source, so the test used
 the energies of the source there.
 
+## The Slope Formula at Rank 2, and a Rule for Its Fraction (20 December 2026)
+
+The slope formula of `slope_formula.py` holds at the 12 hypergeometric families whose twisted card has rank 1. For
+X12,2 the twisted card 864.4.a.a has rank 2, so its slope is zero. The same combination X of the four constants
+was searched against the second derivative L″(864.4.a.a, 2) = 7.8798973914, 1, log 2, log 3 and log 5, with whole
+numbers up to 10⁵ at 40 digits. No relation exists in that range. One number of the system does not carry a group
+of rank 2.
+
+A rule that gives the fraction r of the 12 families from the degree, the top value and the level of the twisted
+card was looked for by hand and not found. The ratio of r to the level takes the values 5/6, 5/12, 9/2, 6, 2, 1,
+1/4, 2, 1/4, 1/4, 1/4 and 3.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).
