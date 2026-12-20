@@ -273,6 +273,30 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
   at M = 2), and at 38 of 39 special values of the 11 cells of degree 4.
 - Not done: the six numbers per prime of a mixed cell were not identified.
 
+## A Card Value for the Return Sum at an Edge (20 December 2026)
+
+- The expectation: at a special value the return sum of a cell is a value of the card found there, as Z0 is at the
+  top value of the 4D mesh.
+- The scan (`return_sum_scan.py`): at the 18 edges of the 11 cells of weight 4 and degree 4, a value of the card
+  at 3, and the 3 are one number, Z0, at M = 8 and −8 of K⁴ and at M = 16 of Q R4. Each number was tried against
+  L(1), L(2) and two periods of its card, with a factor of a fraction, the root of a squarefree number below 1000
+  and a power of π.
+- What stands: at the 20 interior special values a part of the return sum is a value of the card at 20 of 20.
+- The reason, from `node_rule.py`: the 15 edges without a name are the 15 edges whose card, twisted by the
+  character of the node, has rank 1. The 3 with a name have rank 0.
+
+## L(card, 2) as the Test for a Name (20 December 2026)
+
+- The idea (user): the end of the stretch of a system is a point of a group attached to the card, the return sum
+  has a name exactly when the point has finite order, and infinite order goes with L(card, 2) = 0.
+- The tally over the 39 points of `return_sum_scan.py`: the rule 'a name exactly when L(card, 2) is not zero'
+  holds at 27 of 39. Five points have L(card, 2) ≠ 0 and no name, all edges: K³ Q at −6, Q F4 at −8, Q f4 at −4,
+  R5 at 25 and f5 at 5. Seven have L(card, 2) = 0 and a name, all interior: K³ Q at −2, Q F4 at 0, F3² at 3 and
+  −5, F5 at 2 and −6, S33 at 0.
+- What stands: at the edges L(card, 2) = 0 goes with no name at 10 of 10.
+- The setup that failed was the card without a twist. With the card twisted by the character of the node the
+  rule holds at 29 of 29 (`node_rule.py`), and the idea of finite order stands.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

@@ -2497,3 +2497,426 @@ is a matter of the convolution of their local systems, and that literature was n
 cell are identified by counts over the fields of p² and p³ elements. The correspondence between K⁴ and Q R4 is
 written as a change of variables. The scan extends to weight 5 and 6, to arrays of 3 × 4 eigenvalues, and to
 blocks with different coupling, E(λt).
+
+## The Rule for One Edge, and the Tetrahedron Reduced Edge by Edge (2026-12-20, `edge_rule.py`)
+
+Themes: GA (rotor, reverse, scalar part, norm), Fourier (a sum over one rotor), primal/dual (the unknowns on edges
+in place of the faces with a tie), Langlands (the cards of the reduced equation).
+
+**The question.** The counts on closed surfaces put one group element on each face and tied the faces by a
+product. On the mesh the unknowns sit on edges, and an edge is shared by several faces. The question is what the
+sum over one edge leaves behind.
+
+**Rotors.** A step factor x is a rotor R of one plane and 1/x is its reverse, so x + 1/x is twice the scalar
+part, 2⟨R⟩. The Kloosterman sum is the sum of ψ(t·2⟨R⟩) over the rotors of one plane. The rotors of 3D are
+R = a + b e₂₃ + c e₃₁ + d e₁₂ with R R̃ = a² + b² + c² + d² = 1. They are the group SU(2), and over Z/p there are
+p³ − p of them. Write k_n(m) for the number of x ≠ 0 with x + n/x = m.
+
+**The rule for one edge.** Let X be an even multivector of 3D, not 0, with norm n = X X̃. Then
+
+```
+number of rotors R with 2⟨X R⟩ = m   =   p · k_n(m) + p² − p
+Σ over R of ψ(t · 2⟨X R⟩)            =   p · Σ over x of ψ(t(x + n/x))         for t ≠ 0
+```
+
+For X = 0 every rotor gives m = 0. The limit X = 1 is the count of the rotors by scalar part. At p = 5 the 120
+rotors number 30, 20, 25, 25, 20 at 2⟨R⟩ = 0, 1, 2, 3, 4, and k₁ is 2, 0, 1, 1, 0. The sum over one rotor is
+therefore p times the Kloosterman sum with the norm of X as its second argument.
+
+**The tetrahedron.** A rotor sits on each of the 6 edges, a face carries the product of its 3 edges, and the
+equation is: the sum over the 4 faces of 2⟨U_f⟩ equals M. Fixing the gauge leaves three rotors A, B, C, and
+T(M) is the number of them with 2⟨A⟩ + 2⟨B⟩ + 2⟨C⟩ + 2⟨ABC⟩ = M. Each step collects what one rotor touches into
+one X and applies the rule.
+
+```
+C:   2⟨C⟩ + 2⟨ABC⟩   = 2⟨(1 + AB) C⟩        norm of 1 + AB   =  2 + 2⟨AB⟩
+B:   2⟨B⟩ + 2⟨AB⟩/x  = 2⟨(1 + A/x) B⟩       norm of 1 + A/x  =  1 + 2⟨A⟩/x + 1/x²
+A:   the rotors with 2⟨A⟩ = a number p · k₁(a) + p² − p
+
+T(M) = p³ W(M) + p³(p − 1) Y(M) + lower terms,     Y(M) = (p − 1)(p − 2) + p(p − 1)[M = 0]
+W(M) = number of (w, x, y), none 0, with  (w + 1/w)(1 + 1/(xy)) + x + 2/x + y + 1/y + 1/(x²y) = M
+     = number of (w, x, v), none 0, with  (1 + 1/v)(w + 1/w + x + (v + 1)/x) = M           (v = xy)
+```
+
+The equation of W is a square net with unequal steps, 1 and v + 1, summed over v. The lower terms are whole-number
+polynomials in p with separate values at M = 0, 1 and −1, and they are written out in the script.
+
+| Check | Result |
+|---|---|
+| The rotors of 3D by scalar part, p = 3 to 13 | 39 of 39 values of m |
+| The rule for one edge, every X in (Z/p)⁴ for p = 3, 5, 7, 11, norm 0 included | 181,226 of 181,226 values of m |
+| The tetrahedron with every field enumerated at p = 3, 191,102,976 fields, against \|G\|³ T(M) | 3 of 3 values of M |
+| T(M) counted over (A, B, C) against the reduction from W(M), p = 3 to 13 | 39 of 39 values of M |
+| The two forms of the equation of W | 39 of 39 |
+| 2W(M) − (p + 1) T₄(M) − (p − 1) T′₄(M) is one constant for M other than 0, 1, −1 | 24 of 24 |
+| The cards of W against the cards of the block F4, at the 32 primes from 11 to 151 | the same card at 18 of 18 values of M, none elsewhere |
+
+T₄ and T′₄ are the counts of four step factors with product 1, in Z/p and among the p + 1 elements of norm 1 of
+the field of p² elements. They are the two meshes of eigenvalues of the four-face surface in `gluon_surface.py`.
+
+**What It Shows.** The tetrahedron is the closed surface of four faces of SU(2), which was counted from its faces
+on 19 December 2026. Its row is that row, the block F4 of the generator, with the cards 16.3.c.a at M = ±8,
+12.3.c.a at ±4, 48.3.e.a at ±16 and 7.3.b.a at ±1. The route is new. It uses no tie between faces and no
+characters of the group. Each step is the same rule, and each step leaves one more step factor and a norm.
+
+**Parts of the Conjecture.** Fingerprint: the equation of W and the mesh of four step factors with product 1
+are two equations with the same cards (18 of 18) and with counts tied exactly (24 of 24). Degree and transitions:
+those of the block F4.
+
+**Literature.** The integral over one edge of a gauge mesh is standard in lattice gauge theory, and for SU(2) it
+is a Bessel function of the norm of what the edge touches (Li and Meurice,
+[hep-lat/0501023](https://arxiv.org/abs/hep-lat/0501023)). The rule over Z/p is its counterpart with the
+Kloosterman sum in place of the Bessel function. One search found no source for the rule over Z/p or for the
+reduction of a mesh by it.
+
+**Next Targets.** The rule for one rotor of SU(3): the sum depends on more than the norm of X, and the
+quantities are found by counting. Two tetrahedra that share a face, which is the smallest mesh that is not one
+closed surface. The cubes of the 3D mesh, where each edge lies on four faces.
+
+## The Return Sum at Every Special Value of the Cells of Weight 4 (2026-12-20, `return_sum_scan.py`)
+
+Themes: Fourier (the return sum as a series in 1/M), GC (the differential equation of a cell, from its
+recurrence), Langlands (the values of the card), Galois (the card at M and at −M of a cell with a square direction
+are twists of each other).
+
+**The question.** The generator gives a card at 38 special values of the 11 cells of weight 4 and degree 4, and at
+one value that is not special. The return sum at the top value of a gluon surface is not a value of its card. The
+question is at which of the 39 points the return sum is a value of the card found there.
+
+**The return sum.** The closed walks c_j of a cell give the series y0(z) = Σ c_j zʲ with z = 1/M. The return sum
+at M is y0(1/M)/M, the average of 1/(M − action) over the cell. For a cell with a square direction Q the numbers
+are C(2j, j) c_j with z = 1/(4M), and y0/√M is the average of 1/√(M − action). The series converges down to the
+top value. Below it the series is continued along a path just above the real axis of z, and the return sum then
+has a real part and an imaginary part. The tables list y0, which is M times the return sum, or √M times it for a
+cell with Q. At M = 0 they list the return sum itself.
+
+**The place of a point.** An edge is the outermost special value on its side, where the return sum is real. An
+interior point lies past an edge, and the return sum has two parts there. A regular point is not a special value.
+The 39 points are 18 edges, 20 interior points and 1 regular point.
+
+**The method.** The walk numbers of a cell are whole numbers, computed by multiplying the series of its blocks.
+The recurrence of degree 4 is the kernel of a whole-number matrix built from them, and the walk numbers kept out
+of the fit obey it. The recurrence Σ P_k(n) c_(n−k) = 0 is the differential equation Σ zᵏ P_k(θ + k) y0 = 0 with
+θ = z d/dz. The equation is followed by Taylor steps at 60 digits. At a special point the value is the limit
+along the imaginary direction, taken by Richardson extrapolation with the terms hᵐ and hᵐ log h removed. At M = 0
+the variable is u = 1/z, and for a cell with Q the removed terms are powers of √u. The values hold to 46 digits
+at the two points M = 0 of the cells with Q and to 48 digits or more elsewhere.
+
+**The test.** Each part is tried as (fraction) √n πᵃ X, with n squarefree below 1000, a from −4 to 4, fractions of
+denominator up to 5000, and X one of four numbers of the card: L(1), L(2), and its two periods between cusps, R
+(real) and I (imaginary). The periods of the quadratic twists of the card are multiples of these of the same
+shape. A match is required to 40 digits, or to the digits of the value less 3.
+
+| Check | Result |
+|---|---|
+| The exact walk numbers of the blocks against the constant terms of the generator, j = 0 to 6 | 10 of 10 blocks |
+| The recurrence found for S33 against the stored recurrence of `su3_three_faces_action.py` | equal |
+| K⁴ at M = 8: the return sum against Z0 = 3 L(6.4.a.a, 2)/π² | 39 digits |
+| K⁴ at M = 4: the real part against the known principal value, 3 L(12.4.a.a, 2)/π² | found by the test, 40 digits |
+| K⁴ at M = 0: the imaginary part against the known 4 L(8.4.a.a, 1)/π | found by the test, 40 digits |
+| Q R4 at M = 16, 4, 0 against K⁴ at M = 8, 4, 0 | the same numbers at 3 of 3 |
+
+**The Table.** L(1), L(2), R and I are numbers of the card in the same row.
+
+| Cell | M | Card | L(card, 2) | Place | Real part | Imaginary part |
+|---|---|---|---|---|---|---|
+| K⁴ | −8 | 6.4.a.a | not 0 | edge | 24 L(2)/π² = 1.239467121848… | 0 |
+| K⁴ | −4 | 12.4.a.a | not 0 | interior | 12 L(2)/π² = 1.136142970073… | −0.714713286428…, no name |
+| K⁴ | 0 | 8.4.a.a | not 0 | interior | 0 | 4 L(1)/π = 0.451364289161… |
+| K⁴ | 4 | 12.4.a.a | not 0 | interior | 12 L(2)/π² = 1.136142970073… | 0.714713286428…, no name |
+| K⁴ | 8 | 6.4.a.a | not 0 | edge | 24 L(2)/π² = 1.239467121848… | 0 |
+| K³ Q | −6 | 96.4.a.e | not 0 | edge | 1.115360583940…, no name | 0 |
+| K³ Q | −2 | 32.4.a.a | 0 | interior | −2 √2 L(1)/π = 0.944445468653… | −0.426360262545…, no name |
+| K³ Q | 2 | 32.4.a.c | not 0 | interior | 4 √2 L(2)/π² = 0.944445468653… | 0.426360262545…, no name |
+| K³ Q | 6 | 96.4.a.b | 0 | edge | 1.115360583940…, no name | 0 |
+| Q F4 | −8 | 64.4.a.d | not 0 | edge | 1.087310326239…, no name | 0 |
+| Q F4 | 0 | 64.4.a.c | 0 | interior | (−1/2) L(1)/π = 0.411113790229… | (−1/2) L(1)/π = 0.411113790229… |
+| Q F4 | 8 | 64.4.a.b | 0 | edge | 1.087310326239…, no name | 0 |
+| Q R4 | 0 | 8.4.a.a | not 0 | interior | 0 | 4 L(1)/π = 0.451364289161… |
+| Q R4 | 4 | 12.4.a.a | not 0 | interior | 12 L(2)/π² = 1.136142970073… | 0.714713286428…, no name |
+| Q R4 | 16 | 6.4.a.a | not 0 | edge | 24 L(2)/π² = 1.239467121848… | 0 |
+| Q f4 | −4 | 128.4.a.d | not 0 | edge | 1.046427257680…, no name | 0 |
+| Q f4 | 4 | 128.4.a.b | 0 | edge | 1.046427257680…, no name | 0 |
+| F3² | −6 | 60.4.a.a | 0 | edge | 1.677048513257…, no name | 0 |
+| F3² | −5 | 17.4.a.a | 0 | interior | (−85/6) R = 2.063599559776… | −0.935538236353…, no name |
+| F3² | −4 | 14.4.a.b | not 0 | interior | 8 L(2)/π² = 0.920971775195… | −6 L(1)/π = −1.556081465625… |
+| F3² | 3 | 21.4.a.a | 0 | interior | 0.498948898588…, no name | (−9/2) L(1)/π = 0.764229491397… |
+| F3² | 4 | 10.4.a.a | not 0 | interior | 10 L(2)/π² = 0.894103772609… | 0.705835900325…, no name |
+| F3² | 12 | 102.4.a.c | 0 | edge | 1.175969090168…, no name | 0 |
+| f3² | −3 | 27.4.a.a | 0 | edge | 0.877839615334…, no name | 0 |
+| f3² | 6 | 54.4.a.a | 0 | edge | 1.110789515434…, no name | 0 |
+| F5 | −6 | 38.4.a.a | 0 | interior | (−57/13) R = 1.445488114093… | −0.574009779256…, no name |
+| F5 | 2 | 22.4.a.a | 0 | interior | 0.303454676311…, no name | −5 L(1)/π = 0.934833318883… |
+| F5 | 3 | 7.4.a.a | not 0 | interior | (147/8) L(2)/π² = 1.116258332649… | 0.816968591687…, no name |
+| F5 | 10 | 70.4.a.c | 0 | edge | 1.179165126024…, no name | 0 |
+| R5 | −7 | 14.4.a.a | not 0 | regular | 7 L(2)/π² = 0.652016731083… | 0 |
+| R5 | 1 | 6.4.a.a | not 0 | interior | −3 L(2)/π² = −0.154933390231… | (15/2) L(1)/π = 0.529088125104… |
+| R5 | 9 | 6.4.a.a | not 0 | interior | 27 L(2)/π² = 1.394400512079… | 15 L(1)/π = 1.058176250209… |
+| R5 | 25 | 30.4.a.a | not 0 | edge | 1.401845687948…, no name | 0 |
+| f5 | 5 | 25.4.a.b | not 0 | edge | 1.070725868430…, no name | 0 |
+| S33 | −9 | 33.4.a.b | 0 | edge | 1.333872212683…, no name | 0 |
+| S33 | −6 | 54.4.a.d | not 0 | interior | (27/4) L(2)/π² = 1.510952097897… | −0.712653763881…, no name |
+| S33 | 0 | 108.4.a.b | 0 | interior | 0.063022065264…, no name | (−1/4) L(1)/π = 0.378077429845… |
+| S33 | 2 | 22.4.a.c | not 0 | interior | (11/4) L(2)/π² = 0.420992379343… | 0.435044611309…, no name |
+| S33 | 18 | 114.4.a.d | 0 | edge | 1.125564772253…, no name | 0 |
+
+**The Tally.**
+
+| Place | Points | A part is a card value | Every part is a card value |
+|---|---|---|---|
+| Interior | 20 | 20 | 6 |
+| Edge | 18 | 3 | 3 |
+| Regular | 1 | 1 | 1 |
+
+The three named edges are one number, 8 Z0, at M = 8 and −8 of K⁴ and at M = 16 of Q R4, with the card 6.4.a.a.
+The six interior points with every part named are M = 0 of K⁴, Q R4 and Q F4, M = −4 of F3², and M = 1 and 9 of R5.
+
+| Rule | Cases |
+|---|---|
+| Off the edges with L(card, 2) ≠ 0, the real part is a fraction times L(card, 2)/π² | 12 of 12 (at M = 0 of K⁴ and of Q R4 the real part is 0) |
+| At an interior point with L(card, 2) = 0, a part is named, by L(card, 1)/π or by the real period R | 7 of 7 |
+| At an edge with L(card, 2) = 0, no name | 10 of 10 |
+| At an edge with L(card, 2) ≠ 0, a name | 3 of 8 |
+| The return sum of Q R4 at M is that of K⁴ at 2√M | 3 of 3 |
+
+At M = 1 and M = 9 of R5 the real part of the return sum is −Z0 and Z0. The constant of the 4D mesh is therefore a
+constant of the cell R5 at both of its interior special values.
+
+**The Gluon Surface.** The cell S33 is the closed surface of three faces of SU(3) with the usual action. Its return
+sum is a value of its card at the three interior special values.
+
+| M | Card | Part | y0 | Return sum |
+|---|---|---|---|---|
+| 2 | 22.4.a.c | real | (11/4) L(2)/π² = 0.42099237934… | (11/8) L(2)/π² = 0.21049618967… |
+| −6 | 54.4.a.d | real | (27/4) L(2)/π² = 1.51095209789… | −(9/8) L(2)/π² = −0.25182534964… |
+| 0 | 108.4.a.b | imaginary | −(1/4) L(1)/π = 0.37807742984… | the same |
+| 18 | 114.4.a.d | real | 1.12556477225…, no name | 0.06253137623…, no name |
+| −9 | 33.4.a.b | real | 1.33387221268…, no name | −0.14820802363…, no name |
+
+The other part at M = 2, −6 and 0 has no name. These are the first constants of the gluon surface named by its
+cards. They are values of the average over the mesh of eigenvalues. The integral over the group with its weight
+on each face is a different number and was not continued.
+
+**The Rule of L(card, 2).** The idea is the user's (20 December 2026): the end of the stretch of a system is a point
+of a group attached to the card, the constant has a name exactly when that point has finite order, and by the
+conjecture of Beilinson and Bloch infinite order goes with L(card, 2) = 0. The tally tests the rule 'a name exactly
+when L(card, 2) is not zero'. It holds at 27 of 39 points.
+
+| | Named | Not named |
+|---|---|---|
+| L(card, 2) ≠ 0 | 17 | 5 |
+| L(card, 2) = 0 | 7 | 10 |
+
+- The 5 points with L(card, 2) ≠ 0 and no name are edges: K³ Q at −6 (96.4.a.e), Q F4 at −8 (64.4.a.d), Q f4 at −4
+  (128.4.a.d), R5 at 25 (30.4.a.a) and f5 at 5 (25.4.a.b). The first three are mirror points. A cell with Q has one
+  function at M and −M, and the card on the positive side, 96.4.a.b, 64.4.a.b or 128.4.a.b, has L(2) = 0.
+- The 7 points with L(card, 2) = 0 and a name are interior: K³ Q at −2 (32.4.a.a), Q F4 at 0 (64.4.a.c), F3² at 3
+  (21.4.a.a) and −5 (17.4.a.a), F5 at 2 (22.4.a.a) and −6 (38.4.a.a), S33 at 0 (108.4.a.b). The name is a multiple
+  of L(card, 1)/π or of the real period R, which are not zero.
+- By place: at the edges L(card, 2) = 0 goes with no name at 10 of 10, and L(card, 2) ≠ 0 goes with a name at 3
+  of 8. At interior points there is a name at 20 of 20, whatever L(card, 2) is.
+
+The place of the point decides more than L(card, 2) does. The idea of finite order was not tested directly.
+
+**What It Shows.** The step from a card to a constant works at every interior special value tried, with no input
+beyond the card: one part of the return sum is a fraction times L(card, 2)/π², L(card, 1)/π or a period. The
+naming problem is a problem of the edges. Z0 is the one edge value with a name among 13 distinct edge numbers.
+For the conjecture, the part 'values' is supported at the interior points (20 of 20) and contradicted at the edges
+(3 of 18).
+
+**Literature.** Values of the card at special points are in the literature for the hypergeometric families
+(Bönisch, Klemm, Scheidegger and Zagier, arXiv:2203.09426) and for R5 at M = −7 (Candelas, de la Ossa, Elmi and van
+Straten, arXiv:1912.06146). A split of the special values by place and a test against L(card, 2) were not found in
+two searches.
+
+**Next Targets.**
+
+- A test of finite order at the 18 edges by counting modulo powers of p: the matrix of Frobenius at the edge,
+  from the recurrence, for the 3 named edges against the 15 without a name.
+- The parts without a name at the interior points, against the numbers of the partner forms.
+- The same scan for the mixed cells of degree 6, starting with K R4 at M = 2, where the card is 6.4.a.a.
+- The integral over the group for S33, continued to M = 2, −6 and 0.
+
+## The Node Rule: A Name Exactly When the Twisted Card Has Rank 0 (2026-12-20, `node_rule.py`)
+
+Themes: GC (the quadratic form of the action at a critical point), Galois (the quadratic character of a singular
+point), Langlands (the twisted card and the order of its L-function at the centre), Fourier (the product over
+primes of the counting test).
+
+**The question.** The scan of the return sum left 15 of 18 edges without a name, and one part without a name at 14
+of 20 interior points. The rule 'a name exactly when L(card, 2) is not zero' held at 27 of 39 points. The idea
+behind that rule is the user's: the end of the stretch of a system is a point of a group attached to the card, and
+the constant has a name exactly when the point has finite order. The question is which group this is, and whether
+its rank decides the name.
+
+**The node.** At a special value M the level set of a cell, action = M, has singular points, the critical points of
+the action with that value. In the coordinates u = log x the action near one of them is M + Q(u) + …, with Q a
+quadratic form in the 4 variables of the cell. The level set is the cone Q = 0 there, and the point is called a
+node.
+
+**The character.** Modulo p the cone Q = 0 has p³ + χ(p)(p² − p) points, with χ(p) = +1 or −1 as the determinant
+of Q is a square modulo p or not. χ is the character of the node. Two cases by hand:
+
+```
+4D mesh at M = 8:   x + 1/x = 2 + u² + …  at x = 1,  Q = u₁² + u₂² + u₃² + u₄²,  determinant 1,  χ = 1
+f5 at M = 5:        x₁ + … + x₅ with product 1 is 5 + (u₁² + … + u₅²)/2 + … on u₁ + … + u₅ = 0,
+                    determinant 5/16,  χ(p) = +1 exactly when 5 is a square modulo p
+```
+
+**The rule.** The node ties the card to a piece of weight 2 that carries χ. The tie is a point of the group of the
+card twisted by χ, written card ⊗ χ, the form with a_p replaced by χ(p) a_p. By the conjectures of Beilinson, Bloch
+and Kato the rank of that group is the order to which L(card ⊗ χ, s) vanishes at s = 2. With rank 0 every point has
+finite order, and the constant is a value of the card. The rule tested: every part of the return sum is a value of
+the card exactly when the twisted card has rank 0. The rule with the twist was fixed before the ranks were read.
+
+**The method.** The critical points of each block are enumerated over Z/p at the 12 primes from 37 to 83, each with
+its value and the symbol of the determinant of its quadratic form. The nodes of a cell at M are the combinations
+whose values add to M, and the symbol of a node is the product of the symbols of its blocks. The character is the
+one quadratic character, ramified only at 2, 3, 5, 7 and the primes of the level, that fits the 12 symbols. The
+twisted card is found in the table of the 4020 forms of weight 4 of the LMFDB by its a_p at the 32 primes from 11
+to 151, and its rank is the analytic rank listed there.
+
+| Check | Result |
+|---|---|
+| The character from the count against the determinant by hand, at the edges with one node | 15 of 15 |
+| One character fits the 12 primes, at the points with nodes over Q | 29 of 29 |
+| The twisted card is one form of the LMFDB | 43 of 43 twists |
+| Rank 0 in the LMFDB exactly when L(card, 2) of the scan is not zero | 32 of 32 cards |
+
+**The Table.**
+
+| Cell | M | Card | Singular points | Character | Twisted card | Rank | Return sum |
+|---|---|---|---|---|---|---|---|
+| K⁴ | −8 | 6.4.a.a | 1 over Q | 1 | 6.4.a.a | 0 | every part named |
+| K⁴ | −4 | 12.4.a.a | 4 over Q | χ(−4) | 48.4.a.a | 1 | a part without a name |
+| K⁴ | 0 | 8.4.a.a | 6 over Q | 1 | 8.4.a.a | 0 | every part named |
+| K⁴ | 4 | 12.4.a.a | 4 over Q | χ(−4) | 48.4.a.a | 1 | a part without a name |
+| K⁴ | 8 | 6.4.a.a | 1 over Q | 1 | 6.4.a.a | 0 | every part named |
+| K³ Q | −6 | 96.4.a.e | 1 over Q | χ(−4) | 96.4.a.b | 1 | a part without a name |
+| K³ Q | −2 | 32.4.a.a | 3 over Q | 1 | 32.4.a.a | 1 | a part without a name |
+| K³ Q | 2 | 32.4.a.c | 3 over Q | χ(−4) | 32.4.a.a | 1 | a part without a name |
+| K³ Q | 6 | 96.4.a.b | 1 over Q | 1 | 96.4.a.b | 1 | a part without a name |
+| Q F4 | −8 | 64.4.a.d | 1 over Q | χ(−4) | 64.4.a.b | 1 | a part without a name |
+| Q F4 | 0 | 64.4.a.c | not nodes | — | — | — | every part named |
+| Q F4 | 8 | 64.4.a.b | 1 over Q | 1 | 64.4.a.b | 1 | a part without a name |
+| Q R4 | 0 | 8.4.a.a | not nodes | — | — | — | every part named |
+| Q R4 | 4 | 12.4.a.a | 4 over Q | χ(−4) | 48.4.a.a | 1 | a part without a name |
+| Q R4 | 16 | 6.4.a.a | 1 over Q | 1 | 6.4.a.a | 0 | every part named |
+| Q f4 | −4 | 128.4.a.d | 1 over Q | χ(−8) | 128.4.a.c | 1 | a part without a name |
+| Q f4 | 4 | 128.4.a.b | 1 over Q | χ(8) | 128.4.a.c | 1 | a part without a name |
+| F3² | −6 | 60.4.a.a | 4 over Q(√−3) | 1, χ(−3) | 60.4.a.a, 180.4.a.d | 1, 1 | a part without a name |
+| F3² | −5 | 17.4.a.a | 12 over Q(√−3) | 1, χ(−3) | 17.4.a.a, 153.4.a.d | 1, 1 | a part without a name |
+| F3² | −4 | 14.4.a.b | 9 over Q | 1 | 14.4.a.b | 0 | every part named |
+| F3² | 3 | 21.4.a.a | 4 over Q(√−3) | 1, χ(−3) | 21.4.a.a, 63.4.a.c | 1, 0 | a part without a name |
+| F3² | 4 | 10.4.a.a | 6 over Q | χ(−3) | 90.4.a.a | 1 | a part without a name |
+| F3² | 12 | 102.4.a.c | 1 over Q | 1 | 102.4.a.c | 1 | a part without a name |
+| f3² | −3 | 27.4.a.a | 2 over Q(√−3) | 1, χ(−3) | 27.4.a.a, 27.4.a.b | 1, 0 | a part without a name |
+| f3² | 6 | 54.4.a.a | 1 over Q | 1 | 54.4.a.a | 1 | a part without a name |
+| F5 | −6 | 38.4.a.a | 5 over Q | χ(−3) | 342.4.a.d | 1 | a part without a name |
+| F5 | 2 | 22.4.a.a | 10 over Q | 1 | 22.4.a.a | 1 | a part without a name |
+| F5 | 3 | 7.4.a.a | 10 over Q(√−3) | 1, χ(−3) | 7.4.a.a, 63.4.a.b | 0, 1 | a part without a name |
+| F5 | 10 | 70.4.a.c | 1 over Q | χ(5) | 350.4.a.r | 1 | a part without a name |
+| R5 | −7 | 14.4.a.a | none | — | — | — | every part named |
+| R5 | 1 | 6.4.a.a | 10 over Q | 1 | 6.4.a.a | 0 | every part named |
+| R5 | 9 | 6.4.a.a | 5 over Q | χ(−3) | 18.4.a.a | 0 | every part named |
+| R5 | 25 | 30.4.a.a | 1 over Q | χ(5) | 150.4.a.e | 1 | a part without a name |
+| f5 | 5 | 25.4.a.b | 1 over Q | χ(5) | 25.4.a.a | 1 | a part without a name |
+| S33 | −9 | 33.4.a.b | 2 over Q(√−3) | 1, χ(−3) | 33.4.a.b, 99.4.a.a | 1, 1 | a part without a name |
+| S33 | −6 | 54.4.a.d | 6 over Q | χ(−3) | 54.4.a.a | 1 | a part without a name |
+| S33 | 0 | 108.4.a.b | 12 over Q(√−3) | 1, χ(−3) | 108.4.a.b, 108.4.a.b | 1, 1 | a part without a name |
+| S33 | 2 | 22.4.a.c | 9 over Q | χ(−7) | 1078.4.a.f | 1 | a part without a name |
+| S33 | 18 | 114.4.a.d | 1 over Q | 1 | 114.4.a.d | 1 | a part without a name |
+
+**The Tally.**
+
+| Singular points | Points | Result |
+|---|---|---|
+| Nodes over Q, one character | 29 | every part named exactly when the twisted card has rank 0: 29 of 29 |
+| — of these, rank 0 | 7 | every part named at 7 of 7 |
+| — of these, rank 1 | 22 | a part without a name at 22 of 22 |
+| Nodes over Q(√−3), two candidate characters | 7 | a part without a name and a twist of rank 1 at 7 of 7 |
+| No nodes, or a singular curve | 3 | every part named at 3 of 3 |
+
+The five exceptions of the untwisted rule with L(card, 2) ≠ 0 are edges whose character is not trivial: χ(5) at the
+top values of F5, R5 and f5, and χ(−4), χ(−8) at the mirror points of the cells with Q. The twisted card has rank 1
+at each. The 4D mesh at M = 8 has the trivial character and the card 6.4.a.a of rank 0, and its constant Z0 has a
+name. The gluon surface at its top value M = 18 has the trivial character and the card 114.4.a.d of rank 1.
+
+**Shared Constants.** A part without a name is, by the rule, the logarithm of a point of infinite order. Two special
+values with the same twisted card of rank 1 have their points in one group of rank 1, so their two numbers and a
+period of that card are tied by whole numbers. Two pairs share a twisted card, and the tie was looked for at 44
+digits with whole numbers up to 20000.
+
+```
+54.4.a.a:   20 W(f3², 6) + 5√3 · Im W(S33, −6) = 324 R        residue 4.5e-44
+            W(f3², 6) = 1.11078951543…,  Im W(S33, −6) = −0.71265376388…,  R = 0.049518603927…
+
+27.4.a.a:   3 W(f3², −3) + 2 W(three faces, tr U alone, 9) = 243 R        residue 1.1e-44
+            W(f3², −3) = 0.87783961533…,  W(three faces, tr U alone, 9) = 1.09218191353…,  R = 0.019826677666…
+```
+
+W is y0 of the return-sum scan, and R is the real period between cusps of the shared card from `card_periods`.
+W(three faces, tr U alone, 9) is the hypergeometric sum with parameters 1/3, 1/3, 2/3, 2/3 at 1, the return sum at
+the top value of the closed surface of three faces of SU(3) with tr U alone. Its node has a square determinant, by
+hand. The first relation ties the gluon surface with the usual action to the cell f3², and the second ties the
+gluon surface with tr U alone to the same cell. Tied: 2 of 2 pairs. The existence of each tie was predicted from
+the rule, and the whole numbers were found by the search.
+
+**The Counting Test.** At a prime p the group of the twisted card has a finite piece of
+n_p = p² + p − χ(p) a_p elements, the analogue of the number of points of an elliptic curve modulo p. P(X) is the
+product of n_p/p² over the primes up to X. It stays bounded for rank 0 and grows as log X for rank 1, which is the
+first form of the conjecture of Birch and Swinnerton-Dyer, at weight 4. The slope is the growth of log P against
+log log X from X = 10³ to X = 200,000: 0 for rank 0 and 1 for rank 1. The a_p are those of the card, which the count
+of the cell gives modulo p at the 32 primes of the generator.
+
+| Twisted card | Rank | P(10²) | P(10³) | P(10⁴) | P(10⁵) | P(2·10⁵) | Slope |
+|---|---|---|---|---|---|---|---|
+| 6.4.a.a | 0 | 1.183 | 1.500 | 1.455 | 1.428 | 1.383 | −0.14 |
+| 8.4.a.a | 0 | 1.954 | 1.915 | 1.862 | 1.798 | 1.947 | 0.03 |
+| 14.4.a.b | 0 | 2.743 | 3.317 | 3.159 | 2.710 | 3.026 | −0.16 |
+| 18.4.a.a | 0 | 1.968 | 1.992 | 2.181 | 2.163 | 2.100 | 0.09 |
+| 25.4.a.a | 1 | 18.206 | 22.093 | 31.612 | 38.463 | 40.767 | 1.08 |
+| 32.4.a.a | 1 | 11.454 | 17.486 | 24.930 | 31.729 | 33.699 | 1.15 |
+| 48.4.a.a | 1 | 6.458 | 9.287 | 13.896 | 17.450 | 17.365 | 1.10 |
+| 54.4.a.a | 1 | 4.832 | 10.412 | 12.313 | 16.482 | 17.537 | 0.92 |
+| 64.4.a.b | 1 | 7.981 | 11.381 | 16.936 | 20.770 | 21.371 | 1.11 |
+| 90.4.a.a | 1 | 3.677 | 5.171 | 8.848 | 10.564 | 10.896 | 1.31 |
+| 96.4.a.b | 1 | 4.555 | 6.821 | 9.419 | 12.101 | 13.178 | 1.16 |
+| 102.4.a.c | 1 | 8.041 | 8.948 | 14.701 | 18.121 | 19.782 | 1.39 |
+| 128.4.a.c | 1 | 3.688 | 7.298 | 8.648 | 13.680 | 14.856 | 1.25 |
+| 150.4.a.e | 1 | 5.054 | 10.368 | 13.601 | 15.339 | 18.505 | 1.02 |
+
+The slope is below 1/2 at 4 of 4 twisted cards of rank 0 and above 1/2 at 10 of 10 of rank 1. The three edges
+chosen for the first run are K⁴ at M = 8 with 6.4.a.a (slope −0.14), R5 at M = 25 with 150.4.a.e (1.02) and f5 at
+M = 5 with 25.4.a.a (1.08). The test was run for 14 of the 19 twisted cards. The cards 22.4.a.a, 114.4.a.d,
+342.4.a.d, 350.4.a.r and 1078.4.a.f were not run.
+
+**What It Shows.** The idea of finite order holds, with the group of the card twisted by the character of the
+node. Rank 0 gives a name at 7 of 7 points and rank 1 leaves a part without a name at 22 of 22. The three steps
+from a card to a constant are then a count of critical points modulo p for the character, a twist, and a rank.
+They state in advance whether the constant of a system is a value of its card. A constant without a name is a new
+number of a definite kind, the logarithm of a point of infinite order, and there is one such number for each
+twisted card of rank 1, shared by every system that reaches that card. For the conjecture: the part 'values' holds
+in the form of the rule at 29 of 29; the part 'rank' has a second reading, the rank of the twisted card decides
+the name; the part 'fingerprint' holds for constants without a name in 2 of 2 pairs; and the ties are a property
+predicted from the rule and then found, which is the part 'prediction'.
+
+**Not Done.** The entry of the matrix of Frobenius at an edge, which would give the order of the one point, was not
+computed. The rank of the group answers the question at the 29 points: rank 0 leaves only points of finite order,
+and at rank 1 no constant has a name. For the 7 special values with nodes over Q(√−3) the character that carries
+the tie was not singled out between 1 and χ(−3).
+
+**Literature.** A search returned an Oxford thesis on the singular fibre of the quintic family, which is the cell f5
+at M = 5, that relates the conjecture of Beilinson to the vanishing at s = 2 of the L-function twisted by the
+character of 5. The thesis was not read. The rule across a table of cells, the character by counting, and the
+whole-number ties between systems were not found in one search.
+
+**Next Targets.**
+
+- The 14 hypergeometric families as an independent test: the scan of 19 December 2026 found a name at 1 of 14
+  top values, and the rule predicts which one from the characters and ranks.
+- One generating number for each twisted card of rank 1, and every constant without a name written as a fraction
+  of it plus a fraction of a period. The cards 54.4.a.a and 27.4.a.a have two constants each.
+- The derivative L′(card ⊗ χ, 2) of each twisted card of rank 1, compared with the constants without a name.
+- The 7 special values with nodes over Q(√−3).
+- The mixed cells of degree 6, and the rule applied to a new system before its constant is computed.

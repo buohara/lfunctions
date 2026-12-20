@@ -338,6 +338,41 @@ values of its blocks. Two rules were measured on 32 cells of weight 2 to 4.
 A card recurs across cells: 6.4.a.a lies in K⁴, R5, Q R4 and K R4, and the three cards of K⁴ are the three cards
 of Q R4 under M → (M/2)². The tables of all 32 cells are in the notes.
 
+**The rule for one edge (20 December 2026,
+[edge_rule.py](../experiments/mesh_lfunction/edge_rule.py)).** On the mesh the unknowns sit on edges, and an edge
+is shared by several faces. For the rotors of 3D the sum over one edge rotor R of ψ(t·2⟨XR⟩) is p times the
+Kloosterman sum Σ ψ(t(x + n/x)), with n the norm of X, where X collects what the edge touches (181,226 of 181,226
+values). Three such steps reduce the tetrahedron to one equation in three step factors, with the cards of the
+four-face surface (18 of 18). The rule needs no tie between faces, so it applies where faces share edges in any
+pattern. The rule for SU(3) and a mesh that is not one closed surface are the next two steps.
+
+**The return sum by place (20 December 2026,
+[return_sum_scan.py](../experiments/mesh_lfunction/return_sum_scan.py)).** The return sum of a cell is one function
+of M, given by a series from M = ∞ and followed inward with the differential equation of the cell. It was computed
+at the 39 points where the generator found a card. At an interior special value a part of it is a value of the card
+at 20 of 20 points. At an edge, the outermost special value on its side, it is a value of the card at 3 of 18, and
+those 3 are multiples of Z0. The step from a card to a constant therefore works at interior special values with no further
+input, and the open problem is confined to the edges. The gluon surface has three named values, at M = 2, −6 and 0.
+A rule proposed by the user, a name exactly when L(card, 2) is not zero, holds at 27 of 39 points; at the edges
+its half 'L(card, 2) = 0 gives no name' holds at 10 of 10.
+
+**The node rule (20 December 2026, [node_rule.py](../experiments/mesh_lfunction/node_rule.py)).** A special value
+has singular points, each a cone over a quadratic form Q in the four variables of the cell. The determinant of Q
+gives a quadratic character χ, found by counting modulo p. Every part of the return sum is a value of the card
+exactly when the card twisted by χ has rank 0, at 29 of 29 special values with nodes over Q. The idea that a
+constant has a name exactly when a point of a group has finite order is the user's, and the group is that of the
+twisted card. A constant without a name is the logarithm of a point of infinite order, and two systems with the
+same twisted card of rank 1 share it up to whole numbers and a period (2 of 2 pairs, both with a gluon surface).
+
+| Step for a new system | What it gives |
+|---|---|
+| Count the critical points at a special value modulo p, with the symbol of the quadratic form | the character χ of the node |
+| Twist the card by χ and read its rank, from the LMFDB or from the product over primes | rank 0: the constant is a value of the card; rank 1: it is not |
+| Look for another system with the same twisted card | the constant is tied to that system's constant by whole numbers |
+
+The table of constants therefore has two kinds of entry: the values of cards of rank 0, and one new number for each
+twisted card of rank 1.
+
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed
 classes. The count with a condition on the action and its mesh were not found.

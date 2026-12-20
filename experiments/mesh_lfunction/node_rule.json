@@ -1,0 +1,805 @@
+{
+ "primes": [
+  37,
+  41,
+  43,
+  47,
+  53,
+  59,
+  61,
+  67,
+  71,
+  73,
+  79,
+  83
+ ],
+ "points": [
+  {
+   "cell": "K^4",
+   "M": -8,
+   "card": "6.4.a.a",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "6.4.a.a"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "K^4",
+   "M": -4,
+   "card": "12.4.a.a",
+   "place": "interior",
+   "nodes": "4 over Q",
+   "characters": [
+    -4
+   ],
+   "twisted": [
+    "48.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "-0.714713286428860527869972490487533027853027263"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "K^4",
+   "M": 0,
+   "card": "8.4.a.a",
+   "place": "interior",
+   "nodes": "6 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "8.4.a.a"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "K^4",
+   "M": 4,
+   "card": "12.4.a.a",
+   "place": "interior",
+   "nodes": "4 over Q",
+   "characters": [
+    -4
+   ],
+   "twisted": [
+    "48.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.714713286428860527869972490487533027853027263"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "K^4",
+   "M": 8,
+   "card": "6.4.a.a",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "6.4.a.a"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "K^3 Q",
+   "M": -6,
+   "card": "96.4.a.e",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    -4
+   ],
+   "twisted": [
+    "96.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.11536058394036531229128203038737834460604099"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "K^3 Q",
+   "M": -2,
+   "card": "32.4.a.a",
+   "place": "interior",
+   "nodes": "3 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "32.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "-0.426360262545229993272765572937846196206462212"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "K^3 Q",
+   "M": 2,
+   "card": "32.4.a.c",
+   "place": "interior",
+   "nodes": "3 over Q",
+   "characters": [
+    -4
+   ],
+   "twisted": [
+    "32.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.426360262545229993272765572937846196206462212"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "K^3 Q",
+   "M": 6,
+   "card": "96.4.a.b",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "96.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.11536058394036531229128203038737834460604099"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "Q F4",
+   "M": -8,
+   "card": "64.4.a.d",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    -4
+   ],
+   "twisted": [
+    "64.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.08731032623967599238600937326066598591747691"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "Q F4",
+   "M": 0,
+   "card": "64.4.a.c",
+   "place": "interior",
+   "nodes": "not nodes",
+   "characters": [],
+   "twisted": [],
+   "whole": true,
+   "unnamed": [],
+   "ranks": []
+  },
+  {
+   "cell": "Q F4",
+   "M": 8,
+   "card": "64.4.a.b",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "64.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.08731032623967599238600937326066598591747691"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "Q R4",
+   "M": 0,
+   "card": "8.4.a.a",
+   "place": "interior",
+   "nodes": "not nodes",
+   "characters": [],
+   "twisted": [],
+   "whole": true,
+   "unnamed": [],
+   "ranks": []
+  },
+  {
+   "cell": "Q R4",
+   "M": 4,
+   "card": "12.4.a.a",
+   "place": "interior",
+   "nodes": "4 over Q",
+   "characters": [
+    -4
+   ],
+   "twisted": [
+    "48.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.714713286428860527869972490487533027853027263"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "Q R4",
+   "M": 16,
+   "card": "6.4.a.a",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "6.4.a.a"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "Q f4",
+   "M": -4,
+   "card": "128.4.a.d",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    -8
+   ],
+   "twisted": [
+    "128.4.a.c"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.04642725768057620425728922450345629886940135"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "Q f4",
+   "M": 4,
+   "card": "128.4.a.b",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    8
+   ],
+   "twisted": [
+    "128.4.a.c"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.04642725768057620425728922450345629886940135"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "F3^2",
+   "M": -6,
+   "card": "60.4.a.a",
+   "place": "edge",
+   "nodes": "4 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "60.4.a.a",
+    "180.4.a.d"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.67704851325778612779258078857298881969871675"
+   ],
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "F3^2",
+   "M": -5,
+   "card": "17.4.a.a",
+   "place": "interior",
+   "nodes": "12 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "17.4.a.a",
+    "153.4.a.d"
+   ],
+   "whole": false,
+   "unnamed": [
+    "-0.935538236353463440734696504248914808734725093"
+   ],
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "F3^2",
+   "M": -4,
+   "card": "14.4.a.b",
+   "place": "interior",
+   "nodes": "9 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "14.4.a.b"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "F3^2",
+   "M": 3,
+   "card": "21.4.a.a",
+   "place": "interior",
+   "nodes": "4 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "21.4.a.a",
+    "63.4.a.c"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.498948898588244728650548180692560991681129746"
+   ],
+   "ranks": [
+    1,
+    0
+   ]
+  },
+  {
+   "cell": "F3^2",
+   "M": 4,
+   "card": "10.4.a.a",
+   "place": "interior",
+   "nodes": "6 over Q",
+   "characters": [
+    -3
+   ],
+   "twisted": [
+    "90.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.705835900325105577651773268388088290764779391"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "F3^2",
+   "M": 12,
+   "card": "102.4.a.c",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "102.4.a.c"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.17596909016874379963764119830151905411116734"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "f3^2",
+   "M": -3,
+   "card": "27.4.a.a",
+   "place": "edge",
+   "nodes": "2 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "27.4.a.a",
+    "27.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.87783961533483392954706099038901700464834311"
+   ],
+   "ranks": [
+    1,
+    0
+   ]
+  },
+  {
+   "cell": "f3^2",
+   "M": 6,
+   "card": "54.4.a.a",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "54.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.11078951543475782766847703799931531649603548"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "F5",
+   "M": -6,
+   "card": "38.4.a.a",
+   "place": "interior",
+   "nodes": "5 over Q",
+   "characters": [
+    -3
+   ],
+   "twisted": [
+    "342.4.a.d"
+   ],
+   "whole": false,
+   "unnamed": [
+    "-0.574009779256229330089102989153413427346577621"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "F5",
+   "M": 2,
+   "card": "22.4.a.a",
+   "place": "interior",
+   "nodes": "10 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "22.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.303454676311366139064568180191195106121212054"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "F5",
+   "M": 3,
+   "card": "7.4.a.a",
+   "place": "interior",
+   "nodes": "10 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "7.4.a.a",
+    "63.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.816968591687942631872431163526952168006299638"
+   ],
+   "ranks": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "F5",
+   "M": 10,
+   "card": "70.4.a.c",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    5
+   ],
+   "twisted": [
+    "350.4.a.r"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.17916512602414524186747005380993798950767262"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "R5",
+   "M": -7,
+   "card": "14.4.a.a",
+   "place": "regular",
+   "nodes": "none",
+   "characters": [],
+   "twisted": [],
+   "whole": true,
+   "unnamed": [],
+   "ranks": []
+  },
+  {
+   "cell": "R5",
+   "M": 1,
+   "card": "6.4.a.a",
+   "place": "interior",
+   "nodes": "10 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "6.4.a.a"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "R5",
+   "M": 9,
+   "card": "6.4.a.a",
+   "place": "interior",
+   "nodes": "5 over Q",
+   "characters": [
+    -3
+   ],
+   "twisted": [
+    "18.4.a.a"
+   ],
+   "whole": true,
+   "unnamed": [],
+   "ranks": [
+    0
+   ]
+  },
+  {
+   "cell": "R5",
+   "M": 25,
+   "card": "30.4.a.a",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    5
+   ],
+   "twisted": [
+    "150.4.a.e"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.40184568794862393641243194664416898993044238"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "f5",
+   "M": 5,
+   "card": "25.4.a.b",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    5
+   ],
+   "twisted": [
+    "25.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.07072586843015580057073955883153804759023285"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "S33",
+   "M": -9,
+   "card": "33.4.a.b",
+   "place": "edge",
+   "nodes": "2 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "33.4.a.b",
+    "99.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.33387221268315985410935379940627618857312095"
+   ],
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "S33",
+   "M": -6,
+   "card": "54.4.a.d",
+   "place": "interior",
+   "nodes": "6 over Q",
+   "characters": [
+    -3
+   ],
+   "twisted": [
+    "54.4.a.a"
+   ],
+   "whole": false,
+   "unnamed": [
+    "-0.71265376388178848746318990752048182727873364"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "S33",
+   "M": 0,
+   "card": "108.4.a.b",
+   "place": "interior",
+   "nodes": "12 over Q(√−3)",
+   "characters": [
+    1,
+    -3
+   ],
+   "twisted": [
+    "108.4.a.b",
+    "108.4.a.b"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.0630220652644458829712961831265628246111434351"
+   ],
+   "ranks": [
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "S33",
+   "M": 2,
+   "card": "22.4.a.c",
+   "place": "interior",
+   "nodes": "9 over Q",
+   "characters": [
+    -7
+   ],
+   "twisted": [
+    "1078.4.a.f"
+   ],
+   "whole": false,
+   "unnamed": [
+    "0.43504461130991750243811578131398011564979573"
+   ],
+   "ranks": [
+    1
+   ]
+  },
+  {
+   "cell": "S33",
+   "M": 18,
+   "card": "114.4.a.d",
+   "place": "edge",
+   "nodes": "1 over Q",
+   "characters": [
+    1
+   ],
+   "twisted": [
+    "114.4.a.d"
+   ],
+   "whole": false,
+   "unnamed": [
+    "1.12556477225308312309044923851714370645379854"
+   ],
+   "ranks": [
+    1
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "card": "27.4.a.a",
+   "first": "f3^2 at -3",
+   "second": "three faces of SU(3) with tr U alone at 9",
+   "relation": [
+    3,
+    2,
+    -243
+   ],
+   "root": "1.0"
+  },
+  {
+   "card": "54.4.a.a",
+   "first": "f3^2 at 6",
+   "second": "S33 at -6",
+   "relation": [
+    -20,
+    -5,
+    324
+   ],
+   "root": "1.7320508075688772935"
+  }
+ ]
+}
