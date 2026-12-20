@@ -1919,3 +1919,64 @@ tried for both and gave no relation.
 The cube of the 4D mesh, 6 faces, where the formula for both traces first needs the terms from faces held at an
 eigenvalue −1.
 
+## The Four Numbers at the Top Value of a Gluon Surface (2026-12-19, `top_value_numbers.py`)
+
+Themes: GC (the equation of the family), Langlands (the values and periods of the card).
+
+**The four numbers.** The recurrence of the closed walks has four solutions. Replacing n by n + e in the
+recurrence and keeping powers of e up to e³ gives four series c_n, c_n′, c_n″, c_n‴, and with z = 1/M (z = 1/M³
+for tr U alone)
+
+```
+y0 = Σ c_n zⁿ                                          the return sum
+y1 = y0 log z + Σ c_n′ zⁿ
+y2 = y0 log²z / 2 + (Σ c_n′ zⁿ) log z + Σ c_n″ zⁿ
+y3 = y0 log³z / 6 + … + Σ c_n‴ zⁿ
+```
+
+Their values at the top value are Y0, Y1, Y2, Y3, and Y0 is the constant W. Each was summed from the recurrence
+with two extrapolations that agree to more than 140 digits.
+
+| | tr U alone, M = 9, card 27.4.a.a | The usual action, M = 18, card 114.4.a.d |
+|---|---|---|
+| Y0 | 1.09218191353319949848 | 1.12556477225308312309 |
+| Y1 | −6.69373820038456899229 | −2.86354121861836817685 |
+| Y2 | 20.92099393545102084954 | 3.81434127390615171891 |
+| Y3 | −45.05871106355730411769 | −3.77971835353188546721 |
+
+**The relations found,** each by a search for whole-number relations at 45 digits:
+
+| | tr U alone | The usual action |
+|---|---|---|
+| Y1 is a value of the card | Y1 = 9 L(1) | Y1 = L(1)/2 |
+| One combination of Y2 and Y0 is a period of the card | Y2 + π² Y0 = 162 π² R | 7 Y2 + π² Y0 = −(228/13) π² R |
+| Y3 follows from Y1 and Y0 | Y3 = π² Y1 + 16 ζ(3) Y0 | 21 Y3 = 3π² Y1 + 4 ζ(3) Y0 |
+| Y0 against all of the above | none found | none found |
+
+R is the real part of the integral of the form between two cusps: from 0 to 1/3 for 27.4.a.a, R =
+0.01982667766695843945, and from 0 to 1/2 for 114.4.a.d, R = −0.21842735593814700038. The value L(1) is π times
+an imaginary part of the same kind, up to a rational factor (18 and 76/9).
+
+The four numbers therefore carry one free number. The card fixes Y1 and one combination of Y2 and Y0, a relation
+with π² and ζ(3) fixes Y3, and Y0 = W stays free. For tr U alone the whole numbers of the third row are those of
+the known family: 9, 54 and −144 give 9 Y3 = 9π² Y1 + 144 ζ(3) Y0. For the usual action the same reading gives
+the whole numbers 21, 18 and −4, up to a common factor. The two rows above it agree with them: the ratio of Y2 to
+π² Y0 is 6 · 9/54 = 1 and 6 · 21/18 = 7.
+
+**A guess about W, tested.** The guess was that W has no name because the card has a zero at the centre. The
+fourteen hypergeometric families with four numbers per prime were used as the test (`families`). For each, the
+form at the special point was found from the walk series modulo p among 4020 forms, one match each. Eight of the
+fourteen forms have a zero at the centre, and 864.4.a.a has rank 2. Of the six without a zero, the return sum is a
+rational multiple of L(2)/π² in one: W = 16 L(2)/π² for the parameters 1/2, 1/2, 1/2, 1/2 and the form 8.4.a.a.
+The guess fails at 1 of 6. With the free 4D mesh, where Z0 = 3 L(2)/π² for 6.4.a.a, the return sum is named in the
+two cubic meshes of 4D and in none of the thirteen other families.
+
+**Literature.** The relations of the first column agree in form with the published account of the hypergeometric
+families (Bönisch, Klemm, Scheidegger and Zagier 2022), which also reports only the series for the return sum.
+The identity for 8.4.a.a is a theorem of Zudilin (2018). One search with the first terms of the walk series
+found no source for the family of the second column.
+
+**Next targets.** The integral over the group in place of the flat sum over the eigenvalues, to see which of
+the four numbers it brings in. The same four numbers at M = 2, −6 and −9. A rule for the rational factors 9, 1/2,
+162 and 228/13.
+

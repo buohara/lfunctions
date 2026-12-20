@@ -211,6 +211,16 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
   coefficients up to 10⁵.
 - What stands: the recurrence of the walk series, the four special values, and one form for each among 4020.
 
+## The Zero at the Centre as the Reason the Return Sum Has No Name (19 December 2026)
+
+- The guess: the return sum at the top value is a value of the card when the card has no zero at the centre, and
+  has no name when it has one. It fits the two gluon surfaces of three faces (zero, no name) and the free 4D mesh
+  (no zero, Z0 = 3 L(2)/π²).
+- The test on the fourteen hypergeometric families (`top_value_numbers.py families`): eight have a zero at the
+  centre. Of the six without one, the return sum is a rational multiple of L(2)/π² in 1 of 6. The guess fails.
+- What stands: three of the four numbers at the top value are tied to the card in both gluon families, and the
+  return sum is the one that is free.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

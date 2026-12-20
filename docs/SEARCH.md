@@ -292,7 +292,10 @@ the same surface is a second family of four numbers per prime
 ([su3_three_faces_action.py](../experiments/mesh_lfunction/su3_three_faces_action.py)), with the cards 114.4.a.d,
 22.4.a.c, 54.4.a.d and 33.4.a.b at M = 18, 2, −6 and −9, each matched modulo p at 43 or 44 primes. The card has a
 zero at the centre at the three values where every face sits in the centre of the group, and at neither of the
-other two. The next targets are names for the return sums of the two meshes at their top values, the curves behind
+other two. At the top value the recurrence of the walks gives four numbers, and the card fixes all but the return
+sum ([top_value_numbers.py](../experiments/mesh_lfunction/top_value_numbers.py)): with the usual action,
+Y1 = L(114.4.a.d, 1)/2, the combination 7 Y2 + π² Y0 is a period of the card, and 21 Y3 = 3π² Y1 + 4 ζ(3) Y0. The
+next targets are the integral over the group in place of the flat sum over the eigenvalues, the curves behind
 the second term of the count, the surface of four faces, the terms from faces held at an eigenvalue −1, the curve
 where five discs meet, the card of the mesh of the cube, and the first level by states on the 4D mesh.
 
