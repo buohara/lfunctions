@@ -499,3 +499,122 @@ The rule on s is that the constants are values at s = 2, of the card and of its 
 are their values at s = 1 and s = 3. The measurements are in the sections of
 [NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. The next targets are a proof of the
 formula for F0, a rule for the rational factors, and the same reading on a second mesh.
+
+## The Directions of the README up to 20 December 2026
+
+The README carried these lists until 20 December 2026, when it was shortened. They are kept here as a dated record. Step 7 of the second list, the formula for L′, was run on 20 December and holds at 18 of 18 systems.
+
+The directions are listed in order of priority, as ranked on 19 December 2026. Directions 8, 9 and 10 were added
+after the ranking.
+
+1. The constant Z1 was named on 19 December 2026 as a value of the partner of the card at s = 2, and the result
+   is reported under Results. Two parts remain: a rule for the rational factors, which were fitted, and a test of
+   the same reading on a second mesh, where the card and its partner are different forms.
+2. The gluon field of SU(3) on the 4D mesh is a sum over closed surfaces of faces, and each surface contributes an
+   L-function of the field Q(√−3). Three counts were made on 19 December 2026 and are reported under Results. A
+   closed surface does not separate the circle group from SU(2), and a guess about the mass gap failed there. A
+   curve where three surfaces meet does separate them, through the centre of the group. For SU(3) the centre term
+   runs over the cube roots of 1 in Z/p, which number three only at the primes that split in Q(√−3). This holds for
+   the equation with tr U alone and the formula fails for tr U + tr U⁻¹. The closed surface of three faces was
+   then identified as a named family of four numbers per prime, with the cards 27.4.a.a and 27.3.b.a at its
+   special values. With the usual action the same surface is a second family, with four cards of weight 4 at its
+   special values. At the top value three of the four numbers of each family are tied to the card, and the return
+   sum is the free one. The integral over the group has the special values of the mesh and is a further new
+   number at the top value. The next targets are the two factors of the equation of the group integral, the
+   family of curves in the second piece of the count, names for the new sums from the partner of the card, the
+   surface of four faces, the terms of the equation with both traces from faces held at an eigenvalue −1, the
+   curve where five discs meet, and the card of the mesh of the cube.
+3. The constants of the 4D mesh and the group were joined by one test, which was run on 19 December 2026 and is
+   reported under Results. Group elements that do not share an edge produce no new constants, so new numbers can
+   enter the gluon field only where faces share edges. This sharpens direction 2.
+4. The formula for F0 requires a proof. It is one instance of a rule satisfied by five related integrals: at the
+   massless point, the derivative of each integral with respect to M equals −1/24 of the integral plus an
+   elementary number.
+5. The constants of lattice field theory with quarks are candidates for closed forms of the same kind. The quark
+   field has its own equation on the 4D mesh, and its card is counted first.
+6. The rotor numbers of the odd meshes are candidates for L-functions of their own: 2, 4, 8 and 16 numbers
+   behind the meshes of 3, 5, 7 and 9 directions. The case of 3 directions should be a curve of genus one, which
+   the LMFDB can confirm.
+7. Three longer-standing items remain: the extension of the knowledge base from two step factors to four, the
+   matching of the nets to materials through JARVIS-WTB and the OPTIMADE providers, and a counted row for the
+   ordinary periodic table.
+8. An interaction can be written as a product rule: the lines that meet at a point of the 4D mesh have step
+   factors that multiply to 1, direction by direction. This is the condition that ties the faces of a gluon
+   surface, so the same count applies to QED and to the electroweak fields. For one photon the equations reduce by
+   hand to the 3D mesh at two energies fixed by a quadratic equation, and the prediction is that the family
+   carries the cards of the 3D mesh. The steps are one photon, two photons, the W, Z and Higgs on the same lines,
+   and one closed surface for the group of the Standard Model. The fourth step is counted and is listed under
+   Results. The first three are not yet counted. The mesh of four eigenvalues, which belongs to the group
+   SU(3) × U(1) that remains at everyday energies, has a recurrence of degree 10 and is the next row.
+9. The generator of cells was run on 20 December 2026 for weight 2 to 4 and is listed under Results. The next
+   steps are the new cards entered in the deck, the scan at weight 5 and 6 and for arrays of 3 × 4 eigenvalues,
+   blocks with unequal coupling, the six numbers per prime of a mixed cell, and the change of variables behind the
+   shared cards of the 4D mesh and the face-centred cubic cell.
+10. The node rule of 20 December 2026 states in advance whether a constant has a name: the card is twisted by the
+    character of the singular point, and the rank of the twisted card decides. It is listed under Results. Its next
+    steps are steps 1 to 4 of the table below.
+
+### Proposed Steps of 20 December 2026 (Record)
+
+The following steps were proposed by the author on 20 December 2026. Steps 1 and 2 were run on the same day and are listed
+under Results. The others have not been started. The order is a recommendation, and the costs are estimates of
+working time.
+
+| Order | Step | Group | Cost (estimate) | Reason for the place |
+|---|---|---|---|---|
+| 1 | A check that the cell R5 is the four-loop banana diagram, a Feynman diagram of two points joined by five lines of equal mass in two dimensions, and whether its value at M = 25 is known. Other diagrams are then written as cells. | Feynman diagrams | 30 minutes | The check uses numbers that are already computed. If the value at M = 25 is open, the node rule gives the reason: the twisted card there has rank 1. |
+| 2 | The 14 hypergeometric families as an independent test of the node rule. The rule must select the one top value with a name out of 14, from characters and ranks alone. | Node rule | 1 to 2 hours | This test makes the rule solid. Four of the 14 families were already in hand: the cells f5, Q f4 and Q F4, and the gluon surface with tr U alone. |
+| 3 | A comparison of L′(card ⊗ χ, 2) with the constants without a name, for each twisted card of rank 1. | Node rule | 30 minutes | The derivative measures the height of a point, which is quadratic, and the constants are logarithms, which are linear. No linear relation is expected, and the test is cheap. |
+| 4 | The density of states, the number of states per unit of energy, as the bridge to materials: the imaginary part of the return sum is π times it. The known case is 4 L(8.4.a.a, 1)/π² at the centre of the 4D mesh. | Materials | 1 hour | The imaginary parts are in the scan. The work is the same scan for the cells of the 3D lattices and a comparison with published lattice integrals. |
+| 5 | A simpler cell that reaches the card 114.4.a.d, from which the top-value constant of the gluon surface can be read. | Node rule | 1 to 2 hours, uncertain | Such a cell ties the gluon constant to a simpler system, as happened for 54.4.a.a. It does not name the constant. |
+| 6 | One point exhibited explicitly: the 4D mesh at M = 4, where the part without a name is 0.7147… and the twisted card is 48.4.a.a of rank 1, built from the curves of the square net. | Node rule | Half a day or more, uncertain | It makes the point concrete. The construction is research in its own right. |
+| 7 | Hopping models of real materials from JARVIS-WTB: their special energies and cards, checked against published spectra for a few well-studied materials. | Materials | One day, with agents | Hopping strengths of real materials are not whole numbers, so a rule for rounding is needed first. Step 4 is the inexpensive first stage. |
+| 8 | Sizes and classes: specific heat and susceptibility from the density of states, and whether materials with the same card behave alike. | Materials | After step 7 | It depends on step 7. |
+| 9 | Hot gluon matter: temperature as one short closed direction of the mesh, on the gluon cells already counted. The guess is that the melting point is a special value. | Exotic regimes | 2 to 3 hours after a definition | The short closed direction must be written as a cell before a count is possible. |
+| 10 | Neutron star matter and black holes. | Exotic regimes | Not estimated | Nothing is set up. |
+
+The three gaps on the way to materials are real materials, interactions and measured properties. Two statements
+behind these steps were verified in step 1: R5 is the banana diagram, and the moments of Bessel functions of
+Broadhurst give its value at M = 1. A third is from memory and is to be verified in step 10: that modular forms
+count the states of black holes.
+
+Step 2 gave the constant of step 6 a closed form in a hypergeometric value and showed that a second system, the
+family X3,2,2, shares it. The point itself is still to be exhibited.
+
+A reading of the literature on 20 December changes steps 3 and 6. For the quintic family the point of step 6 is
+constructed in the thesis of W. Yang (Oxford, 2018), as the exceptional curve of a small resolution of the node, and
+the construction applies to any node. A relation of the kind of step 3 is conjectured for the quintic by Bönisch,
+Golyshev and Klemm (arXiv:2510.03939). It is quadratic in the constants, and step 3 becomes a test of that relation
+on the cards of the table.
+
+### The Practical Direction of 20 December 2026 (Record)
+
+A second list was proposed by the author on 20 December 2026, with the aim of a system that is useful for real
+materials. A useful table needs three things, and the steps are grouped by the one they supply.
+
+| What a useful table needs | State | Steps that supply it |
+|---|---|---|
+| A label computed from the system | Done for idealised nets in four variables | Step 3 extends it to two and three dimensions, where materials are |
+| The label predicts a measured quantity | Open. The label predicts which constants have closed forms and which systems share them | Step 4 gives the number of states per unit of energy, which is measured |
+| It holds on real materials | Open | Step 1 compares the special energies of ideal nets with measured spectra, and step 2 tests whether materials with one label behave alike |
+
+The steps are numbered as in the proposal. The order is the recommendation that was accepted, and the costs are
+estimates of working time.
+
+| Order | Step | Cost (estimate) | Reason for the place |
+|---|---|---|---|
+| Done | 3. The node rule on the cells of two and three variables. The generator lists 13 such cells with 36 special values. Every constant with a known card has a name (9 of 9 and 20 of 20), and the result is listed under Results. | 2 hours | These cells are the idealised nets of real materials: the square and triangular nets, the honeycomb of graphene, the three cubic nets and diamond. |
+| Done | 4. The return sum along M between the special values. It gives the curve for eight nets, the feature at each special energy in closed form, and card values at whole-number energies (116 of 116). | 1 hour | Its imaginary part is π times the number of states per unit of energy, the curve that step 1 compares with measurements. |
+| Done | 1. The special energies of three or four well-studied materials from the hopping models of JARVIS-WTB, against measured peaks in published spectra. Graphene, silicon and copper agree with 14 measured energies to within 1.0 eV, the error of the calculation behind the models. | 2 to 3 hours and one download | It calibrates the bridge. It uses no L-function and holds for any hopping strengths. |
+| Next | 2. The L-function label on real materials, and whether materials with one label share measured behaviour. A first measurement is in hand. The label of a band is the cell whose action its energy is a function of. The lowest band of silicon, germanium and tin is the diamond cell to 2% of its width (4 of 4 models), and the cubic metals do not fit their nets (3 of 31 within 5%). The test of a class against a measured curve is the remaining part. | One day | It depends on step 1. Real hopping strengths are not whole numbers, so a rounding rule comes first: the net with equal hoppings, then small whole-number ratios. |
+| Parked | 7. The conjectured quadratic formula for L′. | 2 to 3 hours | It would name combinations of the new numbers. It brings no material closer. |
+| Parked | 5. The seven special values with singular points over Q(√−3). | 1 to 2 hours | It needs a point where both twists have rank 0. The 8 cells of four variables and degree 6 are the place to look. |
+| Parked | 6. Rank 2: whether 864.4.a.a gives two independent new numbers. | 1 hour for the counting test | The test for two numbers needs a second system on that card. |
+| Parked | 8. Shared edges: the edge rule for SU(3), then meshes with shared edges. | Half a day or more | It is the direction of interactions, which real materials need, and it has no setup yet. |
+
+The guess for step 3, stated before the run, was that every constant in two and three dimensions has a name. In three variables the centre
+of the L-function is 3/2, which is not a whole number, so the rank of the node rule has nothing to act on. In two
+variables the curve at a special value degenerates, and the numbers are logarithms and π.
+
+Further counts of the free field at new energies or on larger meshes are not planned, because the row of the free
+field is now a rule. 
