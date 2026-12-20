@@ -221,6 +221,16 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What stands: three of the four numbers at the top value are tied to the card in both gluon families, and the
   return sum is the one that is free.
 
+## The Integral Over the Group as One of the Four Numbers (19 December 2026)
+
+- The guess: the weight of the group on each face replaces the unnamed return sum W by the named numbers at the
+  top value, the value L(1) of the card and its period.
+- The test (`group_integral.py`): the integral over the group at the top value, to 140 digits for tr U alone
+  and 125 digits for the usual action, searched against 1, Y0, Y1, Y2, Y3, π²Y0, π²Y1, π² and 1/π² with
+  coefficients to 10⁴. No relation in either family, 0 of 2.
+- What stands: for tr U alone the integral is a rational combination of 1, W, 1/π² and two further sums of the
+  walk series. For the usual action its equation has degree 6 where the walks have degree 4.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

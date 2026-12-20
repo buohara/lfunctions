@@ -1980,3 +1980,82 @@ found no source for the family of the second column.
 the four numbers it brings in. The same four numbers at M = 2, −6 and −9. A rule for the rational factors 9, 1/2,
 162 and 228/13.
 
+## The Integral Over the Group at the Top Value (2026-12-19, `group_integral.py`)
+
+Themes: GA (the weight of the group on each face), Fourier (the sum over representations), Langlands (the cards).
+
+**The question.** The return sum W = Y0 is a flat sum over the eigenvalues. The gluon field gives each face the
+weight of the group. The test asks which of the four numbers at the top value the integral over the group uses.
+
+**The equation.** For three elements of SU(3) with product 1, the moments of the action S are
+
+```
+m_n = Σ over representations L of (1/dim L) Σ over n = k1 + k2 + k3 of  n!/(k1! k2! k3!) b_L(k1) b_L(k2) b_L(k3)
+```
+
+where b_L(k) counts the walks of k steps from 0 to L that stay in the chamber x, y ≥ 0, with the weights of V (and
+of V*) as steps. Checks by hand: m_3 = 2 + 3 = 5 for tr U alone, and m_2 = 6, m_3 = 10 for the usual action.
+Without the factor 1/dim L and with weights in place of representations, the same sum is the walk number c_n.
+Two computations of the moments agree at 31 of 31 and 25 of 25 terms. The integral over the group at the top
+value is Wg = Σ m_n / topⁿ.
+
+**tr U alone, top value M = 9.**
+
+| | |
+|---|---|
+| Moments | 1, 5, 210, 19404, 2774772, … at n = 0, 3, 6, 9, 12 |
+| Recurrence | (k+1)(k+2)²(k+3) m_3k = 9 (3k−2)(3k−1)(3k+1)(3k+2) m_3(k−1), 30 of 30 |
+| Against the walks | m_3k = c_3k · 12 (3k+1)(3k+2) / ((k+1)⁴ (k+2)³ (k+3)), 31 of 31 |
+| Value | Wg = 1.00731766299118795859, two extrapolations agree to 140 digits |
+| Closed form | Wg = 243 F − 243, with F the hypergeometric sum with −2/3, −1/3, 1/3, 2/3 above and 2, 2, 3 below, at 1 (60 digits) |
+| In the sums of the walk series | 5600 Wg = −1360800 − 142398 W + 758889/π² + 1165410 S1 + 1888000 S2 |
+| Against the four numbers | none found for Wg, and none for S1 (coefficients to 10⁴) |
+
+Here a_k = c_3k/729ᵏ, W = Σ a_k, S1 = Σ a_k/(k+1) = 1.03396372482699077292 and S2 = Σ a_k/(k+2)³ =
+0.12716223662726578869. The relation was found at 110 digits, and no relation exists without S2 (coefficients to
+10⁸). The equation of the group integral is the equation of the walks with its parameters moved by whole numbers,
+and one constant on the right side.
+
+**The usual action, top value M = 18.**
+
+| | |
+|---|---|
+| Moments | 1, 0, 6, 10, 132, 630, 6030, 45276, 429870, … |
+| Recurrence | 12 shifts with polynomials of degree 6, found from 420 moments, 409 of 409 (`derive`) |
+| Special values | (M − 18)(M − 2)(M + 6)(M + 9)(M² + 9M + 27): the walks' special values at 5 of 5 factors |
+| Value | Wg = 1.02216289579558217490, two extrapolations agree to 125 digits |
+| Against the four numbers | none found (coefficients to 10⁴) |
+
+The walks obey a recurrence of degree 4, and the group integral needs degree 6. One search found no recurrence of
+degree 4 with up to 60 shifts and none of degree 5 with up to 51 shifts, also with the first 40 terms left out
+(run once, not kept in the script). The squared factor (7M² + 78M + 432)² of the walk recurrence is absent, and a
+factor of degree 6 with no rational root takes its place. The first coefficient is −23 (n+3)(n+4)(n+5)²(n+6)².
+
+**The second piece of the count at M = −6.** The count over the finite group is p⁶[t1 + (p² + p) t2 + p³ ts]. For
+the usual action t2 was known modulo p. At M = −6 it is exact:
+
+```
+t2 = −2p² − (2 + 6χ) p − 6 − p (a_p(54.2.a.a) + a_p(54.2.a.b)),   χ = +1, −1 as p ≡ 1, 2 mod 3
+```
+
+at 43 of 43 primes from 7 to 199. The two forms are the curves 54.a and 54.b, and neither was in the deck. At M =
+18, 2 and −9 no single form and no pair of forms of weight 2, level up to 1500 and dimension up to 2 fits (one
+search, not kept in the script).
+
+**Result.** The integral over the group is not one of the four numbers. For tr U alone it is the return sum W,
+1/π² and two further sums of the same series, S1 and S2, with rational coefficients. The weight of the group
+brings in numbers of the kind of W, and the named numbers Y1 and Y2 stay with the other three solutions. The
+special values are those of the mesh in both cases, so the places where the card changes are read correctly from
+the flat sum.
+
+**Parts of the conjecture.** Transitions: supported, 5 of 5 special values shared. Values: the group integral at
+the top value is a new number in both families, with a closed hypergeometric form in the first. Degree: the
+group integral of the usual action has six numbers where the mesh has four. A guess: the two extra numbers
+belong to a family of curves, the one that gives 54.a and 54.b at M = −6.
+
+**Literature.** Not searched for this section.
+
+**Next targets.** The two factors of the equation of degree 6, and the curve family in the second piece of the
+count at every M. Names for S1 and S2 from the partner of the card 27.4.a.a, by the method that named Z1. The
+second piece at M = 18, 2 and −9 with forms of larger dimension.
+

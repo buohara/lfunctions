@@ -110,6 +110,7 @@ A part that fails for a system is recorded as a result for that system.
 | The closed surface of three faces for SU(3), with the equation in tr U alone, is a named family. Its mesh has 4 dimensions and 9 neighbours and is the product of two meshes of one face: with x_ij = u_(i+j) v_(i−j), the sum of the nine entries is (u₁ + u₂ + u₃)(v₁ + v₂ + v₃). The mesh folded by the permutations of the eigenvalues is the hypergeometric family with parameters 1/3, 1/3, 2/3, 2/3 at M³/729, with four numbers per prime, and the other two pieces of the count are polynomials in p. The family degenerates at M = 0 and at M = 9, 9ω, 9ω², the centre of the group. There the cards are 27.3.b.a, with multiplication by Q(√−3), and 27.4.a.a, which has a zero at the centre. The return sum of the mesh at the top value, 1.0921819135…, is not yet named. | The family at 4092 of 4092 pairs of a prime and a value of M, for the 44 primes from 5 to 199. The two polynomial pieces at 4222 of 4222. Each special card at 44 of 44 primes. The product form of the count at 1156 of 1156. |
 | The same surface with the usual action, tr U + tr U⁻¹ on every face, is a second family with four numbers per prime, on a mesh of 4 dimensions with 18 neighbours. Its special values are M = 18, where every face is 1, M = −9, where every face is an element ω of the centre, and M = −6 and M = 2, where faces have an eigenvalue −1. The cards there are 114.4.a.d, 33.4.a.b, 54.4.a.d and 22.4.a.c. The card has a zero at the centre exactly at the values where every face sits in the centre of the group. The return sum of the mesh at the top value, 1.1255647722…, is not yet named. | The count over the whole group SL(3, Z/p) at 32 of 32 values of M, p = 5 to 13. The count against the series of closed walks modulo p at 4178 of 4178 pairs. Each card matched modulo p at 43 or 44 primes, and alone among 4020 forms. The zero at the centre in 3 of 3 cases, and its absence in 2 of 2. |
 | At the top value of a three-face surface the recurrence of the closed walks gives four numbers, and the card there fixes all but one. With the usual action and the card 114.4.a.d: Y1 = L(1)/2, the combination 7 Y2 + π² Y0 is −(228/13) π² times a period of the card, and 21 Y3 = 3π² Y1 + 4 ζ(3) Y0. The free number is the return sum Y0. With tr U alone and 27.4.a.a the relations are Y1 = 9 L(1), Y2 + π² Y0 = 162 π² times a period, and Y3 = π² Y1 + 16 ζ(3) Y0. A guess that the return sum is unnamed because the card has a zero at the centre was tested on the fourteen hypergeometric families and fails. | Each number to more than 140 digits, and each relation found at 45 digits with coefficients up to 228. No relation for Y0, with coefficients up to 10⁴. The guess: 1 of 6 families without a zero has a named return sum. |
+| The integral over the group, with the weight of the group on each face, is a different number from the return sum and from the other three. For tr U alone it is 1.00731766299…, a hypergeometric sum, and it equals a rational combination of the return sum, 1/π² and two further sums of the same series. For the usual action it is 1.02216289579…, and its moments obey a recurrence of degree 6 where the walks have degree 4, with the same special values 18, 2, −6, −9 and the roots of M² + 9M + 27. At M = −6 the second piece of the count over the finite group carries the curves 54.a and 54.b. | Values to 140 and 125 digits. Recurrence: 409 of 409 terms. Special values shared: 5 of 5. No relation with the four numbers in either family, with coefficients up to 10⁴. Curves: 43 of 43 primes. |
 | The bad primes of an L-function are the primes that divide the distance from the parameter to a special value. | 108 of 108 curves of the two shared planar families, 117 of 132 curves that belong to a single net, 94 of 94 cases in 3D and 38 of 38 cases in 4D |
 | At the massless point M = 2n the L-function has fewer numbers per prime, and its bad primes are exactly the primes up to n. | 5 of 5 cases: n = 3, 4, 5, 6, 8 |
 | In the plane, the density of states and the response at the origin are rational multiples of a period of the curve, and the free energy is a rational multiple of L′(0). | 17 of 17, 79 of 79 and 54 of 54 curves. The rule for the free energy fails at all 25 fractional parameters, and all three rules fail for the 15 curves that belong to a single net. |
@@ -127,7 +128,7 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 ## Exploration Directions
 
-The directions are listed in order of priority, as ranked on 19 December 2026.
+The directions are listed in order of priority, as ranked on 19 December 2026. Direction 8 was added after the ranking.
 
 1. The constant Z1 was named on 19 December 2026 as a value of the partner of the card at s = 2, and the result
    is reported under Results. Two parts remain: a rule for the rational factors, which were fitted, and a test of
@@ -141,10 +142,11 @@ The directions are listed in order of priority, as ranked on 19 December 2026.
    then identified as a named family of four numbers per prime, with the cards 27.4.a.a and 27.3.b.a at its
    special values. With the usual action the same surface is a second family, with four cards of weight 4 at its
    special values. At the top value three of the four numbers of each family are tied to the card, and the return
-   sum is the free one. The next targets are the integral over the group in place of the flat sum over the
-   eigenvalues, the curves behind the second term of the count, the surface of four faces, the terms of the
-   equation with both traces from faces held at an eigenvalue −1, the curve where five discs meet, and the card of
-   the mesh of the cube.
+   sum is the free one. The integral over the group has the special values of the mesh and is a further new
+   number at the top value. The next targets are the two factors of the equation of the group integral, the
+   family of curves in the second piece of the count, names for the new sums from the partner of the card, the
+   surface of four faces, the terms of the equation with both traces from faces held at an eigenvalue −1, the
+   curve where five discs meet, and the card of the mesh of the cube.
 3. The constants of the 4D mesh and the group were joined by one test, which was run on 19 December 2026 and is
    reported under Results. Group elements that do not share an edge produce no new constants, so new numbers can
    enter the gluon field only where faces share edges. This sharpens direction 2.
@@ -159,6 +161,12 @@ The directions are listed in order of priority, as ranked on 19 December 2026.
 7. Three longer-standing items remain: the extension of the knowledge base from two step factors to four, the
    matching of the nets to materials through JARVIS-WTB and the OPTIMADE providers, and a counted row for the
    ordinary periodic table.
+8. An interaction can be written as a product rule: the lines that meet at a point of the 4D mesh have step
+   factors that multiply to 1, direction by direction. This is the condition that ties the faces of a gluon
+   surface, so the same count applies to QED and to the electroweak fields. For one photon the equations reduce by
+   hand to the 3D mesh at two energies fixed by a quadratic equation, and the prediction is that the family
+   carries the cards of the 3D mesh. Nothing has been counted. The steps are one photon, two photons, the W, Z and
+   Higgs on the same lines, and one closed surface for the group of the Standard Model.
 
 Further counts of the free field at new energies or on larger meshes are not planned, because the row of the free
 field is now a rule. The full plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).

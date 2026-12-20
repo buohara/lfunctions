@@ -216,7 +216,7 @@ systems.
 ## Directions
 
 The directions were ranked on 19 December 2026. Promise and novelty are estimates. The literature was searched for
-the formula for F0 only.
+the formula for F0 only. Direction 8 was added after the ranking.
 
 | # | Direction | Promise | Novelty | Cost |
 |---|---|---|---|---|
@@ -227,6 +227,7 @@ the formula for F0 only.
 | 5 | The quark card on the 4D mesh, then the constants with quarks | Medium. More formulas of the same kind. | Medium | One or two agent runs |
 | 6 | The rotor numbers of the odd meshes | Unknown | Unknown | Minutes for 3 directions |
 | 7 | More free meshes, more energies, names for the 430 unnamed cards | Spent. The row of the free field is a rule, and the LMFDB has no tables for most of the unnamed sizes. | Low | Not planned |
+| 8 | Interaction as a product rule: the lines that meet at a point have step factors that multiply to 1, direction by direction. Proposed on 19 December 2026 and not yet counted. The steps are in the section [Interaction as a Product Rule](#interaction-as-a-product-rule). | High for QED and electroweak, which have no L-function with an interaction in it. | Unknown. The literature is searched before the first count. | Minutes for one photon; one agent run for two |
 
 Directions 1 and 4 together make a complete account of the constants of the 4D mesh. Direction 2 is the most
 original of the seven. Direction 3 was run first. Its result is that group elements which do not share an edge produce no new constants, so the new numbers of direction 2
@@ -250,6 +251,52 @@ can enter only where faces share edges.
 6. The pieces of the SU(2) and SU(3) backgrounds were counted at few masses. Comparing them with the free field
    along the mass is the first test of a shared ingredient between forces.
 7. The ordinary periodic table is to be given a counted row, so that the known table calibrates the new one.
+
+## Interaction as a Product Rule
+
+Proposed on 19 December 2026. Nothing in this section has been counted. Themes: GA (lines meeting at a vertex of
+the mesh), Fourier (step factors), Langlands (the cards of the result).
+
+**The rule.** When an electron emits a photon, the step factors multiply direction by direction:
+
+```
+X_before = X_after · X_photon        in each of the four directions
+```
+
+The faces of a closed gluon surface obey a condition of the same kind, a product equal to 1. The count for
+surfaces is a product-convolution of the counts of the single faces, and the same tool applies to lines that meet
+on the 4D mesh. QED, electroweak and the gluon surfaces then use one operation.
+
+**A case by hand.** The electron before has the step factor P in one direction and 1 in the other three. It emits
+a photon and takes it back. The photon has the step factors x, x₁, x₂, x₃, and the electron in between has P/x,
+1/x₁, 1/x₂, 1/x₃. With uᵢ = xᵢ + 1/xᵢ, which is the same for xᵢ and 1/xᵢ:
+
+```
+photon:             (x + 1/x)   + u₁ + u₂ + u₃ = 8        8 is the top value of the 4D mesh, the photon has no mass
+electron between:   (P/x + x/P) + u₁ + u₂ + u₃ = M
+difference:         (1 − P) x² − P (M − 8) x + P (P − 1) = 0
+```
+
+The difference is a quadratic in x. It leaves two values of x, and the other three directions satisfy the equation
+of the 3D mesh at the energy E = 8 − x − 1/x. One limit: for P = 1 the quadratic has no solution unless M = 8,
+where the two equations are the same equation.
+
+**The prediction, written before any count.** The one-photon family carries the cards of the 3D mesh, taken at the
+two energies E. Its special values are the M where E meets a special value of the 3D mesh (6, 2, −2, −6) and the M
+where the two values of x meet. The discriminant of the quadratic is P² (M − 8)² + 4P (P − 1)². For an electron
+that satisfies its own equation before the emission, P + 1/P + 6 = M, it equals P² (M − 8)(M − 4), so the two
+values of x meet at M = 8 and M = 4. Both are special values of the 4D mesh.
+
+**The steps.**
+
+| Step | Count | Reason |
+|---|---|---|
+| 1 | One photon on the 4D mesh, against the prediction above | The first L-function with an interaction in it, at the cost of counts already in the deck |
+| 2 | Two photons, where three lines meet | A guess: cards appear here that no mesh without interaction has |
+| 3 | The W, the Z and the Higgs on the same lines | A decay should appear as a special value where the masses add up |
+| 4 | One closed surface for the group of the Standard Model, the quotient of SU(3) × SU(2) × U(1) by a centre of six elements | The count on a surface has a term from the centre of the group, so the quotient should show in it |
+
+**Literature.** Not searched yet. The search comes before the count of step 1.
 
 ## The Mass Gap in the Language of the Cards
 
@@ -295,9 +342,13 @@ zero at the centre at the three values where every face sits in the centre of th
 other two. At the top value the recurrence of the walks gives four numbers, and the card fixes all but the return
 sum ([top_value_numbers.py](../experiments/mesh_lfunction/top_value_numbers.py)): with the usual action,
 Y1 = L(114.4.a.d, 1)/2, the combination 7 Y2 + π² Y0 is a period of the card, and 21 Y3 = 3π² Y1 + 4 ζ(3) Y0. The
-next targets are the integral over the group in place of the flat sum over the eigenvalues, the curves behind
-the second term of the count, the surface of four faces, the terms from faces held at an eigenvalue −1, the curve
-where five discs meet, the card of the mesh of the cube, and the first level by states on the 4D mesh.
+integral over the group ([group_integral.py](../experiments/mesh_lfunction/group_integral.py)) has the special
+values of the mesh at 5 of 5 factors, and at the top value it is a new number in both families: a hypergeometric
+sum for tr U alone, and a solution of an equation of degree 6 for the usual action. At M = −6 the second piece of
+the count carries the curves 54.a and 54.b. The next targets are the two factors of the equation of degree 6, the
+family of curves in the second piece of the count, names for the new sums from the partner of the card, the
+surface of four faces, the terms from faces held at an eigenvalue −1, the curve where five discs meet, the card of
+the mesh of the cube, and the first level by states on the 4D mesh.
 
 ## Closed Forms for the Constants of the 4D Mesh
 
