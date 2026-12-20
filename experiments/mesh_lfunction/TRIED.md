@@ -199,6 +199,18 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What stands: the family and both special cards, at 4092 of 4092 and 44 of 44. The quasi-periods of the card are
   not yet in the search.
 
+## The Constant of the Three-Face Mesh With the Usual Action (19 December 2026)
+
+- The return sum at the top value M = 18, W = 1.12556477225308312309, was compared with L(114.4.a.d, 1)/π
+  (`su3_three_faces_action.py`). No whole-number relation with coefficients up to 10⁸ was found, with or without
+  the square roots of the divisors of 114. The card has a zero at the centre, as 27.4.a.a does for tr U alone.
+- The count at the special values is matched to its card modulo p only. The exact count has a further term, p
+  times a whole number of size √p, and the curves behind it are not identified.
+- The derivative at the centre was added to the search for both constants, in a check outside the scripts:
+  L′(2)/π² of 27.4.a.a for tr U alone and of 114.4.a.d for the usual action. No relation was found, with
+  coefficients up to 10⁵.
+- What stands: the recurrence of the walk series, the four special values, and one form for each among 4020.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

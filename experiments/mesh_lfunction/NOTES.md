@@ -1804,3 +1804,118 @@ quasi-periods of 27.4.a.a added to the search. The surface of four faces for SU(
 mesh of 6 dimensions, tested for the same product form. The equation with both traces, where the terms from faces
 held at an eigenvalue −1 are missing.
 
+## The Closed Surface of Three Faces for SU(3) With the Usual Action (2026-12-19, `su3_three_faces_action.py`)
+
+Themes: primal/dual (the faces of a closed surface multiply to 1), GC (the action on a face), Galois (the three
+forms and the pieces by permutations), Langlands (the forms at the special values are named).
+
+**The equation.** The action of a gauge field is a real number, and for SU(3) the real number on a face is
+tr U + tr U⁻¹. Three faces with product 1 give
+
+```
+(tr U₁ + tr U₁⁻¹) + (tr U₂ + tr U₂⁻¹) + (tr U₃ + tr U₃⁻¹) = M
+```
+
+On the eigenvalues this is the 3 × 3 array of the previous section with every step and its reverse: the sum of
+x_ij + 1/x_ij equals M. The mesh has 4 dimensions and 18 neighbours, and its top value is M = 18. One limit: a
+single face has top value 6. In the coordinates u, v of the previous section the equation reads
+
+```
+(u₁ + u₂ + u₃)(v₁ + v₂ + v₃) + (1/u₁ + 1/u₂ + 1/u₃)(1/v₁ + 1/v₂ + 1/v₃) = M        200 of 200 random points
+```
+
+**The count over the group.** The formula for a closed surface had been tested for this equation at 3 faces on
+p = 5 and 7 only. Every triple of SL(3, Z/p) with product 1 was now counted for p = 5, 7, 11, 13, up to 810
+million elements, for both equations. The count equals p⁶[t1 + (p² + p) t2 + p³ ts] plus a constant at 32 of 32
+values of M with tr U alone and at 32 of 32 with tr U + tr U⁻¹. The failure of the formula for both traces begins
+at 4 faces.
+
+**The family.** The closed walks of n steps on the mesh number c_n = 1, 0, 18, 72, 1350, 12960, 189180, … They
+satisfy a recurrence of 10 shifts whose coefficients are polynomials of degree 4 in n (151 of 151 values of n;
+the coefficients are stored in the script). Degree 4 means four numbers per prime, as for tr U alone, where the
+recurrence has 1 shift. The leading polynomial is
+
+```
+(M − 18)(M − 2)(M + 6)(M + 9)(M² + 9M + 27)(7M² + 78M + 432)²
+```
+
+| Special value | Reading on the faces |
+|---|---|
+| M = 18 | every face at 1 |
+| M = −9 | every face at ω, an element of the centre |
+| M = −6 | every face with an eigenvalue −1, value −2 each |
+| M = 2 | one face at 1 and two with an eigenvalue −1 |
+| M² + 9M + 27 = 0 | two values in Q(√−3), not read yet |
+
+The squared factor has no rational root and is taken to be a false singular point of the recurrence; this was
+not tested.
+
+**The count against the series.** For the 44 primes from 5 to 199 and every M not 0,
+
+```
+T^a(M) ≡ −17 − (c₀ + c₁/M + … + c_(p−1)/M^(p−1))   modulo p        4178 of 4178 pairs
+t1(M)  ≡  −5 − (the same sum)                       modulo p        4178 of 4178 pairs
+```
+
+The pieces by the permutations of the eigenvalues: ts = p(3 − 2χ) + χ p² ([M = 0] + [M = −6]), with χ = 1 or −1 as
+p is 1 or 2 modulo 3, at 4222 of 4222 pairs. The piece t2 is −6 modulo p at 4222 of 4222 pairs and varies with M
+by multiples of p.
+
+**The cards at the special values.** At a special value two of the four numbers remain and belong to a form of
+weight 4. Each form below is the only one of the 4020 forms of weight 4 with rational coefficients and level up
+to 2500 in the LMFDB whose a_p equals the truncated series modulo p at every prime.
+
+| M | Card | Primes matched | Sign under the mirror symmetry | Rank |
+|---|---|---|---|---|
+| 18 | 114.4.a.d | 43 of 43 | −1 | 1 |
+| 2 | 22.4.a.c | 43 of 43 | +1 | 0 |
+| −6 | 54.4.a.d | 44 of 44 | +1 | 0 |
+| −9 | 33.4.a.b | 43 of 43 | −1 | 1 |
+
+None of the four was in the deck. The match is modulo p. The exact count carries one more term: at each special
+value (t1 − p³ + 5 + a_p)/p is a whole number of size up to 8.2 √p, which is the size of the numbers of curves.
+One curve from the product form, M xy(1 + xy) = (1 − x³)(1 − y³), accounts for part of it. The rest is not
+identified.
+
+**A pattern in s.** The card has a zero at the centre at the values of M where every face sits at an element of
+the centre of the group: 27.4.a.a at M = 9 with tr U alone, 114.4.a.d at M = 18 and 33.4.a.b at M = −9 with the
+usual action, 3 of 3. At the other special values with a form of weight 4, M = 2 and M = −6, the sign is +1, 2 of
+2.
+
+**The constant.** The return sum of the mesh at the top value is
+
+```
+W = Σ c_n / 18^n = 1.1255647722530831230904492385171437064537985407429
+```
+
+computed from the recurrence, with two extrapolations that agree to 86 digits. The terms fall as (9/4π²)/n². No
+whole-number relation with coefficients up to 10⁸ joins W to L(114.4.a.d, 1)/π, with or without the square roots
+of the divisors of 114. The card has L(2) = 0 and L′(2) = 2.3345731040.
+
+**The row of the table.**
+
+| Item | Value |
+|---|---|
+| Family | the sum of x_ij + 1/x_ij = M on a 3 × 3 array with rows and columns of product 1 |
+| Geometry and group | mesh of 4 dimensions, 18 neighbours; folded by the 6 permutations of the eigenvalues of SU(3) |
+| Degree and size | 4 numbers per prime of size p^(3/2), and further numbers of size p^(3/2) from curves |
+| Transitions | M = 18, 2, −6, −9 and the roots of M² + 9M + 27 |
+| At M = 18 | 114.4.a.d: conductor 114, rank 1 |
+| At M = 2 | 22.4.a.c: conductor 22, rank 0 |
+| At M = −6 | 54.4.a.d: conductor 54, rank 0 |
+| At M = −9 | 33.4.a.b: conductor 33, rank 1 |
+
+**The parts of the conjecture.** Degree: supported, a mesh of 4 dimensions gives a recurrence of degree 4.
+Transitions: supported, each rational special value has a reading on the faces and a form of weight 4. Conductor:
+the four conductors are 2 · 3 · 19, 2 · 11, 2 · 27 and 3 · 11, with no rule yet. Rank: the zero at the centre
+follows the centre of the group, 3 of 3. Values: open, W is not named.
+
+**Literature.** One search with the first terms of the series found no source for this recurrence.
+
+**Next targets.** The curves behind the term of size p^(3/2), so that the count at the special values is exact.
+The four numbers at an ordinary value of M, from counts over the field of p² elements. A name for W and for the
+constant of the previous section, with the quasi-periods of the card in the search; the derivative L′(2)/π² was
+tried for both and gave no relation.
+The cube of the 4D mesh, 6 faces, where the formula for both traces first needs the terms from faces held at an
+eigenvalue −1.
+
