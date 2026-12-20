@@ -3683,3 +3683,90 @@ Neither found the statement. The periods of the banana diagram at other points a
 - The whole numbers behind u and v for the gluon surface: ρ² = 81, u = 6/7 and v = −4/21 fix them up to one
   factor.
 
+## The Fraction of the Slope Formula in Units Without a Convention (2026-12-20, `slope_fractions.py`)
+
+**The Question.** The slope formula holds at 18 systems, each with its own fraction r and its own logarithms. The
+fractions of four cells carry the primes 7, 11 and 23, which are not primes of any level. This section looks for
+the rule behind r.
+
+**Why r Depends on a Convention.** The formula has Y = 2π ρ L′(g, 2)/V, so r changes when the period V is scaled.
+Three quantities of the card f before the twist have no such choice: the Petersson norm ⟨f, f⟩ (the integral of
+|f|² y² over the fundamental region of the level, divided by the index of the level, as PARI gives it), the value
+L(f, 1), and the slope L′(g, 2). With w₊ the real period of the system, two ratios were measured,
+
+```
+q = w₊ / (π² L(f, 1))            Q = V w₊ / (π⁶ ⟨f, f⟩)
+```
+
+and the formula becomes, with h = −(1 + X + logarithms),
+
+```
+h = c · 2 ρ w₊ L′(g, 2) / (π⁵ ⟨f, f⟩),        c = r / Q.
+```
+
+The fraction c does not change when V is scaled. A case by hand, the quintic: r = 25/6 in the units of
+`slope_cells.py`, Q = −800,000, so c = −1/192,000 = −1/(2⁹ · 3 · 5³).
+
+**The Result.**
+
+| System | Card f | Twisted card g | q | Q | r | c |
+|---|---|---|---|---|---|---|
+| X5 | 25.4.a.b | 25.4.a.a | 20 | −800,000 | 25/6 | −1/(2⁹ · 3 · 5³) |
+| X10 | 200.4.a.f | 200.4.a.f | −40/7 | −7,680,000 | 250/3 | −1/(2¹¹ · 3² · 5) |
+| X3,3 | 27.4.a.a | 27.4.a.a | −36 | −373,248 | 27/2 | −1/(2¹⁰ · 3³) |
+| X3,2,2 | 36.4.a.a | 48.4.a.a | 12 | −497,664 | 24 | −1/(2⁸ · 3⁴) |
+| X4,2 | 16.4.a.a | 64.4.a.b | 32 | −786,432 | 16 | −1/(2¹⁴ · 3) |
+| X8 | 128.4.a.b | 128.4.a.c | −8 | −3,145,728 | 64 | −1/(2¹⁴ · 3) |
+| X6 | 108.4.a.a | 432.4.a.l | −8 | −1,990,656 | 36 | −1/(2¹¹ · 3³) |
+| X4,4 | 32.4.a.a | 32.4.a.a | −32 | −786,432 | 16 | −1/(2¹⁴ · 3) |
+| X4,3 | 9.4.a.a | 576.4.a.l | 72 | −995,328 | 24 | −1/(2⁹ · 3⁴) |
+| X6,4 | 144.4.a.f | 576.4.a.d | 24/5 | −1,990,656 | 72 | −1/(2¹⁰ · 3³) |
+| X6,6 | 216.4.a.c | 216.4.a.c | −24/5 | −5,971,968 | 54 | −1/(2¹² · 3³) |
+| X6,2,2 | 72.4.a.b | 72.4.a.b | −12 | −1,492,992 | 54 | −1/(2¹⁰ · 3³) |
+| S33, the gluon surface | 114.4.a.d | 114.4.a.d | −2 | −2,626,560/77 | 25/154 | −5/(2¹¹ · 3³ · 19) |
+| F3² | 102.4.a.c | 102.4.a.c | −2 | −156,672/7 | 1/21 | −1/(2¹⁰ · 3³ · 17) |
+| f3² | 54.4.a.a | 54.4.a.a | −12 | −248,832 | 9/8 | −1/(2¹³ · 3³) |
+| F5 | 70.4.a.c | 350.4.a.r | −4 | −460,800/23 | 45/644 | −1/(2¹³ · 5 · 7) |
+| R5 | 30.4.a.a | 150.4.a.e | 10 | −360,000/7 | 4/21 | −1/(2⁴ · 3³ · 5⁴) |
+| K³ Q | 96.4.a.b | 96.4.a.b | no fraction | −589,824 | 16/3 | −1/(2¹² · 3³) |
+
+Here r of a hypergeometric family is the fraction of `slope_formula.py` divided by κ.
+
+| Regularity | Count |
+|---|---|
+| Q is a fraction (the product V w₊ is the norm of the card times π⁶) | 21 of 21 systems, the three of rank 0 included |
+| q is a fraction (w₊ is π² L(f, 1)) | 20 of 21; not at K³ Q, whose variable z² joins the points ±6 with the cards 96.4.a.b and 96.4.a.e |
+| The denominator of c has only 2, 3 and the primes of the levels of f and g | 18 of 18 |
+| The same for r | 14 of 18: the primes 7, 11 and 23 of the four cells leave with Q |
+| The numerator of c is 1 | 17 of 18; the gluon surface has 5 |
+| The denominator of each logarithm with a fraction divides the denominator of r | 8 of 8 |
+
+**What It Shows.**
+
+- In units without a convention the formula is one statement for the 18 systems: the height h equals
+  2 ρ w₊ L′(g, 2)/(π⁵ ⟨f, f⟩) divided by a whole number made of 2, 3 and the primes of the levels. The primes 7, 11
+  and 23 were a matter of the scale of V.
+- The remaining whole number is not given by a simple rule in the degree, the level or the index of the level. A
+  number of this kind is expected to be arithmetic data of the card, as the fraction in the formula of Birch and
+  Swinnerton-Dyer is for a curve: local terms at the primes of the level, and the square of an index. The 5 of the
+  gluon surface sits under a 25 in r, which has the form of such a square.
+- The logarithms are the local terms. Their denominators divide the denominator of r at 8 of 8.
+
+**Tried and Not Found.** The whole number 1/|c| times the index of the level is 2⁸ at four families (X10, X8, X6,
+X6,6). At the others it is 2⁸ times 25, 3, 9/8, 8, 4, 27/2, 3/8, 3/4, which is not a function of κ alone (κ = 2
+gives 1 and 3/8, κ = 4 gives 4 and 3/4). With L(f, 1) in place of w₊ the primes 5 and 7 enter through q.
+
+**A Side Result.** The three numbers ρ², u, v of the banana diagram R5 are 3125/16, 1 and −2/3. The threefold of
+that diagram has Euler number −16 (from its Hodge numbers 1 and 9), which with degree 24 gives v = −16/24 = −2/3.
+The degree 24 is from memory and was not checked.
+
+**Not Done.** The Petersson norm was taken at about 19 digits, which is what PARI returned, so the fractions Q
+were recognised with denominators up to 10⁴ at 13 digits. The norm of the twisted card g and the value of the
+symmetric square in place of ⟨f, f⟩ were not tried.
+
+**Next Targets.**
+
+- The exponents of 2, 3 and the primes of the level in 1/c, one prime at a time, against the local data of the
+  card at that prime.
+- The 5 of the gluon surface: whether the point that the surface gives is 5 times a generator.
+

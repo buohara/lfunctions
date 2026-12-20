@@ -348,6 +348,14 @@ A rule that gives the fraction r of the 12 families from the degree, the top val
 card was looked for by hand and not found. The ratio of r to the level takes the values 5/6, 5/12, 9/2, 6, 2, 1,
 1/4, 2, 1/4, 1/4, 1/4 and 3.
 
+## An Elementary Rule for the Fraction of the Slope Formula (20 December 2026)
+
+In units without a convention the fraction of the slope formula is c = −1/n at 17 of 18 systems, with n a product
+of powers of 2, 3 and the primes of the levels (`slope_fractions.py`). A rule for n was looked for against the
+degree κ, the level and the index of the level, by hand. It fails: n over the index is 2⁸ at four families and
+2⁸ times 25, 3, 9/8, 8, 4, 27/2, 3/8 and 3/4 at the eight others, and two families with κ = 2 give 1 and 3/8. The
+gluon surface has c = −5/n.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

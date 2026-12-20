@@ -173,7 +173,8 @@ def constants(S):
     miss = max(abs(v * mp.zeta(3) * S[0][2] - tp ** 2 * u / 24 * S[1][2] + S[3][2]), abs(S[1][3]))
     B, C = -tp ** 3 * S[0][0], -tp ** 3 * S[0][1]
     V, A = -tp * S[2][0] - tp ** 3 * u / 24 * S[0][0], -tp * S[2][1] - tp ** 3 * u / 24 * S[0][1]
-    return dict(rho=rho, u=u, v=v, miss=miss, W=S[0][0], B=B, C=C, V=V, A=A, X=(B * A - C * V) / (tp * rho * V))
+    return dict(rho=rho, u=u, v=v, miss=miss, W=S[0][0], B=B, C=C, V=V, A=A, X=(B * A - C * V) / (tp * rho * V),
+                wp=-tp ** 2 * S[1][0])                      # the real period, w+ of the literature
 
 
 def recurrence(name):
@@ -211,7 +212,7 @@ def case(args):
     row = dict(cell=name, M=M, variable=f"z^{g}" if g > 1 else "z", shifts=len(rec) - 1, twisted=label, rank=rank,
                rho2=fraction(c["rho"] ** 2), u=fraction(c["u"]), v=fraction(c["v"]), miss=mp.nstr(c["miss"], 3),
                slope=mp.nstr(first, 40), Y=mp.nstr(Y, 40), relation=None,
-               **{k: mp.nstr(c[k], 42) for k in ("W", "B", "C", "V", "A", "X")})
+               **{k: mp.nstr(c[k], 42) for k in ("W", "B", "C", "V", "A", "X", "wp")})
     if rel and rel[0]:
         row.update(relation={"r": str(Fr(rel[1], rel[0])), **{str(p): str(Fr(x, rel[0])) for p, x in zip(primes, rel[2:]) if x}},
                    residue=mp.nstr(abs(sum(x * y for x, y in zip(rel, basis)) / rel[0]), 3))

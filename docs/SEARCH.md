@@ -423,8 +423,10 @@ twisted card that vanishes at its centre, and the slope of the card there is a c
 the system: 12 of 12 hypergeometric families of rank 1. The three ranks 0, 1 and 2 behave in three ways. The
 formula also holds at the top value of six cells that are not hypergeometric
 ([slope_cells.py](../experiments/mesh_lfunction/slope_cells.py)), the gluon surface among them: 18 of 18 systems of
-rank 1. The rank of the twisted card is therefore a label of a system that counts its new constants, and the
-next step is the rule for the fraction of each system.
+rank 1. The rank of the twisted card is therefore a label of a system that counts its new constants. The
+fraction of each system, in units without a convention, is 1 over a whole number of the primes 2, 3 and those of
+the level ([slope_fractions.py](../experiments/mesh_lfunction/slope_fractions.py), 17 of 18), and that number is
+arithmetic data of the card with no simple rule.
 
 **Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
 verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed
