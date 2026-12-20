@@ -227,7 +227,7 @@ the formula for F0 only. Direction 8 was added after the ranking.
 | 5 | The quark card on the 4D mesh, then the constants with quarks | Medium. More formulas of the same kind. | Medium | One or two agent runs |
 | 6 | The rotor numbers of the odd meshes | Unknown | Unknown | Minutes for 3 directions |
 | 7 | More free meshes, more energies, names for the 430 unnamed cards | Spent. The row of the free field is a rule, and the LMFDB has no tables for most of the unnamed sizes. | Low | Not planned |
-| 8 | Interaction as a product rule: the lines that meet at a point have step factors that multiply to 1, direction by direction. Proposed on 19 December 2026 and not yet counted. The steps are in the section [Interaction as a Product Rule](#interaction-as-a-product-rule). | High for QED and electroweak, which have no L-function with an interaction in it. | Unknown. The literature is searched before the first count. | Minutes for one photon; one agent run for two |
+| 8 | Interaction as a product rule: the lines that meet at a point have step factors that multiply to 1, direction by direction. Proposed on 19 December 2026. Step 4 is counted, and steps 1 to 3 are not. The steps are in the section [Interaction as a Product Rule](#interaction-as-a-product-rule). | High for QED and electroweak, which have no L-function with an interaction in it. | Unknown. The literature is searched before the first count. | Minutes for one photon; one agent run for two |
 
 Directions 1 and 4 together make a complete account of the constants of the 4D mesh. Direction 2 is the most
 original of the seven. Direction 3 was run first. Its result is that group elements which do not share an edge produce no new constants, so the new numbers of direction 2
@@ -254,7 +254,7 @@ can enter only where faces share edges.
 
 ## Interaction as a Product Rule
 
-Proposed on 19 December 2026. Nothing in this section has been counted. Themes: GA (lines meeting at a vertex of
+Proposed on 19 December 2026. Step 4 is counted, and steps 1 to 3 are not. Themes: GA (lines meeting at a vertex of
 the mesh), Fourier (step factors), Langlands (the cards of the result).
 
 **The rule.** When an electron emits a photon, the step factors multiply direction by direction:
@@ -294,9 +294,38 @@ values of x meet at M = 8 and M = 4. Both are special values of the 4D mesh.
 | 1 | One photon on the 4D mesh, against the prediction above | The first L-function with an interaction in it, at the cost of counts already in the deck |
 | 2 | Two photons, where three lines meet | A guess: cards appear here that no mesh without interaction has |
 | 3 | The W, the Z and the Higgs on the same lines | A decay should appear as a special value where the masses add up |
-| 4 | One closed surface for the group of the Standard Model, the quotient of SU(3) × SU(2) × U(1) by a centre of six elements | The count on a surface has a term from the centre of the group, so the quotient should show in it |
+| 4 | One closed surface for the group of the Standard Model, SU(3) × SU(2) × U(1) with six elements divided out | The count on a surface has a term from the centre of the group, so the six elements should show in it |
 
-**Literature.** Not searched yet. The search comes before the count of step 1.
+**Step 4, counted on 19 December 2026**
+([standard_model_surface.py](../experiments/mesh_lfunction/standard_model_surface.py)). The group is the pairs
+(A, B) of a 3 × 3 and a 2 × 2 matrix with det A · det B = 1, which are the rotors of ten directions that commute
+with J and keep a split 6 + 4. Three faces with product 1 give the mesh of five eigenvalues: 3 rows and 5 columns,
+every row and column with product 1, 8 dimensions and 30 neighbours.
+
+| Question | Answer |
+|---|---|
+| Is the count over the group the count of a mesh? | Yes. It is p⁸ times six forms of the mesh plus a constant, at 24 of 24 values of M (p = 5, 7). |
+| Where does the group enter? | Through the fold. Every split of ten directions has the same mesh, and the split fixes which columns may be permuted: 12 permutations here, 120 for the unsplit SU(5). |
+| Do the six elements show? | In the special values 30, 14, 3 and −13, where every face sits at one of the six. In the count over Z/p, through the sixth powers of the determinants. Not in the integral over the group. |
+| What are the special values? | Predicted from the critical points of the action: 13 whole numbers and 5 ± 5√5, (−15 ± 5√5)/2. The method gives the known special values of the smaller meshes in 14 of 14 cases. |
+| What is the family? | Not found in 2600 walk numbers. The meshes of 2, 3 and 4 eigenvalues have recurrences of degree 2, 4 and 10. |
+
+The next row is the mesh of four eigenvalues, 3 rows and 4 columns. It belongs to the pairs (A, b) with
+det A · b = 1 on a split 6 + 2 of eight directions, which is SU(3) × U(1) with three elements divided out, the
+group that remains at everyday energies. Its recurrence is found modulo one prime, and its special values are 24,
+8, 6, −3, −8, −10 and −12.
+
+**The tie as a power (19 December 2026,
+[face_power_rule.py](../experiments/mesh_lfunction/face_power_rule.py)).** A tie by a product becomes a power after
+the transform over the group. The count on a closed surface of F faces is the sum, over the characters of the
+group, of the F-th powers of one-face sums, at 144 of 144 values of M for 1 to 6 faces of SL(3, Z/p). The free
+field is the same statement for a tie by a sum, with the Kloosterman sum K(t) raised to the number of directions.
+The one-face sums of the gauge field are products of the same sum with twists. The open piece is the 4D mesh,
+where each face lies on four cubes and the cubes are not separate surfaces.
+
+**Literature.** Not searched for steps 1 to 3. The search comes before the count of step 1. For step 4 the
+verdicts are in the notes: the group as a quotient is known, and so are counts of triples with product 1 in fixed
+classes. The count with a condition on the action and its mesh were not found.
 
 ## The Mass Gap in the Language of the Cards
 

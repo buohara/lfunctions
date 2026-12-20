@@ -2059,3 +2059,283 @@ belong to a family of curves, the one that gives 54.a and 54.b at M = −6.
 count at every M. Names for S1 and S2 from the partner of the card 27.4.a.a, by the method that named Z1. The
 second piece at M = 18, 2 and −9 with forms of larger dimension.
 
+
+## A Closed Surface of Three Faces for the Group of the Standard Model (2026-12-19, `standard_model_surface.py`)
+
+Themes: GA (the rotors of ten directions that commute with J and keep a split), Fourier (the eigenvalues as step
+factors, and the fold by their permutations), Langlands (the count over the finite group as a sum over forms),
+Galois (the six forms, and special values in Q(√5)).
+
+**The group.** Ten directions carry a bivector J, the sum of the unit bivectors of five planes. The five planes
+are split as 3 + 2, so the directions are split as 6 + 4. The rotors that commute with J and keep the split are
+the pairs (A, B), with A unitary in 3 dimensions, B unitary in 2, and det A · det B = 1. This group is
+SU(3) × SU(2) × U(1) with six elements divided out, the group of the Standard Model. Over Z/p it is the group G of
+pairs of invertible matrices with det A · det B = 1.
+
+**The equation.** Three faces close a surface, so g1 g2 g3 = 1. The action of a face is tr g + tr g⁻¹ in the
+five dimensions, with tr g = tr A + tr B, as in the usual action for SU(3) in the sections above. The equation
+is: the sum of the action over the three faces equals M. The top value is M = 30, where every face is 1. One
+limit: with B = 1 and det A = 1 a face is a face of SU(3) plus the constant 4, so the equation restricts to the
+equation of SU(3) at M − 12.
+
+**The mesh.** The eigenvalues form an array of 3 rows (faces) and 5 columns (eigenvalues). Every row has product
+1, because det g = 1, and every column has product 1, because the product of the faces is 1.
+
+```
+x11 x12 x13 | x14 x15        15 entries, 7 independent conditions: 8 dimensions
+x21 x22 x23 | x24 x25        a step multiplies one entry by a step factor: 30 neighbours
+x31 x32 x33 | x34 x35        equation: the sum of x + 1/x over the 15 entries equals M
+```
+
+This is the mesh of five eigenvalues with product 1. Every split of the ten directions has this mesh, and the
+unsplit ten directions, SU(5), have it too. The split enters through the fold: the 12 permutations of the first
+three columns and of the last two, against all 120 for SU(5).
+
+**The count.** The eigenvalues of a face lie in Z/p or in the fields of p² and p³ elements. The block of 3 has
+three forms, written a (three eigenvalues in Z/p), b (one, and a pair), c (a triple). The block of 2 has two
+forms, s (two in Z/p) and n (a pair). T^w(M) is the number of triples with product 1 and action M in the form w.
+
+```
+count over G  =  p⁸ · Σ over the six forms w of  k3(w) k2(w) T^w(M)  +  a constant
+
+k3:   a  (p+1)(p²+p+1)/6       b  −(p³−1)/2       c  (p−1)(p²−1)/3
+k2:   s  (p+1)/2               n  −(p−1)/2
+```
+
+In pieces, the count is p⁸ times the sum of six pieces with the weights {1, p² + p, p³} × {1, p}. The weights
+1, p² + p, p³ are those of the count over SL(3, Z/p), and 1, p are those of SL(2, Z/p). The formula was derived
+by hand from the count over a group by its representations, and then tested against a direct count.
+
+| Check | Result |
+|---|---|
+| Each block alone, with its determinants fixed: direct count = forms + a constant | 1328 of 1328 entries, at p = 5 and 7, for tr g alone and for tr g + tr g⁻¹ |
+| The constants of the blocks | p⁷ (p−1)² (p+1)(p²+p+1)(p³−p−1) for 3 × 3 and p³ (p²−1) for 2 × 2 |
+| The group G: direct count = p⁸ · (six forms) + a constant | 24 of 24 values of M, at p = 5 and 7, both actions |
+| The total of the direct count | equal to the square of the order of the group, in every case |
+
+The direct count takes one matrix from each class and every second matrix, and so covers every triple with product 1:
+1.1 · 10¹⁵ triples of 3 × 3 matrices at p = 7.
+
+**The walks.** The number of closed walks of n steps on the mesh, starting at the top, is
+
+```
+c_n = 1, 0, 30, 60, 2610, 16920, 417000, 5115600, 106844850, 1822506000, …
+```
+
+Checks by hand: c_2 = 30, the number of neighbours. c_3 = 60: a closed walk of three steps moves the three
+entries of one column, in 5 columns, 2 senses and 3! orders. Two computations agree at 20 of 20 terms. The form
+with every eigenvalue in Z/p satisfies T(M) ≡ −29 − Σ c_j / M^j (j < p) modulo p at 46 of 46 values of M, p = 7,
+11, 13, 19. The 29 is the number of neighbours less one, as 17 is for SU(3).
+
+**The family.** The recurrence of the walk numbers was searched modulo the prime 2³¹ − 1, for the mesh of 3 rows
+and F columns. The degree is the degree in n of the coefficients, and for F = 3 it is the number of numbers per
+prime.
+
+| Eigenvalues F | Dimensions | Neighbours | Smallest degree | Shifts at that degree | Whole-number special values |
+|---|---|---|---|---|---|
+| 2 | 2 | 12 | 2 | 3 | 12, −4, −6 |
+| 3 | 4 | 18 | 4 | 10 | 18, 2, −6, −9 |
+| 4 | 6 | 24 | 10 | 48 (18 shifts at degree 15) | 24, 8, 6, −3, −8, −10, −12 |
+| 5 | 8 | 30 | not found | none with 2600 walk numbers | predicted below |
+
+For F = 5 the search covered the degrees 4 to 19 with 900 walk numbers, and the degrees 16, 20, 24, 28, 32, 36,
+40 and 48 with 2600, up to 2516 unknowns. The smallest recurrence has 12 unknowns for F = 2, 55 for F = 3 and 304
+for F = 4. For F = 2 the mesh is the triangular net with every step taken twice, and its special values are twice
+6, −2 and −3.
+
+**Special Values From the Critical Points.** A point of the mesh is critical when no step changes the action to
+first order: x_ij − 1/x_ij = r_i + c_j for some numbers r_i and c_j. The values of the action at the critical
+points were found over Z/p at p = 61, 181, 241, 421, where the roots of 1 of orders 3, 4 and 5 lie in Z/p.
+
+| Mesh | Whole-number roots of the recurrence that are critical values | Critical values that are not roots |
+|---|---|---|
+| F = 2 | 3 of 3 | none |
+| F = 3 | 4 of 4 | 0 |
+| F = 4 | 7 of 7 | 0 |
+
+The prediction for the mesh of the Standard Model group follows. The whole numbers that are critical values at
+all four primes are
+
+```
+30, 16, 14, 12, 6, 3, −2, −4, −6, −10, −12, −13, −15
+```
+
+| Where the faces sit | Values of M | Found |
+|---|---|---|
+| Every face at one of the six elements (a·1, b·1), a³ = 1, b² = 1, with a the same on the three faces | 30, 14, 3, −13 | 4 of 4 |
+| Every eigenvalue 1 or −1 | 30, 14, 6, −2, −10 | 5 of 5 |
+| Every face at the same element of order 3 | 12, −15 | 2 of 2 |
+| Every face at a fifth root of 1 times 1 | 5 ± 5√5 and (−15 ± 5√5)/2 | 16 of 16 roots modulo p |
+
+The values 16, −4, −6 and −12 are not yet traced to their points. The number of critical values in Z/p is 19, 19,
+21 and 20 at the four primes. The six elements are the centre of SU(3) × SU(2), which the Standard Model group
+identifies with the sixth roots of 1 in U(1). The fifth roots of 1 times 1 lie in the same circle of the group,
+the turns that commute with everything, and they are the centre of SU(5).
+
+**The Six.** The integral over the compact group is the same for the product SU(3) × SU(2) × U(1) and for the
+Standard Model group, because the action is a function on the quotient and the third face is fixed by the first
+two. Over Z/p the two counts differ. An element of G comes from the product group when det A is a sixth power,
+and for p ≡ 1 modulo 6 the count over the product group is 36 times the part of the count over G in which det A1
+and det A2 are sixth powers. The form with every eigenvalue in Z/p was sorted by the 36 classes of (det A1, det
+A2) modulo sixth powers:
+
+| p | Largest difference of a class from the mean | 36 times the class of sixth powers against the whole |
+|---|---|---|
+| 7 | 1.45 p^(7/2) | 18 percent apart |
+| 13 | 4.56 p^(7/2) | 3.9 percent |
+| 19 | 4.25 p^(7/2) | 0.8 percent |
+
+The six therefore shows in the arithmetic, as pieces of the count twisted by characters of order dividing 6 on
+the determinants, and it does not show in the integral.
+
+**The row of the table.**
+
+| | |
+|---|---|
+| Family | the sum of tr g + tr g⁻¹ over three faces with product 1 equals M; the mesh of five eigenvalues, 3 × 5 |
+| Geometry | 8 dimensions, 30 neighbours, top value 30 |
+| Group | pairs (A, B) with det A · det B = 1; the fold is by the permutations of 3 and of 2 columns |
+| Size | p^(7/2), from the dimension 7 of the solutions at fixed M; the classes of determinants differ at this size |
+| Numbers per prime | not determined; above 10, the value for four eigenvalues, by the growth 2, 4, 10 (an estimate) |
+| Transitions | predicted: 13 whole numbers and the four numbers in Q(√5) above |
+| Cards, conductor, rank | not determined |
+
+**Parts of the conjecture.** Group: the count over the group is the count of one mesh folded by the permutations
+that the group allows, 24 of 24. Two groups with the same mesh differ in the fold alone. Transitions: on the
+meshes of 2, 3 and 4 eigenvalues the whole-number special values are critical values of the action, 14 of 14.
+Degree: the smallest degree is 2, 4, 10 on meshes of dimension 2, 4, 6, so a tied mesh has more numbers per prime
+than its dimension from four eigenvalues on. Prediction: the special values of the Standard Model row are written
+above before the family is known.
+
+**Literature.** The Standard Model group as a quotient by six elements is known, and local physics does not see
+the quotient (Tong, [arXiv:1705.01853](https://arxiv.org/abs/1705.01853)), which agrees with the integral above.
+Counts of triples with product 1 in GL(n) over a finite field with fixed classes are known (Hausel and
+Rodriguez-Villegas, [arXiv:0810.2076](https://arxiv.org/abs/0810.2076), and later work). No source was found for
+the count with a condition on the sum of the traces, or for its reduction to a mesh of eigenvalues.
+
+**Next targets.** The mesh of four eigenvalues is within reach: its recurrence is found modulo one prime, and it
+is the mesh of the group that remains at everyday energies, SU(3) × U(1) with three elements divided out, which
+is the pairs (A, b) with det A · b = 1 on a split 6 + 2 of eight directions. Its row and its cards at the seven
+special values are the next count. For the mesh of five eigenvalues the recurrence needs more than 2600 walk
+numbers, and the six pieces of the count are the other way in: each piece at more primes, sorted by the fold.
+The other splits of ten directions (8 + 2, 4 + 4 + 2 and the unsplit 10) share the mesh and are predicted by the
+same formula with another fold.
+
+## Adding a Face Multiplies: The Power Rule (2026-12-19, `face_power_rule.py`)
+
+Themes: Fourier (the transform over the group turns a product into a power), Langlands (the characters of the
+group label the terms), Galois (the three forms of the eigenvalues), primal/dual (the tie of a closed surface).
+
+**The question.** The counts on gluon surfaces were made one surface at a time, and the reduction to a mesh of
+eigenvalues failed at 4 and 5 faces with the usual action. The question is what adding a face does to the count.
+
+**The rule for a free field.** The equation u₁ + … + uₙ = M ties the directions by a sum. With ψ(a) = e^(2πi a/p),
+
+```
+count(n, M) = (1/p) Σ_t K(t)ⁿ ψ(−tM),        K(t) = Σ_x ψ(t(x + 1/x))
+```
+
+By hand at p = 3: K(0) = 2 and K(1) = K(2) = −1, so count(1, 2) = (2 − ω − ω²)/3 = 1, the solution x = 1. Adding
+a direction multiplies by K(t). The rule holds at 104 of 104 values of M, for 1 to 4 directions at p = 3, 5, 7,
+11. The sum K(t) is the Kloosterman sum.
+
+**The rule for a gauge field.** A closed surface ties its faces by a product, g₁ ⋯ g_F = 1. The transform over
+the group gives one number for each character χ, and F faces raise it to the power F:
+
+```
+count(F, M) = (|G|^(F−1)/p) Σ_t Σ_χ χ(1)^(2−F) c_χ(t)^F ψ(−tM),      c_χ(t) = (1/|G|) Σ_g ψ(t·a(g)) χ(g)*
+```
+
+Here a(g) is the action of one face. One limit: for F = 1 the sum over χ of χ(1) c_χ is the function at g = 1, and
+the count is 1 at M = a(1). Every character of GL(3, Z/p) is a combination of three kinds, one for each form of
+the eigenvalues, and c_χ is then a sum over the eigenvalues of one face alone. The table of the combinations is in
+the script.
+
+| Check, SL(3, Z/p) at p = 5 and 7 | F = 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| The rule against the direct count, tr U + tr U⁻¹ | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+| The rule against the direct count, tr U alone | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+| The mesh of eigenvalues alone, up to a constant, tr U + tr U⁻¹ | 12 of 12 | 12 of 12 | 12 of 12 | 10 of 12 | 4 of 12 | 2 of 12 |
+| The mesh of eigenvalues alone, up to a constant, tr U alone | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+
+The rule is exact at 144 of 144 values of M, with no constant left over. The arithmetic is exact, in Z/l for a
+prime l above 10⁴⁵ that holds the roots of 1. Six faces is the surface of a cube.
+
+**The element.** The sum over the three eigenvalues of one face, with product 1, is an average of products of
+three Kloosterman sums with a twist, K(t; e) = Σ_x ψ(t(x + 1/x)) θ_e(x) with θ_e a character of the units of Z/p:
+
+```
+Σ over x₁x₂x₃ = 1 of ψ(t·a(x)) θ(x)*  =  (1/(p−1)) Σ_a K(t; a − u) K(t; a − v) K(t; a)        332 of 332
+```
+
+The free field uses K(t) with no twist, raised to the number of directions. The gauge field uses the same sum with
+twists, raised to the number of faces. The walks on the meshes were already counted this way: the walk number is
+n! times the sum over r of the F-th power of one series, the count of the walks of one column that end at r
+(`standard_model_surface.py`).
+
+**Why the mesh alone fails.** The mesh of eigenvalues is the rule with every label treated as having three
+different entries. The labels with equal entries belong to characters of other sizes: 1, p² + p and p³ for three
+equal entries, p² + p + 1 and p(p² + p + 1) for two. With tr U + tr U⁻¹ their terms agree with the mesh up to a
+constant at F = 1, 2 and 3 and differ from F = 4 on. With tr U alone they agree at every F tried.
+
+**Faces and eigenvalues change places.** The mesh term for F faces of SU(3) is an array of F rows and 3 columns,
+with every row and column of product 1. It is the array of 3 faces of SU(F) turned on its side. The recurrences
+of `standard_model_surface.py` therefore give the mesh term for 2, 3 and 4 faces of SU(3): degree 2, 4 and 10.
+The mesh of the Standard Model group, 3 rows and 5 columns, is also the mesh of five faces of SU(3).
+
+**Parts of the conjecture.** Degree: on a closed surface the count for F faces is fixed by the one-face sums,
+and the numbers per prime at each F are not yet read off from their powers. Group: the group enters as the list
+of its characters, each with one face sum. Prediction: the rule was fixed on 1 to 5 faces and then run at 6
+faces, where it equals the direct count at 24 of 24.
+
+**Literature.** The count of products in a group by its characters is classical (Frobenius). The one-face sum over
+the whole group for this action is the matrix Kloosterman sum (Erdélyi and Tóth,
+[arXiv:2109.00762](https://arxiv.org/abs/2109.00762)), and the powers of Kloosterman sums carry L-functions
+(Yun, [arXiv:1308.3920](https://arxiv.org/abs/1308.3920)). No source was found that applies them to the action of
+a gauge field on a closed surface.
+
+**Next targets.** The mesh of the 4D field is not one closed surface: each face lies on four cubes. For a group
+whose elements commute the shared faces again give a product of sums. For SU(3) the rule that joins neighbouring
+cubes is the open piece. On a single surface, the L-function of the term with three equal labels is a power of the
+sum over the whole group, and its numbers per prime at 4, 5 and 6 faces are the next count.
+
+## The Partner Test for the Return Sum (2026-12-19, `top_value_numbers.py scan`)
+
+Themes: Langlands (the card, its twists and its partner), Galois (quadratic twists).
+
+**The guess.** The return sum at the top value of a gluon surface is the one number that the card leaves free.
+The guess was that the partner of the card names it, as the partner F of 6.4.a.a named Z1.
+
+**What was run.** The first part of the test asks whether the return sum is a period of the card or of a quadratic
+twist of it: W = (fraction) · √n · π^a · X, with n squarefree below 1000 (below 400 for the families), a from −4 to
+4, X a period of the card, and fractions with denominators up to 5000.
+
+| Case | Result |
+|---|---|
+| tr U alone, card 27.4.a.a, against L(1), R, I | none found, 16416 trials |
+| The usual action, card 114.4.a.d, against L(1), R, I | none found, 16416 trials |
+| The fourteen hypergeometric families, against L(1), L(2) | 1 of 14: W = 16 L(2)/π² for 8.4.a.a |
+
+**What was not run.** The partners of 27.4.a.a and 114.4.a.d were not built. At level 6 the partner is one
+quotient of known series. At level 27 it has to be separated from five other forms and at level 114 from 55. The
+literature already answers the question at level 27.
+
+**Literature.** For the fourteen hypergeometric families the numbers at the special point are tabulated
+(Bönisch, Klemm, Scheidegger and Zagier, [arXiv:2203.09426](https://arxiv.org/abs/2203.09426)). Two of them are
+periods of the card and two are numbers of its partner. The return sum, called b there, is identified for level 8
+alone, as a period of the card, which is the case found above. For level 27, the family of tr U alone, the entry b
+divided by (2πi)³ equals W to the 10 digits given (the table was read through a fetch and not checked against the
+paper). A later paper gives b for the family 1/5, 2/5, 3/5, 4/5 as the integral of the form of the card between
+two special points inside the upper half-plane, and names a third companion of the card, a form with residues
+(Bönisch, Golyshev and Klemm, [arXiv:2510.03939](https://arxiv.org/abs/2510.03939)). By the relations quoted
+from the first paper, the return sum is the determinant of a 2 × 2 array of the periods of the card and of that
+third form. Both papers were read through a fetch, in part as a summary.
+
+**Result.** The guess fails. The partner names other numbers at the special point, and the return sum belongs to a
+third object. The values of the card name the return sum in the two cases already known, 6.4.a.a for the 4D mesh
+and 8.4.a.a.
+
+**Next targets.** The two special points and the third companion for 27.4.a.a, by the method of the later paper,
+which would name the return sum of the gluon surface with tr U alone. The same for 114.4.a.d, where nothing is
+known. The partner numbers themselves are the slopes at the top value, the next coefficients of the four solutions
+there.

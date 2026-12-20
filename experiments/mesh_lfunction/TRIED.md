@@ -231,6 +231,38 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What stands: for tr U alone the integral is a rational combination of 1, W, 1/π² and two further sums of the
   walk series. For the usual action its equation has degree 6 where the walks have degree 4.
 
+## The Recurrence of the Mesh of Five Eigenvalues From Its Walk Numbers (19 December 2026)
+
+- The aim: the family of the three-face surface for the group of the Standard Model, as a recurrence of the closed
+  walks on the mesh of 3 rows and 5 columns, the way the family of SU(3) was found.
+- The test (`standard_model_surface.py family`): walk numbers modulo 2³¹ − 1. With 900 of them no recurrence of
+  degree 4 to 19, and with 2600 none of degree 16, 20, 24, 28, 32, 36, 40 or 48, up to 2516 unknowns. The same
+  search finds the meshes of 2, 3 and 4 columns at 12, 55 and 304 unknowns.
+- What stands: the walk numbers, the count formula, and the special values read from the critical points. The
+  walk numbers cost time as the fourth power of their number, so the recurrence is to be found another way.
+
+## A Separate Term From the Six Elements in the Count (19 December 2026)
+
+- The guess: the count on a closed surface for the group of the Standard Model has a term of its own from the six
+  elements that the group divides out, as the count where three surfaces meet has a term from the centre.
+- The test (`standard_model_surface.py`): the count is p⁸ times the six forms of the mesh plus a constant, at 24
+  of 24 values of M, with no further term. The integral over the group is the same with and without the six.
+- What stands: the six show in the special values 30, 14, 3 and −13 and in the count sorted by the determinants
+  modulo sixth powers. A triple of faces at 1, ω and ω² times 1 is not a critical point of this mesh, although it
+  is one for SU(3) alone.
+
+## The Partner of the Card as the Name of the Return Sum (19 December 2026)
+
+- The guess: the return sum at the top value of a gluon surface, the one number the card leaves free, is a number
+  of the partner of the card, as Z1 on the 4D mesh is a number of the partner of 6.4.a.a.
+- The test (`top_value_numbers.py scan`): the return sum against the periods of the card and of its quadratic
+  twists. None for 27.4.a.a and none for 114.4.a.d, 16416 trials each, and 1 of 14 for the hypergeometric
+  families. The partners at levels 27 and 114 were not built.
+- The literature on the hypergeometric families, which include the family of tr U alone: the partner names two
+  other numbers at the special point, and the return sum belongs to a third object.
+- What stands: the return sum is named by the card in two cases, 6.4.a.a and 8.4.a.a. Elsewhere it needs the
+  integral of the form of the card between two points inside the upper half-plane.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

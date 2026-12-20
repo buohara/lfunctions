@@ -3,6 +3,8 @@
     python3 top_value_numbers.py             the four numbers for the two gluon surfaces (about 30 seconds)
     python3 top_value_numbers.py families    the return sum against the card for the fourteen hypergeometric
                                              families of four numbers per prime (needs the LMFDB mirror)
+    python3 top_value_numbers.py scan        the return sum against the periods of the card and of its quadratic
+                                             twists, for the two gluon surfaces and the fourteen families
 
 Where the numbers come from. The closed walks c_n of a mesh obey a recurrence  sum_k P_k(n) c_(n-k) = 0  with
 P_0(n) a multiple of n^4. Replacing n by n + e and keeping powers of e up to e^3 gives four series in place of
@@ -223,10 +225,97 @@ def families():
           f" return sum a rational multiple of L(2)/pi^2: {named} of {len(FAMILIES) - zero} without a zero")
 
 
+def rational(x, bound=5000, digits=40):
+    """x as a fraction with denominator up to bound, or None; by continued fractions"""
+    h0, h1, k0, k1, y = 0, 1, 1, 0, x
+    for _ in range(60):
+        a = int(mp.floor(y))
+        h0, h1, k0, k1 = h1, a * h1 + h0, k1, a * k1 + k0
+        if k1 > bound or abs(h1) > 100 * bound:
+            return None
+        if abs(x - mp.mpf(h1) / k1) < mp.mpf(10) ** -digits * max(1, abs(x)):
+            return h1, k1
+        if y == a:
+            return None
+        y = 1 / (y - a)
+    return None
+
+
+def scan_one(W, values, top=1000):
+    """every W = (fraction) sqrt(n) pi^a X, with n squarefree below top, a from -4 to 4 and X a period of the card;
+    the periods of the card twisted by a quadratic character are among these"""
+    squarefree = [n for n in range(1, top) if all(n % (d * d) for d in range(2, 32))]
+    hits = []
+    for name, X in values.items():
+        if abs(X) < mp.mpf(10) ** -30:
+            continue
+        for n in squarefree:
+            for a in range(-4, 5):
+                r = rational(W / (mp.sqrt(n) * mp.pi ** a * X))
+                if r:
+                    hits.append(f"({r[0]}/{r[1]}) sqrt({n}) pi^{a} {name}")
+    return hits, 9 * len(squarefree) * sum(abs(X) > mp.mpf(10) ** -30 for X in values.values())
+
+
+def scan():
+    """the partner test, first part: is the return sum a period of the card or of a quadratic twist of it?"""
+    import os
+    import sys
+    from fractions import Fraction
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    import psycopg2
+    import cypari
+    from route.identify import MIRROR
+    print("1. The two gluon surfaces: Y0 against sqrt(n) pi^a times L(1), R, I of the card")
+    for title, rec, top, level, first, paths in (
+            ("tr U alone, 27.4.a.a", ONE_SIDED, 729, 27, [1, -3, 0, 1, -15],
+             [("0", "1/3"), ("1/3", "2/3"), ("0", "1/9"), ("0", "oo")]),
+            ("the usual action, 114.4.a.d", RECURRENCE, 18, 114, [1, 2, -3, 4, -11, -6, -15, 8],
+             [("0", "1/2"), ("0", "1/3"), ("0", "1/6"), ("0", "1/19"), ("0", "oo")])):
+        Y, _ = four_numbers(rec, top)
+        L1, L2, re, im = card_periods(level, first, paths)
+        mp.mp.dps = 55
+        hits, trials = scan_one(Y[0], {"L(1)": L1, "R": re[0], "I": im[0]})
+        print(f"   {title}: {trials} trials, {'none found' if not hits else hits}")
+    print("2. The fourteen hypergeometric families: W against sqrt(n) pi^a times L(1), L(2) of the card")
+    pari = cypari.pari
+    pari.default("realprecision", 60)
+    cur = psycopg2.connect(**MIRROR).cursor()
+    cur.execute("select label, level, traces, fricke_eigenval, analytic_rank from mf_newforms"
+                " where weight = 4 and dim = 1 and char_order = 1 and level <= 2500")
+    forms = cur.fetchall()
+    primes = [p for p in range(13, 200) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
+    named = 0
+    for fam in FAMILIES:
+        alpha = [Fraction(x) for x in fam.split()]
+        tr = {}
+        for p in primes:
+            tot, term = 0, 1
+            for n in range(p):
+                tot = (tot + term) % p
+                for a in alpha:
+                    term = term * ((a.numerator + n * a.denominator) % p) * pow(a.denominator, p - 2, p) % p
+                term = term * pow(pow(n + 1, 4, p), p - 2, p) % p if n + 1 < p else 0
+            tr[p] = tot
+        label, N, traces, fricke, rank = next(f for f in forms if all((int(f[2][p - 1]) - tr[p]) % p == 0
+                                                                      for p in primes if f[1] % p))
+        pari(f"L = lfuncreate([[{','.join(str(int(x)) for x in traces)}], 0, [0,1], 4, {int(N)}, {int(fricke)}])")
+        mp.mp.dps = 55
+        num = lambda g: mp.mpf(str(g).replace(" E", "e"))
+        W = mp.hyper([mp.mpf(a.numerator) / a.denominator for a in alpha], [1, 1, 1], 1)
+        hits, _ = scan_one(W, {"L(1)": num(pari("lfun(L, 1)")), "L(2)": num(pari("lfun(L, 2)"))}, top=400)
+        named += bool(hits)
+        print(f"   {fam:22s} {label:11s} rank {rank}   {'W = ' + hits[0] if hits else 'none found'}")
+    print(f"   return sum a period of the card or of a quadratic twist: {named} of {len(FAMILIES)}")
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "families":
         families()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "scan":
+        scan()
         sys.exit()
     report("1. tr U alone, top value M = 9, card 27.4.a.a", ONE_SIDED, 729, 27, [1, -3, 0, 1, -15],
            [("0", "1/3"), ("1/3", "2/3"), ("0", "1/9"), ("0", "oo")])
