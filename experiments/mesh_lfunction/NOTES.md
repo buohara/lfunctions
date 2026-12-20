@@ -1603,3 +1603,204 @@ classical, and so is the reading of Kloosterman sums as Bessel functions over a 
 curve where five discs meet, which is a face of the 4D mesh with its four cubes. The card of the mesh of the cube,
 which is the lattice A₅* with 12 neighbours.
 
+## SL(3) Where Three Surfaces Meet: The Prediction Tested at p = 5 and p = 7 (2026-12-19, `gluon_junction_su3.py`)
+
+**Where the equation comes from.** SL(3) has two traces, tr U and tr U⁻¹, which are complex conjugates on SU(3).
+Two equations were counted on three discs with one boundary curve: the sum over the faces of tr U_f equal to M,
+and the sum of tr U_f + tr U_f⁻¹ equal to M. The second is the usual action. The faces of the three discs are
+turned the same way around the curve.
+
+**The counter.** SL(3, Z/5) has 372,000 elements in 30 classes and SL(3, Z/7) has 5,630,688 in 58. The count on a
+disc is carried through the classes. Checks, for each of the two equations: two chains of faces with two sides
+were enumerated field by field for SL(3, Z/2), 168⁴ fields each, and equal the reduction in 2 of 2; the pairs
+with product W were counted directly for a random W of every class and agree in 88 of 88 classes. The sphere of
+three faces equals the independent count of `gluon_surface.py` at 2 of 2 primes.
+
+**Result for tr U alone: the prediction holds.** The diagonal elements have three forms: a, three eigenvalues in
+Z/p; b, one in Z/p and two in the field of p² elements; c, three in the field of p³ elements. T^a_F(t), T^b_F(t),
+T^c_F(t) count F elements of one form with product t.
+
+| Element W on the boundary of a disc | Count on the disc, up to a constant in M | Passed |
+|---|---|---|
+| three different eigenvalues in Z/p | p^(3F−3) T^a | 140 of 140 values of M |
+| one eigenvalue in Z/p, two in the field of p² elements | (−1)^(F+1) p^(3F−3) T^b | 830 of 830 |
+| three eigenvalues in the field of p³ elements | p^(3F−3) T^c | 740 of 740 |
+| two equal eigenvalues a, a, 1/a² | (p^(3F−3)/2) [ (p+1) T^a + (−1)^F (p−1) T^b ] | 150 of 150 |
+| the same plus a nilpotent part | (p^(3F−3)/2) [ T^a − (−1)^F T^b ] | 150 of 150 |
+| W = e, a cube root of 1 | (p^(3F−3)/6) [ (p+1)(p²+p+1) T^a + 3(−1)^F (p³−1) T^b + 2(p−1)²(p+1) T^c ] | 110 of 110 |
+| W = e plus a nilpotent part of square 0 | (p^(3F−3)/6) [ (2p+1) T^a − 3(−1)^F T^b − 2(p−1) T^c ] | 110 of 110 |
+| W = e plus a nilpotent part of cube 0 | (p^(3F−3)/6) [ T^a − 3(−1)^F T^b + 2 T^c ] | 110 of 110 |
+
+The closed surface is the row W = 1, and it holds for 1 to 5 faces at 50 of 50 values of M. The coefficients in the
+last five rows are the Green polynomials of GL(2) and GL(3).
+
+```
+K(M) = p^(3F−9) [ mesh + wall + centre ] + a constant
+
+mesh   = p³(p+1)(p²+p+1)/6 A^a − (−1)^F p³(p³−1)/2 A^b + p³(p²−1)(p−1)/3 A^c
+         A^x(M) = the sum over all t of the form x of the three disc counts T^x(t) combined
+wall   = |G|/(p−1) times the sum over a in Z/p, a not 0, of V₁V₂V₃
+         V = [ T^a_F(a, a, 1/a²) + (−1)^F T^b_F(a) ] / 2
+centre = |G| times the sum over the cube roots e of 1 in Z/p of U₁U₂V₃ + U₁V₂U₃ + V₁U₂U₃ + (p−3) U₁U₂U₃
+         U = [ T^a_F(e) + 3(−1)^F T^b_F(e) + 2 T^c_F(e) ] / 6
+```
+
+| Case | Terms | Passed |
+|---|---|---|
+| five complexes with a wall of one face, two cubes that share a face among them | mesh | 50 of 50 values of M |
+| eight complexes with a wall of two or more faces | mesh, wall, centre | 80 of 80 |
+| control | mesh, wall | 36 of 80 |
+| control | mesh, centre | 1 of 80 |
+| control | mesh | 1 of 80 |
+| p = 7, the centre term at the three cube roots 1, 2, 4 | mesh, wall, centre | 48 of 48 |
+| p = 7, the centre term at e = 1 only | | 30 of 48; discs of 5, 5, 2, of 4, 4, 4 and of 5, 4, 3 faces fail at 0 of 18 |
+| p = 5, one cube root of 1 | mesh, wall, centre | 32 of 32 |
+
+The prediction had two parts and both hold. The centre term runs over the cube roots of 1 in Z/p: three at p = 7
+and one at p = 5. A further term sits where two of the three eigenvalues are equal, which is the wall term. U is
+the average of the three forms over the 6 permutations of three eigenvalues, and V is the average over the 2
+permutations of the two equal ones. In the basis of the three characters of the permutations, the centre term
+contains the trivial and the standard character and never the sign.
+
+Small discs are special. A disc of one face has U = V = 0. A disc of two faces has U constant in M. A disc of three
+faces has U constant in M at the two roots other than 1. The three parts of the centre term are all needed from
+four faces on. For discs of 3, 3, 2 faces at p = 7 the centre term at e = 1 is the largest part of the count that
+depends on M: its spread is 2.2·10²⁵ against 2.4·10²⁵ for the whole count.
+
+**Result for tr U + tr U⁻¹: the formula fails.**
+
+| Check | 1 face | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| a disc, every class, values of M passed of 468 | 468 | 454 | 232 | 15 | 1 |
+| the closed surface, W = 1, passed of 10 | 10 | 10 | 10 | 8 | 1 |
+
+The formula for three discs passes at 0 of 80 values of M, and the mesh terms alone at 11 of 50 for a wall of one
+face.
+
+The cause is one identity on the eigenvalues X, Y, Z of U, checked at 296 of 296 points:
+
+```
+tr U + tr U⁻¹ + 2 = (1 + X)(1 + Y)(1 + Z)
+```
+
+Every element with an eigenvalue −1 has the value −2. With the third eigenvalue 1/n held fixed, the forms a and b
+together take every value of tr U exactly twice, at 32 of 32 values of n for p = 5 to 13. For tr U + tr U⁻¹ this
+holds at 28 of 32, and the exceptions are n = −1 at each prime, where all 2p elements have the value −2. The
+formula rests on this even cover. The same special value appeared in `su3_face.py` as the extra term
+p⁶ + p⁵ − 2p⁴ at M = −2 in the count on one face.
+
+**Correction to the section on closed surfaces.** The statement there for SL(3) was tested at 2 and 3 faces, where
+it holds at 20 of 20. With tr U + tr U⁻¹ it fails at 4 and 5 faces, as the table shows. With tr U alone it holds
+at 1 to 5 faces.
+
+**Next targets.** The terms of the equation with tr U + tr U⁻¹ that come from faces held at an eigenvalue −1. In
+the characters with two equal labels the coefficients are σ + pδ and p(σ − δ), with δ the contribution of the
+value −2, so the expected form is a sum over the number of faces held there. A second prime with three cube roots
+of 1 is p = 13, where the group has 810 million elements and the count needs a method by classes.
+
+## The Closed Surface of Three Faces for SU(3): A Named Family and Its Special Values (2026-12-19, `su3_three_faces.py`)
+
+Themes: primal/dual (the product of the faces of a closed surface is 1), Fourier (the product identity below is a
+change of basis on the mesh), Galois (the three forms are the twists by the permutations of the eigenvalues),
+Langlands (the family and the forms at its special values are named).
+
+**The system.** Three faces close a surface. Each carries an element of SL(3, Z/p), the three multiply to 1, and
+the equation is tr U₁ + tr U₂ + tr U₃ = M, with the trace alone. For this equation the formula of
+`gluon_junction_su3.py` holds, and the count over the group is the count of a mesh on the eigenvalues:
+
+```
+x_ij,  i = face 1..3,  j = eigenvalue 1..3,   every row product 1,  every column product 1
+x_11 + x_12 + ... + x_33 = M
+```
+
+Nine entries with five independent relations give a mesh of 4 dimensions with 9 neighbours. The top value is
+M = 9, where every entry is 1. One limit: a single face gives X + Y + 1/(XY) = M, with top value 3.
+
+**The pieces.** The mesh comes in three forms a, b, c, by where the eigenvalues of a face lie, with counts T^a,
+T^b, T^c. The permutations of the three eigenvalues split them into three pieces:
+
+```
+t1 = (T^a + 3T^b + 2T^c)/6      the points of the mesh folded by the permutations
+ts = (T^a − 3T^b + 2T^c)/6  =  p³ [M = 0] − p(p − 3)
+t2 = (T^a − T^c)/3          =  −p(2p − 1) [M = 0] − 2p² + 3p − 3
+count over the group  =  p⁶ [ t1 + (p² + p) t2 + p³ ts ] + a constant
+```
+
+The closed forms of ts and t2 hold at 4222 of 4222 pairs (p, M), for the 44 primes from 5 to 199. The count over
+the group equals the last line at 10 of 10 values of M (p = 5 and 7). Every number that varies with the prime
+therefore sits in t1, the folded mesh.
+
+**The identity.** With u₁u₂u₃ = 1, v₁v₂v₃ = 1 and indices taken modulo 3,
+
+```
+x_ij = u_(i+j) v_(i−j)      gives      x_11 + ... + x_33 = (u₁ + u₂ + u₃)(v₁ + v₂ + v₃)
+```
+
+Rows and columns of the array multiply to 1 because each contains every u and every v once (200 of 200 random
+points). The mesh of three faces is the product of two meshes of one face. Two consequences were checked. The
+count T^a(M) is the count of one face combined with itself over all m₁m₂ = M, at 1156 of 1156 pairs (p, M) for
+p = 5 to 101. The closed walks of 3m steps on the mesh number ((3m)!/m!³)², at 16 of 16 values of m.
+
+**The family.** The series of those numbers satisfies m⁴ A_m = 9(3m − 1)²(3m − 2)² A_(m−1), which is the
+hypergeometric family with parameters 1/3, 1/3, 2/3, 2/3 at t = M³/729. Each prime gives four numbers of size
+p^(3/2), and with a_p(t) their sum,
+
+```
+t1(M) = p³ + p − 2 − a_p(M³/729)          4092 of 4092 pairs (p, M), M and M³ − 729 not 0 modulo p
+```
+
+The sums a_p were taken from PARI (`hgmeulerfactor`). The family is the one attached to two cubic equations in
+six variables.
+
+**The special values.** The family degenerates at M = 0 and at M³ = 729. The second set is 9, 9ω, 9ω² with ω a
+cube root of 1: three faces, each at an element of the centre of SU(3).
+
+| M | Count of the folded mesh | Card | Passed |
+|---|---|---|---|
+| 9 | p³ − 2 − a_p | 27.4.a.a, weight 4, two numbers of size p^(3/2) | 44 of 44 primes |
+| 0 | p³ + 3p − 2 − a_p | 27.3.b.a, weight 3, two numbers of size p, multiplication by Q(√−3) | 44 of 44 primes |
+| 0, one face | p − 2 − a_p | 27.a, the curve X + Y + 1/(XY) = 0 | 44 of 44 primes |
+
+None of the three cards was in the deck. The guess written before the count was that the value M = 0 splits into
+named pieces with multiplication by Q(√−3), and it held in the one case tried.
+
+**Patterns in s.** The card 27.4.a.a has sign −1 under the mirror symmetry and a zero at the centre:
+L(2) = 0 and L′(2) = 0.7316106275. The LMFDB lists analytic rank 1.
+
+**The constant of the mesh.** The return sum at the top value is
+
+```
+W = Σ ((3m)!/m!³)² / 729^m = 1.0921819135331994984824296262162157702218514960681
+```
+
+No whole-number relation with coefficients up to 10⁶ joins W to L(27.4.a.b, 1)/π and L(27.4.a.b, 2)/π², with or
+without √3; these two numbers span the values of both forms of level 27 at s = 1 and 2. The constant is not yet
+named.
+
+**The row of the table.**
+
+| Item | Value |
+|---|---|
+| Family | x_11 + … + x_33 = M on a 3 × 3 array with rows and columns of product 1; the same as (u₁+u₂+u₃)(v₁+v₂+v₃) = M |
+| Geometry and group | mesh of 4 dimensions, 9 neighbours; folded by the 6 permutations of the eigenvalues of SU(3) |
+| Degree and size | 4 numbers per prime, of size p^(3/2) |
+| Transitions | M = 0 and M³ = 729 |
+| At M = 9 | 27.4.a.a: conductor 27, rank 1 |
+| At M = 0 | 27.3.b.a: conductor 27, rank 0 |
+| Conductor at other M | not computed |
+
+**The parts of the conjecture.** Degree: supported, a mesh of 4 dimensions gives 4 numbers per prime.
+Transitions: supported, the numbers per prime drop from 4 to 2 at both special values. Group: supported, the
+special values are the centre of the group and the arithmetic sits in the mesh folded by the permutations.
+Values: open, the constant W is not named. Prediction: 1 of 1.
+
+**Literature.** The hypergeometric family 1/3, 1/3, 2/3, 2/3 and the form 27.4.a.a at its special point are known
+(Zudilin 2018, arXiv:1805.00544; Bönisch, Klemm, Scheidegger and Zagier 2022, arXiv:2203.09426). The second paper
+states that it has only the series for the number W. Two searches found no source that obtains this family from a
+count of gauge fields. A preprint of November 2026 on SU(3) gauge fields over a finite field could not be opened.
+
+**Next targets.** The conductor and the group of the four numbers at M = 1, 2, 3. A name for W, with the
+quasi-periods of 27.4.a.a added to the search. The surface of four faces for SU(3), which is a 4 × 3 array and a
+mesh of 6 dimensions, tested for the same product form. The equation with both traces, where the terms from faces
+held at an eigenvalue −1 are missing.
+

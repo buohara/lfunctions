@@ -180,6 +180,25 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 - What this rules out: reading the gap from a level of the action on one closed surface. Not ruled out: an edge
   shared by three or more faces, and the reading by states.
 
+## The Formula for SL(3) With Both Traces (19 December 2026)
+
+- The formula of mesh, wall and centre terms was written for SL(3, Z/p) from the characters of the group. With the
+  equation in tr U + tr U⁻¹ it fails: 0 of 80 values of M for three discs, and for a closed surface 8 of 10 at 4
+  faces and 1 of 10 at 5 faces (`gluon_junction_su3.py`). The statement for closed surfaces of SL(3) had been
+  tested at 2 and 3 faces only, where it holds.
+- The cause: tr U + tr U⁻¹ + 2 = (1 + X)(1 + Y)(1 + Z), so every element with an eigenvalue −1 has the value −2.
+- What stands: the same formula with tr U alone, at 80 of 80 values of M, and the count itself for both equations.
+
+## The Constant of the Three-Face Mesh of SU(3) as a Value of Its Card (19 December 2026)
+
+- The return sum of the mesh at its top value M = 9, W = 1.09218191353319949848, was compared with the values at
+  s = 1 and s = 2 of the two forms of level 27 and weight 4 (`su3_three_faces.py`). No whole-number relation with
+  coefficients up to 10⁶ was found, with or without √3.
+- The card at the top value, 27.4.a.a, has a zero at the centre, so the reading Z0 = 3 L(f, 2)/π² of the free 4D
+  mesh has no direct counterpart here.
+- What stands: the family and both special cards, at 4092 of 4092 and 44 of 44. The quasi-periods of the card are
+  not yet in the search.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).
