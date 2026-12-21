@@ -112,6 +112,13 @@ group for every force tried, so the extension of a force is not there. It is in 
 electron and a free photon value counted together, the special values generate a field built in three layers, a
 square root, a cube root and a square root, where the free systems have one layer of square roots.
 
+The working form of this conjecture is a tower. The Galois group of a system is as large as the symmetries of its
+equation allow. The spin of the electron gives four square roots. The centre of the force group gives a layer of
+roots of 1: every order for U(1), cube roots for SU(3). The rest of the force group fixes the number of loop
+variables, and the group on them is a full symmetric group for the special values and a full symplectic group for
+the numbers per prime. The predicted towers for QED, the electroweak theory and QCD, and what would refute them,
+are in [docs/SEARCH.md](docs/SEARCH.md).
+
 ## Results
 
 | Result | Evidence |
@@ -133,6 +140,7 @@ square root, a cube root and a square root, where the free systems have one laye
 | The constants of the mesh with q = −1. The return sum at the seven special values is known to 45 digits or more: 1.3978079061… at the top value M = 4 + 2√2, against 1.2394671218… without q. The number of states per unit of energy at the centre falls from 0.1436737 to 0.1146606. None of the constants is a combination of values of the forms of weight 4 of level 2^a 3^b up to 200. | 0 of 12 constants with a formula; 3 of 3 formulas recovered on the plain mesh in the same run. |
 | The group of a family does not follow the force group. The spread of the numbers per prime over M has the moments 1, 3, 15 of the full symplectic group for the mesh with a photon value of order 2, 3 and 4 (10, 18 and 26 numbers per prime) and for cells that carry SU(2), SU(3), SU(4) and SU(5). The plain 4D mesh at any M is one piece of 4 numbers and the square-net curve at the same M, times p. | 10 of 10 systems; 39,000 values of M at primes from 2003 to 8009 for the photon values. The gluon surface is not among them. |
 | The electron and a free photon value g, counted together on the smallest cell, with c the strength of the photon's own term. The photon value becomes one more direction of a net, which at c = 0 is the net cds. The special values are exact functions of c, and two kinds exist only with the force on: M = −2c − 1/(4c) + {2, 0, −2}, and the roots of a polynomial of degree 4 with group S4, x⁴ − 12x³ + 40x² + 96x − 688 at c = 1. The new levels are born and merge at three strengths: c = √2/8, 1/4 and (1 + √5)/8. | Formulas: 38 of 38 special values found by a direct search. Thresholds: 10 of 10 strengths. S4: 8 of 8 strengths. One cell with one photon value. |
+| The electron and three free photon values on a two-site cell of the 4D mesh, one value for each plane through the direction of the two sites. The cell is solved exactly: each plane sits at one point of its cubic or at a corner, with one parameter shared by the planes. The special values are roots of polynomials of degree 1, 2, 3, 4, 5 and 10. Every polynomial of degree above 2 has the full symmetric group, up to S10, and the square roots are √2, √5 and √10. | 59 of 59 polynomials over four strengths. 60 of 60 special values found by a direct search are on the list. The three remaining planes carry no value on this cell. |
 | The knowledge base holds 114 planar systems with 128 distinct L-functions of the LMFDB, and 15 of these occur in more than one area of physics. | [kb/INDEX.md](kb/INDEX.md) |
 
 The pieces of L-functions found to date are listed in [mining/CARDS.md](mining/CARDS.md): 663 pieces, of which

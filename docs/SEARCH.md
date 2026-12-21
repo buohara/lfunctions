@@ -500,6 +500,67 @@ are their values at s = 1 and s = 3. The measurements are in the sections of
 [NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. The next targets are a proof of the
 formula for F0, a rule for the rational factors, and the same reading on a second mesh.
 
+## The Tower Conjecture for Forces (20 December 2026)
+
+The user's question: given the symmetries of a mesh and its force group, what are the Galois group and the
+extension field of the system? The answer below is a conjecture. The measured parts are marked.
+
+**The principle (the user's).** The Galois group of the solutions is as large as the symmetries of the equation
+allow, and every drop to a smaller group is caused by a symmetry. It fits the three cases in hand: the crystal
+nets at special values have an extra multiplication and a commuting group (the 65 fields); the 4D mesh has none
+and the full symplectic group (10 of 10); the new special values of the joint cell have none and S4 (8 of 8).
+Hand case: X² + XY + Y² = m carries the sixth roots of 1, and its count is p − 1 for p = 1 mod 3 and p + 1
+otherwise.
+
+**The recipe for a stencil with a force.**
+
+1. The stencil: matter on the vertices, a group element on each edge, the hopping equation with M.
+2. The symmetry at every site is divided out. Only traces of closed loops remain, and their identities define a
+   surface. For U(1) the surface is s² + r² + d² − s r d = 4. For SU(2) it gains the variable t, the trace of the
+   commutator: s² + r² + d² − s r d = t + 2. For SU(3) a pair of loops has 8 variables.
+3. The hopping equation restricted to that surface is the theory.
+4. The symmetries left over are listed: swaps, shifts of the cell, M → −M, and the centre of the force group.
+5. The group is predicted: each leftover symmetry gives a small commuting layer, and the rest is the largest
+   group possible.
+6. The count modulo p checks it.
+
+**The four sources of symmetry on the 4D mesh.**
+
+| Source | What it does to the field |
+|---|---|
+| Spin: the 16 basis k-vectors of the 4D algebra | Four square roots, group (Z/2)⁴. Exact. |
+| The mesh: the 384 symmetries of the 4D cube | The count splits into pieces. Measured: the plain mesh is a piece of 4 numbers and a piece of 2. |
+| The centre of the force group | A layer of roots of 1. Measured: N-th roots for a photon value of order N; cube roots for SU(3) at 8 of 9 special values; fifth roots for SU(5) at 3 of 5. |
+| The rest of the force group | It is used up in step 2. It sets the number of loop variables (1, 3, 8 for a pair of loops of U(1), SU(2), SU(3)), and the group on them is the largest possible. |
+
+**The predicted entries.** Each theory has two fields. The first is the field of the special values, a tower of
+three layers:
+
+| Layer | QED, U(1) | Electroweak, SU(2) × U(1) | QCD, SU(3) |
+|---|---|---|---|
+| Roots of 1 | 4N-th roots for a cell of N sites (measured for a fixed photon value, N = 2, 3, 4) | the same, with i always present | cube roots, √−3 (measured, 8 of 9) |
+| Square roots stacked on them | permuted by the roots of 1 (measured: groups of order 8 and 24) | the same, with different square roots for the left and right halves of the electron | the same |
+| Top layer | S4 for each free photon value (measured on one cell) | a product of two symmetric groups, one for each half | one symmetric group over Q(√−3), larger again |
+
+For the two-site QED cell at c = 1 the field is √2 joined with the roots of x⁴ − 12x³ + 40x² + 96x − 688, with
+group S4 × Z/2 of order 48.
+
+The second is the field behind the L-function, one for each prime ℓ. The prediction is the full symplectic group
+modulo ℓ for every theory, of a size that grows with the force group. Measured: 4 rows, with a 2-by-2 piece
+beside it, for the free field; 10, 18 and 26 rows for a fixed photon value of order 2, 3 and 4.
+
+**What refutes it.** A top layer smaller than the symmetric group with no symmetry that explains it. A root of 1
+that is in neither the centre of the force group nor the size of the cell. A group of the L-function that is not
+symplectic.
+
+**The first test (20 December 2026, `joint_4d.py`).** The 4D cell of two sites with a free photon value on each
+of the three planes through the direction of the two sites. The top layer is a full symmetric group at 59 of 59
+polynomials of degree above 2 (S3, S4, S5 and S10), which supports the principle. Two details of the QED row are
+corrected: the degree of the top layer is 3, 4, 5 or 10 and not 4 for each photon value, and the square roots are
+√2, √5, √10, which are 2√(1 + m²) for m planes at a corner, and not roots of 1 of the size of the cell.
+
+**The next tests.** Cells of 3 and 4 sites, the rotor on the link, and a cell with free values on all six planes.
+
 ## Three Proposals With Wide Reach (20 December 2026)
 
 Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the

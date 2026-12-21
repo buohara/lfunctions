@@ -4032,3 +4032,52 @@ the photon value is a direction, and the strength of the force is a second param
 two parameters, and its table of special values is a curve in the plane of (M, c), with its own special points
 at c = √2/8, 1/4 and (1 + √5)/8. The cell has one photon value; a cell with more sites along step 1 has more.
 
+## The Electron and Three Free Photon Values on a Cell of the 4D Mesh (2026-12-20, `joint_4d.py`)
+
+The first test of the tower conjecture of `docs/SEARCH.md` on the 4D mesh. The cell has two sites A and B along
+step 1 and one site along steps 2, 3, 4. After the phase at B is divided out, the variables are the step factor
+x, the factors a_j of step j at A and b_j = a_j g_j at B. The g_j are three free photon values, one for each
+plane through direction 1; the three planes (j, k) carry no value on this cell. The equation is
+
+    (E - S_A)(E - S_B) = (x + 1/x)^2,     E = M - c (d_2 + d_3 + d_4),
+
+with S_A and S_B the sums of s_j = a_j + 1/a_j and r_j = b_j + 1/b_j, and each (s_j, r_j, d_j) on the cubic
+s² + r² + d² − s r d = 4. With every g_j = 1 it is the plain 4D mesh at M − 6c.
+
+The cell is solved exactly. The derivatives of the equation along s_j, r_j, d_j are the same for every plane, so
+the conditions for a singular point are the same three equations on each cubic, with one parameter ρ shared by the
+planes. Away from the four corners of the cubic they have one solution:
+
+    d(ρ) = ρ / (c² (1 + ρ)²) − ρ − 1/ρ,     s = −c (1 + ρ)(2 + ρ d)/ρ,     r − s = c (1 − ρ²)(2 − d)/ρ.
+
+Each plane sits at this point or at a corner, and one equation ties the planes: 2(τ − 1/τ) = Σ (r_j − s_j) with
+ρ = τ², and M = 2τ + Σ (s_j + c d_j). A configuration is the number k of planes at the point and the corners of
+the others, and its special values are the roots of a polynomial in one variable. The second family, where the
+two bands touch, has Σ (r_j − s_j) = 0. Limit: one plane gives the polynomial of degree 4 of `joint_count.py`
+and the values −2c − 1/(4c) ± 2.
+
+Result at c = 1 (the same at c = 2 and 3; one polynomial fewer of degrees 2 and 4 at c = 1/2):
+
+| Degree | Polynomials | Group |
+|---|---|---|
+| 1 | 28 | none |
+| 2 | 7 | √2, √5, √10 |
+| 3 | 2 | S3 |
+| 4 | 7 | S4 |
+| 5 | 2 | S5 |
+| 10 | 4 | S10 |
+
+Every polynomial of degree above 2 has the full symmetric group: 59 of 59 over c = 1, 2, 1/2, 3. The group S10 is
+shown by a cycle of length 7 modulo a prime together with a discriminant that is not a square. Check: Newton's
+method on the original equation in the 8 unknowns x, a_j, b_j, M at c = 1 found 60 special values, and 60 of 60
+are on the list; 60 of the 98 listed values with u_x² = 4 were reached.
+
+Against the prediction. The top layer is a full symmetric group in every case, as predicted. Its degree is not 4
+for each photon value: it is 3, 4, 5 or 10, and the degree 10 occurs when one or two planes sit at a corner with
+s = −r. The lower layer is square roots alone, as predicted, but it is not √2 alone: the corners give
+2√(1 + m²) for m = 1, 2, 3 planes at a corner with s = −r, which is √2, √5, √10. These square roots count planes;
+they are not roots of 1 of the size of the cell. No cube root or other root of 1 occurs.
+
+What this cell does not hold: the photon values of the planes (2, 3), (2, 4), (3, 4), which need two sites along
+a second direction, and the numbers per prime.
+

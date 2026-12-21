@@ -1,0 +1,2692 @@
+{
+ "c = 1": [
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 14"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 10"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 12"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 6"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 8"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 12*x + 28"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 3,
+   "poly": "x - 2"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 4"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 4*x - 4"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 20"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 3,
+   "poly": "x + 2"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 8,
+   "poly": "x"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 4*x - 4"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 8*x - 4"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x + 6"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x + 4"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 12*x - 4"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 12*x + 28"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x - 31"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x - 15"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 44*x^3 + 712*x^2 - 4896*x + 11344"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x - 23"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x + 1"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 28*x^3 + 280*x^2 - 1056*x + 592"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x - 7"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "16*x^10 - 504*x^9 + 7329*x^8 - 63400*x^7 + 315152*x^6 - 595392*x^5 - 578208*x^4  ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "4*x^3 - 47*x^2 + 112*x - 400"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x + 17"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 12*x^3 + 40*x^2 + 96*x - 688"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 9"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "16*x^10 + 136*x^9 + 705*x^8 + 3704*x^7 - 26000*x^6 - 195264*x^5 + 1204576*x^4 +  ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "4*x^3 + x^2 - 72*x - 448"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "16*x^10 + 840*x^9 + 20721*x^8 + 229256*x^7 + 347072*x^6 - 16988160*x^5 - 1447844 ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "4*x^5 + 121*x^4 + 904*x^3 - 2320*x^2 - 62592*x - 211968"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 33"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 + 4*x^3 - 8*x^2 + 96*x - 176"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 25"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "2*x - 3"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "2*x + 5"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 34*x^3 + 400*x^2 - 1632*x + 592"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "2*x + 1"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "2*x + 13"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 18*x^3 + 88*x^2 + 192*x - 1456"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "2*x + 9"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x^10 - 12*x^9 - 495*x^8 + 1228*x^7 + 16172*x^6 - 9744*x^5 + 951648*x^4 + 81799 ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "2*x^5 + x^4 - 136*x^3 - 688*x^2 - 1536*x + 2304"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 19"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 35"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "3*x^4 - 76*x^3 + 504*x^2 + 864*x - 8208"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 27"
+  }
+ ],
+ "square roots, c = 1": [
+  5,
+  8,
+  40
+ ],
+ "c = 2": [
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 20"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 16"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 18"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 12"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 14"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 16*x + 56"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 8"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 10"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 8*x + 8"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 4*x - 16"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x + 4"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x + 2"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 4"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 6"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 8"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 12*x + 16"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x + 8"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x + 6"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 24*x + 104"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 24*x + 136"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "8*x - 79"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "8*x - 47"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 72*x^3 + 1912*x^2 - 21984*x + 89936"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "8*x - 63"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "8*x - 15"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 56*x^3 + 1144*x^2 - 9888*x + 28240"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "8*x - 31"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "64*x^10 - 2800*x^9 + 65697*x^8 - 955712*x^7 + 7603888*x^6 - 22630272*x^5 - 55019 ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "8*x^3 - 143*x^2 + 708*x - 2572"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 17"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 40*x^3 + 568*x^2 - 3168*x + 3664"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 1"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "64*x^10 - 240*x^9 + 10977*x^8 + 25312*x^7 - 1335952*x^6 + 400128*x^5 + 47586528* ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "8*x^3 - 47*x^2 - 52*x - 1516"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "64*x^10 + 6672*x^9 + 344769*x^8 + 9087760*x^7 + 120256496*x^6 + 521548608*x^5 -  ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "8*x^5 + 481*x^4 + 8144*x^3 + 36152*x^2 - 357312*x - 3334896"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 81"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 113"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 + 8*x^3 - 8*x^2 + 96*x - 944"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 97"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 1"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x + 17"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 60*x^3 + 1312*x^2 - 11856*x + 33584"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 9"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 33"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 44*x^3 + 688*x^2 - 3984*x + 3568"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 25"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "16*x^10 - 120*x^9 - 3327*x^8 + 42584*x^7 - 66400*x^6 - 2741664*x^5 + 44765856*x^ ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "4*x^5 + x^4 - 560*x^3 - 1096*x^2 - 15744*x + 10512"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 83"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 115"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "3*x^4 - 152*x^3 + 2664*x^2 - 16416*x + 12528"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "8*x + 99"
+  }
+ ],
+ "c = 1/2": [
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 11"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 7"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 9"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 3,
+   "poly": "x - 3"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 5"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 10*x + 17"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 4,
+   "poly": "x + 1"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 8,
+   "poly": "x - 1"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 2*x - 7"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 2*x - 19"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x + 5"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 8,
+   "poly": "x + 3"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 4,
+   "poly": "x^2 + 6*x + 1"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 6*x - 11"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 6*x - 31"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "2*x - 13"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "2*x - 5"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 30*x^3 + 328*x^2 - 1482*x + 2099"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "2*x - 9"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 3,
+   "poly": "2*x + 3"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 14*x^3 + 64*x^2 - 42*x - 245"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "2*x - 1"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x^10 - 100*x^9 + 1017*x^8 - 5372*x^7 + 13948*x^6 + 5892*x^5 - 104642*x^4 + 114 ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "2*x^3 - 17*x^2 + 12*x - 61"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "2*x + 11"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^4 + 2*x^3 - 8*x^2 + 54*x - 29"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "2*x + 7"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x^10 + 60*x^9 + 297*x^8 + 292*x^7 - 3412*x^6 - 12828*x^5 + 90318*x^4 + 880172* ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "2*x^3 + 7*x^2 - 28*x - 157"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "4*x^10 + 108*x^9 + 1089*x^8 + 100*x^7 - 88324*x^6 - 620988*x^5 + 499710*x^4 + 27 ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "2*x^5 + 31*x^4 + 56*x^3 - 1318*x^2 - 8418*x - 11601"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 2"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x + 2"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 21*x^3 + 133*x^2 - 111*x - 622"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "x"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x + 6"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 5*x^3 - 23*x^2 + 201*x - 26"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "x + 4"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^10 - 102*x^8 - 94*x^7 + 3245*x^6 + 8844*x^5 + 39801*x^4 + 281866*x^3 + 674642* ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "x^5 + x^4 - 50*x^3 - 226*x^2 - 111*x + 657"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "2*x + 5"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "2*x + 13"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "3*x^4 - 38*x^3 - 36*x^2 + 1566*x - 27"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "2*x + 9"
+  }
+ ],
+ "c = 3": [
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 26"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 22"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 24"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 18"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 20"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 20*x + 92"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x - 14"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 16"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 12*x + 28"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 8*x - 4"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x + 2"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x + 6"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x + 4"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x - 10"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x - 12"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 - 4*x - 4"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 16*x + 44"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x + 10"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    0,
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 4,
+   "poly": "x + 8"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 36*x + 284"
+  },
+  {
+   "degree": 2,
+   "group": "S2",
+   "order": 2,
+   "planes_at_the_point": [
+    0
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "x^2 + 36*x + 316"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "12*x - 143"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "12*x - 95"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 100*x^3 + 3688*x^2 - 59232*x + 344784"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "12*x - 119"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "12*x - 47"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 84*x^3 + 2584*x^2 - 34272*x + 160720"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "12*x - 71"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "144*x^10 - 8040*x^9 + 262657*x^8 - 5257432*x^7 + 53753648*x^6 - 152903488*x^5 -  ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "12*x^3 - 287*x^2 + 2072*x - 8256"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "12*x + 1"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 68*x^3 + 1672*x^2 - 17376*x + 59856"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "12*x - 23"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "144*x^10 - 2280*x^9 + 76897*x^8 - 377528*x^7 - 11265712*x^6 + 89870272*x^5 + 258 ..."
+  },
+  {
+   "degree": 3,
+   "group": "S3",
+   "order": 6,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "12*x^3 - 143*x^2 + 352*x - 3792"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "144*x^10 + 22488*x^9 + 1757809*x^8 + 71454360*x^7 + 1577659456*x^6 + 17949080832 ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "12*x^5 + 1081*x^4 + 28056*x^3 + 251312*x^2 - 402048*x - 15584256"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "12*x + 193"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "12*x + 241"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 + 12*x^3 - 8*x^2 - 96*x - 2864"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    1
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "12*x + 217"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "6*x + 13"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "6*x + 37"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 86*x^3 + 2728*x^2 - 37056*x + 174288"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "6*x + 25"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "6*x + 61"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 70*x^3 + 1792*x^2 - 19104*x + 64464"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "6*x + 49"
+  },
+  {
+   "degree": 10,
+   "group": "S_10",
+   "order": 3628800,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 2,
+   "poly": "36*x^10 - 420*x^9 - 12527*x^8 + 317796*x^7 - 2070260*x^6 - 34480176*x^5 + 836329 ..."
+  },
+  {
+   "degree": 5,
+   "group": "S5",
+   "order": 120,
+   "planes_at_the_point": [
+    2
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 2,
+   "poly": "6*x^5 + x^4 - 1560*x^3 + 3344*x^2 - 66816*x + 29952"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 65"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 81"
+  },
+  {
+   "degree": 4,
+   "group": "S4",
+   "order": 24,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "edge"
+   ],
+   "configurations": 1,
+   "poly": "x^4 - 76*x^3 + 2088*x^2 - 23328*x + 79056"
+  },
+  {
+   "degree": 1,
+   "group": "trivial",
+   "order": 1,
+   "planes_at_the_point": [
+    3
+   ],
+   "kinds": [
+    "touch"
+   ],
+   "configurations": 1,
+   "poly": "4*x + 73"
+  }
+ ],
+ "newton, c = 1": {
+  "found": 60,
+  "on_list": 60,
+  "listed": 98,
+  "listed_found": 60
+ }
+}
