@@ -407,6 +407,14 @@ two-site equation of `qed4d.py` and the electron's step factors free. Every sett
 over ten primes, and at every rung of teeth the ten primes hold. The count is a point count on the characteristic
 polynomial of the cell, which is the commuting part of the problem, and the existence question is empty there.
 
+## The Mean of log P With a Gear of 2 Teeth Against the Flat Numbers (21 December 2026)
+
+`mahler_check.py`. The mean of log P on the 4D mesh with 2 teeth on one plane, 3.912444341496657475455619561746806866899
+at m = 0, has no whole-number relation with 1, ln 2, ln 3, the slopes of 6.4.a.a at 0 and −1, ζ(3)/π²,
+L(6.4.a.a, 2)/π², Catalan/π and the slopes of 24.a and 15.a, in 4 searches (5, 7, 9 and 11 numbers, coefficients up
+to 10⁵, 10⁴, 2000 and 500). The gear changes the variety, so the flat mesh's L-function is the wrong one to search
+against. The variety of the gear, two square nets tied by t = W² − 8, has not been counted.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

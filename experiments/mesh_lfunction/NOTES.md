@@ -4470,3 +4470,131 @@ constant belongs to this mesh and this derivative, and only the logarithm is mea
 
 Next. The level of the rotor in a weak uniform gear (g = 2), and then the same level with one gear exchanged,
 whose long-wave limit is the correction α/2π.
+
+## The Mean of log P Against Values of L-Functions (2026-12-21, `mahler_check.py`)
+
+The question. On the infinite mesh the electron's weight in a fixed gear is exp(sites × 4 × mean of log P), where P
+is the equation of the cell and the mean runs over the electron's step factors. No large mesh is needed: the cell
+with its step factors left free is the whole mesh. The mean of log P over a torus is the Mahler measure of P. Is it
+a value of the L-function that the count modulo p gives for P = 0?
+
+The equation, on the cell of two sites of the 4D mesh with all four directions of the same sign:
+
+    P = (m² + K_A)(m² + K_B) − (h + 1/h + 2) − Σ_j (2 − g_j − 1/g_j),     K_A = 2 + Σ_j (2 − a_j − 1/a_j)
+
+and det(D + m) on the 32 parts of the cell is P⁸ (4 of 4 random settings). With a gear g = exp(iφ) on one plane
+and W = m² + 8 − 2 cos p_2 − 2 cos p_3:
+
+    φ = 0:   P = (W − 2 cos p_1)² − 4 cos² p_d            two copies of the free mesh
+    φ = π:   P = W² − 8 − (y + 1/y) − (z + 1/z)           a square net at energy W² − 8, in the gear's plane
+
+A gear of 2 teeth replaces the energy of the square net in its plane by a quadratic in the energy of the rest. For
+a scalar the same equation reads W² − 4; the rotor differs from a scalar by the gear's own term 2 − g − 1/g = 4.
+
+| Case | Count modulo p | Mean of log P | Result |
+|---|---|---|---|
+| By hand: the square net with 2 teeth on every face, at E = 3. Its equation is E² − 4 − X − 1/X − Y − 1/Y (4 of 4 settings), the flat net at k = 5. | the curve 15.a, a_p at 8 of 8 primes | 1.50798260227951338824923540002 | 6 L'(15.a, 0), ratio 6 to 30 digits |
+| The flat 4D mesh, m = 0 | 6.4.a.a (earlier) | 2 ⟨ln k²⟩, ⟨ln k²⟩ = 1.999707644517312559687… | ⟨ln k²⟩ = 12 L'(6.4.a.a, 0) + (14/3) ζ(3)/π², difference 2 × 10⁻⁴⁶ (found earlier in `lattice_slopes.py`) |
+| The 4D mesh with 2 teeth on one plane, m = 0 | not counted | 3.912444341496657475455619561746806866899 | no relation with the flat numbers in 4 searches |
+
+- The statement holds in the two cases where the L-function is known. In the hand case the gear moves the net
+  along its own family, from energy 3 to k = 5, and the count and the mean land on the same curve.
+- The gear of 2 teeth on the 4D mesh gives a new number. Its variety is a different one from the flat mesh: two
+  square nets tied by t = W² − 8 in place of t = W. The searches held 1, ln 2, ln 3, the slopes of 6.4.a.a at 0
+  and −1, ζ(3)/π², L(6.4.a.a, 2)/π², Catalan/π and the slopes of 24.a and 15.a. Its L-function is the next target.
+- The gear lowers the mean by 0.08697094753796764392, so the electron's free energy per site rises by 0.347883790152
+  at 2 teeth: the electron resists the gear.
+- The mean along the gear angle at m² = 1, minus its flat value 4.2776566714: −0.0631413677 (2 teeth),
+  −0.0480075237 (3), −0.0324192079 (4), −0.0164041881 (6), −0.0096541059 (8), −0.0025207593 (16).
+- The curvature of the mean at φ = 0 gives the electron's addition to β as 0.06633621, equal to the vacuum
+  polarization at wavelength 2 from `vacuum_polarization.py` to 8 digits. The mean of log P and the vacuum
+  polarization are one function read at two places.
+- The table of `tooth_count.py` took the mean of P⁸, which treats the cell as a closed box. The mean of log P is
+  the quantity of the infinite mesh.
+
+## Asymptotic Freedom on the 4D Mesh (2026-12-21, `asymptotic_freedom.py`)
+
+The question. Does the method of the vacuum polarization carry over to a group whose gears do not commute? The
+test is the most known number of the strong force: the gluons soften their own gear, with coefficient 11n/3.
+
+The gear form. A step along an edge carries a turn U in SU(n), T_μ T_ν = F_μν T_ν T_μ with the gear F in SU(n) on
+the face, and the weight of a setting is exp(−s/g²), s = Σ_faces 2 (n − Re tr F). Nothing else is put in. The
+background is a weak wave of wavelength N along one direction, on the edges of a second, in one fixed direction H
+of the group: U_1(x) = exp(iθ cos(2π x_0/N) H), tr H² = 1/2. It costs s = θ² (1 − cos k)/2 per site.
+
+The fluctuation. Every edge turn is written exp(iq) U and s is taken to second order in q. For one face with
+edges 1..4 (signs e = + + − −), V the gear of the face and Q_i the q of edge i carried to the corner of the face:
+
+    s_2 = Re tr[(Σ_i e_i Q_i)² V] + Σ_{i<j} e_i e_j Re tr([Q_i, Q_j] V)
+
+The first term is the curl of q weighed by the gear. The second is the gear turning the pair of fluctuations on two
+edges of its own face, and it is the term that makes a gluon differ from four scalars. With H the matrix of s_2 and
+G the change of q under a change of frame at the vertices, (G w)_μ(x) = w(x) − U w(x + μ) U⁻¹, the weight of the
+background to first order in 1/g² is exp(−Γ),
+
+    Γ = s/g² + ½ log det(H + G Gᵀ + m²) − log det(Gᵀ G + m²),      δ(1/g²) = Π / (1 − cos k),
+
+with Π the second derivative of the two log det in θ per site. The mass m² holds the fluctuations away from zero
+and plays the part of the electron's mass.
+
+Roots. For SU(2) the fluctuation splits into a neutral part and a part W of charge 1, on which a step is
+T_μ W(x) = exp(i a_μ(x)) W(x + μ), and a face of gear angle φ costs
+cos(φ/2) |W_1 + W_2 − W_3 − W_4|² + 2 sin(φ/2) Σ_{i<j} e_i e_j Im(W̄_i W_j). For SU(n) every pair of roots ±α sees
+the same background with charge α(H), and Σ_roots α(H)² = n, so
+
+    δ(SU(n)) = (n/2) [δ(SU(2)) + (3/8) t] − ((n² − 1)/(4n)) t,       t = mean of (k_0² + k_1²)/(m² + k²).
+
+Checks.
+
+| Check | Outcome |
+|---|---|
+| s_2 of one face against the cost itself, q changed by hand | SU(2) and SU(3), 3 random faces each, to 2 × 10⁻⁹ |
+| s_2 of a mesh of 3·2·2·1 sites, summed over its momenta, against the cost of the mesh at θ = 0.7 | SU(2) and SU(3), 10 digits |
+| No background: H + G Gᵀ = k² on every part, and H G = 0 | to 10⁻¹⁴ |
+| SU(2): Π from the formula against the two log det, θ changed by hand | 3 of 3 (wavelengths 3, 4, 2), to 10⁻⁷ |
+| SU(3): the two log det against the sum over roots | 3 of 3 directions H, to 2 × 10⁻⁸ |
+| A wave of infinite length is no field: Π at k = 0 | 3 × 10⁻¹² |
+| Long wave: the terms of order k⁰ cancel at every σ, and the powers σ¹ and σ⁰ cancel | exactly, as fractions |
+
+δ(1/g²) for SU(2), and the long wave for the other fields:
+
+| N \ m² | 4 | 1 | 0.25 | 0.0625 | 0.01 | 0.001 | 0.0001 |
+|---|---|---|---|---|---|---|---|
+| 2 | −0.14836 | −0.22572 | −0.26714 | | | | |
+| 4 | −0.15083 | −0.23718 | −0.29148 | | | | |
+| 16 | −0.15323 | −0.25034 | −0.33027 | | | | |
+| 64 | −0.15342 | −0.25150 | −0.33491 | | | | |
+| long | −0.15343 | −0.25158 | −0.33524 | −0.40698 | −0.49481 | −0.60234 | −0.70934 |
+| SU(3), long | −0.26373 | −0.42283 | −0.55305 | −0.66206 | −0.79421 | −0.95558 | −1.11609 |
+| charged scalar, long | 0.00016 | 0.00104 | 0.00292 | 0.00545 | 0.00916 | 0.01398 | 0.01884 |
+| electron, long | 0.06679 | 0.15088 | 0.22560 | 0.28447 | 0.35117 | 0.43006 | 0.50798 |
+
+The result, for a long wave and a light mass, with L = L(6.4.a.a, 2) and Z0 = 3L/π²:
+
+| Field | δ(1/g²) |
+|---|---|
+| electron, 16 parts, charge 1 | (1/(3π²)) [ln(16/m²) + 6L] |
+| charged scalar | (1/(48π²)) [ln(16/m²) − 6L] |
+| gluons of SU(n) | −(11n/(48π²)) ln(16/m²) − (7n/8) L/π² − n/16 + 1/(8n) |
+
+- The coefficients of the logarithm are exact, as the fractions 1/3 (scalar) and −22/3 (SU(2)) in units of
+  1/(16π²). Both were written in the script before the run. The gluon's sign is opposite to the electron's.
+- The long wave of SU(2) is one integral: δ = ∫ exp(−σm²) h(σ) dσ, with F_n = exp(−2σ) I_n(2σ) and
+  h = 2 [¼ F0³F1 − ¾ F0⁴] + 2σ [−F0²F1² − 2 F0³F1 − F0⁴] + σ² [−2 F0²F1F2 + 2 F0³F1] + (σ³/3) [−4 F0²F2² + 8 F0³F2 − 4 F0⁴].
+- The constants: c0(SU(2)) = −0.2816337143847037316325424704737966527756 = −1/16 − (7/12) Z0 − (11/6) ln 2/π²,
+  residue 4 × 10⁻⁴⁷; c0(scalar) = −Z0/24 + ln 2/(12π²), residue 9 × 10⁻⁴⁹. The searches held c0, 1, Z0, Z1,
+  1/π², ln 2/π². Z1 does not enter.
+- Reference. Lüscher and Weisz (hep-lat/9502001, equations 2.1 and 2.3) give the relation of the mesh's 1/g² to
+  the MS-bar scheme through one number, k1 = 2.135730074078457(2). With the mass used here,
+  k1 = 4π (1/32 − 1/(48π²) − c0(SU(2))/2) = 2.13573007407845757087107650295: agreement to all 16 published digits.
+  The ratio of scales follows: 19.8231594623 for SU(2) and 28.8093381395 for SU(3), against the published
+  28.80934(1). The term −1/(48π²) is the constant of the continuum calculation with the same mass. It is taken
+  from outside and was worked by hand.
+- So k1 = 4π [1/16 − 1/(48π²) + (7/8) L(6.4.a.a, 2)/π² + (11/12) ln 2/π²]. The letter prints k1 as a number; its
+  companion paper (hep-lat/9505011) was not read, and may give it through the constants P1 and P2.
+
+What this is not. It is one loop. The constant belongs to this mesh, this cost of a face and this mass. The
+running with the coefficient 11n/3 is the part measured in the laboratory.
+
+Next. Quarks (the electron's result times 1/2 for each flavour, to be checked with SU(3) turns on the rotor), the
+two gears of SU(2) × U(1) with a scalar on the vertices, and the uniform gear of N teeth on the cell of N sites.

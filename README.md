@@ -126,22 +126,51 @@ Iwasawa studied and that one object governs every rung. The predicted ladders an
 
 ## Results
 
-**The running of the charge from the geometry and the arithmetic (21 December 2026).** Two inputs give a number of
-quantum electrodynamics. The geometry gives the mesh derivative with a photon turn on every edge,
-D = Σ_μ wedge_μ (T_μ − 1) + contract_μ (1 − 1/T_μ), and the rule {wedge_μ, contract_ν} = δ_μν. The arithmetic gives
-the L-function of the mesh at its massless point: the count modulo p of the free equation at M = 8 is the form
-6.4.a.a. The change of det(D + m) under a weak photon wave is the change of 1/e², and for a long wave and a light
-electron it is
+**The running of the couplings from the geometry and the arithmetic (21 December 2026).** Two inputs give the
+first universal numbers of quantum electrodynamics and of the strong force. The geometry gives the steps of the
+mesh with a turn on every edge and a gear on every face: for the electron the mesh derivative
+D = Σ_μ wedge_μ (T_μ − 1) + contract_μ (1 − 1/T_μ) with the rule {wedge_μ, contract_ν} = δ_μν, and for the gauge
+field the cost 2 (n − Re tr F) of a face with gear F in SU(n). The arithmetic gives the L-function of the mesh at
+its massless point: the count modulo p of the free equation at M = 8 is the form 6.4.a.a. A weak wave of the
+gauge field is put on the mesh, the weight of the other field is taken to second order in the wave, and the
+result is the change of 1/g². For a long wave and a light mass m, with L = L(6.4.a.a, 2):
 
-    δ(1/e²) = (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)].
+| Field | Change of 1/g² | Coefficient of the Logarithm |
+|---|---|---|
+| electron, 16 parts, charge 1 | (1/(3π²)) [ln(16/m²) + 6L] | 1/(12π²) for each of the 4 electrons in the 16 parts |
+| charged scalar | (1/(48π²)) [ln(16/m²) − 6L] | 1/(48π²) |
+| gluons of SU(n) | −(11n/(48π²)) ln(16/m²) − (7n/8) L/π² − n/16 + 1/(8n) | −11n/(48π²) |
 
-The coefficient of the logarithm is 1/(12π²) for each of the 4 electrons in the 16 parts. This is the running of the
-fine-structure constant at one loop, and it comes out exactly, as the fraction 2/3 of an expansion. The constant
-beside it belongs to the mesh. No rule of perturbation theory was taken from outside: the formula is the
-second-order change of the determinant, and it equals the determinant itself on 3 of 3 finite meshes. Two limits
-are stated once. The link of the constant to the L-function is an identity of numbers to 48 digits, and the count
-modulo p is that of the free mesh, not of the interacting system. The script is
-[vacuum_polarization.py](experiments/mesh_lfunction/vacuum_polarization.py).
+- The coefficients of the logarithm are the running of the couplings at one loop. They come out exactly, as the
+  fractions 2/3, 1/3 and −22/3 of an expansion, and each was written in its script before the run. The gluons carry
+  the opposite sign to the electron, which is asymptotic freedom.
+- The group enters through its roots. Every pair of roots sees the wave with its own charge, the squares of the
+  charges sum to n, and the result for SU(3) equals the sum over roots of the result for SU(2) at 3 of 3 directions
+  in the group.
+- The constants belong to the mesh, and all three are built from one value of one L-function. Each was found by a
+  search for a whole-number relation, to 47 digits or more.
+- The gluon's constant reproduces a published number. Lüscher and Weisz (1995) give the relation between the
+  coupling of the mesh and the MS-bar scheme as k1 = 2.135730074078457(2). The mesh gives
+  k1 = 4π [1/16 − 1/(48π²) + (7/8) L/π² + (11/12) ln 2/π²] = 2.13573007407845757…, and the ratio of scales
+  28.8093381 for SU(3) against the published 28.80934(1).
+- No rule of perturbation theory was taken from outside. Each formula is the second-order change of a determinant,
+  checked against the determinant itself on finite meshes, and the gluon's second-order cost is checked against the
+  cost of the faces themselves.
+
+Three limits are stated once. The results are of one loop. The link of each constant to the L-function is an
+identity of numbers, and the count modulo p is that of the free mesh. The comparison with k1 takes one constant
+of the continuum calculation, −1/(48π²), from outside. The scripts are
+[vacuum_polarization.py](experiments/mesh_lfunction/vacuum_polarization.py) and
+[asymptotic_freedom.py](experiments/mesh_lfunction/asymptotic_freedom.py).
+
+**The free energy in a fixed gear (21 December 2026).** A cell with its step factors left free is the whole mesh,
+so the electron's free energy in a fixed gear is the mean of the logarithm of the cell's equation P over a torus.
+In the two cases where the L-function of P = 0 is known, the mean is a value of that L-function. On the square
+net with 2 teeth on every face at energy 3, the count modulo p gives the curve 15.a and the mean is 6 L'(15.a, 0).
+On the flat 4D mesh the mean is 12 L'(6.4.a.a, 0) + (14/3) ζ(3)/π² for each of its two copies. The curvature of
+the mean in the gear is the vacuum polarization, to 8 digits. The 4D mesh with a gear of 2 teeth gives a new
+number, 3.9124443414966574754…, whose L-function is the next target. The script is
+[mahler_check.py](experiments/mesh_lfunction/mahler_check.py).
 
 | Result | Evidence |
 |---|---|
@@ -159,6 +188,8 @@ modulo p is that of the free mesh, not of the interacting system. The script is
 | The electron is the photon with four square roots. The square of the Dirac operator of the mesh is the photon's equation in the variables Xᵢ², because (X − 1/X)² = X² + 1/X² − 2. Its 16 zeros lie at the special values M = 8, 4, 0, −4, −8 of the 4D mesh in groups of 1, 4, 6, 4, 1, the grades of the geometric algebra of four dimensions. | Exact algebra. |
 | The photon value with the full mesh derivative. The square of the derivative holds, beside the hopping, one term for each plane: the amount by which the two steps fail to commute, between a basis k-vector and its product with the bivector of the plane. For the half-turn value on one plane the equation is (M − u₃ − u₄)² = u₁² + u₂² + 4 on all 32 parts, where the hopping alone gives u₁² + u₂². The term acts as a mass: no state of the plane lies between −2 and 2, the special values gain √3, and the top value is 4 + 2√3. A special value carries 8 or 10 numbers per prime and a general M carries 12. The return sum at the top value is 1.5463998199…, and the number of states per unit of energy at the centre is 0.0947237. | Two identities of arrays of 32 rows. M = 2 at 7 of 7 primes; the constants to 45 digits. No form with two numbers per prime at 0 of 5 whole values of M. |
 | Interacting QED on a cell of the 4D mesh. The action is the electron's term ψbar (D + m) ψ, with the full mesh derivative and a photon turn on every edge, and the sum over faces of 2 − F − 1/F. The electron has a solution only on a hypersurface P = 0 in the turns, and the solutions of the coupled equations are the critical points of the face sum on that hypersurface; the charge drops out of the list of solutions. On the cell of two sites the equation is (μ − S_A)(μ − S_B) = (h + 1/h + 2) + Σ ±(2 − g − 1/g) on all 32 parts: the spin term of the electron is half the photon's face sum. At a general mass the cell has 344 solutions, in polynomials of degree 1 to 4. From four sites on, P has degree 8 for each site. | The equation at 20 of 20 random turns; the field equations with ψ at 20 of 20 solutions; 81 of 81 solutions of an independent search on the list. Full symmetric group at 74 of 84 polynomials of degree above 2. |
+| Asymptotic freedom on the 4D mesh. The gears of SU(n) do not commute, and the same method gives the change of 1/g² for a long wave: −(11n/(48π²)) ln(16/m²) − (7n/8) L(6.4.a.a, 2)/π² − n/16 + 1/(8n). The sign is opposite to the electron's. The group enters through its roots: SU(3) equals the sum over roots of the SU(2) result. A charged scalar gives (1/(48π²)) [ln(16/m²) − 6 L(6.4.a.a, 2)]. | The coefficients −11n/3 and 1/3 exactly, as fractions. The constants to 47 digits. The constant reproduces the published number k1 = 2.135730074078457 of Lüscher and Weisz to all 16 digits, and the ratio of scales 28.80934 for SU(3). The cost of a face to second order against the cost itself for SU(2) and SU(3); SU(3) against the roots at 3 of 3 directions. One loop. |
+| The mean of log P over the electron's step factors is a value of the L-function of P = 0. On the square net with 2 teeth on every face at E = 3 it is 6 L'(15.a, 0), and the count modulo p gives 15.a. On the flat 4D mesh it is the slope of 6.4.a.a. Its curvature in the gear is the vacuum polarization. | Ratio 6 to 30 digits and a_p at 8 of 8 primes. The 4D mesh with a gear of 2 teeth gives 3.9124443414966574754…, with no relation to the flat numbers in 4 searches. |
 | The running of the charge on the 4D mesh. The electron stiffens a photon gear of wavelength N by δβ(N, m), computed from the second-order change of det(D + m). For a long wave and a light electron the change of 1/e² is (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)]. The logarithm has the textbook coefficient of QED, 1/(12π²) for each of the 4 electrons in the 16 parts, and the constant of the mesh is a value of the same L-function as the three first-order constants. | The coefficient of the logarithm exactly, as the fraction 2/3. The constant to 48 digits. The formula against the determinant on 3 of 3 finite meshes. One loop; the constant was not found in the literature. |
 | Interacting QED on the two-site cell of the 4D mesh, in tooth numbers. The electron's weight is P⁸, and its mean over the turns outside the photon's weight is a table over whole numbers k on the three gears, the number of teeth by which the electron's walks turn each gear. One table gives the sum with Bessel functions (the laboratory), with N teeth, and with Kloosterman sums (modulo p). At m² = 1 and stiffness 1 the mean gear of a face rises from 0.6977746580 without the electron to 0.8023291987 on the plane with time and 0.8381557587 on the planes of space. | The table exactly at 5 of 5 random points modulo a prime, and against the direct sum over 18⁷ settings at 5,832 of 5,832 gear settings. One cell; three of the six planes carry a gear. |
 | The same cell on the ladder of 2, 4, 8, 16 teeth. The field of the electron's levels is the real part of the roots of 1 with square roots of rank 5, 11, 174 and 16,822, the largest the primes that occur allow. It commutes at 2 and 4 teeth and not at 8 and 16, where pieces with 2 and with 4 numbers per prime appear (196 and 11,002). For one gear with 2ⁿ teeth the power of 2 in the product of the electron's polynomial rises by 2 at every rung, the growth law of Iwasawa with λ = 2, the double zero of the curvature at the flat gear. | Ranks exact by factorisation. 40 of 40 steps of the one-gear ladder; 12 of 12 odd masses give no power of 2. The orders 8 and 128 predicted for a cell of N sites are not tested by this cell. |
@@ -191,7 +222,10 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 4. The slope formula. The next cases are the special values inside the range of the parameter, the family with
    two zeros, and the whole number in the fraction of each system.
 5. Gluons and exotic regimes. The gluon surface closed on an element of the centre of SU(3), a mesh with a cone
-   of curvature, and surfaces for other groups each give a new row of the table.
+   of curvature, and surfaces for other groups each give a new row of the table. The running of the couplings is
+   measured for the electron, a charged scalar and the gluons of SU(n). The next cases are quarks as SU(3) turns
+   on the rotor, the two gears of SU(2) × U(1) with a scalar on the vertices, and the variety of a gear of 2 teeth
+   on the 4D mesh, which is two square nets tied by one equation.
 6. A time direction. A net of three dimensions with a step of time is a mesh of four variables, where the new
    constants occur. The guess is that a crystal driven in steps shows constants that no static crystal has. A
    gluon surface is likewise a wiring diagram, and its constant can be read on a circuit.

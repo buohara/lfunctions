@@ -855,6 +855,8 @@ the cell of two sites. The numbers are in `experiments/mesh_lfunction/NOTES.md`.
 |---|---|
 | The Hall numbers of a gear (whole numbers; at 3 teeth the two gaps carry 1 and −1) | known physics, a calibration of the tooth counts |
 | The running of the charge: the amount the electron adds to 1/e² for a long photon wave | measured (`vacuum_polarization.py`): (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)], with the textbook coefficient of the logarithm, exact |
+| Asymptotic freedom: the amount the gluons of SU(n) add to 1/g² for a long wave | measured (`asymptotic_freedom.py`): −(11n/(48π²)) ln(16/m²) − (7n/8) L(6.4.a.a, 2)/π² − n/16 + 1/(8n); the published constant k1 of the mesh to 16 digits |
+| The electron's free energy in a fixed gear: 4 × the mean of log P per site | measured (`mahler_check.py`): a value of the L-function of P = 0 in the 2 cases where that L-function is known; a new number at 2 teeth on the 4D mesh |
 | The mesh constants of QED of the repository (values at s = 2) | measured; step 1 adds one exchanged gear |
 | The correction to the magnetic moment of the electron | needs the limit of large cells |
 
