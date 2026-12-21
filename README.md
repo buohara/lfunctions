@@ -14,6 +14,8 @@ simple cubic net belongs to Q(√−2) at M = 2 and to Q(√−6) at M = 6. A th
 carry an L-function of this kind with whole-number coefficients: there are 65. The nets counted so far occupy 10
 of them. In four variables no single field remains. Each prime ℓ brings a field of its own, with a group of 2-by-2
 matrices, and a photon value switched on in one plane of the 4D mesh raises this to matrices of 6 and 8 rows.
+When the photon value is left free and counted together with the electron, the special values of the system
+leave the whole numbers for a field of degree 4 whose group, S4, does not commute.
 
 [![The extended table so far: one tile for each L-function, with the systems that carry it](docs/table.png)](docs/table.html)
 
@@ -86,7 +88,7 @@ The conjecture has eight parts, which are tested separately. The evidence for ea
 | Fingerprint | Two systems with the same L-function share their exact quantities. | 15 shared L-functions, and 4 of 4 pairs of constants without a formula. |
 | Values | The values of the L-function at whole numbers s are constants of the system. | The node rule: 29 of 29 special values and 14 of 14 families. |
 | Rank | The zeros of the L-function at its centre count the new constants of the system. | The slope formula: 18 of 18 systems with one zero. |
-| Group | The group of the L-function is the symmetry group of the system. | Orthogonal for an odd number of directions, symplectic for an even number. The gauge group is the next target. |
+| Group | The group of the L-function is the symmetry group of the system. | Orthogonal for an odd number of directions, symplectic for an even number. The part fails for the force group: the group is the full symplectic group of its size in 10 of 10 systems of four variables, whatever the force. The force appears in the field of the special values. |
 | Prediction | A row of the table predicts a property before it is computed. | Three confirmed: the rows of 7 and 9 directions, the one named constant among 14 families, and the slope for the gluon surface. |
 
 The table has three columns so far, all read from the L-function of a system at a special value of its parameter.
@@ -105,7 +107,10 @@ extension of the rational numbers, and an interaction stacks further extensions 
 field of square roots. The electron is the photon with four more square roots. A photon value q on one plane, which
 is the amount by which two steps fail to commute, brings roots of 1 into the special values and enlarges the group
 of the L-function. The rows of the Results on the RCSR nets, the field of the 4D mesh, the electron and the photon value bear
-on it.
+on it. Two tests of 20 December 2026 locate the extension. The group of the numbers per prime is the same large
+group for every force tried, so the extension of a force is not there. It is in the special values: with the
+electron and a free photon value counted together, the special values generate a field built in three layers, a
+square root, a cube root and a square root, where the free systems have one layer of square roots.
 
 ## Results
 
@@ -125,6 +130,9 @@ on it.
 | The electron is the photon with four square roots. The square of the Dirac operator of the mesh is the photon's equation in the variables Xᵢ², because (X − 1/X)² = X² + 1/X² − 2. Its 16 zeros lie at the special values M = 8, 4, 0, −4, −8 of the 4D mesh in groups of 1, 4, 6, 4, 1, the grades of the geometric algebra of four dimensions. | Exact algebra. |
 | A photon value q on one plane of the 4D mesh makes the two steps of the plane fail to commute: X₁X₂ = qX₂X₁. With q an N-th root of 1, the special values lie in fields of roots of 1 for N = 2, 3 and 4, and from N = 5 on their groups do not commute. | 8 of 8 factors for N = 2, 3, 4; N = 1 to 12 computed. |
 | With q = −1 the L-functions of two numbers per prime are gone. Each special value carries one piece of 6 or 8 numbers per prime (two of 4 at M = 0), and adjoining roots of 1 does not split it. A general M carries 10, the order of the differential equation of the return sum. | 7 special values at the primes 11 to 31. The method returns 12.4.a.a exactly on the plain mesh, at 7 of 7 primes. |
+| The constants of the mesh with q = −1. The return sum at the seven special values is known to 45 digits or more: 1.3978079061… at the top value M = 4 + 2√2, against 1.2394671218… without q. The number of states per unit of energy at the centre falls from 0.1436737 to 0.1146606. None of the constants is a combination of values of the forms of weight 4 of level 2^a 3^b up to 200. | 0 of 12 constants with a formula; 3 of 3 formulas recovered on the plain mesh in the same run. |
+| The group of a family does not follow the force group. The spread of the numbers per prime over M has the moments 1, 3, 15 of the full symplectic group for the mesh with a photon value of order 2, 3 and 4 (10, 18 and 26 numbers per prime) and for cells that carry SU(2), SU(3), SU(4) and SU(5). The plain 4D mesh at any M is one piece of 4 numbers and the square-net curve at the same M, times p. | 10 of 10 systems; 39,000 values of M at primes from 2003 to 8009 for the photon values. The gluon surface is not among them. |
+| The electron and a free photon value g, counted together on the smallest cell, with c the strength of the photon's own term. The photon value becomes one more direction of a net, which at c = 0 is the net cds. The special values are exact functions of c, and two kinds exist only with the force on: M = −2c − 1/(4c) + {2, 0, −2}, and the roots of a polynomial of degree 4 with group S4, x⁴ − 12x³ + 40x² + 96x − 688 at c = 1. The new levels are born and merge at three strengths: c = √2/8, 1/4 and (1 + √5)/8. | Formulas: 38 of 38 special values found by a direct search. Thresholds: 10 of 10 strengths. S4: 8 of 8 strengths. One cell with one photon value. |
 | The knowledge base holds 114 planar systems with 128 distinct L-functions of the LMFDB, and 15 of these occur in more than one area of physics. | [kb/INDEX.md](kb/INDEX.md) |
 
 The pieces of L-functions found to date are listed in [mining/CARDS.md](mining/CARDS.md): 663 pieces, of which
@@ -134,9 +142,11 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 ## Exploration Directions
 
-1. The interacting field. One photon value on one plane takes the 4D mesh from 2 numbers per prime to 6 or 8.
-   The next cases are q a cube root of 1, the group of the large pieces, and two bubbles of a gauge field that
-   share a wall, which is the first step toward the gluon field of the mesh.
+1. The interacting field. With the electron and one free photon value counted together, the force brings new
+   special values, a field with group S4 and three threshold strengths. The next cases are a cell with two and
+   three photon values, where the conjecture predicts further layers of the field; the numbers per prime of the
+   joint system; the same count on the full 4D mesh; and a foam of gauge-field faces that meet at a corner, which
+   is the first step toward the gluon field of the mesh.
 2. Real crystal nets. Twenty nets of the RCSR database have been scanned, and 235 more have at most four vertices
    in the cell. The prediction that every constant has a formula failed for nets whose equation has order 4 or
    more. The next targets are a formula of a second kind for those six constants, and the 55 fields that no net

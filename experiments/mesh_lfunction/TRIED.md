@@ -367,6 +367,29 @@ than one piece, and a single lookup cannot find them. `flux_pieces.py` then comp
 per prime (two of 4 at M = 0), which no table of forms of weight 4 can hold. Only M = 0 has a mirror that splits
 the count; at the other special values the symmetries of the equation act by a sign and split nothing.
 
+## The Force Group as the Group of the L-Function (20 December 2026)
+
+`group_moments.py`. The guess was that the group of a family follows the force group of its system. The moments
+of the numbers per prime over M give the full symplectic group of the size of the family at 10 of 10 systems: the
+4D mesh with a photon value of order 2, 3 and 4, and cells that carry SU(2), SU(3), SU(4) and SU(5). The group
+does not change with the force. In 13 of the 19 cells of four variables, the gluon surface among them, the count
+mixes the main piece with larger pieces of lower dimension and this method does not isolate the group.
+
+## A Formula for the Constants of the Mesh With q = -1 (20 December 2026)
+
+`flux_constants.py`. The seven return sums of the 4D mesh with q = -1 on one plane, known to 45 digits or more,
+were tested against the values at s = 1 and 2 of the 66 forms of weight 4 of level 2^a 3^b up to 200, and against
+each other. A formula was found for 0 of 12 constants and a relation in 0 of 298 sets; the plain mesh gives 3 of
+3 in the same run. The count at these special values is one piece of 6 or 8 numbers per prime, so a form with two
+numbers per prime is the wrong kind of object.
+
+## One Card for the Electron and Photon Counted Together (20 December 2026)
+
+`joint_count.py`. The count of the plane system with a free photon value was matched against forms of weight 3
+and squares of forms of weight 2 at 63 special values (c = 0, ±1, ±1/2, ±1/4, 2): 0 of 63. At c = 1 and 2 no
+recurrence of the walk numbers was found within 201 terms with at most 14 shifts and order 14, and for the full
+4D system none within 700 terms at c = 0.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).
@@ -380,4 +403,5 @@ the count; at the other special values the symmetries of the equation act by a s
 
 The method gives physical values when the counts make an L-function with two numbers per prime (line, plane,
 4D massless). With four numbers per prime (4D with mass) it gives clean L-functions but no values yet; with charge in 4D, a clean equation but no law yet. It has
-not yet produced anything for an interacting model.
+not yet produced a value for an interacting model. For the electron with a free photon value it gives the special
+values, their field and three threshold strengths (`joint_count.py`).

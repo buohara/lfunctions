@@ -3857,8 +3857,9 @@ The polynomial follows from T_q for q = p .. p^4, and its factors over the ratio
 
 Check on the plain mesh: at M = 4 the two numbers are those of 12.4.a.a at 7 of 7 primes (11 to 31), exactly and
 not only modulo p. At the top value M = 8 the four numbers split into two cards at 7 of 7 primes: 6.4.a.a and a
-second one with a_p = 44, -26, 34, -76, -184, 174, 248 at p = 11 .. 31, which is not in the table of forms of
-weight 4 with whole-number coefficients, with or without a quadratic twist.
+second one with a_p = 44, -26, 34, -76, -184, 174, 248 at p = 11 .. 31. It is p times the number of the
+square-net curve at M = 8, the curve 24.2.a.a (a_p = 4, -2, 2, -4, -8, 6, 8), identified in the section on the
+group of a family below.
 
 | Special value, q = -1 | Numbers per prime | Pieces | Evidence |
 |---|---|---|---|
@@ -3881,4 +3882,153 @@ Reading. With q = -1 the cards of two numbers per prime are gone at all 7 specia
 carries one object of 6 or 8 numbers per prime (two of 4 at M = 0, where the equation has the mirror E -> -E).
 The step from the plain mesh is from 2-by-2 matrices to 4-by-4, 6-by-6 and 8-by-8. No table of the LMFDB holds
 objects of this size and weight, so the pieces are recorded by their polynomials in `flux_pieces.json`.
+
+## The Constants of the Mesh With q = -1 (2026-12-20, `flux_constants.py`)
+
+The return sum of the 4D mesh with q = -1 on one plane, continued to its seven special values. The walk numbers
+are 1, 8, 152, 3872, .. (1, 8, 168, 5120, .. without q). The recurrence fitted has 10 shifts and order 15 and holds
+on all 401 walk numbers; the constant reported is `y0 = M G(M)`, approached from above the real axis (at M = 0 it
+is G itself). The imaginary part is `-pi M` times the number of states per unit of energy.
+
+Check on the plain mesh, same code: `y0(8) = 8 Z0 = 24 L(6.4.a.a, 2)/pi^2`, with Z0 = 0.15493339023106021408;
+`Re y0(4) = 12 L(12.4.a.a, 2)/pi^2`; `Im G(0) = -4 L(8.4.a.a, 1)/pi`; and `Im y0(4) = -0.7147132864`, the known
+constant without a formula. 3 of 3 formulas recovered.
+
+| M | Real part | Imaginary part | Digits |
+|---|---|---|---|
+| 4 + 2 sqrt 2 (the top) | 1.397807906104884981974 | 0 | 54 |
+| 6 | 1.560371582170680422238 | -0.3933374801697241498779 | 54 |
+| 4 | 0.9544090681472382742066 | -0.68651638333940865266 | 54 |
+| 2 sqrt 2 | 0.7763005888194953052473 | -0.7611869069090779360307 | 54 |
+| 2 | 0.3867668879873296023008 | -0.7929776416315394656255 | 45 |
+| 4 - 2 sqrt 2 | 0.08102803322575556661153 | -0.4679665811070042054701 | 52 |
+| 0 | 0 | -0.3602168345428657970082 | 46 |
+
+Tests on the 12 numbers (`python3 flux_constants.py relations`). None is a whole-number combination of 1, 1/pi^2,
+L(f, 1)/pi, L(f, 1)/pi^2, L(f, 2)/pi and L(f, 2)/pi^2 for any of the 66 forms f of weight 4 with whole-number
+coefficients and level 2^a 3^b up to 200 (coefficients to 5000): 0 of 12. No relation holds among any one, two or
+three of them together with 1, 1/pi, 1/pi^2 and the four constants of the plain mesh (coefficients to 2000): 0 of
+298 sets. No relation holds among all 12 (coefficients to 300).
+
+Physical numbers read from the table. The number of states per unit of energy at the centre of the band is
+`0.3602168345/pi = 0.1146605` with q = -1, against `4 L(8.4.a.a, 1)/pi^2 = 0.1436737` without q. The return sum at
+the top of the band is 1.3978079 against 1.2394671.
+
+The guess of four independent constants at one special value was not tested: the return sum gives two numbers at a
+special value, its real and imaginary parts. The fitted equation has three further singular points, at
+w = -66.0156, -5.0039 and 105.8029, which are not special values of the mesh; they belong to the equation of order
+15, which is larger than the smallest one of order 10.
+
+## The Group of a Family Against the Force Group (2026-12-20, `group_moments.py`)
+
+The question: is the group of the extension the force group of the system, or the same large group every time?
+At a prime p the numbers of a family at M are the eigenvalues of a matrix of its group, and as M runs over Z/p
+the matrices spread evenly over the group. The moments of the trace x over M identify it: an irreducible piece has
+mean of x^2 equal to 1; the full symplectic group has mean of x^4 equal to 3, the least possible for more than two
+numbers, and mean of x^6 equal to 14 for 4 numbers and 15 for 6 or more; a smaller group has a larger fourth
+moment (4 for a product of two 2-by-2 groups acting on 4 numbers, 10 for 2-by-2 matrices acting on 10 numbers).
+
+The mesh with q on one plane, from the exact sum T_p(M) at seven primes from 2003 to 8009 (39,000 values of M):
+
+| System | Numbers per prime | x^2 | x^4 | x^6 | Group |
+|---|---|---|---|---|---|
+| plain mesh | 6 | 2.02 | 11.4 | 98.6 | two pieces: 4-by-4 symplectic and 2-by-2 (predicted 2, 11, 94) |
+| q = -1 | 10 | 1.00 | 2.99 | 15.0 | one piece, full symplectic |
+| q of order 3 | 18 | 0.99 | 2.95 | 15.1 | one piece, full symplectic |
+| q of order 4 | 26 | 1.03 | 3.21 | 16.8 | one piece, full symplectic |
+
+At single primes below 1100 the second moment wanders between 0.67 and 1.21; the values settle only at the larger
+primes.
+
+The cells of four variables, from the exact counts at six primes from 307 to 997 (3,600 values of M). In six
+cells the count isolates the main piece:
+
+| Cell | Force groups | x^2 | x^4 | x^6 | Group |
+|---|---|---|---|---|---|
+| f5 | SU(5) | 0.99 | 2.91 | 13.0 | 4-by-4 symplectic |
+| K f4 | SU(2) and SU(4) | 0.95 | 2.80 | 14.0 | 4-by-4 symplectic |
+| Q f4 | SU(4) and a square | 0.96 | 2.88 | 13.4 | 4-by-4 symplectic |
+| K Q f3 | SU(2), SU(3) and a square | 0.98 | 2.82 | 12.7 | 4-by-4 symplectic |
+| K^2 f3 | SU(2) twice and SU(3) | 1.99 | 11.1 | 99 | two pieces: 4-by-4 symplectic and 2-by-2 |
+| f3^2 | SU(3), two faces | 2.00 | 10.8 | 89 | two pieces: 4-by-4 symplectic and 2-by-2 |
+
+In the other 13 cells the count holds, besides the main piece, pieces of lower dimension multiplied by p or p^2,
+which are of the same size or larger, and the moments of the count do not isolate the group: K^4 gives 9.96,
+F3^2 gives 22, F5 gives 18, and K F4, K R4, Q F4, Q R4, R5 and S33 give values that grow with p. For K^4 the
+number 10 is explained below. The gluon surface S33 is among the cells not measured.
+
+Result: the group is the full symplectic group of its size in 10 of 10 systems measured, whatever the force
+group: SU(2), SU(3), SU(4), SU(5), or a photon value of order 2, 3 or 4. The force group is not the group of the
+extension. What changes with the force is the number of numbers per prime (6, 10, 18, 26 along the photon values)
+and the roots of 1 in the special values and characters.
+
+The second piece of the plain mesh. With y the trace of the square-net curve u + u' = M divided by sqrt(p), the
+mean of x y is 1.04 and 0.99 at p = 2003 and 4001, and x - y has moments 1.03, 3.13 and 0.99, 3.05. The 2-by-2
+piece of the plain mesh is therefore the square-net curve at the same M, times p, and the rest is one piece of 4
+numbers with the full symplectic group. The count of the cell K^4 holds that curve three times over, which gives
+1 + 9 = 10. At M = 8 the curve is 24.2.a.a, and p times its numbers are the second card of the section above
+(7 of 7 primes).
+
+## The Electron and the Photon Counted Together (2026-12-20, `joint_count.py`)
+
+The setup. In `flux_plane.py` the photon value q on one plane is fixed. Here it is a variable g, on the smallest
+cell that allows one: two sites A and B along step 1, with the faces between them carrying g and 1/g. The
+electron's steps in the plane are the array with rows (y + 1/y, x + 1/x) and (x + 1/x, y g + 1/(y g)), and the
+photon's own term is c (g + 1/g), with c the strength. The joint equation is
+
+    (E - y - 1/y)(E - y' - 1/y') = (x + 1/x)^2,     E = M - c (y'/y + y/y'),     y' = y g.
+
+Three exact statements.
+
+1. With y' = y g the variable g is gone, and the system is a net with two vertices in the cell and three
+   directions: the photon value is one more direction of the net. The count of the equation equals the count of
+   the net at 36 of 36 cases (c = 0, 1, 2; p = 5, 7; every M).
+2. At c = 0 the net is the net cds of the RCSR (13 of 13 walk numbers: 2, 0, 8, 0, 56, 0, 488, ...).
+3. With s = y + 1/y, r = y' + 1/y', d = y'/y + y/y' the equation is (E - s)(E - r) = u_x^2 on the cubic surface
+   s^2 + r^2 + d^2 - s r d = 4, the surface of the traces of two commuting 2-by-2 matrices and their product.
+
+The special values as functions of c, from the conditions of Lagrange on the cubic:
+
+| Kind | Special values of M |
+|---|---|
+| the four corners of the cubic | 2c + 4, 2c, 2c - 4, -2c ± 2√2, 2c ± 2, -2c ± 2 |
+| new, with s = r = -1/(2c) | -2c - 1/(4c) + 2, + 0, - 2 |
+| new, with s different from r | c (2 - v) - 8/(c v²), with c² v³ (v + 4) = 16 |
+
+The two new kinds exist only for c different from 0: they come from the force. Checks: at c = 0 the first line
+gives M² = 16, 0, 8, 4, the four special values of the recurrence of cds (4 of 4). Newton's method from random
+complex starts at c = 1, 0.3, 2 found 38 special values, and 38 of 38 are formula values; 39 of the 48 formula
+values were reached. The two further singular points of the recurrence of cds, M² = 1.0865 and 10.3704, are not
+special values of the equation.
+
+Three threshold strengths. The new levels lie on the real cell only in a range of c:
+
+| Strength c | What happens |
+|---|---|
+| √2/8 = 0.17678 | a level with s different from r is born from the corners (2, -2) |
+| 1/4 | the levels with s = r are born from the corner (-2, -2) |
+| (1 + √5)/8 = 0.40451 | the level with s different from r merges into the level with s = r (16c² - 4c - 1 = 0) |
+
+The levels found on the real cell by a direct search equal the predicted ones at 10 of 10 strengths (c = 0.10,
+0.17, 0.185, 0.24, 0.26, 0.39, 0.40, 0.41, 0.50, 1.00): none below √2/8, one from 0.185, three from 0.26, two
+from 0.41.
+
+The field. The special values with s different from r are the roots of a polynomial of degree 4 over Q(c), for
+example x⁴ - 12x³ + 40x² + 96x - 688 at c = 1. Its group is S4 at 8 of 8 strengths (c = 1, 2, 3, 5, 1/2, 1/3, 1/4,
+3/4). The electron that does not feel the photon has whole-number special values alone; the plane at c = 0 has
+√2; the force brings a field with a group that does not commute.
+
+The size. The recurrence of the walk numbers has 7 shifts and order 7 at c = 0, against order 2 for the plane
+with a photon step that the electron does not feel (orders 3 and 4 at c = 1 and 2). At c = 1 and c = 2 the joint
+system has no recurrence within 201 walk numbers with at most 14 shifts and order 14. For the full system with
+the steps 3 and 4 no recurrence was found at c = 0 within 700 terms; the comparison has orders 4, 5, 9 at
+c = 0, 1, 2. The numbers per prime of the joint system at c different from 0 are the next target.
+
+Cards. The count of the plane system modulo the primes 11 to 151 matches one form (weight 3, or the square of
+a form of weight 2) at 0 of 63 special values (c = 0, ±1, ±1/2, ±1/4, 2), as for the mesh with q = -1.
+
+Reading. The joint system is not built from the pieces of the electron and the photon: it is one net in which
+the photon value is a direction, and the strength of the force is a second parameter beside M. The family has
+two parameters, and its table of special values is a curve in the plane of (M, c), with its own special points
+at c = √2/8, 1/4 and (1 + √5)/8. The cell has one photon value; a cell with more sites along step 1 has more.
 
