@@ -390,6 +390,23 @@ and squares of forms of weight 2 at 63 special values (c = 0, ±1, ±1/2, ±1/4,
 recurrence of the walk numbers was found within 201 terms with at most 14 shifts and order 14, and for the full
 4D system none within 700 terms at c = 0.
 
+## The Hopping Alone as the Equation of a Field With a Photon Value (20 December 2026)
+
+`flux_plane.py`, `flux_pieces.py`, `flux_constants.py`, `joint_count.py`, `joint_4d.py`, `joint_rotor.py`. These
+took the sum of the steps as the equation of a field in a photon or rotor field. The full mesh derivative has
+one more term per plane, the amount by which the two steps fail to commute, between a basis k-vector and its
+product with the bivector of the plane. For q = -1 it changes the equation from (M - u3 - u4)^2 = u1^2 + u2^2 to
+u1^2 + u2^2 + 4 (`flux_full.py`). The six scripts describe a particle with charge and no spin. In the three joint
+scripts the field's own term was joined by adding c (g + 1/g) to M, which was a guess and was not derived from the
+mesh.
+
+## The Face Gears as Free Units Modulo p (21 December 2026)
+
+`gear_count.py`. The face-gear settings of one photon wavelength that admit a rotor solution were counted with the
+two-site equation of `qed4d.py` and the electron's step factors free. Every setting admits one: 72,544 of 72,544
+over ten primes, and at every rung of teeth the ten primes hold. The count is a point count on the characteristic
+polynomial of the cell, which is the commuting part of the problem, and the existence question is empty there.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

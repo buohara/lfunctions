@@ -1,0 +1,488 @@
+{
+ "mu": 1,
+ "doubled": 1,
+ "checks": {
+  "nabla": [
+   6,
+   6
+  ],
+  "3": {
+   "settings": 128,
+   "agree": 128,
+   "holds": 50,
+   "qed4d": 50,
+   "dims": [
+    8,
+    16
+   ]
+  },
+  "5": {
+   "settings": 16384,
+   "agree": 16384,
+   "holds": 2952,
+   "qed4d": 2952,
+   "dims": [
+    8,
+    16
+   ]
+  },
+  "7": {
+   "settings": 279936,
+   "agree": 279936,
+   "holds": 41494,
+   "qed4d": null,
+   "dims": [
+    8,
+    16
+   ]
+  }
+ },
+ "primes": {
+  "3": {
+   "settings": 8,
+   "admit": 8,
+   "total": 50,
+   "no_photon": 8,
+   "least": 4,
+   "most": 8,
+   "excess": 7,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 8,
+     "least": 8,
+     "most": 8
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 50,
+     "least": 4,
+     "most": 8
+    }
+   }
+  },
+  "5": {
+   "settings": 64,
+   "admit": 64,
+   "total": 2952,
+   "no_photon": 42,
+   "least": 16,
+   "most": 86,
+   "excess": -325,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 42,
+     "least": 42,
+     "most": 42
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 384,
+     "least": 34,
+     "most": 60
+    },
+    "4": {
+     "settings": 64,
+     "admit": 64,
+     "total": 2952,
+     "least": 16,
+     "most": 86
+    }
+   }
+  },
+  "7": {
+   "settings": 216,
+   "admit": 216,
+   "total": 41494,
+   "no_photon": 214,
+   "least": 136,
+   "most": 310,
+   "excess": 1503,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 214,
+     "least": 214,
+     "most": 214
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 1760,
+     "least": 170,
+     "most": 310
+    },
+    "3": {
+     "settings": 27,
+     "admit": 27,
+     "total": 5640,
+     "least": 175,
+     "most": 247
+    },
+    "6": {
+     "settings": 216,
+     "admit": 216,
+     "total": 41494,
+     "least": 136,
+     "most": 310
+    }
+   }
+  },
+  "11": {
+   "settings": 1000,
+   "admit": 1000,
+   "total": 906649,
+   "no_photon": 855,
+   "least": 472,
+   "most": 1252,
+   "excess": -2442,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 855,
+     "least": 855,
+     "most": 855
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 5905,
+     "least": 472,
+     "most": 920
+    },
+    "5": {
+     "settings": 125,
+     "admit": 125,
+     "total": 116479,
+     "least": 680,
+     "most": 1252
+    },
+    "10": {
+     "settings": 1000,
+     "admit": 1000,
+     "total": 906649,
+     "least": 472,
+     "most": 1252
+    }
+   }
+  },
+  "13": {
+   "settings": 1728,
+   "admit": 1728,
+   "total": 2760900,
+   "no_photon": 1510,
+   "least": 1156,
+   "most": 2016,
+   "excess": 4607,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 1510,
+     "least": 1510,
+     "most": 1510
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 12080,
+     "least": 1156,
+     "most": 1900
+    },
+    "3": {
+     "settings": 27,
+     "admit": 27,
+     "total": 41596,
+     "least": 1489,
+     "most": 1637
+    },
+    "4": {
+     "settings": 64,
+     "admit": 64,
+     "total": 101720,
+     "least": 1156,
+     "most": 1900
+    },
+    "6": {
+     "settings": 216,
+     "admit": 216,
+     "total": 335360,
+     "least": 1156,
+     "most": 2016
+    },
+    "12": {
+     "settings": 1728,
+     "admit": 1728,
+     "total": 2760900,
+     "least": 1156,
+     "most": 2016
+    }
+   }
+  },
+  "17": {
+   "settings": 4096,
+   "admit": 4096,
+   "total": 15715242,
+   "no_photon": 3872,
+   "least": 3076,
+   "most": 4414,
+   "excess": -75079,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 3872,
+     "least": 3872,
+     "most": 3872
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 29998,
+     "least": 3252,
+     "most": 4036
+    },
+    "4": {
+     "settings": 64,
+     "admit": 64,
+     "total": 246460,
+     "least": 3252,
+     "most": 4232
+    },
+    "8": {
+     "settings": 512,
+     "admit": 512,
+     "total": 1966402,
+     "least": 3252,
+     "most": 4414
+    },
+    "16": {
+     "settings": 4096,
+     "admit": 4096,
+     "total": 15715242,
+     "least": 3076,
+     "most": 4414
+    }
+   }
+  },
+  "19": {
+   "settings": 5832,
+   "admit": 5832,
+   "total": 32253570,
+   "no_photon": 5576,
+   "least": 4224,
+   "most": 6388,
+   "excess": 31463,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 5576,
+     "least": 5576,
+     "most": 5576
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 41908,
+     "least": 4224,
+     "most": 5892
+    },
+    "3": {
+     "settings": 27,
+     "admit": 27,
+     "total": 143080,
+     "least": 5071,
+     "most": 6010
+    },
+    "6": {
+     "settings": 216,
+     "admit": 216,
+     "total": 1176268,
+     "least": 4224,
+     "most": 6388
+    },
+    "9": {
+     "settings": 729,
+     "admit": 729,
+     "total": 4055682,
+     "least": 4618,
+     "most": 6120
+    },
+    "18": {
+     "settings": 5832,
+     "admit": 5832,
+     "total": 32253570,
+     "least": 4224,
+     "most": 6388
+    }
+   }
+  },
+  "23": {
+   "settings": 10648,
+   "admit": 10648,
+   "total": 108388848,
+   "no_photon": 10568,
+   "least": 8628,
+   "most": 12648,
+   "excess": -61495,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 10568,
+     "least": 10568,
+     "most": 10568
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 84338,
+     "least": 8628,
+     "most": 12648
+    },
+    "11": {
+     "settings": 1331,
+     "admit": 1331,
+     "total": 13586078,
+     "least": 9414,
+     "most": 11314
+    },
+    "22": {
+     "settings": 10648,
+     "admit": 10648,
+     "total": 108388848,
+     "least": 8628,
+     "most": 12648
+    }
+   }
+  },
+  "29": {
+   "settings": 21952,
+   "admit": 21952,
+   "total": 465118276,
+   "no_photon": 20450,
+   "least": 18788,
+   "most": 23941,
+   "excess": -155121,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 20450,
+     "least": 20450,
+     "most": 20450
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 169394,
+     "least": 19844,
+     "most": 22600
+    },
+    "4": {
+     "settings": 64,
+     "admit": 64,
+     "total": 1323630,
+     "least": 18956,
+     "most": 22600
+    },
+    "7": {
+     "settings": 343,
+     "admit": 343,
+     "total": 7302224,
+     "least": 19476,
+     "most": 22486
+    },
+    "14": {
+     "settings": 2744,
+     "admit": 2744,
+     "total": 58501544,
+     "least": 18892,
+     "most": 23941
+    },
+    "28": {
+     "settings": 21952,
+     "admit": 21952,
+     "total": 465118276,
+     "least": 18788,
+     "most": 23941
+    }
+   }
+  },
+  "31": {
+   "settings": 27000,
+   "admit": 27000,
+   "total": 705792710,
+   "no_photon": 27432,
+   "least": 23898,
+   "most": 32602,
+   "excess": 308839,
+   "teeth": {
+    "1": {
+     "settings": 1,
+     "admit": 1,
+     "total": 27432,
+     "least": 27432,
+     "most": 27432
+    },
+    "2": {
+     "settings": 8,
+     "admit": 8,
+     "total": 215578,
+     "least": 24652,
+     "most": 32602
+    },
+    "3": {
+     "settings": 27,
+     "admit": 27,
+     "total": 692016,
+     "least": 24354,
+     "most": 27432
+    },
+    "5": {
+     "settings": 125,
+     "admit": 125,
+     "total": 3230096,
+     "least": 24855,
+     "most": 28177
+    },
+    "6": {
+     "settings": 216,
+     "admit": 216,
+     "total": 5651814,
+     "least": 23898,
+     "most": 32602
+    },
+    "10": {
+     "settings": 1000,
+     "admit": 1000,
+     "total": 26112614,
+     "least": 23976,
+     "most": 32602
+    },
+    "15": {
+     "settings": 3375,
+     "admit": 3375,
+     "total": 88314156,
+     "least": 24354,
+     "most": 28428
+    },
+    "30": {
+     "settings": 27000,
+     "admit": 27000,
+     "total": 705792710,
+     "least": 23898,
+     "most": 32602
+    }
+   }
+  }
+ }
+}

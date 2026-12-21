@@ -13,9 +13,7 @@ to one number field Q(√D) with D negative, and its L-function is built from th
 simple cubic net belongs to Q(√−2) at M = 2 and to Q(√−6) at M = 6. A theorem of Schütt lists the fields that can
 carry an L-function of this kind with whole-number coefficients: there are 65. The nets counted so far occupy 10
 of them. In four variables no single field remains. Each prime ℓ brings a field of its own, with a group of 2-by-2
-matrices, and a photon value switched on in one plane of the 4D mesh raises this to matrices of 6 and 8 rows.
-When the photon value is left free and counted together with the electron, the special values of the system
-leave the whole numbers for a field of degree 4 whose group, S4, does not commute.
+matrices, and a half-turn photon value on one plane of the 4D mesh raises this to matrices of 8 and 10 rows.
 
 [![The extended table so far: one tile for each L-function, with the systems that carry it](docs/table.png)](docs/table.html)
 
@@ -119,7 +117,31 @@ variables, and the group on them is a full symmetric group for the special value
 the numbers per prime. The predicted towers for QED, the electroweak theory and QCD, and what would refute them,
 are in [docs/SEARCH.md](docs/SEARCH.md).
 
+For a system with a force the steps do not commute, T_μ T_ν = F_μν T_ν T_μ, and the count needs a new form. The
+form under test is the gear form: the photon is a gear on every face, a gear with N teeth is an N-th root of 1,
+and a cell of N sites is the steps written as arrays of N rows. The problem unrolls into ordinary polynomials over
+a tower of fields, one layer for each rung ℓ, ℓ², ℓ³ of teeth. The conjecture is that this ladder is of the kind
+Iwasawa studied and that one object governs every rung. The predicted ladders and what would refute them are in
+[docs/SEARCH.md](docs/SEARCH.md).
+
 ## Results
+
+**The running of the charge from the geometry and the arithmetic (21 December 2026).** Two inputs give a number of
+quantum electrodynamics. The geometry gives the mesh derivative with a photon turn on every edge,
+D = Σ_μ wedge_μ (T_μ − 1) + contract_μ (1 − 1/T_μ), and the rule {wedge_μ, contract_ν} = δ_μν. The arithmetic gives
+the L-function of the mesh at its massless point: the count modulo p of the free equation at M = 8 is the form
+6.4.a.a. The change of det(D + m) under a weak photon wave is the change of 1/e², and for a long wave and a light
+electron it is
+
+    δ(1/e²) = (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)].
+
+The coefficient of the logarithm is 1/(12π²) for each of the 4 electrons in the 16 parts. This is the running of the
+fine-structure constant at one loop, and it comes out exactly, as the fraction 2/3 of an expansion. The constant
+beside it belongs to the mesh. No rule of perturbation theory was taken from outside: the formula is the
+second-order change of the determinant, and it equals the determinant itself on 3 of 3 finite meshes. Two limits
+are stated once. The link of the constant to the L-function is an identity of numbers to 48 digits, and the count
+modulo p is that of the free mesh, not of the interacting system. The script is
+[vacuum_polarization.py](experiments/mesh_lfunction/vacuum_polarization.py).
 
 | Result | Evidence |
 |---|---|
@@ -135,6 +157,12 @@ are in [docs/SEARCH.md](docs/SEARCH.md).
 | Crystal nets of the RCSR database. The L-function of a net at a special value belongs to one of 65 number fields Q(√D), and the nets counted occupy 10 of them: D = −3, −4, −7, −8, −11, −15, −20, −24, −40, −120. The body-centred net with 14 neighbours gives (7/2)√2 L(40.3.e.a, 1)/π = 1.3058903769…. Hexagonal close packing has the walk numbers of the face-centred net, and hexagonal diamond those of diamond. Six constants have an L-function and no formula, among them the top values of the NbO net, 1.7504108599…, and of fluorite, 1.5285877184…. | 21 of 25 nets gave an equation, and the constants are known to 50 digits. Every net with an equation of order 3 has formulas throughout; the six constants belong to nets of order 4 or more. |
 | The field of an L-function of the 4D mesh. In four variables each prime ℓ has a field of its own. For 8.4.a.a, at the centre of the mesh, and ℓ = 11 it is the field of the roots of x⁴ − 2x³ − 4x² − 6x − 2: the way this polynomial factors modulo p gives a_p²/p³ modulo 11. | 428 of 428 primes below 3000. |
 | The electron is the photon with four square roots. The square of the Dirac operator of the mesh is the photon's equation in the variables Xᵢ², because (X − 1/X)² = X² + 1/X² − 2. Its 16 zeros lie at the special values M = 8, 4, 0, −4, −8 of the 4D mesh in groups of 1, 4, 6, 4, 1, the grades of the geometric algebra of four dimensions. | Exact algebra. |
+| The photon value with the full mesh derivative. The square of the derivative holds, beside the hopping, one term for each plane: the amount by which the two steps fail to commute, between a basis k-vector and its product with the bivector of the plane. For the half-turn value on one plane the equation is (M − u₃ − u₄)² = u₁² + u₂² + 4 on all 32 parts, where the hopping alone gives u₁² + u₂². The term acts as a mass: no state of the plane lies between −2 and 2, the special values gain √3, and the top value is 4 + 2√3. A special value carries 8 or 10 numbers per prime and a general M carries 12. The return sum at the top value is 1.5463998199…, and the number of states per unit of energy at the centre is 0.0947237. | Two identities of arrays of 32 rows. M = 2 at 7 of 7 primes; the constants to 45 digits. No form with two numbers per prime at 0 of 5 whole values of M. |
+| Interacting QED on a cell of the 4D mesh. The action is the electron's term ψbar (D + m) ψ, with the full mesh derivative and a photon turn on every edge, and the sum over faces of 2 − F − 1/F. The electron has a solution only on a hypersurface P = 0 in the turns, and the solutions of the coupled equations are the critical points of the face sum on that hypersurface; the charge drops out of the list of solutions. On the cell of two sites the equation is (μ − S_A)(μ − S_B) = (h + 1/h + 2) + Σ ±(2 − g − 1/g) on all 32 parts: the spin term of the electron is half the photon's face sum. At a general mass the cell has 344 solutions, in polynomials of degree 1 to 4. From four sites on, P has degree 8 for each site. | The equation at 20 of 20 random turns; the field equations with ψ at 20 of 20 solutions; 81 of 81 solutions of an independent search on the list. Full symmetric group at 74 of 84 polynomials of degree above 2. |
+| The running of the charge on the 4D mesh. The electron stiffens a photon gear of wavelength N by δβ(N, m), computed from the second-order change of det(D + m). For a long wave and a light electron the change of 1/e² is (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)]. The logarithm has the textbook coefficient of QED, 1/(12π²) for each of the 4 electrons in the 16 parts, and the constant of the mesh is a value of the same L-function as the three first-order constants. | The coefficient of the logarithm exactly, as the fraction 2/3. The constant to 48 digits. The formula against the determinant on 3 of 3 finite meshes. One loop; the constant was not found in the literature. |
+| Interacting QED on the two-site cell of the 4D mesh, in tooth numbers. The electron's weight is P⁸, and its mean over the turns outside the photon's weight is a table over whole numbers k on the three gears, the number of teeth by which the electron's walks turn each gear. One table gives the sum with Bessel functions (the laboratory), with N teeth, and with Kloosterman sums (modulo p). At m² = 1 and stiffness 1 the mean gear of a face rises from 0.6977746580 without the electron to 0.8023291987 on the plane with time and 0.8381557587 on the planes of space. | The table exactly at 5 of 5 random points modulo a prime, and against the direct sum over 18⁷ settings at 5,832 of 5,832 gear settings. One cell; three of the six planes carry a gear. |
+| The same cell on the ladder of 2, 4, 8, 16 teeth. The field of the electron's levels is the real part of the roots of 1 with square roots of rank 5, 11, 174 and 16,822, the largest the primes that occur allow. It commutes at 2 and 4 teeth and not at 8 and 16, where pieces with 2 and with 4 numbers per prime appear (196 and 11,002). For one gear with 2ⁿ teeth the power of 2 in the product of the electron's polynomial rises by 2 at every rung, the growth law of Iwasawa with λ = 2, the double zero of the curvature at the flat gear. | Ranks exact by factorisation. 40 of 40 steps of the one-gear ladder; 12 of 12 odd masses give no power of 2. The orders 8 and 128 predicted for a cell of N sites are not tested by this cell. |
+| The six rows that follow were computed with the hopping alone, without the plane term. They describe a particle with charge and no spin, and they are kept as results on that equation. In the row on the group of a family this concerns the photon values and not the cells. | [TRIED.md](experiments/mesh_lfunction/TRIED.md) |
 | A photon value q on one plane of the 4D mesh makes the two steps of the plane fail to commute: X₁X₂ = qX₂X₁. With q an N-th root of 1, the special values lie in fields of roots of 1 for N = 2, 3 and 4, and from N = 5 on their groups do not commute. | 8 of 8 factors for N = 2, 3, 4; N = 1 to 12 computed. |
 | With q = −1 the L-functions of two numbers per prime are gone. Each special value carries one piece of 6 or 8 numbers per prime (two of 4 at M = 0), and adjoining roots of 1 does not split it. A general M carries 10, the order of the differential equation of the return sum. | 7 special values at the primes 11 to 31. The method returns 12.4.a.a exactly on the plain mesh, at 7 of 7 primes. |
 | The constants of the mesh with q = −1. The return sum at the seven special values is known to 45 digits or more: 1.3978079061… at the top value M = 4 + 2√2, against 1.2394671218… without q. The number of states per unit of energy at the centre falls from 0.1436737 to 0.1146606. None of the constants is a combination of values of the forms of weight 4 of level 2^a 3^b up to 200. | 0 of 12 constants with a formula; 3 of 3 formulas recovered on the plain mesh in the same run. |
@@ -150,11 +178,10 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 ## Exploration Directions
 
-1. The interacting field. With the electron and one free photon value counted together, the force brings new
-   special values, a field with group S4 and three threshold strengths. The next cases are a cell with two and
-   three photon values, where the conjecture predicts further layers of the field; the numbers per prime of the
-   joint system; the same count on the full 4D mesh; and a foam of gauge-field faces that meet at a corner, which
-   is the first step toward the gluon field of the mesh.
+1. Interacting QED on the 4D mesh. The action, the electron's hypersurface and the field equations are set up
+   on a periodic cell, and the cell of two sites is solved. The next cases are the cell of four sites, the first
+   with a face of four different edges, where the electron's equation has degree 32; the partition sum modulo p
+   on the cell of two sites and its numbers per prime; and the same construction with a rotor on every edge.
 2. Real crystal nets. Twenty nets of the RCSR database have been scanned, and 235 more have at most four vertices
    in the cell. The prediction that every constant has a formula failed for nets whose equation has order 4 or
    more. The next targets are a formula of a second kind for those six constants, and the 55 fields that no net

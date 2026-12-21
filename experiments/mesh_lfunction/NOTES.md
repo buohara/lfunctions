@@ -4081,3 +4081,392 @@ they are not roots of 1 of the size of the cell. No cube root or other root of 1
 What this cell does not hold: the photon values of the planes (2, 3), (2, 4), (3, 4), which need two sites along
 a second direction, and the numbers per prime.
 
+## The Photon Value With the Full Mesh Derivative (2026-12-20, `flux_full.py`)
+
+The user asked whether the lattice gauge covariant geometric derivative was modelled properly on the stencils.
+It was not. `flux_plane.py`, `flux_pieces.py`, `flux_constants.py`, `joint_count.py`, `joint_4d.py` and
+`joint_rotor.py` take the sum of the steps, Σ (T_i + 1/T_i), as the equation. That is the whole of D² only when
+there is no field. Their results are results on a particle with charge and no spin.
+
+The square of the derivative. With D = Σ wedge_i (T_i − 1) + contract_i (1 − 1/T_i) of `ga.py`, T_i = X_i U_i,
+
+    D² = Σ_i (T_i + 1/T_i − 2)
+       + w_1 w_2 [T_1, T_2] + c_1 c_2 [1/T_1, 1/T_2] − w_1 c_2 [T_1, 1/T_2] − w_2 c_1 [T_2, 1/T_1]   (one such term per plane)
+
+The second line is the plane term: the amount by which two steps fail to commute, acting between a basis
+k-vector and its product with the bivector of the plane (vertex and face, edge e_1 and edge e_2).
+
+The half-turn photon value on the plane of steps 1 and 2 (q = −1). Checked as identities of arrays of 32 rows:
+with no field D² = u_1 + u_2 + u_3 + u_4 − 8 on the 16 parts; with q = −1 the plane term K has K² = 4 and
+anticommutes with the hopping of the plane, and with M = μ + 8
+
+    (M − u_3 − u_4)² = u_1² + u_2² + 4      on all 32 parts          (hopping alone: u_1² + u_2²).
+
+All parts obey one equation. In the variables of `flux_plane.py` it is P(M − u_3 − u_4) = w_1 + w_2 with
+P(E) = E² − 8 in place of E² − 4.
+
+| | Hopping alone | Full derivative |
+|---|---|---|
+| Special values of the plane | 0, ±2, ±2√2 | ±2, ±2√2, ±2√3 |
+| The centre of the plane | the two bands touch at 0 | no state between −2 and 2 |
+| Top value of the 4D mesh | 4 + 2√2 | 4 + 2√3 |
+| Numbers per prime at a general M | 10 | 12 (p = 11; 13 is a bad prime of M = 1) |
+| Numbers per prime at M = 2 | 6 | 8 (7 of 7 primes, one piece at 6 of 7) |
+| Numbers per prime at M = 6 | 8 | 10 (3 of 3 good primes; 11 and 23 are bad) |
+| A form with two numbers per prime at a whole M | 0 of 10 | 0 of 5 (M = 6, 2, 0, 4, 8) |
+| Equation of the return sum | 10 shifts, order 15 | 11 shifts, order 24, checked on 801 walk numbers |
+| Return sum at the top value | 1.3978079061 | 1.5463998199172687352 |
+| States per unit of energy at the centre | 0.1146606 | 0.0947237 (Im G(0) = −0.29758256071033645918) |
+
+The walk numbers of the mesh are 1, 12, 296, 9408, 339624, ... in M²; the second is 8 from the plane (2 + 2 + 4)
+and 4 from the other two steps. At M = 2√2, 2√3 and 4 − 2√3 the count gives 10 numbers per prime at the good
+primes among 11 to 23 (1, 2 and 2 primes). At the top value and at 4 + 2√2 every prime tried is a bad prime,
+where two special values meet modulo p.
+
+The constants of the return sum, y0 = M G from above the real axis (real part, imaginary part; 45 digits or more,
+37 at M = 0):
+
+| M | Real part | Imaginary part |
+|---|---|---|
+| 4 + 2√3 | 1.5463998199172687352 | 0 |
+| 4 + 2√2 | 1.7829760103389821828 | −0.44202754549650879863 |
+| 6 | 1.3550359135316397743 | −0.8396122086000785683 |
+| 2√3 | 0.75273350286678230731 | −0.95301390843247719206 |
+| 2√2 | 0.30058907867111910928 | −1.0138369654346570503 |
+| 2 | 0.036101711374580142948 | −0.50854801640047757343 |
+| 4 − 2√2 | 0.088943031722602911436 | −0.29708793465893403786 |
+| 4 − 2√3 | 0.019415858470478158456 | −0.16116664739594411005 |
+| 0 (G itself) | 0 | −0.29758256071033645918 |
+
+Reading. The plane term acts as a mass of size 2: it opens a gap where the spinless equation had touching bands,
+and it brings √3 into the field of the special values beside √2. The shape of the earlier result stays: with a
+photon value there is no form with two numbers per prime, and each special value carries one large piece. The
+pieces are larger by two numbers per prime. A formula for the constants was not searched.
+
+Next. The same derivative for q of order 3 and 4, where the plane term does not anticommute with the hopping,
+and for a free photon value, where the joining of the field's own term to M is still a guess.
+
+## Interacting QED on a Cell of the 4D Mesh (2026-12-20, `qed4d.py`)
+
+The user set the goal: 4D DSTA interacting QED, with no stand-ins. This section replaces the joint cells of
+`joint_count.py`, `joint_4d.py` and `joint_rotor.py`, which used the hopping alone and a joining term put in by hand.
+
+The fields. At every site an electron field ψ with 16 parts, one for each basis k-vector. On every edge a photon
+turn U, a unit. The value of a face is the product of its four turns. Signature (+, −, −, −).
+
+The action. One function of the fields, with nothing put in by hand:
+
+    S = ψbar (D_U + m) ψ + β Σ_faces σ_μ σ_ν (2 − F − 1/F),      β = 1/e²
+    D_U = Σ_μ wedge_μ (T_μ − 1) + contract_μ (1 − 1/T_μ),         (T_μ ψ)(x) = U_μ(x) ψ(x + μ)
+
+The equations are the critical points of S: (D_U + m) ψ = 0 for the electron, and for every edge
+β d(face sum)/d(turn) = − ψbar (dD_U/d turn) ψ for the photon. The right side is the electron's current.
+
+The variety. The electron's equation has a solution only on the hypersurface P(U; μ) = 0, μ = m², where P is the
+characteristic polynomial of D_U². On it the current is a multiple of the gradient of P. So the solutions of the
+coupled equations are the critical points of the face sum on the hypersurface P = 0. The charge e and the size of
+ψ enter through one number, the multiplier, and drop out of the list of solutions. Checked with ψ and ψbar
+computed from the kernel of D_U + m: the current is a multiple of the gradient of the face sum on all 8 edges at
+20 of 20 solutions.
+
+The equation P on seven cells (random rational turns; a change of phase at every site leaves P alone, 7 of 7):
+
+| Cell | Sites | Turns left after the change of phase | P: degree in μ × multiplicity | Hopping alone |
+|---|---|---|---|---|
+| 1 × 1 × 1 × 1 | 1 | 4 | 1 × 16 | 1 |
+| 2 sites, in space or in time | 2 | 7 | 2 × 16 | 2 |
+| 3 sites in a row | 3 | 10 | 6 × 8 | 3 |
+| 2 × 2, in space or with time | 4 | 13 | 32 × 2 | 4 |
+| 2 × 2 × 2 | 8 | 25 | 64 × 2 | 8 |
+
+A cell a × b × c × d is the 4D mesh with the fields required to repeat after a steps in the first direction, b in
+the second, and so on. The 2 × 2 cell has four sites, and the 2 × 2 × 2 cell has eight, the corners of a cube.
+Every site has four edges, so a cell of n sites has 4n turns, and the change of phase at the sites removes n − 1
+of them: 4n − (n − 1) = 3n + 1 unknowns. The variety P = 0 is one equation in those unknowns, so it has 3n
+dimensions: 12 on the 2 × 2 cell and 24 on the 2 × 2 × 2 cell. It is not a curve or a surface. The field equations
+then pick out finitely many points on it. A larger cell lets the photon field vary over more sites, and the full
+theory is the limit of large cells.
+
+The cell of one site has no face value other than 1; its turns are the step factors and P is the free equation.
+From four sites on, the degree is 8 for each site: the 16 parts split into the even and the odd basis k-vectors,
+which carry the same equation, and the 8 parts of each half are mixed by the photon field.
+
+The cell of two sites, exact (20 of 20 random rational turns, the doubled direction d in space and in time):
+
+    (μ − S_A)(μ − S_B) = (h + 1/h + 2) + Σ_j σ_d σ_j (2 − g_j − 1/g_j)      on all 32 parts
+
+S_A and S_B are the hopping at the two sites, h is the turn round the doubled direction, and g_j is the face value
+of the plane (d, j). The last sum is what the hopping alone leaves out. It is half the face sum of the photon: on
+this cell the spin term of the electron is the photon's own action. The half-turn value g = −1 gives the 4 of
+`flux_full.py`.
+
+The solutions of the field equations on the cell of two sites (doubled direction in space). Each direction j has
+the two step sums s_j, r_j and the face sum d_j on the surface s² + r² + d² − s r d = 4. A direction sits at one
+of four corners or at a smooth point, and the smooth points of all directions coincide. With p = κ/E_B and
+q = κ/E_A (κ the multiplier, E = μ − S), the smooth point is s = (1 + q² − p²)/q, r = (1 + p² − q²)/p, and (p, q)
+lies on a conic. Each configuration gives one polynomial in one unknown.
+
+| μ = m² | Solutions as (s, r, d) | As turns | Polynomials | Degrees | Groups of degree above 2 |
+|---|---|---|---|---|---|
+| 1 | 344 | 776 | 64 | 1, 2, 3, 4 | S3 at 18, S4 at 14, the group of 8 elements at 4 |
+| 1/4 | 344 | 776 | 64 | 1, 2, 3, 4 | S3 at 18, S4 at 14, the group of 8 elements at 4 |
+| 2 | 166 | 374 | 42 | 1, 2, 3 | S3 at 8 |
+| 4 | 234 | 532 | 37 | 1, 2, 4 | S4 at 2, the group of 8 elements at 2 |
+
+The full symmetric group holds at 74 of 84 polynomials of degree above 2. The 10 quartics with the group of 8
+elements are not unchanged under the swap of the two sites; the symmetry behind them is not identified. An
+independent search by Newton's method on the seven equations found 81 multipliers at μ = 1, and 81 of 81 are on
+the exact list of 97. The family of solutions with multiplier 0 (E_A = E_B = 0) has positive dimension and is
+left out.
+
+Against the joint cell of `joint_4d.py`: the shape was right (critical points with one multiplier), the spin term
+was missing, and the degrees 5 and 10 found there do not occur.
+
+The quantum form of the same object, stated and not yet counted. With ψ summed out, the partition sum modulo p is
+
+    Z_p(β, μ) = Σ over the turns U of  χ(β × face sum) × (number of ψ with (D_U + m) ψ = 0),
+
+a sum of a character over the points of the hypersurface P = 0. The count of solutions of K ψ = 0 over the step
+factors, which the repository has used from the start, is this sum on the cell of one site. A guess to test: the
+number of numbers per prime of Z_p equals the number of critical points, 344 on this cell at a general mass.
+
+Next. The cell of four sites, the first with a face of four different edges, where P has degree 32; the sum Z_p
+on the cell of two sites and its numbers per prime; the symmetry behind the 10 quartics.
+
+## The Face-Gear Settings That Admit a Rotor Solution (2026-12-21, `gear_count.py`)
+
+The gear form. The steps do not commute, T_μ T_ν = F_μν T_ν T_μ, and the photon F is a gear on every face. With
+one photon wavelength, F repeats after two steps along one direction d. The faces of the three planes (d, j) carry
+g_j at one site and 1/g_j at the next, and the faces of the other three planes carry 1. The closing condition on
+cubes holds for every (g_1, g_2, g_3). A face-gear setting is the triple g. The electron is the rotor ψ, with 8
+parts at a site (vertex, six faces, hypervolume), and its equation is D² ψ = m² ψ.
+
+The equation in face gears. It is the two-site equation of `qed4d.py` with b_j = a_j / g_j:
+
+    (m² − S(a)) (m² − S(a/g)) = (h + 1/h + 2) + Σ_j σ_d σ_j (2 − g_j − 1/g_j),      S(a) = Σ_j σ_j (a_j + 1/a_j − 2) − 2 σ_d
+
+a_j is the electron's step factor along j at the first site, and h is its factor for two steps along d (T_d² = h).
+The last sum holds the face gears alone.
+
+The count. For g in (F_p^*)³, n(g) is the number of step factors (a_1, a_2, a_3, h) in (F_p^*)⁴ on the equation,
+and the setting admits a rotor solution when n(g) > 0. Hand case: p = 3, no photon (g = 1), a = (1, 1, 1), d in
+space, m² = 1. Then S = 2 and the equation is (1 − 2)² = h + 1/h + 2, which holds for h = 1 and fails for h = 2.
+
+Checks. The rotor has a solution exactly where the equation holds at every setting of the seven gears for
+p = 3, 5, 7 (128 of 128, 16,384 of 16,384, 279,936 of 279,936), from the rank of D² − m² on the 16 even parts of
+the cell. The solution space has 8 dimensions, or 16 where the two roots of the equation coincide.
+
+Result at m² = 1, d in space. Every face-gear setting admits a rotor solution: 72,544 of 72,544 settings over ten
+primes. The equation does not restrict the face gears. It sets the number of electron step factors on each.
+
+| p | Settings admitting, of (p − 1)³ | n(g), least to most | n at no photon | Total | Total − (p − 1)⁷/p |
+|---|---|---|---|---|---|
+| 3 | 8 of 8 | 4 to 8 | 8 | 50 | +7 |
+| 5 | 64 of 64 | 16 to 86 | 42 | 2,952 | −325 |
+| 7 | 216 of 216 | 136 to 310 | 214 | 41,494 | +1,503 |
+| 11 | 1,000 of 1,000 | 472 to 1,252 | 855 | 906,649 | −2,442 |
+| 13 | 1,728 of 1,728 | 1,156 to 2,016 | 1,510 | 2,760,900 | +4,607 |
+| 17 | 4,096 of 4,096 | 3,076 to 4,414 | 3,872 | 15,715,242 | −75,079 |
+| 19 | 5,832 of 5,832 | 4,224 to 6,388 | 5,576 | 32,253,570 | +31,463 |
+| 23 | 10,648 of 10,648 | 8,628 to 12,648 | 10,568 | 108,388,848 | −61,495 |
+| 29 | 21,952 of 21,952 | 18,788 to 23,941 | 20,450 | 465,118,276 | −155,121 |
+| 31 | 27,000 of 27,000 | 23,898 to 32,602 | 27,432 | 705,792,710 | +308,839 |
+
+Teeth. The units modulo p are the settings of a gear with p − 1 teeth, and a gear with N teeth (N a divisor of
+p − 1) is the subgroup of N-th roots of 1. The same count with the face gears kept to N teeth and the electron's
+step factors free, on the ladders the ten primes hold:
+
+| p | Teeth | Settings admitting | n(g), least to most | Mean n(g) | (p − 1)⁴/p |
+|---|---|---|---|---|---|
+| 17 | 1, 2, 4, 8, 16 | 1, 8, 64, 512, 4,096 (all) | 3,872; 3,252 to 4,036; 3,252 to 4,232; 3,252 to 4,414; 3,076 to 4,414 | 3,872.0, 3,749.8, 3,850.9, 3,840.6, 3,836.7 | 3,855.1 |
+| 19 | 1, 3, 9 | 1, 27, 729 (all) | 5,576; 5,071 to 6,010; 4,618 to 6,120 | 5,576.0, 5,299.3, 5,563.3 | 5,525.1 |
+| 29 | 1, 2, 4 | 1, 8, 64 (all) | 20,450; 19,844 to 22,600; 18,956 to 22,600 | 20,450.0, 21,174.2, 20,681.7 | 21,195.0 |
+| 31 | 1, 5 | 1, 125 (all) | 27,432; 24,855 to 28,177 | 27,432.0, 25,840.8 | 26,129.0 |
+
+Reading. This is a point count on the characteristic polynomial of the cell, the commuting part of the problem,
+and the existence question is empty there. The gear form and the predicted ladders are in `docs/SEARCH.md`, "The
+Gear Form and the Ladder Conjecture".
+
+The ten quartics of `qed4d.py` with the group of 8 elements, measured the same day: each is a square root on a
+quadratic field, and the pairs (inner field, second field) are (−1, 17) and (39, −2415) at m² = 1, (6, −15) at
+m² = 4, and (−72609, 15873585) and (2279, −608695) at m² = 1/4, each pair at two polynomials.
+
+## Interacting QED on the Two-Site Cell in Tooth Numbers (2026-12-21, `tooth_count.py`)
+
+The cell. Two sites along a direction d of space on the 4D mesh, with seven turns: a_j and b_j round the three
+other directions at the two sites, and h round d. The photon's gears are g_j = a_j / b_j on the three planes
+(d, j). With c = m² − 4,
+
+    P = E_A E_B − (h + 1/h) − K,     E_A = c − Σ_j σ_j (a_j + 1/a_j),     K = 4 − Σ_j s_j (g_j + 1/g_j),
+
+and s_j = σ_d σ_j is −1 for the plane with time and +1 for the two planes of space. This is `equation()` of
+`qed4d.py`. The weight of the electron is P⁸: the determinant of D² − m² on the rotor's 16 parts of the cell
+(4 of 4 random rational turns). The weight of the photon is Π_j exp(x_j (g_j + 1/g_j)), with x_j the stiffness of
+plane j.
+
+The method. The turns b_j and h do not enter the photon's weight. The mean of P⁸ over them is a sum over whole
+numbers k = (k_0, k_2, k_3), one for each gear: ⟨P⁸⟩ = Σ_k T_k(c) g^k. k_j is the number of teeth by which the
+electron's closed walks turn gear j. The sum over the gears then puts one weight on each face:
+
+| Where | The weight of a face with tooth number k |
+|---|---|
+| The laboratory | the Bessel function I_k(2x) |
+| N teeth | the mean of exp(x (g + 1/g)) g^k over the N-th roots of 1 |
+| Modulo p | the Kloosterman sum Σ_g χ(x (g + 1/g)) w(g)^k over the units modulo p |
+
+A term of P⁸ has at most 8 steps along one turn, so from 9 teeth on the table T is the same for all three.
+
+The table. 745 of the 4,913 tooth numbers with |k_j| ≤ 8 carry a term, and the largest tooth number is 8. The
+table is unchanged under g_j → 1/g_j and under the swap of the two planes of space. The term without gears is
+
+    T_0 = c¹⁶ + 304 c¹⁴ + 34,216 c¹² + 1,724,800 c¹⁰ + 41,594,140 c⁸ + 444,846,976 c⁶ + 2,114,605,024 c⁴
+          + 1,535,539,456 c² + 6,420,196,960.
+
+The first terms with a gear are 56 c¹⁴ (g + 1/g) for the plane with time and 72 c¹⁴ (g + 1/g) for each plane of
+space. By hand: 8 (1 + s_j) from one factor of P, and 56 from two factors that each hop once round direction j,
+one at each site.
+
+Checks. The table equals the direct mean over b_j and h at 5 of 5 random gears and masses, exactly, modulo the
+prime 1,073,742,169. With 18 teeth and m² = 1 it equals the direct sum over all 18⁷ settings at each of the 5,832
+gear settings, to 7 × 10⁻¹⁴ of the largest value.
+
+The first numbers of the interacting cell, at m² = 1 with stiffness x = 1 on every plane. The mean gear
+(g + 1/g)/2 of a face:
+
+| | Mean gear |
+|---|---|
+| Without the electron | I_1(2)/I_0(2) = 0.6977746580 |
+| With the electron, plane of time and d | 0.8023291987 |
+| With the electron, each plane of space and d | 0.8381557587 |
+
+The electron stiffens every plane, and the planes of space more than the plane with time. Modulo 19 the sum with
+the Kloosterman weight from the table equals the direct sum over the units to 3 × 10⁻¹¹.
+
+What this cell does not hold: the three planes without d, and any cube. The stiffness x_j is left free for each
+plane; the sign of the plane with time against the planes of space is a choice of the reader.
+
+## The Two-Site Cell on the Ladder of 2, 4, 8, 16 Teeth (2026-12-21, `tooth_ladder.py`)
+
+Every one of the seven turns is an N-th root of 1. For a setting U the electron's equation is a quadratic in c,
+P = c² − e_1 c + e_2, and the rotor has a solution at the levels c = (e_1 ± √Δ)/2, Δ = e_1² − 4 e_2. The numbers
+e_1, e_2, Δ lie in K_N, the real part of the field of N-th roots of 1: the rationals for N = 2 and 4, the
+rationals with √2 for N = 8, a field of degree 4 for N = 16.
+
+The level field. It is K_N with the square roots of every Δ. The rank is exact, from the factorisation of each Δ
+into primes of K_N and its signs.
+
+| Teeth | Settings | Distinct Δ | Classes modulo squares | Rank r | Primes that occur + signs | Group order | Commuting |
+|---|---|---|---|---|---|---|---|
+| 2 | 128 | 10 | 7 | 5 | 5 + 0 | 2⁵ | yes |
+| 4 | 16,384 | 36 | 21 | 11 | 10 + 1 | 2¹¹ | yes |
+| 8 | 2,097,152 | 714 | 414 | 174 | 172 + 2 | 2¹⁷⁴ × 2 | no |
+| 16 | 268,435,456 | 68,279 | 44,423 | 16,822 | 16,818 + 4 | 2¹⁶⁸²² × 4 | no |
+
+At 2 teeth the square roots are those of 2, 3, 5, 7, 11. At 4 teeth they are those of −1, 2, 3, 5, 7, 11, 13, 17,
+19, 29, 31: the gear with 4 teeth brings i. The rank equals the number of primes that occur plus the number of
+signs at 3 of 4 rungs, and at 2 teeth every Δ is positive. The group is the largest that the primes allow.
+
+The pieces of the L-function. A class of Δ that the symmetries of K_N move through s classes gives a piece with s
+numbers per prime.
+
+| Teeth | Pieces with 1 number per prime | With 2 | With 4 |
+|---|---|---|---|
+| 2 | 7 | | |
+| 4 | 21 | | |
+| 8 | 22 | 196 | |
+| 16 | 21 | 197 | 11,002 |
+
+The pieces with one number per prime are the L-functions of quadratic fields. The pieces with two are of the kind
+of the fourth roots of 2 (`docs/SEARCH.md`, "A Ladder by Hand"): a_p is 2, 0 or −2. The first rung that does not
+commute is 8 teeth, where K_N first has a symmetry to move the square roots.
+
+The count modulo p. The number of pairs (setting, m²) modulo p at which the rotor has a solution equals the sum
+over the settings of 1 + (Δ/p): 13,944 at 4 teeth and p = 13, and 2,155,764 at 8 teeth and p = 17, each equal to
+the direct count.
+
+The walks that go all the way round. The sum of P⁸ over all settings differs from the table of the circle first
+at c^(16 − N), by 12 × C(8, N): 336 at c¹⁴ for 2 teeth, 840 at c¹² for 4 teeth, 12 at c⁸ for 8 teeth (3 of 3).
+These are the walks of N steps round one turn at one site. At 16 teeth the sum equals the circle. The prediction
+written before the run named c⁰ for 16 teeth, and it was wrong: a term of P⁸ has at most 8 steps along one turn.
+
+The growth in powers of 2. P at the flat setting, every turn 1, is m² (m² − 4).
+
+| Measured | Result | Cases |
+|---|---|---|
+| Odd m²: the power of 2 in the product of P over all settings | 0 | 12 of 12 (m² = 1, 3, 5 at four rungs) |
+| One gear with 2ⁿ teeth, the other turns at 1, even m² | the power of 2 rises by 2 at every rung, 2n + 5 or 2n + 3 | 40 of 40 steps (m² = 6, 8, 10, 12, two planes, n = 1 to 6) |
+| All seven turns, m² = 12: the power of 2 divided by N⁶ | 5.81, 7.64, 8.34, 8.48 at 2, 4, 8, 16 teeth | one setting with P = 0 left out |
+| The same at m² = 10, 8, 2 | 8.45, 8.45, 8.41 at 16 teeth | 1,205, 29,206 and 210,899 settings with P = 0 left out |
+
+The rise by 2 at every rung is the growth law of Iwasawa with λ = 2 and μ = 0. The law holds for any polynomial,
+and the object that governs every rung is the electron's polynomial written in T = g − 1, around the flat gear.
+The 2 is the double zero of the curvature: g + 1/g − 2 = T²/(1 + T). By hand for m² = 6 and the plane with time,
+P = 12 − 5 T²/(1 + T): the two settings g = ±1 give 12 and 32, and the 2^(k−1) settings of order 2^k give 2
+together, so the power is 2n + 5. The ladder of the prime 2 sees the cell only at even m², and the ladder of a
+prime ℓ sees it when ℓ divides m² (m² − 4).
+
+Against the prediction of `docs/SEARCH.md`. The orders 8 and 128 were written for a uniform gear on a cell of N
+sites, where the arrays have N rows. On the cell of two sites the step along d turns a gear into its inverse, the
+arrays have 2 rows at every N, and the levels are square roots at every rung. The orders measured here do not
+test those numbers. The cell of N sites is the next target.
+
+## Vacuum Polarization on the 4D Mesh (2026-12-21, `vacuum_polarization.py`)
+
+The question. How much does the electron stiffen a photon gear of wavelength N? This is the running of the charge,
+the first number of QED with a universal value.
+
+The setup. The electron with 16 parts at every site and the mesh derivative with a turn on every edge. All four
+directions have the same sign, so D² = −k², k² = Σ_μ (2 − 2 cos p_μ), and the weight det(D + m) is positive. A
+weak photon wave of wavelength N along a direction d sits on the edges of a direction j,
+U_j(x) = exp(iθ cos(2π x_d / N)). Its faces lie in the plane (d, j) and cost θ² (1 − cos k) per site, k = 2π/N.
+The effective action of the gear is β Σ_faces (2 − F − 1/F) − log det(D + m), so to second order the electron
+adds to β
+
+    δβ(N, m) = −Π / (2 (1 − cos k)),        Π = (1/sites) d²/dθ² log det(D + m) at θ = 0.
+
+In the usual units β = 1/(2e²), and the change of 1/e² is 2 δβ.
+
+The formula, from the second-order change of the determinant with {wedge_μ, contract_ν} = δ_μν:
+
+    Π = mean over p of  −8 (1 − cos p_j)/E − 8 [−m² + 2 sin² p_j + ⟨D, D′⟩] / (E E′),
+    E = m² + k²(p),   E′ = E at p + k e_d,   ⟨D, D′⟩ = Σ_{μ≠d} (2 cos p_μ − 2) + cos p_d + cos(p_d + k) − cos k − 1.
+
+Checks. The formula equals the determinant itself, with θ changed by hand, on 3 of 3 finite meshes (4·3·2·2,
+6·2·3·1, 5·4·1·2 sites; differences 7 × 10⁻¹⁰ to 2 × 10⁻⁸). The sum over momenta written with Bessel functions
+equals the sum on a mesh of 24⁴ sites to 2 × 10⁻¹². A wave of infinite length is no field: the two terms cancel
+to 10⁻¹⁷.
+
+δβ(N, m²):
+
+| N \ m² | 4 | 1 | 0.25 | 0.0625 | 0.01 | 0.001 | 0.0001 |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.03205 | 0.06634 | 0.08643 | 0.09355 | 0.09582 | 0.09623 | 0.09627 |
+| 4 | 0.03270 | 0.07037 | 0.09574 | 0.10614 | 0.10976 | 0.11043 | 0.11050 |
+| 16 | 0.03334 | 0.07500 | 0.11083 | 0.13539 | 0.15198 | 0.15707 | 0.15769 |
+| 64 | 0.03339 | 0.07541 | 0.11267 | 0.14171 | 0.17260 | 0.19718 | 0.20395 |
+| 256 | 0.03339 | 0.07544 | 0.11279 | 0.14220 | 0.17538 | 0.21311 | 0.24085 |
+| long | 0.03339 | 0.07544 | 0.11280 | 0.14224 | 0.17559 | 0.21503 | 0.25399 |
+
+A short wave stops growing as the electron gets light, and a long wave grows as a logarithm.
+
+The result, for a long wave and a light electron:
+
+    δβ = ln(1/m²)/(6π²) + Z0/3 + 2 ln 2/(3π²)
+    2 δβ = δ(1/e²) = (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)]
+
+The coefficient of the logarithm is exact: the integrand has the expansion h_1/σ with h_1 = 2/3 as a fraction, and
+4 h_1/(16π²) = 1/(6π²). This was the prediction written before the run. The 16 parts are 4 electrons of the usual
+kind, and each adds ln(1/m²)/(12π²) to 1/e², the textbook running of the charge: 1/α changes by 2/(3π) for each
+factor e of length. The constant is c0 = 0.0984647919254753223009048023671230360116380662, and
+3 c0 − Z0 − 2 ln 2/π² = 9 × 10⁻⁴⁹, found by a search for a relation among c0, 1, Z0, Z1, 1/π², ln 2/π². Z1 does
+not enter. With F0 = γ + 4 ln 2 + (2π²/3) Z0 the same result reads δβ = (F0 − γ − ln m²)/(6π²) + (2/9) Z0.
+
+Literature. The coefficient of the logarithm is textbook QED. The constant is the mesh's own, and a search with
+its digits found nothing; the nearest work found is lattice QED with one-sided differences (hep-lat/9610001),
+which reports the correct limit of the vacuum polarization and no such constant.
+
+What this is not. It is one loop: the electron's answer to a weak gear, with no second gear exchanged. The
+constant belongs to this mesh and this derivative, and only the logarithm is measured in the laboratory.
+
+Next. The level of the rotor in a weak uniform gear (g = 2), and then the same level with one gear exchanged,
+whose long-wave limit is the correction α/2π.

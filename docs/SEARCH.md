@@ -561,6 +561,312 @@ corrected: the degree of the top layer is 3, 4, 5 or 10 and not 4 for each photo
 
 **The next tests.** Cells of 3 and 4 sites, the rotor on the link, and a cell with free values on all six planes.
 
+## The Gear Form and the Ladder Conjecture (21 December 2026)
+
+This section records the picture agreed with the user on 21 December 2026. It extends the tower conjecture above
+from the fields of the special values to the counting itself.
+
+**The problem.** A free system has steps that commute. A solution is one number for each step, the system is one
+polynomial in those numbers, and its points modulo p give Frobenius, the Galois group and the L-function. Every
+row of the table was filled this way. With a force the steps do not commute,
+
+    T_μ T_ν = F_μν T_ν T_μ,        D² ψ = m² ψ,
+
+and no set of numbers obeys the first relation when F ≠ 1: for F = −1, t₁ t₂ = −t₂ t₁ forces t₁ t₂ = 0. The
+classification needs a form for algebras that do not commute. Every force and gravity stand behind this step.
+
+**The gear form (the user's).** The photon F is a gear on every face, and the electron is a rotor with parts on
+the vertex, the faces and the hypervolume. A gear with N teeth is F equal to an N-th root of 1. The object counted
+is the set of gear settings that work on a cell.
+
+**A cell is the steps written as arrays.** For a gear with 2 teeth on one plane:
+
+    T₁ = [ a   0 ]      T₂ = [ 0  1 ]        T₁ T₂ = −T₂ T₁,    T₁² = a² = A,    T₂² = b = B
+         [ 0  −a ]           [ b  0 ]
+
+This is the cell of two sites: the electron's step factor is a at one site and −a at the next. With N teeth the
+arrays have N rows, so the number of teeth, the size of the cell and the wavelength of the photon are one number.
+The N-th powers of the steps commute with everything. They are the labels of the solution, here (A, B).
+
+**The three rows.**
+
+| Row | Unknowns | Equation | Where the photon appears |
+|---|---|---|---|
+| Top | the labels, the N-th powers of the steps | the electron's equation as one polynomial, counted modulo p | its value is in the polynomial, and N decides which powers are labels |
+| Second, for each label | the entries of the arrays | an equation for the arrays to exist, over the field with a root of the label | the gear relation is the equation |
+| Third, for N = ℓⁿ | the same for the smaller gear inside | one more ℓ-th root for each rung | the teeth refined along a prime |
+
+The top row for a fixed photon value is measured (`flux_plane.py`, `flux_full.py`): P_N(M − u₃ − u₄) = w₁ + w₂
+with w = Y + 1/Y and Y = X^N, and with the full derivative at N = 2, (M − u₃ − u₄)² = u₁² + u₂² + 4. The two
+steps of the plane enter as N-th powers, and the 4 is 2 − F − 1/F at F = −1.
+
+The second row by hand, N = 2. When A has no square root the arrays are
+
+    T₁ = [ 0  1 ]      T₂ = [  x    y ]        and they exist exactly when   x² − A y² = B
+         [ A  0 ]           [ −Ay  −x ]
+
+has a solution. Modulo p it always has one. Over the whole numbers it can fail: A = −1, B = 3 needs x² + y² = 3,
+which has no solution in fractions, and the failure shows modulo 4 and modulo 9. The second row is therefore
+silent at most primes and speaks at a short list of primes for each label.
+
+**The recursion.** A gear holds a smaller gear: with T₁ T₂ = i T₂ T₁, the pair T₁², T₂ obeys T₁² T₂ = −T₂ T₁², a
+gear with 2 teeth. With ℓⁿ teeth, T₁^ℓ and T₂ form a gear with ℓⁿ⁻¹ teeth. Each level is an ordinary polynomial
+over a field one layer larger than the last. The problem that does not commute unrolls into commuting equations
+over a tower of fields.
+
+**Counting as tooth counting.** Every unit modulo p is a power of one generator, so it is a tooth position on a
+gear with p − 1 teeth. Hand case: t + 1/t = 3 at p = 11 with generator 2 reads 2ᵏ + 2⁻ᵏ = 3 and holds at k = 4
+and k = 6. The coefficient is a_p = settings − 1, which is +1 when 5 is a square modulo p and −1 when it is not.
+
+| Count | Teeth on each gear | What it gives |
+|---|---|---|
+| modulo p | p − 1 | a_p |
+| in the field of pⁿ elements | pⁿ − 1 | the other numbers per prime at p |
+| modulo pⁿ | pⁿ⁻¹ (p − 1) | nothing new at most primes; the exceptional primes of the second row |
+
+**Gears and the generators of the groups.** A gear is the exponential of a generator of the force group, and the
+tooth position is the amount turned.
+
+| Force | Generators | A gear on a face | Teeth |
+|---|---|---|---|
+| U(1) | 1 | exp(2πi k/N), k the tooth position | the N-th roots of 1; positions add |
+| SU(2) | 3, the bivectors of a space of 3 dimensions | a rotor exp(θ B/2) | a finite set of rotors; positions do not add, since turns about different axes do not commute |
+| SU(3) | 8 | the same with 8 directions | the same |
+
+The face gives the plane of spacetime and the force group gives the generator. The photon has one number on each
+face, F_μν, and SU(2) has three. Hand case: the gear with 2 teeth, F = −1, is the generator of U(1) turned half
+way, exp(iπ).
+
+In the predicted ladder below, the Galois group has one generator for each step and one for each plane, and the
+generator of a plane turns the gear of that plane by one tooth: it multiplies the ℓⁿ-th root by a root of 1. The
+conjecture therefore says that the Galois group is a copy of the group that the steps and the gears generate. At
+2 teeth this is the group of 8 elements, the symmetries of a square, whose centre is the half turn, the gear −1.
+The centre of the force group is the part of the gears that commutes with everything, and it appears as roots of
+1: every order for U(1), −1 for SU(2), cube roots for SU(3) (measured at 8 of 9 special values).
+
+**The gear is the curvature.** The interaction is that each step of the electron carries a turn,
+T_μ = (turn U_μ) × (step). Round one face the turns multiply to the gear, F = exp(i e × flux through the face),
+which is the relation T_μ T_ν = F T_ν T_μ. In the continuum it is the statement that the covariant derivatives do
+not commute and that their commutator is the field strength. F = 1 is a flat face, and the cost 2 − F − 1/F is the
+square of the curvature for a small turn.
+
+**Where the number of teeth comes from.** N is the denominator of the field strength on a face in flux quanta: a
+flux of k/N of a quantum gives F = exp(2πi k/N).
+
+| Setting | Source of N |
+|---|---|
+| A fixed field | the strength of the field: the flux through a face is k/N of a quantum |
+| A closed periodic cell | the cell: the flux through a closed surface is a whole number of quanta, so a uniform field on a plane of L faces has k/L on each |
+| A photon that fluctuates | a choice: the gear runs over the whole circle, N teeth approximate it, and the ladder ℓ, ℓ², ℓ³ fills the circle |
+| Counting modulo p | none needed: every unit modulo p is a (p − 1)-th root of 1 |
+
+Hand case: 1/3 of a flux quantum on every face. The electron gains a cube root of 1 round a face, its wave repeats
+after 3 faces, and the cell has 3 sites. The roots of 1 enter because the group of the photon is the circle and
+the roots of 1 are its finite subgroups. The sum over all gear settings, each with the cost 2 − F − 1/F on a face,
+is quantum electrodynamics, and the ladder does that sum on finer gears.
+
+**Roots and coroots.** The photon has none: its group is one circle. For SU(2) and SU(3) they separate the two
+roles of a gear.
+
+| | What it describes | In gear terms |
+|---|---|---|
+| Coroots | where a gear can sit | the tooth positions are the points of the coroot lattice divided by N |
+| Roots and weights | how a particle responds | the number of teeth a particle is turned by is the pairing of its root or weight with the tooth position |
+
+Hand case, SU(2) with 4 teeth: the gear is the diagonal array with entries i and −i, one tooth along the coroot. A
+doublet (pairing 1) is turned by one tooth, the factor i. The field of the force itself (pairing 2) is turned by
+two teeth, the factor −1. For SU(3) the coroot lattice is the triangular lattice of a plane, and a gear has two
+tooth numbers (k₁, k₂) and N² positions.
+
+Three consequences. The centre of the group is the set of positions that turn every root by a whole number of
+turns: the force field does not see them, and they turn a quark by a cube root of 1 (the cube roots measured for
+SU(3)). One gear can always be rotated onto the coroot lattice, and the gears of different faces cannot all be
+rotated there together, which is where gears that do not commute come from. The exchange of roots and coroots is
+the Langlands dual group, to which L-functions are attached, and in physics it is the exchange of electric charge
+and magnetic flux; this is known mathematics, and its use on the mesh is not tested.
+
+**The conjecture (the user's).** The fields of the gear counting form a ladder of the kind Iwasawa studied: the
+rungs are the gears with ℓ, ℓ², ℓ³ teeth, and one object governs every rung, as one power series governs the class
+numbers of the fields of ℓⁿ-th roots of 1. That object is the entry of the table for an interacting theory.
+
+**The predicted ladders.** These are predictions and are not measured, except where marked.
+
+For a photon gear with ℓⁿ teeth on one plane, three layers:
+
+| Layer | Field added | Group | Status |
+|---|---|---|---|
+| Roots of 1 | the ℓⁿ-th roots of 1 | the units modulo ℓⁿ, commuting | measured for N = 2, 3, 4 |
+| Roots of the labels | an ℓⁿ-th root of each of the two labels | one generator for each step, Z/ℓⁿ each | measured as square roots permuted by the roots of 1 (orders 8 and 24, N = 5 to 12) |
+| The gear | an ℓⁿ-th root of a solution of the second row | Z/ℓⁿ, generated by the commutator of the two generators above | predicted |
+
+The second and third layers together repeat the gear relation: two generators, one for each step, whose commutator
+is a third that commutes with both. This is the group of the steps themselves, read modulo ℓⁿ. With the roots of
+1 its order is ℓ³ⁿ × ℓⁿ⁻¹ (ℓ − 1):
+
+| ℓ | n = 1 | n = 2 | n = 3 |
+|---|---|---|---|
+| 2 | 8 | 128 | 2,048 |
+| 3 | 54 | 4,374 | 354,294 |
+
+On the 4D mesh the ladder has one generator for each of the 4 step directions and one for each of the 6 planes:
+the vectors and the bivectors of the algebra, with the commutator of two vectors the bivector of their plane. The
+closing condition on cubes, ∇∧F = 0, is what stops the ladder at the bivectors. The order at rung n is
+ℓ¹⁰ⁿ × ℓⁿ⁻¹ (ℓ − 1).
+
+For SU(2) and SU(3) the gears themselves do not commute. The commutators then continue onto the cubes and the
+hypercube, and the prediction is a ladder that does not stop at the bivectors, above the layer of roots of 1 that
+the centre of the group gives (cube roots for SU(3), measured at 8 of 9 special values).
+
+For interacting QED the positions of the gears are unknowns, tied to the electron by ∇·F = J. The field of the
+gear values at the solutions lies below the ladder. It is measured on the cell of two sites (`qed4d.py`): a full
+symmetric group at 74 of 84 polynomials of degree above 2. The 10 exceptions have the group of 8 elements, which
+is the group of the ladder at ℓ = 2, n = 1. Their labels are measured: at m² = 1 the pairs (A, B) are (−1, 17)
+and (39, −2415); at m² = 4, (6, −15); at m² = 1/4, two pairs with larger numbers. For (−1, 17) the second row is
+x² + y² = 17, solved by (1, 4), and for (6, −15) it is x² − 6y² = −15, solved by (3, 2). Whether these 10 are the bottom rung of the ladder is the first thing to test.
+
+The growth along the ladder. The numbers per prime for a fixed photon value on one plane are 10, 18, 26 at
+N = 2, 3, 4 with the hopping alone, which is 8N − 6 (12 at N = 2 with the full derivative). An estimate from that
+line: 58 at 8 teeth and 122 at 16.
+
+**What refutes it.** A rung whose group has no commutator layer, so that the roots of the labels commute. A group
+larger than the orders above with no symmetry that explains it. Numbers per prime at 8 teeth far from the line.
+A ladder for SU(2) that stops at the bivectors.
+
+**What is established and what is open.** The top row and the tooth form of the count are established, and they
+are the method of the whole repository. The second row is the classical theory of algebras that do not commute
+over a field; its use here is the session's proposal. The unrolling of the coupling ∇·F = J, and the object that
+governs all rungs, are open.
+
+**A count that is empty (`gear_count.py`).** With the electron's step factors free, every face-gear setting of one
+photon wavelength admits a rotor solution: 72,544 of 72,544 settings over ten primes. A count on the top row
+alone, with the photon's gears as free units modulo p, does not see the ladder.
+
+## A Ladder by Hand (21 December 2026)
+
+Two ladders that can be checked with pencil. The first commutes and the second does not.
+
+**The ladder of a gear alone: teeth 2, 4, 8, 16.** The fields are the rationals with the N-th roots of 1 added,
+N = 2, 4, 8, 16. The count at a prime p is the number of tooth positions of the N-tooth gear that exist modulo p,
+the solutions of x^N = 1. It equals the largest common divisor of N and p − 1.
+
+| p | 2 teeth | 4 teeth | 8 teeth | 16 teeth |
+|---|---|---|---|---|
+| 3 | 2 | 2 | 2 | 2 |
+| 5 | 2 | 4 | 4 | 4 |
+| 7 | 2 | 2 | 2 | 2 |
+| 17 | 2 | 4 | 8 | 16 |
+| 41 | 2 | 4 | 8 | 8 |
+
+A prime climbs the ladder to a rung and stays there. The rung is the power of 2 in p − 1. The prime acts on the
+gear by multiplying every tooth position by p, and a position is counted when that leaves it where it was.
+
+One rung by hand, 4 teeth. The positions are 1, i, −1, −i. Modulo 5 the fourth powers of 1, 2, 3, 4 are 1, 16, 81,
+256, all equal to 1, so all 4 positions exist, and 2 is i since 2² = 4 = −1. Modulo 7 only 1 and 6 work: no number
+squares to −1, so i does not exist there. The count is 4 where i exists and 2 where it does not, and the record of
+that answer over all primes, +1 or −1, is the L-function of the rung.
+
+Each rung asks one more question of the prime:
+
+| Teeth | New number needed | Modulo 5 | Modulo 17 |
+|---|---|---|---|
+| 2 | −1 | exists | exists |
+| 4 | i, a square root of −1 | exists: 2 | exists: 4 |
+| 8 | a square root of i | does not exist | exists: 2, since 2² = 4 |
+| 16 | a square root of that | does not exist | exists: 6, since 6² = 36 = 2 |
+
+The extension ladder is the list of new numbers, each field the one below with one more square root. The
+L-functions are the records of the answers, one new record for each rung. In full a record holds a root of 1 for
+every prime and not only yes or no.
+
+The L-functions. At N teeth the count splits into N/2 L-functions, each with one number per prime, and that number
+is a root of 1 that depends only on p modulo N. A rung keeps the L-functions of the rung below and adds new ones.
+At 4 teeth the new one has a_p = +1 for p = 1 modulo 4 and −1 for p = 3 modulo 4, and its value at s = 1 is
+1 − 1/3 + 1/5 − 1/7 + ... = π/4. Iwasawa's result is that one power series gives the values of all the
+L-functions of the ladder.
+
+**The first rung that does not commute: the fourth roots of 2.** The field is the rationals with i and the fourth
+root of 2. Its group has 8 elements, the symmetries of a square: one generator turns the root by i (one tooth of
+a 4-tooth gear), and one swaps i and −i. It is the group measured at the ten quartics of `qed4d.py` and at the
+special values of a fixed photon value (N = 5, 6, 8, 12). The count is the number of solutions of x⁴ = 2 modulo p.
+
+| p | Solutions of x⁴ = 2 | p modulo 8 | a_p of the new L-function | How p acts on the square |
+|---|---|---|---|---|
+| 3 | 0 | 3 | 0 | a quarter turn |
+| 5 | 0 | 5 | 0 | a quarter turn |
+| 7 | 2 (x = 2, 5) | 7 | 0 | a flip |
+| 17 | 0 | 1 | −2 | the half turn |
+| 73 | 4 (x = 18, 25, 48, 55) | 1 | +2 | nothing |
+
+The count is 1 + c_p + a_p, with c_p = +1 for p = ±1 modulo 8 and −1 otherwise (the L-function of √2, from the
+rung below). The new L-function has two numbers per prime, and a_p is their sum, one of 2, 0, −2. It is not a
+product of L-functions with one number per prime. The value −2 occurs exactly when p acts as the half turn, the
+centre of the group, which is the gear −1.
+
+**What this says for the gear form (a prediction).** The commuting rungs give L-functions with one number per
+prime. A rung that does not commute gives L-functions with several numbers per prime, as many as the rows of the
+arrays: N for a gear with N teeth on one plane. The L-function of a system with a force is then the L-function of
+its top row, with these pieces of the ladder attached to it.
+
+## The Strategy for the Gear Count, the Classification and the Walks (21 December 2026)
+
+**One weight in three forms.** The sum over the settings of one photon gear gives a weight for its face.
+
+| Where | The weight of one face | Closed walks of 4 turns |
+|---|---|---|
+| The laboratory, real numbers | a Bessel function: the mean of exp(β (F + 1/F)) over the circle | 6 |
+| Modulo p | a Kloosterman sum: the same mean over the units modulo p | 6 modulo p |
+| N teeth | the same mean over the N-th roots of 1 | 8 at N = 4, where two walks go all the way round |
+
+For one face alone the three forms agree on the number 2: F + 1/F has 2 critical points, F = ±1; the Kloosterman
+sum has 2 numbers per prime; the equation of the Bessel function has order 2.
+
+**The three tracks.**
+
+| Track | Object | Method |
+|---|---|---|
+| Count | Z_p(β, m²) = Σ over gear settings of χ(β × face sum) × (number of rotor solutions) | a multiplier t makes it one character sum of χ(β S + t P) over all the gears; on the cell of two sites it is Σ_g χ(β S(g)) n(g) with n(g) of `gear_count.py` |
+| Classify | the degree, the extension field, the L-function, the ladder | the degree is the number of critical points of β S + t P, which are the classical field equations; the extension field is the field of the critical values; the ladder is the same sum with the gears kept to ℓ, ℓ², ℓ³ teeth |
+| Walks | Z(β, m) over the real numbers | the expansion in β (the turns of a gear) and in 1/m (the closed walks of the rotor) gives whole numbers; their recurrence has the order of the degree; the constants are values of its solution at the physical β |
+
+**The variables.** The force group, the teeth, the cell, β and m². The cost follows the number of critical points:
+2 for one face and 344 for the QED cell of two sites at a general mass. An L-function with 344 numbers per prime
+is not determined by counts at small primes.
+
+**The order of work.**
+
+1. One plane with two sites and the rotor: the smallest interacting cell, where the whole L-function and the
+   recurrence can be determined.
+2. The 4D cell of two sites: the degree against 344, and the group against the measured fields.
+3. The ladder at 2, 4, 8 teeth on the cell of step 1.
+4. SU(2), where the gears are rotors.
+
+**First results, on the 4D cell of two sites (21 December 2026, `tooth_count.py`, `tooth_ladder.py`).** The count in
+tooth numbers is done for the 4D cell of two sites with the weight P⁸ of the rotor. A whole number k on each gear
+counts the teeth by which the electron's walks turn it, and one table T_k(m²) serves the sum with Bessel functions,
+with N teeth and with Kloosterman sums. On the ladder of 2, 4, 8, 16 teeth the level field has rank 5, 11, 174,
+16,822, the group stops commuting at 8 teeth, and one gear follows the growth law of Iwasawa with λ = 2. The
+object that governs every rung of one gear is the electron's polynomial written around the flat gear, in T = g − 1.
+The orders 8 and 128 of the predicted ladder belong to a uniform gear on a cell of N sites and are not tested by
+the cell of two sites. The numbers are in `experiments/mesh_lfunction/NOTES.md`.
+
+**Constants measured in the laboratory.**
+
+| Constant | Status |
+|---|---|
+| The Hall numbers of a gear (whole numbers; at 3 teeth the two gaps carry 1 and −1) | known physics, a calibration of the tooth counts |
+| The running of the charge: the amount the electron adds to 1/e² for a long photon wave | measured (`vacuum_polarization.py`): (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)], with the textbook coefficient of the logarithm, exact |
+| The mesh constants of QED of the repository (values at s = 2) | measured; step 1 adds one exchanged gear |
+| The correction to the magnetic moment of the electron | needs the limit of large cells |
+
+**The literature (searched 21 December 2026).**
+
+| Point | Verdict |
+|---|---|
+| Bessel functions, Kloosterman sums and values of L-functions | known and proven in part (Fresán, Sabbah, Yu, 2023, after Broadhurst and Roberts) |
+| The degree of the L-function of a character sum | known: it is a volume (Adolphson, Sperber, 1987). That the volume counts critical points is Kouchnirenko's theorem, stated from memory and not confirmed by the search |
+| Iwasawa ladders for towers of covers of a graph | known: the number of spanning trees follows the growth law with μ, λ, ν (Vallières and others). No tower with a gauge field was found |
+| The partition sum of a gauge field as a character sum modulo p | nothing found |
+
 ## Three Proposals With Wide Reach (20 December 2026)
 
 Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the
