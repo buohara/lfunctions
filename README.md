@@ -233,7 +233,32 @@ s = 2 is the constant Z0 of the 4D mesh and enters the pole of the running of SU
 together give the same form. The sum of a wave over the turn of three equals the sum over the stretches less 3p
 times one pure wave, and for SU(2) the turn is minus the stretch with nothing between. Three and four leftovers of
 SU(3) bring three further forms, 6.5.b.a, 6.6.a.a and 3.6.a.a. The gap in units of the pole is the number still to
-be read in this way, and the values of these three forms are the first candidates.
+be read in this way. A search among the values of these three forms at whole s matches the gap and the mass ratios
+of the lowest states at the rate of chance, so the gap needs a candidate derived from the sum over the loops, as
+the pole was derived from the running. A character of the level of the action inside the sums brings a second
+field beside that of the centre: the levels t and −8/t hold the same number of loops, so with the square
+character the sums vanish wherever −2 is not a square. One loop then leaves the form 32.3.d.a, and two loops leave
+an L-function of degree 4 over Q(√−2), of conductor 3072, that the LMFDB does not hold. Its values do not give
+the gap or the ratio of the two lowest masses.
+
+The aim in the user's words (22 December 2026): the mass gap is a finite step Δ of the gluon field above the
+vacuum, and the inverse of the geometric covariant derivative applied to the vacuum, which is the set of
+solutions of D F = 0, holds only solutions with a mass. The user's guess is that the residue is related to this
+and is not quite the object: Cauchy's closed integral is zero because derivatives commute, and for SU(3) it is
+not zero. The user named the ingredients for the next steps.
+
+| Ingredient | What Is in Hand |
+|---|---|
+| Cauchy | Cauchy's formula is Fourier analysis on the circle. A character inside a sum over a group picks a term as z⁻ᵏ does, and the term of the trivial character is the residue. |
+| characters and cocharacters | The classes and the characters of a group are the two sides of its Fourier transform, and the multiplication of loops is a plain product on the side of the characters. The cocharacters have not been used yet. |
+| the geometric covariant derivative | D∧D = F is not zero. In a group the closed word a b a⁻¹ b⁻¹ is the identity when the group commutes, and Frobenius's formula N(c) = \|G\| Σ_χ χ(c)/χ(1) counts where it lands otherwise: 18, 9 and 9 of the 36 pairs for the permutations of three. |
+| Kloosterman sums | A wave e(β trace(U)/p) summed over the stretches of a group. For SU(2) at p = 7 it is 2.049, and over the whole group, 336 elements, 7 × 2.049. |
+| Poisson summation | The formula that builds a Kloosterman sum from Gauss sums: a sum over the eigenvalues with product 1 equals a sum over the characters. At p = 3 both sides are −1 at t = 1 and 2 at t = 2. |
+| L-functions and their values | Clues. The pole of the running is a value of 6.4.a.a, and the sums of SU(3) bring 6.5.b.a, 6.6.a.a, 3.6.a.a and the new L-function over Q(√−2). |
+
+[docs/SEARCH.md](docs/SEARCH.md) holds the dictionary and the cases by hand. A reading of these sums on one
+coupling line, with the running at one end and the mass at the other, was tried on the same day and set aside as
+imported.
 
 ## Results
 
@@ -314,6 +339,8 @@ number, 3.9124443414966574754…, whose L-function is the next target. The scrip
 | One loop of SU(3) counted by its residue. The number of elements of the group modulo p whose eigenvalues obey x³ − a x² + b x − 1 = 0 is N(a, b) = p⁶ + (p⁵ + p⁴)(r − 1) + p³ sgn, with r the number of roots modulo p and sgn the sign of the permutation that Frobenius makes of them: the three characters of the permutations of three roots. For SU(2) the count is p² + p sgn. The sign follows a rule in p modulo a fixed number, and the term r − 1 does not: for the class (a, b) = (0, −1) it is the modular form 23.1.b.a of weight 1, and the equation has no root modulo 13 and three modulo 59, two primes that are equal modulo 23. | 87 of 87 classes of SU(3) at p = 2, 3, 5, 7 and 41 of 41 classes of SU(2) at p = 2 to 13, by enumeration. By hand at p = 2: 56 + 24 + 24 + 64 = 168. The form at 302 of 302 primes below 2000. |
 | A wave summed over the group modulo p. For SU(2) the sum of e(β tr U/p) over the group is p times the stretch classes minus the turn classes, and equals p times the sum over the eigenvalues alone; the mean over the group is the mean over the stretches divided by p + 1. For SU(3) it is p³ times the sum over the eigenvalues, and with tr U and tr U⁻¹ together one more term, the pure wave p⁴ (p − 1)(p + 2) e(−(β³ + γ³)/(βγ p)), carried by the loops with the eigenvalue −β/γ. The leftovers K of SU(2) summed over the waves are Σ K² = p² − p − 1, Σ K⁴ = 2p³ − 3p² − 3p − 1 and Σ K⁶ = 5p⁴ − 10p³ − 9p² − 5p − 1 − p² a_p, with a_p the numbers of 6.4.a.a. The ratio of the two means is a formula in p and is not the gap of the simulations. | Every element counted: 148 of 148 waves for SU(2) at p = 3 to 31; 46 of 46 and 157 of 157 for SU(3) at p = 2 to 11. By hand at p = 2: 64 + 56 − 24 − 24 = 72. The power sums at 76 of 76 primes each. The power sums are known. |
 | The three kinds of loop of SU(3) under one wave, and the L-functions of its leftovers. With A the sum of the wave over the loops whose three eigenvalues are numbers modulo p, C over those whose eigenvalues Frobenius turns one place, and B over the mixed kind: C = A − 3p φ and B = −A + 2p φ, with φ the pure wave. For SU(2) the turn is minus the stretch. For the usual action the numbers n_E of stretches at each level E obey Σ n² = p³ + 2p² − (8 + 4s) p − 11 − a_p(6.4.a.a), with s = 1 for p = 1 modulo 3; the sums of cubes and fourth powers bring the forms 6.5.b.a, 6.6.a.a and 3.6.a.a. Two leftovers of SU(3) reach the form of the 4D mesh, where SU(2) needs six. | 7704 of 7704 waves at p = 5 to 43, and 264 of 264 for SU(2). The three power sums at 64 of 64 primes each. By hand at p = 5: 1 + 36 + 81 = 118. |
+| One and two loops of SU(3) with a character of the level inside. The levels t and −8/t hold the same number of loops, so the sum with a character χ equals χ(−8) times its conjugate, and with the square character it vanishes at every prime where −2 is not a square. One loop leaves the form 32.3.d.a, which has the symmetry of √−2. Two loops leave four numbers of size p^(3/2) at each prime, in two pairs with whole sums where −2 is a square, 36 and −12 at p = 11: an L-function of degree 4 over Q and degree 2 over Q(√−2), with conductor 3072 = 2¹⁰ · 3, mirror sign +, and L(2) = 1.6199 at the centre. The LMFDB does not hold it, and it is recorded as a candidate new element. | The swap at 4090 of 4090 levels; the rule at 145 of 145 cases; one loop at 166 of 166 primes to 997; whole pairs at 80 of 80; the count over p³ numbers at 2 of 2; mirror symmetry to 61 bits. Six candidates named in advance against 6.28 and 1.437: 0 of 24 matches. |
+| The values of the forms of the leftovers of SU(3). The forms 6.6.a.a and 3.6.a.a have the mirror sign + and do not vanish at the centre, s = 3: 1.1578 and 0.5600. Two steps in s are a rational number times π², for example L(6.6.a.a, 3) = (7/36) π² L(6.6.a.a, 1), so each form holds two independent real numbers. Set against the gap over the pole at SU(3), SU(2) and large n and against seven mass ratios of SU(3), the values with their inverses, ratios, powers of π and small whole factors match at the rate of chance. | 7 of 7 relations to 25 digits. Matches found against chance: 53 against 41.1 among 232 candidates, 518 against 527.1 among 4558, 5295 against 5202.3 among 46347. |
 | Sums over all classes of SU(3), and the centre. Each class (a, b) has the curve y² = x³ − a x² + b x − 1 with a number of Frobenius t, and Σ sgn · t over all classes equals t₀³ − 3p t₀, the number of the class x³ = 1 taken three times round. A power of t inside the sum of the derivative leaves a number free of the choice of root exactly for the powers with values in the centre; SU(2) leaves ±p, and SU(3) to SU(6) leave a number that is new at each prime, for SU(3) p (a + bω) with a² − ab + b² = p. The loop round a sharp point of the classes turns the three eigenvalues one place, has order 6 on the curve of the class and returns the class x³ = 1. | 17 formulas for the sums over classes, at 112 of 112 primes (two at 58 of 58); −20 at p = 7. The centre at 76, 37, 37, 17, 37 primes for n = 2 to 6, all passing. The number of the centre is a classical identity and does not single out SU(3). |
 | The count by action where three faces share an edge. Two sites are joined by k edges with a rotor of SU(2) on each, and every pair of edges is a face; with 4 edges, three faces meet at every edge, which is the incidence of the vectors and bivectors of a 4D algebra. The action is the norm of the sum of the rotors, m = s + k. Modulo p the count is N_k(m) = p^k (p² − 1) A_k(m) plus a polynomial in p, with A_k the count of the crystal (1 + Σx)(1 + Σ1/x) = m: the triangular net for 3 edges, and diamond at E² = m, the face-centred cubic net, for 4. Over the real numbers the density of the action is a differential operator with polynomial coefficients applied to the crystal's density of states, ρ = ½ m(4 − m) D for one face. The mean of the action at a real coupling follows from the closed paths of diamond. | 496 of 496 values of m for k = 2 to 6. 392 of 392 moments beyond those used for the operators. The mean against a Bessel integral: 16 digits at 5 of 5 couplings. |
 | The mean of log P over the electron's step factors is a value of the L-function of P = 0. On the square net with 2 teeth on every face at E = 3 it is 6 L'(15.a, 0), and the count modulo p gives 15.a. On the flat 4D mesh it is the slope of 6.4.a.a. Its curvature in the gear is the vacuum polarization. | Ratio 6 to 30 digits and a_p at 8 of 8 primes. The 4D mesh with a gear of 2 teeth gives 3.9124443414966574754…, with no relation to the flat numbers in 4 searches. |
@@ -382,9 +409,16 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
     case is the loop with charge k under the centre of SU(n).
     The reading of mass is the stretch number m of a loop, with s = gᵐ + g⁻ᵐ modulo p in place of 2 cosh m, and
     the wave over all loops is a sum over m. The loops with no root, whose turn of three exists at every prime
-    and not over the real numbers, differ from the stretches by one pure wave. The next case is the values at
-    whole s of the forms 6.5.b.a, 6.6.a.a and 3.6.a.a, built from three and four leftovers of SU(3), set against
-    the gap over the pole and the ratios of the masses of the lowest states.
+    and not over the real numbers, differ from the stretches by one pure wave. The values at whole s of the
+    forms 6.5.b.a, 6.6.a.a and 3.6.a.a, built from three and four leftovers of SU(3), were searched for the gap
+    over the pole and the mass ratios, and the matches are at the rate of chance. A character of the level inside
+    the sums of one and two loops picks a term as z⁻ᵏ does for Cauchy; the square character gives the field
+    Q(√−2) and a new L-function of degree 4, and six candidates named in advance do not match the gap. The next
+    cases are the characters of order 3, 4 and 6 of the level, and a character forced by the loop: the character
+    of the centre on the eigenvalues. The levels of SU(3) have three swaps, which are Fourier transforms on the
+    points of order 2 and 3 of the curve of the level. The next step starts from the inverse of the geometric
+    covariant derivative applied to the vacuum, with characters and cocharacters, Cauchy's formula, Kloosterman
+    sums and Poisson summation, and with the values of the L-functions as clues.
     Two laws of the arithmetic apply to it: the distances between the roots of λⁿ = t give
     sin(πk/n)/sin(π/n), and the Casimir of the character gives k(n − k)/(n − 1). The simulations have the same
     ratio for n = 4 to 12 and k = 2, 3, 4.

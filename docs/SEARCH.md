@@ -980,6 +980,199 @@ form.
 charge of spin s, with (2s)² from D∧D and −1/3 = 4 ζ(−1) from D·D. A gap is a sharp end at long distance, and its
 value in units of the scale of the running is the constant that connects the two ends.
 
+## Cauchy, Fourier and the Characters of a Group (22 December 2026)
+
+Cauchy's formula is Fourier analysis on the circle, and the classes and characters of a group are the same
+analysis on the group. This section holds the dictionary, the duality behind it, and the plan for the mass that
+follows from it.
+
+**The duality.** Poisson summation states that a sum over a lattice equals the sum of the Fourier transform over
+the dual lattice. For θ(t) = Σ e^(−π n² t) over the whole numbers n it reads θ(1/t) = √t θ(t). By hand at t = 4:
+θ(1/4) = 1 + 2 (0.4559 + 0.0432 + 0.0009) = 2.0000 and √4 θ(4) = 2 (1 + 2 e^(−4π)) = 2.0000; both are
+2.000013949. The swap t → 1/t exchanges the two ends of one function. At large t the sum is 1 plus a term that
+dies at the rate π, a gap. At small t it grows as the power 1/√t. The gap at one end is the first point of the
+dual lattice at the other.
+
+| Guise of the Duality | The Fourier Transform Is Taken On |
+|---|---|
+| hot and cold in the Ising model | the two values of a spin, Z/2 |
+| the mirror s → k − s of an L-function | the whole numbers, through θ |
+| the swap of the levels of SU(3), t → −8/t | a point of order 2 on the curve of the level |
+| the swap t → (8 − t)/(1 + t), with the sign (−3/p) | a point of order 3, the order of the centre |
+
+**The dictionary.**
+
+| Cauchy | On a Group, Modulo p |
+|---|---|
+| a point z on the contour | the class of the element of a loop |
+| the power z⁻ᵏ inside the integral | a character χ inside the sum |
+| the coefficient it picks, aₖ | λ_χ = (1/\|G\|) Σ_U w(U) χ̄(U), for a wave w |
+| ∮ zᵏ dz = 0 unless k = −1 | Σ_U χ(U) = 0 unless χ is trivial |
+| the residue | the term of the trivial character, the mean over the group |
+| a product of two series | two loops multiplied together |
+
+The table of characters is the Fourier transform of the group. Its rows are the characters, its columns are the
+classes, and there are equally many of each.
+
+**A case by hand.** The permutations of three eigenvalues have three classes and three characters, the three that
+appear in the count of one loop of SU(3).
+
+| | identity (1) | swaps (3) | turns of three (2) |
+|---|---|---|---|
+| trivial | 1 | 1 | 1 |
+| sign | 1 | −1 | 1 |
+| the third | 2 | 0 | −1 |
+
+Frobenius's formula counts the ways two loops multiply into a third class:
+
+    N(C₁, C₂ → C₃) = (|C₁| |C₂| / |G|) Σ_χ χ(C₁) χ(C₂) χ̄(C₃) / χ(1)
+
+For two swaps and a given turn of three it gives (3 · 3 / 6)(1 + 1 + 0) = 3, and the three products (12)(13),
+(13)(23) and (23)(12) are that turn. The multiplication of loops is a sum on the side of the classes and a plain
+product, term by term, on the side of the characters.
+
+**Where the pieces of the problem sit.**
+
+| Piece | Side | Statement |
+|---|---|---|
+| the residue | characters | the term of the trivial character; a sum over the whole group removes every other |
+| the mass | characters | a wave carried by χ passes one loop with the factor λ_χ/λ₀ and dies at the rate m_χ = −log \|λ_χ/λ₀\| |
+| the running | classes | the wave gathers at the identity as the coupling weakens, and the rate falls to the Casimir number of χ times g² |
+| the centre | both | a centre element multiplies χ by a cube root of 1, the charge of χ; the sum over the centre keeps the characters of charge 0 |
+
+By hand for SU(2), with the wave e^(β tr U) and β = 1/g²: the factor is I₂(2β)/I₁(2β) for the character of
+dimension 2 and I₃(2β)/I₁(2β) for dimension 3. At β = 20 the rates are 0.03797 and 0.10123, against the Casimir
+numbers over β, 0.0375 and 0.1. Their ratio is 2.666, and the ratio of the Casimir numbers is 8/3.
+
+**What t is.** In Cauchy's formula a function is a series Σ aₖ zᵏ, and z⁻ᵏ inside the integral picks aₖ. The sum
+of the derivative has the same form:
+
+    Kl(t) = Σ over x₁ ⋯ xₙ = t of e((x₁ + … + xₙ)/p) = (1/(p − 1)) Σ_a g(a)ⁿ χ_a(t)⁻¹
+
+| Cauchy | The Sum of the Derivative |
+|---|---|
+| the point z | t |
+| the power k | the tooth number a of the character χ_a |
+| the coefficient aₖ | the Gauss sum g(a)ⁿ |
+
+Concretely t is the n-th power of the strength β of the wave. For a loop of SU(3) with eigenvalues x y z = 1, the
+substitution x′ = βx turns Σ e(β (x + y + z)/p) into the sum of e((x′ + y′ + z′)/p) over x′ y′ z′ = β³. The
+variable t is not a length and not an energy.
+
+**What t does to the masses.** A stretch has eigenvalues e^m, and m is its mass. Over the real numbers the wave
+summed over the stretches of SU(2) is ∫ e^(−β (e^m + e^(−m))) dm = 2 K₀(2β). A stretch passes when
+2β cosh m < 1, which is |m| < log(1/β), a range of length 2 log(1/β), and the sum is 2 log(1/β) − 2γ for a weak
+wave: 17.26625 against 17.26625 at β = 10⁻⁴. For SU(3) the stretches that pass fill the triangle m₁ < L,
+m₂ < L, −m₁ − m₂ < L with L = log(1/β), of area 9L²/2 = (log t)²/2, and the sum is A²/2 + π²/4 with
+A = log t + 3γ: 791.10343 against 791.10343 at β = 10⁻⁶.
+
+| End of the Line of t | The Wave | What the Sum Holds |
+|---|---|---|
+| t → 0 | weak | the volume of the masses that pass: a polynomial in log t, with γ and ζ(2) at its edge |
+| t → ∞ | strong | only the stretches near m = 0 pass; the exponents n ζʲ t^(1/n) = β tr(ζʲ · 1) are the wave at the identity and at the elements of the centre |
+
+The logarithm at the mild end counts masses, and the strength of the wave sets the heaviest mass that passes,
+L = (1/n) log(1/t).
+
+**The terms.**
+
+| Term | Definition | For SU(3), with eigenvalues x y z = 1 |
+|---|---|---|
+| class | the set of all a b a⁻¹ for one element b; it is labelled by the characteristic equation | x³ − a x² + b x − 1 = 0: a is the trace, b the trace of the inverse, and the last coefficient, the determinant, is 1 |
+| representation | a way of letting each element act on a space of dimension d, with products going to products | the three, the eight, … |
+| character | the trace of that action, the sum of its eigenvalues; a function of the class, with χ(1) = d | x + y + z for the three; (x + y + z)(1/x + 1/y + 1/z) − 1 for the eight |
+| charge | the cube root of 1 by which a centre element multiplies a character | 1 for the three (3ω at ω), 0 for the eight (8 at ω) |
+| wave | the phase w(U) = e(β trace(U)/p) attached to an element; β is its strength | e(β (x + y + z)/p) |
+| a wave summed over a set | Σ w(U) over the set, the stand-in for Cauchy's integral; what survives the cancelling is the leftover | over the group, over the stretches, or over the closed words |
+
+The labels a and b of a class are themselves characters, of the three and of its mirror, and every other
+character is a formula in them. Where eigenvalues coincide one equation holds several classes: (x − 1)³ = 0 holds
+the identity and elements that are not the identity.
+
+By hand for SU(2) modulo 7 with β = 1: the stretches x = 1, …, 6 have x + 1/x = 2, 6, 1, 6, 1, 5, and the wave
+summed over them is 2 cos(4π/7) + 4 cos(2π/7) = 2.049. Summed over the whole group, 336 elements, it is
+14.342 = 7 × 2.049.
+
+**Kloosterman and Gamma.**
+
+| | Modulo p | Over the Real Numbers |
+|---|---|---|
+| the wave on one number | e(x/p) | e^(−x) |
+| the wave with a character inside, summed | the Gauss sum g(χ) = Σ χ(x) e(x/p) | Γ(s) = ∫ xˢ e^(−x) dx/x |
+| the wave summed over the stretches of SU(2) | the Kloosterman sum Σ e((x + t/x)/p) | 2 K₀(2√t) = ∫ e^(−(x + t/x)) dx/x |
+| the same for SU(3) | Σ over x y z = t of e((x + y + z)/p) | the solution of θ³ f = t f |
+
+**Poisson summation for the subgroup with product 1.** The formula that builds the Kloosterman sum from Gauss
+sums is Poisson summation. The group is the pairs (x₁, x₂) of nonzero numbers modulo p, the subgroup is
+x₁ x₂ = 1, shifted to x₁ x₂ = t, the function is the wave e((x₁ + x₂)/p), and its transform is g(χ₁) g(χ₂). The
+dual sum runs over the pairs of characters that equal 1 on the subgroup, which is χ₁ = χ₂, and this is why the
+Gauss sum appears squared, and cubed for SU(3):
+
+    Σ over x of e((x + t/x)/p)  =  (1/(p − 1)) Σ_χ g(χ)² χ̄(t)          2 K₀(2√t) = (1/2πi) ∫ Γ(s)² t⁻ˢ ds
+
+The left side is a sum over the eigenvalues, the masses; the right side is a sum over the characters. By hand at
+p = 3: the trivial character has g = −1 and the sign has g = i√3, g² = −3. At t = 1 both sides are −1:
+e(2/3) + e(1/3) and ½ (1 − 3). At t = 2 both are 2: 1 + 1 and ½ (1 + 3).
+
+**Cauchy's zero and the closed word (the user's guess, 22 December 2026).** The user: residues are related but are
+not quite the object; in the complex plane the closed integral is zero, and in SU(3) it is not. In the calculus,
+Cauchy's zero is ∂∧∂ = 0: two derivatives commute. With a gauge field D∧D = F, which is not zero. For the photon
+F is a number, and two such integrals add. For SU(3) F is an element of the group. With no integral, the simplest
+closed word of a group is a b a⁻¹ b⁻¹: it is the identity for every a and b in a commuting group and almost never
+in SU(3). Frobenius's formula counts the pairs (a, b) whose closed word is a given element c:
+
+    N(c) = |G| Σ_χ χ(c)/χ(1)
+
+By hand for the permutations of three eigenvalues, 36 pairs: 6 (1 + 1 + 1) = 18 for the identity, 6 (1 + 1 − ½) = 9
+for each turn of three, and 6 (1 − 1 + 0) = 0 for a swap; 18 + 9 + 9 = 36 (counted directly as well). For SU(3)
+modulo p about one pair in p⁶ gives the identity. The part of the derivative that makes Cauchy's zero fail, D∧D,
+is the part that gives the 4 in the residue 11/3 = 4 − 1/3 of the running.
+
+**The aim: the solutions of D F = 0 have a mass (the user, 22 December 2026).** The mass gap states that the
+gluon field has a finite step Δ above the vacuum. The user's form of it: apply the inverse of the geometric
+covariant derivative to the vacuum, D⁻¹(0), which is the set of all solutions of D F = 0, and the only solution
+that works has a mass. Δ here is the gap, not the delta function.
+
+The derivative on one line shows the statement in a case that is checked by hand. A solution works when the loop
+round t = 0 returns it unchanged.
+
+| Derivative | Equation of a Solution | The Solutions Unchanged by the Loop | At the Far End |
+|---|---|---|---|
+| d + N dt/t, without the step that closes the ring | θⁿ f = 0 | the constant; the others are powers of log t | no rate: no mass |
+| d + (N + tE) dt/t | θⁿ f = t f | f = Σ tᵏ/k!ⁿ, alone; the others carry log t | exp(n t^(1/n)): the rate n |
+
+For n = 2 the solution is Σ tᵏ/k!² = I₀(2√t), which is 2815.72 at t = 25, and log f divided by √t is 1.59 there
+and 1.86 at t = 400, rising to 2. For n = 3, log f divided by t^(1/3) is 2.53 at t = 1000 and 2.81 at t = 27000,
+rising to 3. With the closing step E in the derivative, the one solution that the loop leaves unchanged has a
+rate, and without it the one such solution is the constant. The task is this statement for the full derivative
+of SU(3), with the rate as the gap.
+
+**A related form (not the user's statement).** On a group the delta function at the identity is the sum of all
+the characters with their dimensions, δ(U) = (1/|G|) Σ_χ χ(1) χ(U): (1 + 1 + 4)/6 = 1 at the identity of the
+permutations of three, (1 − 1 + 0)/6 = 0 at a swap, (1 + 1 − 2)/6 = 0 at a turn of three. An operator D built
+from the group is a number λ_χ on each character, so D F = 0 has a solution in the character χ exactly where
+λ_χ = 0, and these are the places where (E − D)⁻¹ has its poles, with residues the projectors of the characters.
+A first version of this passage read the user's Δ as the delta function, which was a misreading.
+
+**Withdrawn.** Two wordings of this passage were given on 22 December 2026 and taken back the same day. The first
+used the size of a loop and a loop made of smaller loops, the block-and-rescale picture of lattice physics, which
+is imported. The second read t as exp(−8π²/g²) and asked for a variety with 11 in place of 3; that mixed two
+variables, since t here is βⁿ.
+
+**The next step (user, end of 22 December 2026).** The line of t as the frame was set aside as imported; the
+passages on t above stand as a worked case on one line. The next step starts from the inverse of the geometric
+covariant derivative applied to the vacuum, with these ingredients: character and cocharacter, Cauchy, the
+geometric covariant derivative, Kloosterman sums, Poisson summation, and L-functions and their values as clues.
+
+**A plan proposed on 22 December 2026 and not adopted.**
+
+| Step | Content | Test |
+|---|---|---|
+| 1 | The factor λ_χ/λ₀ of one loop of SU(3), written as a sum over characters and as a sum over windings, over the real numbers and modulo p | the weak-coupling end gives the Casimir numbers 4/3 and 3 |
+| 2 | The wave summed over the closed word a b a⁻¹ b⁻¹ for SU(2) and SU(3) modulo p, character by character | Frobenius's formula at β = 0; the commuting case gives the plain sum |
+| 3 | The solutions of D F = 0 that the loop leaves unchanged, for a derivative of SU(3) with the part D∧D in it, and their rate | the two cases on one line above; the triangle of masses at the weak end |
+| 4 | The place of the running in this frame: which sum has 11/3 as the coefficient of its logarithm | 11/3 = 4 − 1/3, with the 4 from D∧D |
+
 ## Three Proposals With Wide Reach (20 December 2026)
 
 Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the

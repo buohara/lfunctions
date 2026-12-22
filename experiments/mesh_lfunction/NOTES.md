@@ -6214,3 +6214,202 @@ was not searched.
 numbers of SU(3): the gap over the pole 6.28, and the ratios of the masses of the lowest states. (2) The real
 form of Σ n²: the mean of the product of two loops of SU(3), as a number with 3 L(f, 2)/π² in it. (3) The same
 power sums for SU(2) with one more leftover, eight, and its form 6.6.a.a, to see where the two groups part.
+
+## The Values at Whole s of the Forms of the Leftovers of SU(3), Set Against the Gap and the Mass Ratios (2026-12-22, `leftover_values.py`)
+
+**The question.** `three_kinds.py` left three forms that the leftovers of SU(3) build beyond the form f = 6.4.a.a
+of the pole: 6.5.b.a from three leftovers, and 6.6.a.a and 3.6.a.a from four. Their values at whole s are computed
+here and searched for the gap over the pole and for the ratios of the masses of the lowest states.
+
+**Check of the limit.** L(6.4.a.a, 2) = 0.509710423366722 = π² Z0/3, with Z0 from its integral (15 digits).
+
+**The values.** Inside the strip, to 12 digits (30 in `leftover_values.json`, with s up to 8):
+
+| s | 6.4.a.a | 6.5.b.a | 6.6.a.a | 3.6.a.a |
+|---|---|---|---|---|
+| 1 | 0.221623915591 | 0.329413141079 − 0.082108090167 i | 0.603295608752 | 0.117852472515 |
+| 2 | 0.509710423367 | 0.667694490591 − 0.132731577019 i | 1.036316412375 | 0.335130289985 |
+| 3 | 0.729113457567 | 0.864120848879 − 0.124951518496 i | 1.157778415751 | 0.560038691049 |
+| 4 | | 0.950615738010 − 0.091117331722 i | 1.136448113833 | 0.735022974438 |
+| 5 | | | 1.088268090246 | 0.850363127686 |
+
+**Patterns in s.**
+
+- The mirror s → k − s has the sign + for 6.4.a.a, 6.6.a.a and 3.6.a.a (60 digits), and the number
+  (2√2 − i)/3 of size 1 for 6.5.b.a. None of the three forms with a centre at a whole s vanishes there:
+  0.5097 at s = 2, and 1.1578 and 0.5600 at s = 3.
+- Two steps in s are a rational number times π² (7 of 7 relations, 25 digits):
+
+| Form | L(s + 2) / (π² L(s)) at s = 1, 2, 3 |
+|---|---|
+| 6.4.a.a | 1/3 |
+| 6.6.a.a | 7/36, 1/9, 2/21 |
+| 3.6.a.a | 13/27, 2/9, 2/13 |
+| 6.5.b.a | 7/27 + (1/54) √−2, 14/99 + (1/99) √−2 |
+
+  A form therefore holds two independent real numbers, L(g, 1) and L(g, 2), and 6.5.b.a two complex ones. By hand:
+  0.6032956 × 7 × 9.8696044 / 36 = 1.1577784 = L(6.6.a.a, 3).
+
+**The search.** The candidate sets were fixed before the comparison, from the values inside the strip of 6.5.b.a
+(its size, twice its real part, twice its imaginary part), 6.6.a.a and 3.6.a.a.
+
+| Tier | Candidates | Number |
+|---|---|---|
+| 0 | a value, the completed value, their inverses, the ratio of two values of one form | 232 |
+| 1 | q πʲ v and q πʲ/v, with q or 1/q in {1, 2, 3, 4, 6, 8, 9, 12} and j from −3 to 3 | 4558 |
+| 2 | q πʲ v/v′ for two values of any two of the forms | 46347 |
+
+The targets are the gap over the pole at SU(3), SU(2) and large n, 6.278(218), 6.512(641) and 6.077(302) with the
+total error, and the seven ratios of SU(3), M/m(0++) from 1.437(11) to 2.135(38). A match lies within two errors.
+The chance count is the mean number of matches at 2000 false targets between half and twice the true one.
+
+| Target | Tier 0: found / chance | Tier 1 | Tier 2 |
+|---|---|---|---|
+| gap / pole, SU(3), 6.278 | 4 / 4.0 | 61 / 67.2 | 679 / 662.9 |
+| gap / pole, SU(2), 6.512 | 17 / 11.5 | 194 / 191.0 | 1918 / 1894.0 |
+| gap / pole, large n, 6.077 | 7 / 5.9 | 88 / 97.2 | 975 / 954.2 |
+| 2++, 1.437 | 3 / 2.2 | 21 / 16.7 | 169 / 166.9 |
+| 0−+, 1.549 | 4 / 2.9 | 18 / 23.1 | 233 / 229.3 |
+| 0++ excited, 1.720 | 2 / 2.5 | 22 / 20.7 | 196 / 202.3 |
+| 1+−, 1.781 | 3 / 2.3 | 17 / 20.1 | 200 / 195.4 |
+| 2−+, 1.856 | 5 / 3.9 | 41 / 34.4 | 341 / 335.4 |
+| 2++ excited, 1.994 | 5 / 2.0 | 13 / 18.6 | 190 / 183.7 |
+| 3+−, 2.135 | 3 / 4.0 | 43 / 38.2 | 394 / 378.1 |
+| all ten | 53 / 41.1 | 518 / 527.1 | 5295 / 5202.3 |
+
+With all ten targets moved by one common factor, the totals of the false sets have the spread 12.6, 34.7 and 269,
+and 17, 55 and 49 percent of the false sets have as many matches as the true one.
+
+**Result.** The values match the gap and the mass ratios at the rate of chance in every tier. The search does not
+single out a value. The closest of tier 0 at the gap of SU(3) are L(3.6.a.a, 4)/L(3.6.a.a, 1) = 6.237 and the
+inverse of the completed L(6.6.a.a, 2), 6.349, among four matches where chance gives four.
+
+**Reading.** The gap of SU(3) is known to 3.5 percent, and a set of 232 numbers already lands on it four times by
+chance. A number of that accuracy is confirmed by one candidate named in advance, and not by a search. The pole
+was such a candidate: its formula with L(f, 2) was derived from the running and then agreed with the published
+28.80934(1) to seven digits. The gap needs the same: the form, the s and the factor fixed by the sum over the
+loops before the comparison. The mass ratios, known to 1 percent, are the sharper targets for a derived candidate.
+
+**Literature.** The relations between the values of one form inside the strip are Manin's theorem on the periods
+of a form; the rational numbers above are computed here and were not looked up.
+
+**Next targets.** (1) The s at which each form is read, from the power sums of `three_kinds.py`: a coefficient
+multiplied by pʲ is the same L-function read at s − j, so Σ n³ and Σ n⁴ fix which values of 6.5.b.a, 6.6.a.a and
+3.6.a.a a product of three and of four loops holds. (2) The real form of Σ n²: the mean of the product of two
+loops of SU(3) as a real number with L(f, 2) in it, the first expectation value of SU(3) from the leftovers.
+(3) The two candidates this gives for the ratio 2++/0++ = 1.437(11), each named before the comparison.
+
+## One and Two Loops of SU(3) With a Character of the Level Inside: The Swap of the Levels, the Field of √−2, and a New L-Function of Degree 4 (2026-12-22, `two_loop_character.py`)
+
+**The question.** In Cauchy's formula the power z⁻ᵏ inside the integral picks the term. `three_kinds.py` sorted the
+stretches of SU(3) by the level of the action, t = (1 + x)(1 + y)(1 + z) = E + 2, with n_t stretches at the level
+t, and two loops together, Σ n_t², gave the form 6.4.a.a. Here a character χ of the level goes inside the sums of
+one loop and of two loops.
+
+**Checks before counting.** At every level but t = 0, 8, −1 the count is n_t = p − 5 − a_t, with a_t the number of
+Frobenius of the curve with a point of order 6, y² + (1 − c) x y − b y = x³ − b x², c = −1/(t + 1), b = c + c²
+(4090 of 4090 levels, p = 5 to 199). Without a character the sums are those of `three_kinds.py`.
+
+**The swap.** n_t = n_(−8/t) at every level (4090 of 4090). The swap exchanges the special levels in pairs: 0 with
+∞ and 8 with −1. By hand at p = 7: n_t = 1, 6, 6, 0, 0, 8 at t = 1 to 6, and −8/t exchanges 2 with 3 and 4 with 5.
+
+**The rule that follows.** With P(χ) = Σ_t χ(t) (a_t² − p), the swap gives P(χ) = χ(−8) times the conjugate of
+P(χ): 145 of 145 cases for the characters of order 2, 3, 4 and 6, p below 300. For the square character η this
+reads P = η(−2) P, so the sum is 0 at every prime where −2 is not a square (33 of 33 primes p = 5, 7 modulo 8).
+By hand at p = 7, one loop: a_t = −4, −4, 2, 2 at t = 2, 3, 4, 5 and η = +, −, +, −, so Σ η(t) a_t = 0. The swap
+pairs equal counts with opposite characters. For the character of order 3 the sum P is a whole number.
+
+**One loop with the square character.** Σ_t η(t) a_t = −η(−1) c_p, with c_p the coefficient of 8.3.d.a (166 of
+166 primes from 5 to 997). The number of Frobenius is η(−1) c_p, which is the form 32.3.d.a, of weight 3, with
+the symmetry of √−2: c_p = 0 unless p = a² + 2b².
+
+**Two loops with the square character.** The sums over the fields of p and of p² numbers give four numbers of
+Frobenius of size p^(3/2) at each prime, and the sum over p³ numbers, predicted from them, is found at p = 11 and
+17 (2 of 2: −50904 and 476388).
+
+| p | Trace | Second coefficient | The two whole sums |
+|---|---|---|---|
+| 5 | 0 | −74 | |
+| 7 | 0 | −146 | |
+| 11 | 24 | 2230 | 36, −12 |
+| 13 | 0 | 2374 | |
+| 17 | 36 | 934 | 114, −78 |
+| 19 | 104 | 11238 | 124, −20 |
+| 41 | 564 | 208150 | 378, 186 |
+| 43 | −40 | 154230 | 52, −92 |
+
+- Where −2 is a square the four numbers are two pairs, each with product p³ and a whole sum, A and B (80 of 80
+  primes below 1000), and A − B is a multiple of 48 (80 of 80). By hand at p = 11:
+  1 − 24T + 2230T² − … = (1 − 36T + 1331T²)(1 + 12T + 1331T²).
+- A and B differ in size, and at p = 7 the factor 1 − 146T² + 7⁶T⁴ would need a coefficient 8√13. The four numbers
+  are therefore not those of two forms with whole coefficients. They are the numbers of one object of degree 2
+  over the field Q(√−2): at a prime p = a² + 2b², which has two primes above it in that field, A belongs to one
+  and B to the other.
+- The LMFDB holds no L-function of degree 4 and weight 3 with these factors, at 5, 7, 11, 13 or at 5 and 7 alone.
+
+**The L-function.** The factor at 3 comes from counts over 3, 9, …, 729 numbers: the sums are xᵏ + yᵏ + 3ᵏ with
+x + y = −4 and x y = 27 (6 of 6), the factor (1 + 4T + 27T²)(1 − 3T). The factor at 2 is 1. With the factors at
+the primes to 997 the mirror symmetry s → 4 − s holds for the conductor 3072 = 2¹⁰ · 3 and for no other 2ᵃ 3ᵇ
+tried (32 bits against 8 for the next at low precision; 61 bits at high precision). The sign is +.
+
+    L(V, 1) = 7.878013854216353      L(V, 2) = 1.619851670987847 (the centre)      L(V, 3) = 0.999205948818350
+
+| Entry | Value |
+|---|---|
+| family | two loops of SU(3) at one level t, with the square character of t |
+| degree and size | 4 numbers per prime, of size p^(3/2) |
+| group | the swap t → −8/t with the character: the field Q(√−2) |
+| conductor | 3072 = 2¹⁰ · 3 |
+| mirror sign, value at the centre | +, 1.6199; no zero |
+| in the LMFDB | no: recorded as new |
+
+**A character of the eigenvalues.** With the square character of one eigenvalue in place of the level, Σ_t n_t(χ)²
+is 5, 41, 157, 201, 405, 657 at p = 5 to 19, the same for the three square characters (15 of 15 primes), and near
+1.9 p². Its pieces were not separated.
+
+**The comparison.** The candidates were named before the values were computed: the two loops with the character
+at the centre and at s = 3, alone and over the plain two loops (6.4.a.a at the same s), and the one loop at
+s = 1 and 2, each with its inverse.
+
+| Candidate | Value | From 6.278(218) | From 1.437(11) |
+|---|---|---|---|
+| L(V, 2) | 1.619852 | 21 errors | 17 errors |
+| L(V, 3) | 0.999206 | 24 | 40 |
+| L(V, 2) / L(f, 2) | 3.177984 | 14 | 102 |
+| L(V, 3) / L(f, 3) | 1.370440 | 23 | 6.1 |
+| L(32.3.d.a, 1) | 1.009837 | 24 | 39 |
+| L(32.3.d.a, 2) | 1.121647 | 24 | 29 |
+
+Matches within two errors: 0 of 24. The square character of the level does not give the gap over the pole or the
+ratio 2++/0++.
+
+**Reading.** The plain sums of SU(3) hold one field, Q(√−3), the field of the centre. A character of the level
+brings a second, Q(√−2), through the swap of the levels: the swap multiplies the character by η(−2), so the sum
+lives where −2 is a square. One loop then leaves a form with that symmetry, and two loops leave an object over
+that field which is not in the tables. In the terms of the search this is a candidate new element.
+
+**The swap as a duality.** The level of the identity is (1 + 1)³ = 8 and the level of the three elements of the
+centre is (1 + ω)³ = −1, and 8 × (−1) = −8: the swap exchanges the identity with the centre. Its fixed levels,
+t² = −8, are not real numbers. The free square net x + 1/x + y + 1/y = E has the same kind of swap, E → 16/E (4090
+of 4090 levels, p = 5 to 199), and its fixed levels are E = ±4, the points where the free field is massless.
+
+| System | Swap | Exchanges | Fixed levels |
+|---|---|---|---|
+| free field, square net | E → 16/E | 0 with ∞ | E = ±4, real: the massless points |
+| SU(3), one loop | t → −8/t | 0 with ∞, the identity with the centre | t = ±2√−2, not real |
+
+Two further swaps hold up to a sign (p = 11 to 199): t → (8 − t)/(1 + t) gives a → (−3/p) a, and so does its
+product with the first, t → 8(t + 1)/(t − 8): 8168 of 8168 cases in size and 7408 of 7408 in sign. The first exchanges ∞ with the centre's level −1 and 0 with the identity's level 8,
+and its fixed levels are t = 2 and −4, which are real. The three swaps move the four special levels 0, ∞, 8, −1 in
+every possible pairing. The point of order 6 on the level curve is a point of order 2 and one of order 3: the swap
+with −8 divides by the first, and the swap with the sign (−3/p) divides by the second, the order of the centre.
+
+**Literature (one search on this date).** Forms on the covers of the curve of the family with a point of order 6
+are studied as forms of groups that are not congruence groups, with pieces of degree 4 that split over a quadratic
+field (Atkin, Li, Long and Yang; Fang, Hoffman, Linowitz, Rupinski and Verrill, in weight 3). The case here, the
+double cover in weight 4 with Q(√−2) and the conductor 3072, was not found.
+
+**Next targets.** (1) The characters of order 3, 4 and 6 of the level: their factors, fields and L-functions, by
+the same route. (2) The object over Q(√−2) named as a form over that field: its level there, of norm 48, and
+A − B as a sum over the levels with t^(p+1) = −8. (3) A character that is forced by the loop and not chosen: the
+character of the centre on the eigenvalues, with the level left free. (4) Three loops with the square character.

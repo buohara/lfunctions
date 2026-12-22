@@ -450,6 +450,21 @@ from 1; the idea of the ladder is not.
   and 46 of 46 waves). It is a formula in p, it does not settle to a constant, and it is not the 6.51 and 6.28 of
   the simulations.
 
+- The gap over the pole and the mass ratios of SU(3) by a search among the values of the forms of the leftovers
+  (`leftover_values.py`, 22 December 2026). The values inside the strip of 6.5.b.a, 6.6.a.a and 3.6.a.a, with
+  inverses, completed values, ratios, powers of π and small whole factors, were set against the gap over the pole
+  at SU(3), SU(2) and large n and against seven mass ratios of SU(3). Found against chance: 53 against 41.1 among
+  232 candidates, 518 against 527.1 among 4558, 5295 against 5202.3 among 46347. The matches are at the rate of
+  chance. What is ruled out is the search: at an error of 3.5 percent it cannot single out a value. A candidate
+  derived from the sum over the loops and named before the comparison is not ruled out.
+
+- The gap over the pole and the ratio 2++/0++ from the square character of the level (`two_loop_character.py`,
+  22 December 2026). Six candidates were named before the comparison: the new L-function V of degree 4 at s = 2
+  and 3, the same over L(6.4.a.a) at the same s, and L(32.3.d.a) at s = 1 and 2, each with its inverse. Matches
+  within two errors: 0 of 24. The nearest is L(V, 3)/L(f, 3) = 1.3704 against 1.437(11), at 6.1 errors. The setup
+  ruled out is the square character of the level; the characters of order 3, 4 and 6 and a character of the
+  eigenvalues are not ruled out.
+
 ## Pattern so far
 
 The method gives physical values when the counts make an L-function with two numbers per prime (line, plane,
