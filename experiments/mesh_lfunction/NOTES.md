@@ -5811,3 +5811,57 @@ is the group SU(2): modulo p the sphere x·x = 1 has p³ − p points, the 24 un
 4D is a sum over the group. (2) The solutions of D F = 0 in 4D sorted by the whole number that the boundary sphere
 carries, counted modulo p, and the series of the counts in the coupling, with its poles. (3) The second state: the
 ratio 1.437(11) of the 2++ to the 0++ at SU(3) and 1.497(8) at large n, as a second number for any candidate.
+
+## One Loop of SU(3) Counted by Its Residue: The Three Characters of the Permutations of the Eigenvalues, and What SU(2) Does Not Have (2026-12-22, `loop_class_count.py`)
+
+**The question (user).** A gauge loop is a residue, an element of the group, and the reasoning is done on the
+variety with Frobenius and characters. The user's feeling: SU(3) knots up on itself in a way that other gauge
+groups do not.
+
+**The object.** One loop returns an element U. What survives a change of frame is its class: for SU(2) the number
+s = tr U, and for SU(3) the pair (a, b) = (tr U, tr U⁻¹). The class is the equation of the eigenvalues,
+
+    SU(2):  x² − s x + 1 = 0            SU(3):  x³ − a x² + b x − 1 = 0
+
+Frobenius acts on a class by permuting the roots of its equation. Two roots are swapped or not. Three roots are
+permuted, and the permutations of three things do not commute.
+
+**The count.** N is the number of elements of the group modulo p with a given class, by enumeration.
+
+    SU(2):  N(s)    = p² + p · sgn
+    SU(3):  N(a, b) = p⁶ + (p⁵ + p⁴)(r − 1) + p³ · sgn
+
+r is the number of distinct roots modulo p, and sgn is the sign of the permutation that Frobenius makes of the
+roots, or 0 where two roots coincide. 41 of 41 classes of SU(2) at p = 2 to 13, and 87 of 87 classes of SU(3) at
+p = 2, 3, 5, 7. The three terms of SU(3) are the three characters of the permutations of three things: the trivial
+one, the plane (r − 1), and the sign.
+
+By hand at p = 2, where the group has 168 elements. x³ + 1 = (x + 1)(x² + x + 1) has one root and a swap:
+64 − 8 = 56. x³ + x + 1 and x³ + x² + 1 have no root: 64 − 32 − 16 + 8 = 24 each. (x + 1)³ has all roots equal: 64.
+The total is 56 + 24 + 24 + 64 = 168.
+
+**What SU(2) does not have.** The sign of SU(2) follows a rule in p modulo a fixed number: for s = 3 it is + at
+p = 1, 4 modulo 5 and − at p = 2, 3. The term r − 1 of SU(3) follows no such rule. For the class (a, b) = (0, −1),
+with the equation x³ − x − 1, the primes 13 and 59 are equal modulo 23, and the equation has no root modulo 13 and
+the three roots 4, 13, 42 modulo 59; 11 of the residues modulo 23 carry both cases. Over the primes r − 1 is the
+coefficient of q^p in q Π (1 − qⁿ)(1 − q^(23n)), the modular form 23.1.b.a of weight 1: 302 of 302 primes below
+2000.
+
+**Reading: the knot.** The residue of a loop of SU(3) has three eigenvalues, and a loop on the classes carries
+them round one another. The classes where two eigenvalues coincide form a curve, sgn = 0, with three sharp points
+at the three elements of the centre, where all three coincide. A loop round a sharp point braids the three
+eigenvalues, and a braid of three strands that does not commute is the pattern of the trefoil knot. For SU(2) the
+classes are a line, two eigenvalues coincide at the two points s = ±2, and a loop round such a point swaps two
+strands, which commutes with itself. The statement holds for every SU(n) from n = 3 on, and SU(3) is the first.
+The count shows the same thing through Frobenius: a sign for SU(2), and for SU(3) a permutation of three roots
+that needs a modular form.
+
+**The class as a curve.** The equation of a class of SU(3) is a cubic, and y² = x³ − a x² + b x − 1 is an elliptic
+curve, which has loops and numbers of Frobenius of its own. For SU(2) the same construction gives a conic, which
+has none. At the three elements of the centre the curve acquires a sharp point.
+
+**Next targets.** (1) The sum Σ N(a, b) e((βa + γb)/p), the loop with the usual weight tr U + tr U⁻¹: the term
+with sgn is a sum over the surface w² = a²b² − 4a³ − 4b³ + 18ab − 27. (2) The loop round a sharp point: what it does
+to the two cycles of the curve of the class, as an element of a group, and its count modulo p. (3) The curve of the
+class at the classes of Frobenius θ_t of the derivative. (4) SU(4), where the permutations of four roots add a
+character of dimension 3 and one of dimension 2.
