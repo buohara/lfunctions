@@ -1,0 +1,113 @@
+{
+ "A": [
+  {
+   "case": "SU(3), round the sharp point (3, 3), general line",
+   "permutation": [
+    2,
+    0,
+    1
+   ],
+   "braid": [
+    -1,
+    -2
+   ],
+   "matrix": [
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "order": 6
+  },
+  {
+   "case": "SU(3), round the sharp point, line of symmetry a = b",
+   "permutation": [
+    2,
+    1,
+    0
+   ],
+   "braid": [
+    -2,
+    -1,
+    -2
+   ],
+   "matrix": [
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "order": 4
+  },
+  {
+   "case": "SU(3), round an ordinary point of equal eigenvalues",
+   "permutation": [
+    0,
+    2,
+    1
+   ],
+   "braid": [
+    -2
+   ],
+   "matrix": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "order": null
+  },
+  {
+   "case": "SU(2), round s = 2",
+   "permutation": [
+    1,
+    0
+   ],
+   "braid": [
+    -1
+   ]
+  }
+ ],
+ "B": {
+  "layers": {
+   "2": [
+    1,
+    21,
+    42
+   ],
+   "3": [
+    1,
+    104,
+    624
+   ],
+   "5": [
+    1,
+    744,
+    14880
+   ],
+   "7": [
+    1,
+    2736,
+    114912
+   ]
+  },
+  "passed": 4,
+  "tried": 4
+ },
+ "C": {
+  "passed": 4,
+  "tried": 4
+ }
+}

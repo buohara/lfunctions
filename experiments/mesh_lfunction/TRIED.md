@@ -440,6 +440,16 @@ from 1; the idea of the ladder is not.
   without charge, 1 : √3 : 2 : √7 : 3, match 2 of the 7 lowest states of SU(3), and not the two lowest. The
   derivative on one coupling line does not describe the 4D gap.
 
+- The number that the centre leaves in the sum of the derivative as a mark of SU(3) alone (`centre_character.py`,
+  `centre_ladder.py`, 22 December 2026). The sum with the centre's power inside leaves a number that is new at
+  each prime for SU(3), SU(4), SU(5) and SU(6) alike (37, 37, 17 and 37 primes, all passing). Only SU(2) leaves
+  none. The mark separates SU(2) from the rest; it does not single out SU(3).
+
+- The gap as the ratio of the mean of a wave over the group to its mean over the eigenvalues (`wave_leftover.py`,
+  22 December 2026). The ratio is exactly 1/(p + 1) for SU(2) and 1/((p + 1)(p² + p + 1)) for SU(3) (148 of 148
+  and 46 of 46 waves). It is a formula in p, it does not settle to a constant, and it is not the 6.51 and 6.28 of
+  the simulations.
+
 ## Pattern so far
 
 The method gives physical values when the counts make an L-function with two numbers per prime (line, plane,

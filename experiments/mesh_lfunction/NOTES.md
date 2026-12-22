@@ -5865,3 +5865,352 @@ with sgn is a sum over the surface w² = a²b² − 4a³ − 4b³ + 18ab − 27.
 to the two cycles of the curve of the class, as an element of a group, and its count modulo p. (3) The curve of the
 class at the classes of Frobenius θ_t of the derivative. (4) SU(4), where the permutations of four roots add a
 character of dimension 3 and one of dimension 2.
+
+## The Loop Round a Sharp Point of the Classes of SU(3): The Element It Returns and the Count There (2026-12-22, `sharp_point.py`)
+
+**The question (user).** The candidate for the special pole of SU(3) is the sharp point of the classes at an
+element of the centre (`loop_class_count.py`). The residue at a pole is what a loop round it returns, and it is to
+be an element of a group.
+
+**The loop.** A small loop in the plane of the classes (a, b) is followed, and the three eigenvalues with it. The
+loop acts on the eigenvalues by a permutation, and on the two cycles of the curve of the class,
+y² = x³ − a x² + b x − 1, by an element of SL(2, Z).
+
+| Loop | Eigenvalues | Element on the Cycles | Order |
+|---|---|---|---|
+| SU(3), round the sharp point (3, 3), along a general line | a turn of all three | [[0, −1], [1, 1]], trace 1 | 6 |
+| SU(3), round the sharp point, along the line of symmetry a = b | a swap of two | [[0, −1], [1, 0]], trace 0 | 4 |
+| SU(3), round an ordinary point where two eigenvalues are equal | a swap of two | [[1, 0], [1, 1]], trace 2 | none: a shear |
+| SU(2), round s = 2 | a swap of two | no curve | 2 |
+
+The residue at the sharp point is an element of finite order, 6, and it turns the three eigenvalues. At an ordinary
+point of equal eigenvalues the loop returns a shear, which has no finite order, and for SU(2) a sign. The element
+of order 6 has the eigenvalues ζ₆ and ζ₆⁻¹, which lie in Q(√−3).
+
+**The class of the residue.** A turn of three eigenvalues is an element with eigenvalues 1, ω, ω²: the class
+(a, b) = (0, 0), with the equation x³ = 1 and trace zero. It is the one class that multiplication by the centre
+leaves fixed. Its count follows a rule in p modulo 3: N(0, 0) = p⁶ + 2(p⁵ + p⁴) + p³ for p = 1 modulo 3 and
+p⁶ − p³ for p = 2 modulo 3 (4 of 4 primes, with p⁶ at p = 3). At this class the permutation of the roots commutes
+and no modular form is needed.
+
+**The count at the sharp point.** The elements modulo p with all three eigenvalues equal to 1 number p⁶, in three
+layers by the rank of U − 1:
+
+    1,     (p³ − 1)(p + 1),     p (p² − 1)(p³ − 1)          at p = 2:  1 + 21 + 42 = 64
+
+4 of 4 primes (2, 3, 5, 7). For SU(2) the layers are two, 1 and p² − 1. The three layers of SU(3) are as many as
+the characters of the permutations of three roots, and at the sharp point the two terms of the count with r − 1
+and with the sign vanish.
+
+**At the prime 3.** Modulo 3 the sharp point (3, 3) and the class of its residue (0, 0) are one class, and the
+three sharp points coincide. For SU(2) the same happens modulo 2, where s = 2 and s = 0 coincide.
+
+**Reading.** The sharp point is a pole whose residue is a clean element of a group: of order 6 on the curve of
+the class, and the turn of the three copies on the eigenvalues. Its class in SU(3) is the class of trace zero. The
+link to the mass gap is not shown.
+
+**Next targets.** (1) Cauchy's theorem on the plane of classes: the sum over all classes of the numbers of
+Frobenius of their curves, and of the powers of those numbers, against terms that sit at the sharp points and on
+the curve of equal eigenvalues. (2) The sum over all loops with the weight e((β tr U + γ tr U⁻¹)/p), split into the
+three layers. (3) The same loop for SU(4), where four eigenvalues meet at a point of the centre.
+
+## Cauchy's Theorem on the Plane of the Classes of SU(3): The Sum Over All Classes Reduces to the Class of the Residue (2026-12-22, `class_plane_sums.py`)
+
+**The question (user).** A quantity that needs a sum over everything is to be read as a residue at a special pole.
+`sharp_point.py` found the pole, the sharp point of the classes at the centre, and its residue, the class
+(a, b) = (0, 0) with the equation x³ = 1. The test here is the first sum over all loops that reduces to it.
+
+**The objects.** Every class (a, b) of SU(3) has a curve, y² = x³ − a x² + b x − 1, and the curve has its own number
+of Frobenius, t(a, b) = −Σ_x χ(x³ − a x² + b x − 1), so that it has p + 1 − t points. The sum over all p² classes is
+taken with each of the three characters of the permutations of the eigenvalues:
+
+    A_k = Σ t^k            B_k = Σ (r − 1) t^k            C_k = Σ sgn · t^k
+
+with r the number of roots of the class modulo p and sgn the sign of Frobenius on them.
+
+**The class of the residue.** t₀ = t(0, 0) is the number of the curve y² = x³ − 1. Its Frobenius has two numbers of
+sum t₀ and product p, and m times round gives T_m, the sum of their m-th powers: T₂ = t₀² − 2p, T₃ = t₀³ − 3p t₀.
+
+**The result.** With s = 1 for p = 1 modulo 3 and 0 otherwise, X = χ(−1), and f₆, f₈ the coefficients of q^p in
+η(2z)¹² (the form 4.6.a.a) and in (η(z) η(2z))⁸ (the form 2.8.a.a):
+
+| Piece | k = 0 | k = 1 | k = 2 | k = 3 | k = 4 |
+|---|---|---|---|---|---|
+| sign, C_k | 1 | T₃ | p + 1 + s T₄ | X f₆ + s (T₅ + 2p T₃) | 2p² + 3p + 1 + (1 − p) f₆ + s (3p T₄ + 2 f₆) |
+| trivial, A_k | p² | −X p² | p³ − p² + p | −X (2p³ − 3p) + s 2p T₁ | 2p⁴ − 2p³ − p² + 6p + s (6p + p T₄) |
+| plane, B_k | −p | X p | −2p² + 2p + 1 + s (2p + p T₂) | X (2p² + 3p) at p = 2 modulo 3 | −4p³ + p² + 9p + 1 + f₆ at p = 2 modulo 3 |
+
+    A_5 = X (−5p⁴ + 9p² + 5p) + s (p T₅ + 5p² T₁ + 4p T₁)
+    A_6 = 5p⁵ − 5p⁴ − 4p³ + 13p² + 10p + f₈ + s (18p² + 10p + 5p² T₄ + p T₆)
+
+Every formula holds at 112 of 112 primes from 5 to 619, and the two for p = 2 modulo 3 at 58 of 58. The formulas
+were found by exact fits to the counts and are then checked prime by prime.
+
+**The first case by hand.** The sum over all classes of sgn · t is the number of the class of the residue taken
+three times round, C₁ = t₀³ − 3p t₀, with no other term:
+
+| p | t₀ | t₀³ − 3p t₀ | Σ sgn · t, counted over the p² classes |
+|---|---|---|---|
+| 7 | 4 | 64 − 84 = −20 | −20 |
+| 13 | 2 | 8 − 78 = −70 | −70 |
+| 19 | −8 | −512 + 456 = −56 | −56 |
+| 5, 11, 17 | 0 | 0 | 0 |
+
+As a function of p, X · C₁ is the coefficient of q^p in η(3z)⁸, the form 9.4.a.a.
+
+**What each sum is made of.**
+
+- Powers of p. These are the plain terms.
+- The class of the residue, m times round: T_m. These terms are present where p = 1 modulo 3, the primes at which
+  the three elements of the centre and the three sharp points exist modulo p.
+- From k = 3 in the sign piece, and k = 6 in the trivial piece, one modular form that belongs to no single class:
+  η(2z)¹² with the sign, and (η(z) η(2z))⁸ without. η(2z)¹² is a square root of the discriminant form, and sgn is
+  the sign of the square root of the discriminant of the class.
+
+**Open.** B₃ and B₄ at the primes p = 1 modulo 3 fit none of: powers of p, T_m, and the forms 4.6.a.a, 2.8.a.a,
+3.6.a.a, 9.4.a.a, 8.4.a.a. The sum with r is a sum over classes with one marked eigenvalue, and it returns to the
+same family: Σ r t^k is the sum over classes (A, B) of r(A, B) times the k-th power of the number of
+y² = x (x² + A x + B).
+
+**Reading.** In the sign piece the sum over the whole plane of classes equals one value at the class of the
+residue: Cauchy's theorem in the user's sense, with the loop taken three times round for the three eigenvalues.
+The power of Frobenius is the length of the loop, as in the dictionary of the README. No physical number is read
+from it yet.
+
+**Literature.** Not searched. Sums of powers of the numbers of Frobenius over a family of curves are given in
+general by a trace formula, with terms of this kind; the formulas here are this repository's counts.
+
+**Next targets.** (1) The same sums over the elements of the group, Σ N(a, b) · t^k, which combine the three pieces
+with the weights p⁶, p⁵ + p⁴, p³. (2) The plane piece at p = 1 modulo 3. (3) The weight e((β a + γ b)/p) on the
+sign piece: the loop with the usual action, summed with the knot's sign. (4) SU(4), where the curve of a class is
+y² = a quartic and four eigenvalues meet at the centre.
+
+## A Power of t Inside the Sum of the SU(3) Derivative: Only the Powers With Values in the Centre Leave an Exact Number (2026-12-22, `centre_character.py`)
+
+**The frame (user).** Only the equation of the derivative, sums over the nonzero numbers modulo p, the terms those
+sums pick out, and characters. Cauchy's formula picks a term with a power of z inside the integral; here a power
+of t goes inside a sum.
+
+**The sums.** The derivative of SU(n) has the variety x₁ ⋯ x_n = t with the weight e((x₁ + ⋯ + x_n)/p). K(t) is
+the sum of the weight over the nonzero x₁ … x_(n−1), and S_k is the sum over the nonzero t of t^k K(t), with t^k
+written as a root of 1 (at p = 7 and k = 2, the values 1, 2, 4 of t² are written 1, ω, ω²).
+
+**A. The powers that leave an exact number.** The weight e(x/p) uses one p-th root of 1, and any other would serve.
+S_k is free of that choice exactly when n k is divisible by p − 1, that is when the values of t^k lie in the centre
+of SU(n): 76 of 76 primes from 5 to 400 for SU(2), and 76 of 76 for SU(3). By hand: another root replaces every x_i
+by c x_i, so t by cⁿ t, and S_k is multiplied by c^(−nk).
+
+**B. What they leave.**
+
+| Power inside | SU(2) | SU(3) |
+|---|---|---|
+| none | 1 | −1 |
+| the centre's | χ(−1) p (76 of 76 primes) | p (a + bω) with a² − ab + b² = p (37 of 37 primes with p = 1 modulo 3) |
+
+SU(3): −1 − 3ω at p = 7, −4 − 3ω at 13, 2 − 3ω at 19, 5 + 6ω at 31.
+
+**C. The totals over the classes of the centre.** The power t^((p−1)/n) sorts the nonzero t into n classes. One
+K(t) is a number with no closed form. The total of K over one class is a whole number:
+
+| | Totals |
+|---|---|
+| SU(2) | (1 + χ(−1) p)/2 and (1 − χ(−1) p)/2 (76 of 76 primes) |
+| SU(3) | (−1 + p T_j)/3, with T₁ + T₂ + T₃ = 0 and 4p − T_j² equal to three times a square (37 of 37 primes) |
+
+By hand at p = 7. The six values of K(t)/7 are 0.143 + 0.378i, 0.643 − 0.567i, −0.857 + 1.134i and their
+conjugates. The classes are {1, 6}, {3, 4}, {2, 5} (where t² is 1, 2, 4), and the totals of K are 2, −12, 9,
+which are (−1 + 7·1)/3, (−1 − 7·5)/3, (−1 + 7·4)/3. The checks: 1 − 5 + 4 = 0, and 28 − 1 = 27, 28 − 25 = 3,
+28 − 16 = 12.
+
+One of the three numbers T_j is −χ(−1) t₀, with t₀ the number of the class (0, 0) in `class_plane_sums.py`: 37 of
+37 primes. The first guess, t₀ itself, holds at 20 of 37, and the sign was read from the misses.
+
+**Reading.** For SU(2) the totals are the same two expressions at every prime, and no new number appears. For
+SU(3) each prime gives three whole numbers T_j, which are the three ways of writing 4p as a square plus three
+times a square. The centre is the only place where the sum leaves a number free of an arbitrary choice.
+
+**Literature.** S_k is the n-th power of a Gauss sum, and the SU(3) value is a classical identity for the cube of
+the cubic Gauss sum. The facts are known; their use as the residue that separates SU(3) from SU(2) is this
+thread's. No physical number is read from them yet.
+
+**Next targets.** (1) SU(4) and SU(5): the centre has 4 and 5 elements, and the numbers left are those of the
+fourth and fifth roots of 1. (2) The same totals over the larger fields with p², p³ elements, where the centre
+exists at every prime for p² ≡ 1 modulo 3. (3) The loop of the derivative at t and the class of the centre of t
+together: whether the class θ_t of `kloosterman_su3.py` has a pattern within one class of the centre.
+
+## The Centre's Number From SU(2) to SU(6): It Starts at SU(3) and Goes On (2026-12-22, `centre_ladder.py`)
+
+**The question.** `centre_character.py` found that the centre's power inside the sum of the derivative leaves a
+number that is new at each prime for SU(3), and none for SU(2). The test here is whether that belongs to SU(3)
+alone.
+
+**The result.** It does not. At the primes p = 1 modulo n below 400:
+
+| Group | Primes | The sum with the centre's power inside | Whole numbers that are new at each prime |
+|---|---|---|---|
+| SU(2) | 76 | ±p | none |
+| SU(3) | 37 | p (a + bω), a² − ab + b² = p | 2 |
+| SU(4) | 37 | ±p (a + bi)², a² + b² = p | 2 |
+| SU(5) | 17 | p × (a number on the fifth roots of 1, of size squared p³) | 4 |
+| SU(6) | 37 | p × (a number on the sixth roots of 1, of size squared p⁴) | 2 |
+
+For every group, three statements hold at every prime tried: the sum is free of the choice of the p-th root of 1
+exactly at the centre's powers; it is p times a number with whole coordinates and size squared p^(n−2); and the
+totals of K(t) over the n classes of the centre are whole numbers that add to (−1)ⁿ.
+
+**By hand, SU(4) at p = 5.** 5 = 1² + 2², and (1 + 2i)² = −3 + 4i, the number counted. The four totals are
+(1 + 25 ± 2·5·3)/4 = 14, −1 and (1 − 25 ± 4·5·2)/4 = 4, −16, as counted. At p = 5 each class holds one t, so the
+four sums K(1) … K(4) are themselves these whole numbers.
+
+**Reading.** SU(2) is the one group here whose centre leaves only p and a sign. From SU(3) on, the centre leaves
+a number that depends on the arithmetic of p in the n-th roots of 1. SU(3) is the first, and its number is the
+smallest: one factor of p, where SU(4) has the square of one. The mark separates SU(2) from the rest and does not
+single out SU(3) (recorded in `TRIED.md`).
+
+**Next targets.** (1) What does single out SU(3) so far is `sharp_point.py`: three eigenvalues meet at the
+centre, and the turn there has order 6 and returns the class x³ = 1. The matching statement for SU(4), four
+eigenvalues meeting, is not computed. (2) The size squared p^(n−2) of the number: for SU(3) it is p, the size of
+one Frobenius number of a curve; for SU(4) it is p², of a surface. Which variety carries the number for each n is
+read from the equation x₁ ⋯ x_n = t with the centre's power.
+
+## A Wave Summed Over the Group: Stretches, Turns, and the Route to a Real Number (2026-12-22, `wave_leftover.py`)
+
+**The aim (user).** Mass is a wave that the residue of a loop does not let through, and expectation values come
+back to the real world through the residues at the primes (agreed with the user, 22 December 2026).
+
+**Two kinds of loop.** A wave through a loop is multiplied by an eigenvalue x of the loop's residue. For SU(2), x
+solves x² − s x + 1 = 0, and modulo p the equation has a root or none.
+
+| Kind | Modulo p | Over the real numbers |
+|---|---|---|
+| stretch | x = gᵐ is a number modulo p, s = gᵐ + g⁻ᵐ, and m is a whole number modulo p − 1 | x = eᵐ, s = 2 cosh m: the wave grows or dies at the rate m |
+| turn | no root modulo p; x lies in the field of p² numbers, x^(p+1) = 1, a whole angle modulo p + 1 | x = e^(iθ), s = 2 cos θ: the wave turns |
+
+The stretch number m is the mass of the loop in this language. Modulo 7, with g = 3: s = 3 + 5 = 1 has m = 1 and
+s = 2 + 4 = 6 has m = 2 (two stretch classes); s = 0, 3, 4 are turns; s = ±2 is the centre. An earlier reply
+called a loop with a root "passed" and one without "blocked"; the real case fixes the names the other way, since
+a real eigenvalue is the one that makes the wave die.
+
+For SU(3) the cubic x³ − a x² + b x − 1 has three roots, one root, or none. With none, the eigenvalues lie in the
+field of p³ numbers and x^(p²+p+1) = 1: a turn of three. A cubic with real coefficients always has a real root,
+so this third kind has no counterpart over the real numbers. It exists at every prime: 48 of 168 elements at
+p = 2, and a share of 0.3077, 0.3226, 0.3158 of the group at p = 3, 5, 7 (the limit is 1/3).
+
+**The wave.** W_G is the sum of e(β tr U/p) over the group, and W_T the same sum over the eigenvalues alone. Every
+element of the group is counted.
+
+| Group | Result | Cases |
+|---|---|---|
+| SU(2), p = 3 to 31 | W_G = p (stretch classes − turn classes) = p W_T | 148 of 148 waves |
+| SU(3), p = 2 to 11, wave in tr U or in tr U⁻¹ alone | W_G = p³ W_T | 46 of 46 |
+| SU(3), p = 2 to 11, wave e((β tr U + γ tr U⁻¹)/p) | W_G = p³ W_T + p⁴ (p − 1)(p + 2) e(−(β³ + γ³)/(βγ p)) | 157 of 157 |
+
+- The plain term of the count, p² or p⁶, cancels. The whole sum is the term with the sign: stretches minus turns.
+- That difference equals p times the sum over the stretch numbers alone, W_T = Σ_m e(β (gᵐ + g⁻ᵐ)/p). The wave
+  over all loops is a sum over masses m. The real form of the same sum is ∫ e^(−2β cosh m) dm.
+- The mean of the wave over the group is the mean over the stretches divided by p + 1 for SU(2) and by
+  (p + 1)(p² + p + 1) for SU(3): the numbers of angles of the turns. This ratio is a whole-number formula in p. It
+  does not settle to a constant, and it is not the 6.51 and 6.28 of the simulations.
+- SU(3) has a term that SU(2) lacks: one pure wave of size p⁶, where the rest is of size p⁴. It is carried by the
+  loops with the eigenvalue x₀ = −β/γ, on which β tr U + γ tr U⁻¹ is constant. SU(2) has tr U⁻¹ = tr U and no such
+  term. By hand at p = 2, β = γ = 1: 64 + 56 − 24 − 24 = 72 = 8 · 1 + 16 · 1 · 4.
+
+**From the primes to a real number.** K(t) = Σ_x e((x + t/x)/p) is the leftover of SU(2) at the prime p. Summed
+over the waves t, at the primes from 5 to 400:
+
+    Σ K² = p² − p − 1                                   76 of 76
+    Σ K⁴ = 2p³ − 3p² − 3p − 1                           76 of 76
+    Σ K⁶ = 5p⁴ − 10p³ − 9p² − 5p − 1 − p² a_p           76 of 76
+
+with a_p = −2, −3, 6, −16, 12, 38 at p = 2 to 13, the numbers of the form 6.4.a.a. The chain to a published number
+is then complete, with each link measured in this repository:
+
+| Link | Statement |
+|---|---|
+| a wave over the loops of SU(2) modulo p | p K(t) |
+| six leftovers together, summed over the waves | the number a_p |
+| the numbers a_p at all primes | the L-function f = 6.4.a.a |
+| its value at s = 2 | Z0 = 3 L(f, 2)/π² = 0.1549333902, the constant of the 4D mesh (70 digits) |
+| the pole of the running of SU(3) | Λ_MS/Λ_mesh = 28.8093381395 from L(f, 2); published 28.80934(1) (`gap_lattice_targets.py`) |
+
+For SU(3) the leftovers Kl₃ taken two and two reversed give the same form 6.4.a.a (`kloosterman_su3.py`).
+
+**Reading.** The scale against which the gap is measured, the pole, is a value of an L-function built from the
+leftovers at the primes. The gap itself is the number still to be read this way: 6.28 for SU(3), 6.51 for SU(2).
+The sixth power sum has the form of the 4D mesh because six leftovers multiplied together are a sum over six
+numbers and their inverses, which is the free mesh of six directions.
+
+**Literature.** The power sums of K with their forms are known (Evans; the sixth with 6.4.a.a). The sum of a wave
+over a group modulo p as p^(n(n−1)/2) times a Kloosterman sum is known for tr U alone. The term
+p⁴ (p − 1)(p + 2) e(…) with tr U and tr U⁻¹ together was not searched.
+
+**Next targets.** (1) The pure wave of SU(3): its sum over the waves, and the L-function it enters. (2) The turn of
+three as the place of the gap: sums of a wave over the loops with no root, whose angles are whole numbers modulo
+p² + p + 1. (3) The stretch numbers of SU(3): two whole numbers (m₁, m₂) modulo p − 1, and the wave as a sum over
+them. (4) The eighth power sum of K and the power sums of the leftover of SU(3) beyond (2,2).
+
+## The Three Kinds of Loop of SU(3) Under One Wave, and the L-Functions of Its Leftovers (2026-12-22, `three_kinds.py`)
+
+**The question.** `wave_leftover.py` left two things that only SU(3) has: the loops whose three eigenvalues are
+turned by Frobenius, and one pure wave. Each is summed here on its own and over all waves.
+
+**The three sums.** The wave is e((β tr U + γ tr U⁻¹)/p), written on the eigenvalues x, y, z of product 1.
+
+| Sum | Eigenvalues | Terms |
+|---|---|---|
+| A, the stretches | three numbers modulo p | (p − 1)² |
+| B, one stretch and one turn | one number modulo p, two in the field of p² numbers | p² − 1 |
+| C, the turn of three | three in the field of p³ numbers | p² + p + 1 |
+
+**The result.** With φ = e(−(β³ + γ³)/(βγ p)), the pure wave:
+
+    C = A − 3p φ          B = −A + 2p φ          7704 of 7704 waves, p = 5 to 43
+
+With β or γ zero the pure wave is absent, and C = A, B = −A (528 of 528). For SU(2), with two kinds, the turn is
+minus the stretch (264 of 264). By hand at p = 2 with β = γ = 1: A = 1, B = 3, C = −5, φ = 1.
+
+- The pure wave is the difference between the stretches and the turn of three, divided by 3p. SU(2) has no room
+  for such a term: its two sums are opposite.
+- Summed over all waves, the pure wave holds one number, the count of cube roots of 1 modulo p (23 of 23 primes).
+  That is the centre.
+- All the arithmetic of the three kinds is in the one sum A.
+
+**The levels of the action.** For the usual action, β = γ, the sum A is over the levels
+x + y + z + 1/x + 1/y + 1/z = E, which is (1 + x)(1 + y)(1 + z) = E + 2. The number n_E of stretches at the level
+E is p − 5 − a_p(E), with a_p(E) the number of Frobenius of a curve (an earlier section). The level E = −2, an
+eigenvalue −1, is the one where the curve breaks into three lines, n = 3p − 6 (64 of 64 primes), and it is the
+level of the pure wave. The turn of three has n_E + 6 loops at every other level and none at E = −2.
+
+By hand at p = 5: the levels E = 0, 1, 2, 3, 4 hold 0, 1, 6, 9, 0 stretches, 16 in all, and 9 = 3·5 − 6 at
+E = 3 = −2.
+
+**The leftovers at the primes put together.** Sums of powers of n_E over the levels, at the primes from 5 to 317,
+with s = 1 for p = 1 modulo 3 and 0 otherwise:
+
+    Σ n²  = p³ + 2p² − (8 + 4s) p − 11 − a                                               64 of 64
+    Σ n³  = p⁴ + 21p³ − (126 + 18s) p² + (151 + 68s) p + 91 + (15 − 3p) a + s c           64 of 64
+    Σ n⁴  = p⁵ + 81p⁴ − (658 + 56s) p³ + (1774 + 392s) p² − (1457 + 768s) p − 671
+            + (−150 + 57p − 6p²) a − b − 2d + s (4p − 20) c                               64 of 64
+
+a, b, d are the coefficients of q^p in the forms 6.4.a.a, 6.6.a.a and 3.6.a.a, and c is that of 6.5.b.a added to
+its conjugate. At p = 5: 1 + 36 + 81 = 118 = 125 + 50 − 40 − 11 − 6. Multiplied by p, these are sums over the
+waves: Σ_β |A|² = p Σ n², and so on.
+
+| Group | Leftovers taken together to reach 6.4.a.a |
+|---|---|
+| SU(2) | six (`wave_leftover.py`) |
+| SU(3) | two |
+
+Both groups reach the L-function f of the 4D mesh, whose value at s = 2 gives Z0 and the pole of the running.
+Three and four leftovers of SU(3) bring three further forms, 6.5.b.a, 6.6.a.a and 3.6.a.a, all of level 6 or 3.
+Their values are the candidates for real numbers of SU(3) that do not come from f.
+
+**Literature.** The levels (1 + x)(1 + y)(1 + z) = E + 2 are the family of curves with a point of order 6, and
+sums of powers of the numbers of Frobenius over such a family are given in general by a trace formula with forms
+of level 6. The formulas here are this repository's counts; the relation of the three kinds with the pure wave
+was not searched.
+
+**Next targets.** (1) The values L(6.5.b.a, s), L(6.6.a.a, s) and L(3.6.a.a, s) at whole s against the measured
+numbers of SU(3): the gap over the pole 6.28, and the ratios of the masses of the lowest states. (2) The real
+form of Σ n²: the mean of the product of two loops of SU(3), as a number with 3 L(f, 2)/π² in it. (3) The same
+power sums for SU(2) with one more leftover, eight, and its form 6.6.a.a, to see where the two groups part.
