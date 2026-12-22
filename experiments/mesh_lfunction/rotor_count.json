@@ -1,0 +1,256 @@
+{
+ "model": {
+  "vectors_anticommute": 0.0,
+  "bivectors": 15,
+  "commuting_with_J": 9,
+  "eight_commute_with_J": 0.0,
+  "against_gell_mann": 0.0,
+  "products": 0.0,
+  "rotor_is_unitary": 1.2759992387536531e-16
+ },
+ "counts": [
+  {
+   "n": 1,
+   "u1": 4,
+   "su2": 8,
+   "su2_rule": 8,
+   "su3": 384,
+   "su3_over_units": 1,
+   "su3_rule": 1,
+   "fitted": true
+  },
+  {
+   "n": 2,
+   "u1": 4,
+   "su2": 24,
+   "su2_rule": 24,
+   "su3": 2688,
+   "su3_over_units": 7,
+   "su3_rule": 7,
+   "fitted": true
+  },
+  {
+   "n": 3,
+   "u1": 0,
+   "su2": 32,
+   "su2_rule": 32,
+   "su3": 0,
+   "su3_over_units": 0,
+   "su3_rule": 0,
+   "fitted": true
+  },
+  {
+   "n": 4,
+   "u1": 4,
+   "su2": 24,
+   "su2_rule": 24,
+   "su3": 11904,
+   "su3_over_units": 31,
+   "su3_rule": 31,
+   "fitted": true
+  },
+  {
+   "n": 5,
+   "u1": 8,
+   "su2": 48,
+   "su2_rule": 48,
+   "su3": 24576,
+   "su3_over_units": 64,
+   "su3_rule": 64,
+   "fitted": true
+  },
+  {
+   "n": 6,
+   "u1": 0,
+   "su2": 96,
+   "su2_rule": 96,
+   "su3": 0,
+   "su3_over_units": 0,
+   "su3_rule": 0,
+   "fitted": true
+  },
+  {
+   "n": 7,
+   "u1": 0,
+   "su2": 64,
+   "su2_rule": 64,
+   "su3": 0,
+   "su3_over_units": 0,
+   "su3_rule": 0,
+   "fitted": true
+  },
+  {
+   "n": 8,
+   "u1": 4,
+   "su2": 24,
+   "su2_rule": 24,
+   "su3": 48768,
+   "su3_over_units": 127,
+   "su3_rule": 127,
+   "fitted": true
+  },
+  {
+   "n": 9,
+   "u1": 4,
+   "su2": 104,
+   "su2_rule": 104,
+   "su3": 32640,
+   "su3_over_units": 85,
+   "su3_rule": 85,
+   "fitted": true
+  },
+  {
+   "n": 10,
+   "u1": 8,
+   "su2": 144,
+   "su2_rule": 144,
+   "su3": 172032,
+   "su3_over_units": 448,
+   "su3_rule": 448,
+   "fitted": true
+  },
+  {
+   "n": 13,
+   "u1": 8,
+   "su2": 112,
+   "su2_rule": 112,
+   "su3": 141312,
+   "su3_over_units": 368,
+   "su3_rule": 368,
+   "fitted": true
+  },
+  {
+   "n": 16,
+   "u1": 4,
+   "su2": 24,
+   "su2_rule": 24,
+   "su3": 196224,
+   "su3_over_units": 511,
+   "su3_rule": 511,
+   "fitted": false
+  },
+  {
+   "n": 17,
+   "u1": 8,
+   "su2": 144,
+   "su2_rule": 144,
+   "su3": 236544,
+   "su3_over_units": 616,
+   "su3_rule": 616,
+   "fitted": false
+  },
+  {
+   "n": 18,
+   "u1": 4,
+   "su2": 312,
+   "su2_rule": 312,
+   "su3": 228480,
+   "su3_over_units": 595,
+   "su3_rule": 595,
+   "fitted": false
+  },
+  {
+   "n": 20,
+   "u1": 8,
+   "su2": 144,
+   "su2_rule": 144,
+   "su3": 761856,
+   "su3_over_units": 1984,
+   "su3_rule": 1984,
+   "fitted": false
+  },
+  {
+   "n": 25,
+   "u1": 12,
+   "su2": 248,
+   "su2_rule": 248,
+   "su3": 1001088,
+   "su3_over_units": 2607,
+   "su3_rule": 2607,
+   "fitted": false
+  },
+  {
+   "n": 26,
+   "u1": 8,
+   "su2": 336,
+   "su2_rule": 336,
+   "su3": 989184,
+   "su3_over_units": 2576,
+   "su3_rule": 2576,
+   "fitted": false
+  }
+ ],
+ "faces": [
+  {
+   "p": 3,
+   "q": 5,
+   "corners": 1536,
+   "rotors_of_size_pq": 192,
+   "products": 192,
+   "same_set": true,
+   "ways_each": [
+    8
+   ],
+   "flat_faces": 12288,
+   "all_faces": 2359296,
+   "group": "SU(2)"
+  },
+  {
+   "p": 3,
+   "q": 7,
+   "corners": 2048,
+   "rotors_of_size_pq": 256,
+   "products": 256,
+   "same_set": true,
+   "ways_each": [
+    8
+   ],
+   "flat_faces": 16384,
+   "all_faces": 4194304,
+   "group": "SU(2)"
+  },
+  {
+   "p": 5,
+   "q": 7,
+   "corners": 3072,
+   "rotors_of_size_pq": 384,
+   "products": 384,
+   "same_set": true,
+   "ways_each": [
+    8
+   ],
+   "flat_faces": 24576,
+   "all_faces": 9437184,
+   "group": "SU(2)"
+  },
+  {
+   "p": 3,
+   "q": 3,
+   "corners": 1024,
+   "rotors_of_size_pq": 104,
+   "products": 104,
+   "same_set": true,
+   "ways_each": [
+    8,
+    32
+   ],
+   "flat_faces": 14336,
+   "all_faces": 1048576,
+   "group": "SU(2)"
+  },
+  {
+   "p": 2,
+   "q": 5,
+   "corners": 66060288,
+   "rotors_of_size_pq": 172032,
+   "products": 172032,
+   "same_set": true,
+   "ways_each": [
+    384
+   ],
+   "flat_faces": 25367150592,
+   "all_faces": 4363961650642944,
+   "group": "SU(3)"
+  }
+ ]
+}

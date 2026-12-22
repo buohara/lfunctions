@@ -415,6 +415,16 @@ L(6.4.a.a, 2)/π², Catalan/π and the slopes of 24.a and 15.a, in 4 searches (5
 to 10⁵, 10⁴, 2000 and 500). The gear changes the variety, so the flat mesh's L-function is the wrong one to search
 against. The variety of the gear, two square nets tied by t = W² − 8, has not been counted.
 
+## The Mass Gap as a First Level That Survives the Ladder, With SL(3, Z/N) (21 December 2026)
+
+`sl3_gap.py`. The guess: the first level stays above zero up the ladder for the gluons' group and falls for the
+circle. With SL(3, Z/N) as SU(3) modulo N the level does stay up (as a mesh, on a loop, and on one and two faces
+away from λ = 4), but for a reason that SU(3) does not share: the group has no elements near 1, every state costs
+about 1, and a face is either spread over the group or flat. Where the two meet the gap closes as 1/√order (6 of
+6 groups). The circle's level falls only because its step 2π/N shrinks. So this pair does not separate a massless
+force from a gapped one. The setup that is ruled out is SL(3, Z/N) with costs that do not follow the distance
+from 1; the idea of the ladder is not.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

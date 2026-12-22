@@ -452,9 +452,17 @@ one is a guess, and the rest is measured or done by hand.
 | The zero at the centre follows the centre of the group. | With the usual action the three-face surface has special values M = 18, 2, −6, −9. At M = 18 and M = −9 every face sits at an element of the centre, and the cards 114.4.a.d and 33.4.a.b have sign −1 and rank 1, as 27.4.a.a does for tr U alone. At M = 2 and M = −6 faces have an eigenvalue −1, and the cards 22.4.a.c and 54.4.a.d have sign +1. | measured: 3 of 3 with a zero, 2 of 2 without; the cards matched modulo p at 43 or 44 primes each ([su3_three_faces_action.py](../experiments/mesh_lfunction/su3_three_faces_action.py)) |
 | Nothing holds a gauge field of SU(2) or SU(3) at M = 2n. | A card that has lost numbers needs a symmetry that keeps M at the special value. | tested, and it fails in the reading by equation: the top value is the massless point of the mesh of the surface and is reached by the fields with every face equal to 1, for the circle group and for SU(2) alike |
 | A gap survives refinement for one copy of the group. | The first level of a circle of N points falls to 0 as N grows. The first level of the mesh with group PSL(2, Z/N) stays above 0.16 at 12 of 12 values of N up to 53. | measured ([group_gap.py](../experiments/mesh_lfunction/group_gap.py)); a lower bound for every N is a known theorem, whose proof uses the size 2√p of a card |
+| The massless wave of the gluons is not stable in a gear. | Around a uniform gear of N teeth the top of the gluon's band lies above M = 2n, and the electron's lies below. The lowest levels are φ − φ²/8 for a scalar, φ²/8 for the electron and −φ for the gluon, φ = 2π/N. | measured: 9 of 9 gears from 4 to 64 teeth, and the number of negative levels 8 k L₁ at 10 of 10 ([su3_stencil.py](../experiments/mesh_lfunction/su3_stencil.py)) |
+| The constant wave costs. | F = dA + A∧A, exact in six terms with A = U − 1. For a constant field dA = 0 and F comes from A∧A alone. On 2⁴ sites the independent F number 360 at A = 0 and 384 at a general field; the photon has 45 at both. | measured, as predicted |
+| Flux turns flux (the user's guess, 21 December 2026). | The gears of two faces at a vertex do not commute. The gears between gears form levels, each about the square of the one before; the photon stops at level 1. | measured for U(1), SU(2), SU(3) |
 
-Three steps are open: the same
-first level for SL(3, Z/N), two copies of a group joined by a face, and a gauge field on the 4D mesh. The last is
+The first level of SL(3, Z/N), and one and two faces of it, were measured on 21 December 2026
+([sl3_gap.py](../experiments/mesh_lfunction/sl3_gap.py)): the level stays between 0.034 and 0.043 as a mesh, and a face has two
+phases that meet at one coupling, where the gap closes as 1/√order. SL(3, Z/N) has no elements near 1, so it does not refine
+toward SU(3), and the pair with the circle does not separate a massless force from a gapped one. The stencil of the field itself was then written with the real group
+([su3_stencil.py](../experiments/mesh_lfunction/su3_stencil.py)): the last three rows of the table. Two steps are open: a
+stand-in for SU(3) with small steps (costs that follow the distance from 1 along the ladder, or the points of SU(3) over
+Z[ω] with a power of one prime below), and a gauge field on the 4D mesh. The last is
 direction 2 of the ranked list: the field on the 4D mesh is a sum over closed surfaces of faces, a surface in the
 shape of a torus contributes ζ(s) L(χ₋₃, s) − ζ(2s), and one in the shape of a sphere contributes
 (ζ(s − 3) L(χ₋₃, s − 3) − L(3.7.b.a, s))/54. The assignment of the sums to surfaces was done by hand. The count
@@ -740,6 +748,32 @@ governs all rungs, are open.
 **A count that is empty (`gear_count.py`).** With the electron's step factors free, every face-gear setting of one
 photon wavelength admits a rotor solution: 72,544 of 72,544 settings over ten primes. A count on the top row
 alone, with the photon's gears as free units modulo p, does not see the ladder.
+
+**The top row with the full derivative (21 December 2026).** On a plane with a gear of N teeth the equation in the labels is
+(τ − a_N(s))² = (2 sin(2π/N))² (16 − s²) h_N(s)², with a_N and h_N over Q(cos(2π/N)) (N = 2 to 9;
+[gear_extensions.py](../experiments/mesh_lfunction/gear_extensions.py)). The field of the equation is the real field of the
+N-th roots of 1 with one square root added by the spin term, and along N = ℓⁿ it is the cyclotomic tower with one
+quadratic step at every rung. The labels lie on one elliptic curve over that field, and the count modulo p agrees at 22 of
+22 cases. The measured part of the ladder conjecture is this field; the second row and the gears outside the centre are open.
+
+**The group modulo p (21 December 2026).** The counts for SU(3) up to this date froze the gluon field and counted a wave on
+it, or counted group elements over a ring with no prime in it. In QED the roots of unity are both the values of the turns
+modulo p and the tool of the count. For a group that does not commute the two separate
+([group_mod_p.py](../experiments/mesh_lfunction/group_mod_p.py)).
+
+| Job of the roots of unity in QED | For a group that does not commute |
+|---|---|
+| The values of a turn modulo p: a gear of p − 1 teeth | The group itself with entries modulo p. U(1) is a² + b² = 1, with p − 1 or p + 1 elements; SU(2) is the rotors with a² + b² + c² + d² = 1; SU(3) is SL(3, F_p) at the primes that split, with gears of (p − 1)², p² − 1 and p² + p + 1 teeth |
+| The tool of the count: sums of roots of unity | The characters of the group. Pairs of steps with flux F number \|G\| Σ χ(F)/χ(1) (Frobenius). A gear of N teeth is a character of size N |
+| The step factor u = X + 1/X | Twice the scalar parts of the steps and of their products |
+
+One face is counted. For SU(2) the settings with a flux of scalar part k/2 are the points of the surface
+x² + y² + z² − xyz − 2 = k, with p² + [3 (k − 2 | p) + (k² − 4 | p)] p + 1 points (312 of 312 cases); the two square roots
+are the fields of the flux's turn and of its half, which for a gear of N teeth are the fields of the roots of 1 of order N
+and 2N. For SU(3) the flat settings per frame are p² + p, and 8 more when p = 1 mod 3 (4 of 4 primes), and each element of
+the centre has one setting at p = 7. On the question of the teeth: the photon's gear in the form a² + b² = 1 has p − 1 teeth
+where p splits in Z[i], which is the gear of the units modulo p, and p + 1 teeth where it does not. The next steps are four directions with entries modulo p, the unitary form at the
+primes that do not split, and the pieces of the quark and the gluon on each family of solutions.
 
 ## A Ladder by Hand (21 December 2026)
 

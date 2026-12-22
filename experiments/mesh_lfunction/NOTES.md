@@ -4598,3 +4598,699 @@ running with the coefficient 11n/3 is the part measured in the laboratory.
 
 Next. Quarks (the electron's result times 1/2 for each flavour, to be checked with SU(3) turns on the rotor), the
 two gears of SU(2) × U(1) with a scalar on the vertices, and the uniform gear of N teeth on the cell of N sites.
+
+## The First Level of SL(3, Z/N), on a Loop and on Faces (2026-12-21, `sl3_gap.py`)
+
+The question. The guess for the mass gap in the language of the ladder: the first level stays above zero up the
+ladder for the group of the gluons and falls for the circle. SL(3, Z/N) is taken as SU(3) modulo N, as in the
+earlier counts. Three operators are built from the group alone.
+
+- A. The group as a mesh: an edge joins g to g a, g a⁻¹, g b, g b⁻¹, with a = e_12 and b the turn of the three axes.
+- B. The states on a loop: functions of the class of the turn F, with the electric cost of an edge
+  L = 1 − (mean over the class Γ of a of the shift F → F s). On the state of a representation ρ its level is
+  1 − χ_ρ(a)/χ_ρ(1), in the place of the Casimir (x² + xy + y²)/3 − 1 of SU(3).
+- C. Faces: one face has H = 4L + λ V(F), with V = 1 − (fix(F) − 1)/(P − 1), fix(F) the number of points of the
+  plane over Z/N that F leaves in place. Two faces that share an edge have
+  H = 3L_1 + 3L_2 + L_shared + λ (V(F_1) + V(F_2)).
+
+By hand, N = 2: the plane over Z/2 has 7 points and a fixes 3, so the state of 6 parts has χ(a) = 2 and level
+1 − 2/6 = 2/3. The six states have levels 0, 2/3, 1, 8/7, 4/3, 4/3 (measured).
+
+| N | Order | Classes | A: mesh level | Circle, 1 − cos(2π/N) | B: first level on a loop | Lowest new level |
+|---|---|---|---|---|---|---|
+| 2 | 168 | 6 | 0.042893 | 2.000000 | 2/3 | |
+| 3 | 5,616 | 12 | 0.034045 | 1.500000 | 9/13 | |
+| 4 | 43,008 | 30 | 0.038414 | 1.000000 | 2/3 | 16/21 |
+| 5 | 372,000 | 30 | 0.041154 | 0.690983 | 25/31 | |
+| 7 | 5,630,688 | 64 | 0.041674 | 0.376510 | 49/57 | |
+| 8 | 11,010,048 | 134 | 0.038414 | 0.292893 | 2/3 | 6/7 |
+
+- A. The mesh level of SL(3, Z/N) lies between 0.034 and 0.043 at 6 of 6 values of N, and the circle's falls from
+  2 to 0.29. That it stays above zero for every N is a known theorem (the property (T) of SL(3, Z), Kazhdan 1967;
+  quoted from memory). This closes the open step after `group_gap.py`.
+- B. At a prime p ≥ 3 the first level is p²/(p² + p + 1) (3 of 3), from a state of p² + p + 1 parts with
+  χ(a) = p + 1. On the ladder of 2 it is 2/3 on every rung, carried by the state of 6 parts of the first rung, and
+  the lowest level of the states that are new on a rung rises: 16/21, then 6/7.
+- The levels crowd toward 1 as N grows. No state of SL(3, Z/N) is cheap, and no element is near 1: the cost of a
+  face at a is 0.67 to 0.87. The Casimir of SU(3) has small steps, and SL(3, Z/N) has none.
+
+One face, the gap between the two lowest states (of F up to the centre), along λ:
+
+| Group | λ = 0 | 2 | 3 | 4 | 5 | 6 | 16 | Smallest, and where | × √(order/centre) |
+|---|---|---|---|---|---|---|---|---|---|
+| SL(3, Z/2) | 2.6667 | 1.6587 | 1.0627 | 0.9012 | 1.4105 | 2.1537 | 9.566 | 0.867667 at 3.72 | 11.2 |
+| SL(3, Z/3) | 2.7692 | 1.8608 | 0.9473 | 0.1466 | 0.9827 | 1.9246 | 9.862 | 0.145621 at 3.98 | 10.9 |
+| SL(3, Z/4) | 2.6667 | 1.9615 | 0.9878 | 0.0579 | 0.9768 | 1.9403 | 7.075 | 0.057942 at 4.00 | 12.0 |
+| SL(3, Z/5) | 3.2258 | 1.9860 | 0.9937 | 0.0162 | 0.9963 | 1.9908 | 11.822 | 0.016231 at 4.00 | 9.9 |
+| SL(3, Z/7) | 3.4386 | 1.9967 | 0.9985 | 0.0068 | 0.9990 | 1.9977 | 11.971 | 0.006790 at 4.00 | 9.3 |
+| SL(3, Z/8) | 2.6667 | 1.9985 | 0.9996 | 0.0029 | 0.9984 | 1.9971 | 6.917 | 0.002934 at 4.00 | 9.7 |
+| circle Z/8 | 1.1716 | 1.8489 | 2.2386 | 2.5813 | 2.8883 | 3.1713 | 5.711 | 1.171573 at 0 | |
+
+- The face of SL(3, Z/N) has two phases. Below λ = 4 the ground state is spread over the group and the gap is
+  4 − λ; above, the face is flat and the gap is λ − 4. Where they meet the gap closes as 1/√order: the product is
+  between 9.3 and 12.0 at 6 of 6 groups.
+- Two faces that share an edge (197 states for N = 2, 5,809 for N = 3): at λ = 0 the gap is 4 times the first level
+  of B (2 of 2); the phases meet near λ = 3.5, and the smallest gap is 0.613 and 0.033, smaller than for one face.
+- The centre. At N = 7 the group has a centre of 3 elements (7 splits in Q(√−3)), the cost V does not see it, and
+  with the centre's states kept the flat face comes three times: the gap at λ = 16 is 0 to 5 digits. At the other
+  five N the centre is 1. This agrees with the earlier counts, where the centre term appears at the primes that
+  split.
+
+What this means for the guess. In the form stated, it is not a test of the mass gap. SL(3, Z/N) keeps a gap
+everywhere except at one coupling, for a reason that SU(3) does not share: it has no elements near 1, so a face is
+either spread over the group or flat, and refinement never happens. The circle's falling level, on its side, is
+the step 2π/N shrinking, and the photon is massless because of the volume and not because of N. The mass gap
+needs a stand-in for SU(3) with small steps, and a volume. Two candidates: costs that follow the distance from 1
+along the ladder (the elements equal to 1 modulo ℓⁿ⁻¹ are the near ones), and the points of SU(3) with entries in
+Z[ω] and a power of one prime below, which are dense in SU(3) and whose electric term is a Hecke operator.
+
+## The Stencil of the Gluon Field: F = dA + A∧A, Its Constraints, and What A∧A Does (2026-12-21, `su3_stencil.py`)
+
+The task (user): SU(3) A and F = DA on the mesh, the stencil and the constraints, with three copies of the spinor
+woven as they go round loops. The user's guess during the run: "SU(3) flux is recursive. I imagine the components
+of A as little rotors, with F = dA + A∧A built accordingly."
+
+**The stencil.** A step is T_μ = U_μ(x) (shift along μ), with the turn U in SU(3) a rotor that mixes the three
+copies. The gear of a face is the 3 × 3 array F with T_μ T_ν = F_μν T_ν T_μ. With A = U − 1 on every edge,
+
+    T_μ T_ν − T_ν T_μ = (F − 1) T_ν T_μ = (dA + A∧A) (shift along μ and ν)
+
+    (dA)_μν  = A_ν(x + μ) − A_ν(x) − A_μ(x + ν) + A_μ(x)          4 terms, one for each edge of the face
+    (A∧A)_μν = A_μ(x) A_ν(x + μ) − A_ν(x) A_μ(x + ν)              2 terms, one for each path round the face
+
+The six terms are exact at any size of the turns (error 9 × 10⁻¹⁶ at turns of size 1; U(1), SU(2) and SU(3)).
+Entry (a, c) of A∧A is a sum over the copy b at the middle corner: copy a leaves x and arrives as copy c at the
+far corner, having been copy b on the way. That is 2 paths × 3 copies = 6 products for each of the 9 entries. The
+turn has 8 free numbers of 18: A + A⁺ + A A⁺ = 0 and det(1 + A) = 1.
+
+By hand. The clock C = diag(1, w, w²) and the shift S, the same on every edge of two directions: dA = 0 and
+A∧A = SC − CS = (w² − 1) CS, so F = w² on the face. A constant field carries a gear of 3 teeth, from A∧A alone.
+For SU(2) the turns i and j give ij = −ji, a half-turn gear.
+
+The 8 parts for small turns U = exp(i ε a): Φ = −i log F is ε da to first order and ε da + (i ε²/2) Σ [X_i, X_j]
+to second (remainders 5.3 to 5.5 ε² and 6.9 to 7.1 ε³ at ε = 0.08, 0.04, 0.02). The pairs of parts that feed a
+third: 0 for U(1), 1 for SU(2), 9 for SU(3).
+
+**The constraints, cell by cell** (8 numbers per cell: 8, 32, 48, 32, 8 per site; errors at turns of size 1).
+
+| Cell | Constraint | Error | Without the carrying |
+|---|---|---|---|
+| Vertex | Change of frame g(x): U → g(x) U g(x + μ)⁻¹, F → g F g⁻¹, the cost unchanged. | 3 × 10⁻¹⁵ | |
+| Vertex | The current has no divergence when each term is carried to the vertex by its turn. For the gluon's side of the source law this holds at every field; for the quark, on a solution. | 5 × 10⁻¹⁵, 2 × 10⁻¹⁶ | 6.4 |
+| Edge | The source law: Σ over ν of [P F_μν(x) − U_ν(x − ν)⁻¹ P F_μν(x − ν) U_ν(x − ν)] = J_μ(x), with P F the hermitian traceless part of F/i (the sine of the gear). Checked against the cost with one turn changed by hand. | 1 × 10⁻⁹ | |
+| Face | F is the gear of the two steps. | 3 × 10⁻¹⁵ | |
+| Cube | The two ways to reorder three steps agree: F_μν (T_ν F_μρ T_ν⁻¹) F_νρ = (T_μ F_νρ T_μ⁻¹) F_μρ (T_ρ F_μν T_ρ⁻¹). For the photon this is the product of the six faces. | 7 × 10⁻¹⁵ | 1.8 |
+| Hypercube | The gears of two faces at a vertex do not commute: F₀₁ F₂₃ − F₂₃ F₀₁ has size 1.6 for SU(3) and 0 for the photon. | | |
+
+The quark is three copies of the 16 parts with the full mesh derivative. Its square is the hopping plus, for every
+plane, the bivector of the plane times the failure of the two steps to commute, which is dA + A∧A (error 4 × 10⁻¹⁵
+on 2⁴ sites with turns of size 1; the flux part has size 1.8). This is the identity of `mining/strong-su3` on a
+general field.
+
+**Flux turns flux (the user's guess).** A gear carried round a face comes back turned by that face's gear. Level 1
+is the gears of the faces at a vertex, and level k + 1 is the gears between pairs of gears of level k.
+
+| Group | Turns of size | Level 1 | Level 2 | Level 3 | Level 4 |
+|---|---|---|---|---|---|
+| U(1) | 0.1 | 0.159 | 0 | 0 | 0 |
+| SU(2) | 0.1 | 0.142 | 0.032 | 0.0016 | 4.6 × 10⁻⁶ |
+| SU(3) | 0.1 | 0.195 | 0.057 | 0.0051 | 4.0 × 10⁻⁵ |
+| SU(3) | 0.3 | 0.562 | 0.448 | 0.307 | 0.138 |
+
+The photon stops at level 1. For SU(2) and SU(3) every level is about the square of the one before: at small
+turns the first level is the whole field (8 photons), and at turns of size 0.3 four levels are of one size.
+
+**What A∧A does: three measurements.**
+
+a. The constant wave costs. The number of independent F, up to a change of frame, on the mesh of 2⁴ sites
+(predicted before the run):
+
+| Group | At A = 0 | General field | Constant field in one torus |
+|---|---|---|---|
+| U(1) | 45 | 45 | |
+| SU(2) | 135 | 144 | 141 |
+| SU(3) | 360 = 8 × 45 | 384 = 24 × 16 | 378 |
+
+The photon has 4 constant waves with no field, and 8 photons have 32 less the 8 frames. At a general field of
+SU(3) none is left: the raw count is 512, of which 128 are changes of frame. The first version of the count did
+not take the frames out and gave 512.
+
+b. A gluon in a uniform gear. The lowest level of the second-order cost around a uniform gear of N teeth on one
+plane (gear angle φ = 2π/N for charge 1), for a scalar, the electron and the gluon of charge 1 (the root 13 of
+SU(3), with the gear along diag(1, −1, 0)). Predicted from Landau levels: φ (1 − 2 spin).
+
+| N | Scalar / φ | Electron / φ | Gluon, charge 1 / φ | Gluon, charge 2 / 2φ | Top of the gluon's band M |
+|---|---|---|---|---|---|
+| 4 | +0.7458 | +0.1764 | −0.7924 | −1.2401 | 11.896 |
+| 8 | +0.9032 | +0.0977 | −0.9987 | −1.1322 | 9.779 |
+| 16 | +0.9516 | +0.0490 | −1.0248 | −1.0811 | 8.849 |
+| 32 | +0.9756 | +0.0245 | −1.0186 | −1.0449 | 8.410 |
+| 64 | +0.9878 | +0.0123 | −1.0108 | −1.0235 | 8.201 |
+
+- The scalar is φ − φ²/8 and the electron is φ²/8 (at N = 64: −0.001200 and +0.001205 against φ²/8 = 0.001205).
+  The electron's spin term cancels the scalar's level to first order. The half-turn gear by hand: 4 − 2√2 and
+  4 − 2√3, the value of `flux_full.py`.
+- The gluon's level is negative at 9 of 9 values of N from 4 to 64. Its spin term is twice the electron's. The top
+  of the gluon's band lies above the massless value M = 8, where the electron's lies below. A uniform gear is
+  therefore not a stable field for the gluons, and it is one for the photon.
+- The neutral parts have no negative level, and the blocks of the group do not mix (0 to rounding).
+
+c. The number of negative levels on the mesh of N × L₁ × 1 × 1 sites with a gear of k turns is 8 k L₁ at 10 of 10
+cases: the number of flux quanta through the plane, k L₁, times the sum of the charges of the six roots,
+2 + 2 + 1 + 1 + 1 + 1.
+
+**Reading for the mass gap.** One term, A∧A, does four things: it gives the constant wave a cost, it turns the
+pair of gluon changes on a face (the spin term, twice the electron's), it makes the long gear wave unstable, and
+it gave −11n/3 in `asymptotic_freedom.py`. The photon has none of the four. A guess, stated once: the gap is the
+wavelength at which the second term of F overtakes the first, which is where the levels of the recursion are of
+one size. This is not derived.
+
+Literature, from memory and not searched: the unstable level is that of Nielsen and Olesen (1978) for the uniform
+field of Savvidy, and the count of flux quanta is the size of a Landau level. The six-term form with A = U − 1 and
+the cube identity as two reorderings are the mesh's own statements; no search was made for them.
+
+Next. The gluon's equation in a gear of 2 or 3 teeth as a whole-number equation with its count modulo p, beside
+the electron's (M − u₃ − u₄)² = u₁² + u₂² + 4; the cost of a uniform gear of N teeth to first order in g², whose
+lowest point along N is a number of teeth for the gap; and the centre gear w, which the quark feels and the gluon
+does not.
+
+**The gap's scale in terms of an L-value (2026-12-21).** The gap is m = c Λ, with Λ the scale at which 1/g² runs
+out. The closed form of k1 above gives the ratio of the laboratory's scale to the mesh's as
+
+    Λ_MS-bar / Λ_mesh = 4 exp[(21/11) L(6.4.a.a, 2) + (3π²/22)(1 − 2/n²) − 1/22],
+
+which is 19.8231594623 for SU(2) and 28.8093381395 for SU(3), the values recorded above (40 digits against the
+form through k1; the published value is 28.80934(1)). The gap in units of the mesh at a coupling g is therefore
+c times this ratio times the two-loop function of g², and the L-value sits in the exponent with the coefficient
+21/11 = (7n/8)/(11n/24). The pure number c is not tied to anything: the literature's value from Monte Carlo is
+about 7 with an error of several per cent (from memory), which is too few digits to test against any L-value.
+
+## A Guess for the Number in Front of the Gap: The Lowest Point of a Uniform Gear (2026-12-21, `gear_cost.py`)
+
+The user asked for a wild guess and a way to calculate it. The guess: a uniform gear is unstable for the gluons,
+its cost to first order in g² has a lowest point at a field B*, and the gap is √B*. This is a guess. The
+literature's number from Monte Carlo is about 4 to 5 times larger (from memory).
+
+**By hand, in the continuum** (imported as a guide: the levels (2n + 1 + 2s) B + k² with s = ±1, summed with the
+zeta function; the gluon has 4 − 2ε parts in the MS-bar scheme). For SU(2), with Λ the MS-bar scale:
+
+    cost(B) = (11 B²/(48π²)) [ln(B/Λ²) − K],        K = 12/11 + (2/11) ln 2 + (12/11) ζ′(−1) = 1.03647642152
+
+    B* = Λ² exp(K − 1/2) = Λ² 2^(2/11) e^(15/22) / A^(12/11) = 1.70997101746 Λ²,      √B* = 1.3077 Λ
+
+with A Glaisher's constant, ln A = 1/12 − ζ′(−1). For SU(3) the roots of charge 1, 1/2, 1/2 give one more factor
+2^(1/3): B* = 2.1544 Λ² and √B* = 1.4678 Λ (not tested on the mesh).
+
+**The test on the mesh.** With the ratio of scales 19.8231594623 of SU(2), which holds L(6.4.a.a, 2), the cost of a
+gear of angle φ = 4π/N on the mesh must be Γ₁ = (11φ²/(48π²)) [ln φ − K_mesh] with
+
+    K_mesh = K + 2 ln(19.8231594623) = 7.010178269        (written before the run)
+
+The mesh side has a form of its own. The directions without a gear enter every level as e_j + k₂² + k₃², so
+
+    Γ₁ = (1/N) Σ over the levels e_j of the gear of m(4 + e_j),      m(k) = mean of log |k − x − 1/x − y − 1/y|,
+
+the mean of log |P| of the square net at energy 4 + e_j. The unstable level enters with |·|, and its imaginary part
+is left out, as in the continuum formula.
+
+| N | φ | Γ₁ | K_mesh(N) |
+|---|---|---|---|
+| 16 | 0.78540 | −0.1035904691 | 6.990934 |
+| 32 | 0.39270 | −0.0284225305 | 7.002926 |
+| 64 | 0.19635 | −0.0077299672 | 7.007217 |
+| 128 | 0.09817 | −0.0020879866 | 7.008877 |
+| 256 | 0.04909 | −0.0005608165 | 7.009576 |
+| 384 | 0.03272 | −0.0002593394 | 7.009788 |
+
+The limit of many teeth, from the last 5, 6 and 7 gears with terms φ and φ ln φ: 7.01009, 7.01004, 7.00998; with φ
+alone: 7.01029, 7.01036, 7.01045. The prediction 7.010178 lies between the two fits at 3 of 3, and the agreement
+is 1 part in 10⁴. Checks: m(k) against its two hypergeometric forms at 11 values (10⁻¹⁴); the flat mesh
+1.9997076445173125602 by two routes; the levels at k₂, k₃ against the levels of the plane plus k₂² + k₃² (10⁻¹⁴).
+
+So the constant of the uniform gear on the mesh is made of ζ′(−1), ln 2 and L(6.4.a.a, 2), with elevenths from the
+running. The identification rests on 4 digits; the mesh sum was not carried to the precision of a search.
+The number √B*/Λ is exact within its own definition and is not the measured gap.
+
+**The geometric derivative (user's question, 2026-12-21).** With D = ∇ + A and A a vector whose components are
+generators of rotors, the full product is ∇A + A² and it splits by grade. The scalar part ∇·A + A·A belongs to the
+hopping: on the mesh it is inside Σ (T + T⁻¹ − 2) = −Σ (T − 1)⁺(T − 1). The bivector part ∇∧A + A∧A is F. For the
+photon A² is a scalar; for SU(3) the components do not commute and A² has a bivector part, which is the new term
+of F. The mesh statement is the identity of `su3_stencil.py`: the square of the derivative is the hopping plus the
+bivector of each plane times dA + A∧A (error 4 × 10⁻¹⁵).
+
+## Gear Counting With the Full Derivative: The Equation in the Labels, Its Field and Its L-Function (2026-12-21, `gear_extensions.py`)
+
+The question (user): the gear counting with the full geometric covariant derivative, an L-function, and the
+extensions and constants that come out.
+
+**The system.** A rotor of 4 parts (1, e₀, e₁, e₀e₁) on a plane whose steps obey T₀T₁ = z T₁T₀, z an N-th root of
+1: a gear of N teeth. The steps are arrays of N rows, T₀ = X₁ (shift), T₁ = X₂ diag(zˣ), and the labels are
+Y_i = X_i^N. The derivative is ∇ = Σ wedge_i (T_i − 1) + contract_i (1 − 1/T_i) of `ga.py`, and the equation is
+∇²ψ = (s − 4)ψ, with s the energy left for the plane (s = M − u₃ − u₄ on the 4D mesh). With no gear it is
+s = u₁ + u₂. With 3 teeth and the clock and shift of SU(3) as the arrays it is the quark in the gear of the centre,
+which A∧A builds from constant turns; the condition reproduces the equation of `mining/strong-su3` (10⁻¹⁰⁰).
+
+**The equation.** The labels enter through τ = Y₁ + 1/Y₁ + Y₂ + 1/Y₂ alone, and the condition for a solution is
+
+    [(τ − a_N(s))² − d_N(s)]² = 0,        d_N(s) = (2 sin(2π/N))² (16 − s²) h_N(s)²,
+
+with a_N and h_N polynomials over Q(cos(2π/N)), the real field of the N-th roots of 1 (N = 2 to 9, 8 of 8; the
+form to 10⁻⁸⁹ and the square to 10⁻⁸⁶ or better). With hopping alone the condition is (τ − a_N^hop(s))⁴ = 0 and
+d = 0 (8 of 8).
+
+| N | a_N, hopping alone | a_N, full derivative | h_N |
+|---|---|---|---|
+| 2 | s² − 4 | s² − 8 | 0 |
+| 3 | s³ − 6s | s³ − 21s/2 | 3/2 |
+| 4 | s⁴ − 8s² + 4 | s⁴ − 12s² | 2s |
+| 5 | s⁵ − 10s³ + 15s − 5cs | s⁵ − 15s³ + 30s + (5c/2)(s³ − 15s) | (5/2)(s² − 3 + 4c) |
+| 6 | s⁶ − 12s⁴ + 24s² − 4 | s⁶ − 15s⁴ + 39s²/2 + 4 | 3s(s² − 3/2) |
+
+Here c = 2 cos(2π/N); the forms for N = 7, 8, 9 are in `gear_extensions.json`.
+
+**The extension.** The full derivative adds one square root to the field of the teeth:
+
+    K(N, s) = Q(cos(2π/N)) ( sin(2π/N) √(16 − s²) ).
+
+- At s = ±4, the massless value of the plane, the root vanishes and the curve is over the field of the teeth.
+- Where s² − 16 is a square, K is the full field of the N-th roots of 1: at s = 5, Q(√−3) for 3 and 6 teeth and
+  Q(i) for 4 teeth (3 of 3).
+- The half-turn gear has sin π = 0 and no extension; this is the equation of `flux_full.py`.
+- Along N = ℓⁿ the field of the teeth is the cyclotomic tower, the ladder of the user's conjecture, and the spin
+  term adds one quadratic step to it at every rung.
+
+**The L-function (top row of the gear count).** For each τ the labels lie on the square net
+x + 1/x + y + 1/y = τ, the elliptic curve E_τ: y² = x (x² + (τ²/4 − 2) x + 1). The gear's equation is this curve
+at τ = a_N ± √d_N: one elliptic curve over K(N, s), with 4 numbers for each prime when K is quadratic. The count
+of label pairs modulo p equals 2(p − 3) − a_P − a_P′ at the primes that split and 0 at the others, for p < 200.
+
+| N | s | K | τ | Conductor (norm) | LMFDB | Count |
+|---|---|---|---|---|---|---|
+| 3 | 0 | Q(√3) | ±6√3 | 12696 | beyond its range (5000) | 43 of 43 |
+| 3 | 1 | Q(√5) | −19/2 ± (9/2)√5 | 7029 | beyond its range (4999) | 41 of 41 |
+| 3 | 2 | Q | −22, −4 | 3432 | 3432.a4 | 42 of 42 |
+| 3 | 3 | Q(√21) | −9/2 ± (3/2)√21 | 705 | 2.2.21.1-705.2-a2 | 41 of 41 |
+| 3 | 4 | Q | 22 twice | 3432 | 3432.a4 | 42 of 42 |
+| 3 | 5 | Q(√−3) | 145/2 ± (9/2)√−3 | 790,643,217 | beyond its range | 40 of 40 |
+| 3 | 8 | Q(i) | 428 ± 18i | 1.7 × 10¹³ | beyond its range | 42 of 42 |
+| 4 | 2 | Q(√3) | −32 ± 16√3 | 33 | 2.2.12.1-33.1-b3 | 43 of 43 |
+| 4 | 4 | Q | 64 twice | 510 | 510.e2 | 42 of 42 |
+| 4 | 5 | Q(i) | 325 ± 60i | 7.7 × 10¹³ | beyond its range | 40 of 40 |
+| 6 | 4 | Q | 572 twice | 487344 | 487344.i1 | 41 of 41 |
+
+All 22 cases tried pass (3 teeth at s = 0 to 8, 4 teeth at s = 1 to 8, 6 teeth at s = 1 to 5); the rest are in the
+JSON. Primes that divide h_N(s) are left out, because there the two values of τ coincide modulo p; the first run
+kept them and one case gave 38 of 39. Six curves are in the LMFDB and sixteen lie beyond its range for their
+field. At s = 1 the gears of 3 and 6 teeth give one curve (τ and −τ).
+
+**Constants.** At the massless value s = 4 the mean of log |P| over the labels is 2 m(τ), and it is a whole
+fraction of the slope of the curve's L-function at 0:
+
+| Teeth | τ | Curve | L′(E, 0) / m(τ) |
+|---|---|---|---|
+| 3 | 22 | 3432.a | 24 |
+| 4 | 64 | 510.e | 4 |
+| 6 | 572 | 487344.i | 1584 |
+
+Each ratio is a whole number to 37 digits or more. Relations of this kind for the square net are Boyd's (1998,
+from memory); the three values of τ come from the gears.
+
+Next. The same count over the field of 5, 7, 8, 9 teeth, where the L-function has 2φ(N) numbers for each prime;
+the 4D mesh, where s = M − u₃ − u₄ runs over a second square net and the count is a sum of products of two a_p; the
+second row of the ladder (which labels admit arrays); and a gear that is not in the centre of SU(3).
+
+**A first look at the gluon's own equation in a gear (2026-12-21, not a script in the repo).** The second-order
+cost of `su3_stencil.py` for the gluon of charge 1 (root 13 of SU(3)) on the plane of a gear of N teeth, with
+H + G Gᵀ in place of ∇². The condition for a solution depends on the labels through τ alone and has degree 4 in τ
+(to 10⁻¹⁵ at N = 3, 4, 6). It is not the square of a quadratic, as the quark's is. The frame part (τ − a_N^hop(s))²
+divides it (to 10⁻⁷ at N = 3 and 10⁻⁵ at N = 4, in double precision), and what is left is a quadratic in τ for the
+physical gluon. Its centre and its square root were not identified: the fits in double precision did not close.
+The exact build is the next section: the quadratic is the square of one line, counted once for each sign of the charge.
+
+## The Gluon's Own Equation in a Gear, in Exact Form (2026-12-21, `gluon_gear.py`)
+
+**The system.** The charged gluon of SU(3) (the root 13, charge 1) on the plane of a uniform gear along
+diag(1, −1, 0), gear angle θ = 2π/N. With w₁..w₄ the W of the four edges of a face carried to its corner and
+signs e = + + − −, the second-order cost of a face is
+
+    ((1 + cos θ)/2) |w₁ + w₂ − w₃ − w₄|²  +  sin θ Σ_{i<j} e_i e_j Im(w̄_i w_j).
+
+The first term is the curl weighed by the gear, and the second is A∧A: the gear turning the pair of changes on its
+own face. On the cell of N sites this is an array H of 2N rows over Q(z, X₁, X₂). It agrees with the second-order
+cost of `asymptotic_freedom.py` (2 × 10⁻¹⁵), and with no gear its levels are 0 and 4 − u₁ − u₂.
+
+**The equation.** H has N zero levels, the changes of frame. The other N are the physical gluon, and the condition
+det(λ − H)/λᴺ = 0 with λ = 4 − s is one line in the labels,
+
+    τ = a_N(s),        τ = Y₁ + 1/Y₁ + Y₂ + 1/Y₂,
+
+with a_N of degree N over Q(cos θ), for N = 3 to 12 (9 of 9; the fit to 10⁻⁹² or better). Of the 9 monomials
+Y₁ᵃY₂ᵇ allowed, 5 appear, and the four with a label share the coefficient ± cos(θ/2)ᴺ (10⁻⁹⁷).
+
+    a₃ = −2 (2s − 3)(2s² − 15s + 24),     a₄ = −4 (s − 1)(s³ − 7s² + 9s + 1),
+    a₆ = −(4/27)(s − 1)(2s + 1)(8s⁴ − 44s³ − 6s² + 139s − 43)
+
+| Field on the plane of the gear | Equation in the labels | Field of the equation |
+|---|---|---|
+| scalar (hopping alone) | τ = a_N^hop(s) | Q(cos θ) |
+| physical gluon | τ = a_N(s) | Q(cos θ) |
+| quark (full derivative, 4 parts) | (τ − a)² = (2 sin θ)² (16 − s²) h² | Q(cos θ) with one square root |
+
+The gluon needs no square root. The square root is the quark's alone.
+
+**At s = 4.** The gluon's τ equals the scalar's at every N from 3 to 9 (7 of 7, to 10⁻⁹²): 40, 132, 444 − 20c,
+1404, … The quark's is 22, 64, 190.18…, 572. By hand at 3 teeth: a₃(4) = −2 · 5 · (−4) = 40 and 4³ − 6 · 4 = 40.
+
+**The top of the band.** The largest s with |a_N(s)| ≤ 4, where the lowest level of `su3_stencil.py` sits. At 3
+teeth it is 7/2 + √3, from a₃ + 4 = −2 (s − 2)(4s² − 28s + 37).
+
+| N | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 |
+|---|---|---|---|---|---|---|---|---|---|
+| (top − 4)/θ | 0.588 | 0.803 | 0.902 | 0.953 | 0.982 | 0.9988 | 1.009 | 1.015 | 1.022 |
+
+The values at 8 and 12 teeth are those of `su3_stencil.py` (0.9987, 1.0219); at 4 teeth the exact top, 0.803,
+lies above the 0.792 found there at three momenta. The top is above the massless value at every N. It moves
+smoothly, and no rung stands out: the test for a change of character along the ladder, at the level of one gear,
+gives none.
+
+**The L-functions.** At whole s the labels of the physical gluon lie on the square net at a whole τ, an elliptic
+curve over Q for 3 and 4 teeth, and the mean of log |P| over the labels is m(τ), a whole fraction of the slope
+L′(E, 0).
+
+| Teeth | s | τ | Curve | \|L′(E, 0)\| / m(τ) |
+|---|---|---|---|---|
+| 3 | 0 | 144 | 3885.c2 | 16 |
+| 3 | 1 | 22 | 3432.a4 | 24 |
+| 3 | 3 | 18 | 1848.g4 | 16 |
+| 3 | 4 | 40 | 1320.f1 | 8 |
+| 3 | 5 | 14 | 840.f4 | 8 |
+| 3 | 6 | −108 | 4368.p1 | 24 |
+| 4 | 3, 5 | 64 | 510.e2 | 4 |
+| 4 | 4 | 132 | 8976.w1 | 48 |
+| 4 | 6 | −380 | 214320.s1 | 816 |
+
+Each ratio is a whole number to 37 digits or more (10 of 10 with a curve of conductor below 10⁶; the two largest,
+at s = 7, are beyond the LMFDB). At 3 teeth s = 2, and at 4 teeth s = 0, 1, 2, the value of τ is an edge of the
+square net (0 or ±4) and there is no curve. The gluon at 3 teeth and s = 1 has the quark's curve at s = 4, and so
+does the gluon at 4 teeth and s = 3, 5.
+
+**Reading.** The physical gluon in a fixed gear is, on the plane, a member of the square net's family over the
+field of the teeth, with whole-number relations between its mean of log |P| and the slopes of named curves. The
+difference from the photon is not in this equation's field. It is in the top of the band, which lies above 4 for
+the gluon at every N. Asymptotic freedom and the gap are statements about the sum over all the levels and all four
+directions: the cost of the gear is the mean of log |τ − a_N(8 − u₃ − u₄)| over the four step factors
+(`gear_cost.py` computes it as a sum). That mean belongs to a variety of 3 dimensions, fibred in products of two
+square nets, and its L-function is the next target. An estimate, not a result: the sum of products of the two a_p
+over s has mean square p³ × 1.0 at 3 and 4 teeth (76 primes), the size of one piece with two numbers of size p^(3/2).
+
+## Group Elements on the Edges: The Gell-Mann Elements as Rotors, and a Count of Rotors by Size (2026-12-21, `rotor_count.py`)
+
+**What the earlier counts left out (the user's objection, 2026-12-21).** `su3_stencil.py` builds F and its
+constraints from group elements on the edges, and the cube law, which is the d of F = dA + A², holds for them. Every
+count after it (`gear_extensions.py`, `gluon_gear.py`) fixed the edges to one gear along the diagonal and counted
+the labels of a small wave on top, written in plain numbers. No count so far has a group element as its unknown,
+and the part of A² between two changing components is in none of them.
+
+**The model.** Three planes with unit vectors (e_k, f_k), k = 1, 2, 3, and the bivector J = e₁f₁ + e₂f₂ + e₃f₃,
+which turns every plane by the same angle. Of the 15 bivectors, 9 commute with J: J itself and
+
+    e_j f_k − f_j e_k,   e_j e_k + f_j f_k   (j < k),     e₁f₁ − e₂f₂,     (e₁f₁ + e₂f₂ − 2 e₃f₃)/√3.
+
+Acting on the vectors by x → (Bx − xB)/2, read on z_k = x_k + i y_k, these eight are the eight Gell-Mann elements
+(8 of 8, exact), with the same products (64 of 64). A group element on an edge is the rotor exp(−B/2), acting on
+shapes by R x R̃ (unitary with determinant 1 to 10⁻¹⁶). The six of the first kind turn two planes into each other;
+the last two turn the planes against each other. The gear of the earlier sections is the rotor of e₁f₁ − e₂f₂.
+
+**The count.** A rotor has whole-number parts over a size n when it is M/√n with
+
+| Group | M | Condition | By hand |
+|---|---|---|---|
+| U(1) | a + b i | a² + b² = n | 3 + 4i, n = 25 |
+| SU(2) | a + b i + c j + d k | a² + b² + c² + d² = n | 1 + 2 e₁e₂, n = 5: turns e₁ to (−3e₁ − 4e₂)/5 |
+| SU(3) | 3 × 3 array over Z[i] | M M⁺ = n | rows (1, 1, 0), (1, −1, 0), (0, 0, 1 + i), n = 2 |
+
+It acts on shapes by M x M⁻¹, a rotation whose entries are fractions over n. For SU(3) the array is unitary after
+division by √n, and its determinant is a phase that M x M⁻¹ does not see. The units (n = 1) number 4, 8 and 384.
+
+| n | 1 | 2 | 3 | 4 | 5 | 7 | 8 | 9 | 10 | 13 | 16 | 17 | 18 | 20 | 25 | 26 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SU(2), ÷ 8 | 1 | 3 | 4 | 3 | 6 | 8 | 3 | 13 | 18 | 14 | 3 | 18 | 39 | 18 | 31 | 42 |
+| SU(3), ÷ 384 | 1 | 7 | 0 | 31 | 64 | 0 | 127 | 85 | 448 | 368 | 511 | 616 | 595 | 1984 | 2607 | 2576 |
+
+SU(2) is the sum of the divisors of n (of its odd part, times 3, for even n): 17 of 17. The SU(3) count is a product
+over the primes of n, and the piece of a prime depends on how the prime splits in Z[i]:
+
+| Prime | Piece at p | Piece at p² |
+|---|---|---|
+| p = 1 mod 4 (p = a² + b²) | 2 (p² + p + 2) | 2 p⁴ + 3 p³ + 6 p² + 5 p + 7 (2607 at p = 5) |
+| p = 3 mod 4 | 0 | p⁴ + p + 1 |
+| p = 2 | 2^(2k+1) − 1 at 2^k | |
+
+The rule was fitted on n ≤ 13 and predicted the counts at 16, 17, 18, 20, 25, 26: 6 of 6. The piece at p² for a
+split prime was computed beforehand from the lattices between Z[i]³ and p² Z[i]³.
+
+**The face.** Steps of size p along one direction and q along the other, p ≠ q. A face without flux is one rotor of
+size pq split in the two orders, U_p U_q = U_q′ U_p′.
+
+| Group | p, q | Rotors of size pq | Each is a product, in both orders, in | Faces without flux |
+|---|---|---|---|---|
+| SU(2) | 3, 5 | 192 | 8 ways | 12,288 of 2,359,296 |
+| SU(2) | 3, 7 | 256 | 8 ways | 16,384 of 4,194,304 |
+| SU(2) | 5, 7 | 384 | 8 ways | 24,576 of 9,437,184 |
+| SU(3) | 2, 5 | 172,032 | 384 ways | 25,367,150,592 of 4,363,961,650,642,944 |
+
+The number of ways is the number of units, which is a change of frame at the corner between the two steps. The two
+edges at one corner of a face therefore fix the other two: 4 of 4 cases. With p = q = 3 in SU(2) this fails for the
+8 rotors 3 × unit, which split in 32 ways.
+
+**Reading.** A rotor of prime size is a step of prime size in the group, and the count per prime is the number of
+such steps. A face without flux is the statement that steps of different prime sizes can be reordered in exactly
+one way. Flux is the failure of two such splittings to agree, and it is again a rotor with whole-number parts, of
+size dividing (pq)².
+
+**Literature (from memory, not searched).** The eight bivectors of three planes are in Doran, Hestenes, Sommen and
+Van Acker (1993). The SU(2) count is Jacobi's, the unique splitting is Hurwitz's, and the walk on rotors of prime
+size is that of Lubotzky, Phillips and Sarnak. The SU(3) pieces are degrees of Hecke operators of a unitary group.
+A gauge field on a mesh with these rotors on its edges and one prime per direction was not found.
+
+**Next targets.** (1) The faces with flux, counted by their cost: for SU(2) the cost of a face is 1 − γ·δ/(pq) for
+two whole-number vectors γ, δ of length² pq, so the count by cost is the number of pairs with a given inner product.
+(2) The characteristic equation of the flux of a face and its field: quadratic for SU(2), cubic over Q(i) for SU(3).
+(3) The cube with three primes, and the 4D cell with four. (4) The Eisenstein integers in place of Z[i]: the centre
+of SU(3), the gear of 3 teeth, consists of units there.
+
+**A triplet around a loop (`triplet_loops.py`).** A fermion's full step is S_μ = e_μ T_μ, and S_μ S_ν = −F S_ν S_μ:
+the sign from the vectors times the flux, which turns the three copies by three angles that sum to zero. For the
+216 unit rotors of determinant 1 over the Eisenstein integers, the 46,656 pairs of steps sort by the turns of F as
+(0, 0, 0): 4,104; (0, ½, ½): 4,536; (⅓, ⅓, ⅓) and (⅔, ⅔, ⅔): 864 each; (0, ⅓, ⅔): 27,216; (0, ⅙, ⅚): 3,888;
+(⅓, ⅚, ⅚) and (⅙, ⅙, ⅔): 2,592 each. Over Z[i] (96 units, 9,216 pairs): (0, 0, 0): 960; (0, ½, ½): 960;
+(0, ⅓, ⅔): 4,608; (0, ¼, ¾): 1,920; (½, ¾, ¾) and (¼, ¼, ½): 384 each. A half turn on exactly one copy does not
+occur, since the turns sum to zero.
+
+## Gluon Field Solutions Among the Unit Fields (2026-12-21, `unit_solutions.py`)
+
+**The system.** Each of the four directions of the mesh carries one unit rotor T_μ of SU(3) over the Eisenstein
+integers (216 of them), the same on every site. The flux of a plane is F = T_μ T_ν T_μ⁻¹ T_ν⁻¹ and the cost is the sum
+over the six planes of 3 − Re tr F. A solution has the traceless antihermitian part of
+E_μ = Σ_ν [F(μ, ν) + F(μ, ν⁻¹)] equal to zero for all four μ. The equation agrees with a finite difference of the
+cost (5 × 10⁻¹⁰), and commuting steps give E = 0.
+
+**One plane.** 10,368 of the 46,656 pairs are solutions: the flux is flat (4,104), a half turn on two copies
+(4,536), or a third turn on all three (864 + 864). The mixed kinds, (0, ⅓, ⅔) among them, are never solutions on
+one plane.
+
+**Four directions.** 18,569,088 of the 216⁴ = 2,176,782,336 fields are solutions (0.853%). In 17,076,096 every
+plane is a solution by itself. In 1,492,992 no plane is, and the pulls of the planes cancel: 559,872 of these have
+the flux (0, ⅓, ⅔) on all six planes, at cost 18.
+
+| Cost | 0 | 4 | 8 | 12 | 16 | 18 | 20 | 24 | 27 |
+|---|---|---|---|---|---|---|---|---|---|
+| Solutions | 2,107,296 | 559,872 | 1,469,664 | 1,656,288 | 839,808 | 746,496 | 2,449,440 | 653,184 | 124,416 |
+
+The table holds the whole-number costs with the most solutions; the 22 values of the cost are in
+`unit_solutions.json`. The commonest pattern is one flat plane with five half turns (2,449,440, cost 20), then all
+flat (2,107,296). The top, cost 27, is a third turn on every plane.
+
+**Next targets.** The count per change of frame; which solutions are stable (the levels of the second-order cost
+around each); the same count with steps of prime size in place of units.
+
+**The pieces at a solution (`solution_pieces.py`).** The covariant step along μ carries the neighbour's value back
+along the edge, turned by the edge's group element, and multiplies it by the step factor X_μ: X_μ T_μ on the triplet
+and X_μ R(T_μ) on the eight components of the field, R the rotation of the eight that T induces. The characteristic
+equation of the sum of the steps splits into one piece for each set of components the steps cannot separate.
+
+| Solution (the six planes) | The triplet splits as | The eight split as |
+|---|---|---|
+| all flat | 1 + 1 + 1 | eight of 1 |
+| a third turn on every plane | 3 | eight of 1 |
+| one flat, five half turns | 3 | 1 + 1 + 3 + 3 |
+| the weave (0, ⅓, ⅔) on every plane | 3 | 2 + 2 + 2 + 2 |
+
+One representative of each. With a third turn on every plane the triplet's equation is
+s³ − 12 s = Σ_μ (X_μ³ + X_μ⁻³) + 3 × (eight products of three different steps, with coefficients 1, w, w²), and on
+one plane with the clock and the shift it is s³ − 6s = X₁³ + X₁⁻³ + X₂³ + X₂⁻³ (`mining/strong-su3`). Next: the
+pieces of size 2 and 3 of the eight, as equations, and their counts modulo p.
+
+## The Woven Pieces as Equations, Their Top, and Their Count Modulo p (2026-12-21, `woven_pieces.py`)
+
+**The system.** The solution with the flux (0, ⅓, ⅔) on all six planes: three steps swap two copies and the fourth
+cycles the three. The operator is M = Σ_μ (X_μ R_μ + R_μ⁻¹/X_μ) on the eight components of the field, with levels s;
+8 − M is the covariant second difference. With all steps equal to 1 every component obeys the free
+s = Σ_μ (X_μ + 1/X_μ).
+
+**The equations.** With a_i = X_i + 1/X_i for the three swapping directions, b = X₄ + 1/X₄ for the cycling one, and
+q = a₁² + a₂² + a₃² − a₁a₂ − a₁a₃ − a₂a₃:
+
+| Piece | Equation |
+|---|---|
+| A (twice) | s² + b s + b² − 3 = q |
+| B | s² + b s + b² − 3 = (a₁ + a₂ + a₃)² |
+| C | (s − b)² = q |
+
+All 1,600 levels at 200 random step factors lie on one of the three (5 × 10⁻¹⁴). The coefficients are whole numbers.
+By hand at X = 1: a_i = b = 2 and q = 0, so A gives s = −1, B gives s = 5 or −7, C gives s = 2. Both sides are norms
+of the Eisenstein integers: s² + b s + b² = |s − w b|² and q = |a₁ + w a₂ + w² a₃|².
+
+**The top.** The largest level over step factors of unit size is 7 on the weave, and 8 on the free mesh, on the
+solution with a third turn on every plane, and on the one with five half turns. By hand: B at b = −2 and
+a₁ + a₂ + a₃ = ±6 gives (s − 1)² = 36. The lowest level of 8 − M on the weave is therefore 1. The rule: a level 8
+needs one component that every step returns to itself, which is a piece of size 1, and the weave has none. This is
+the covariant second difference of the eight components; the full wave operator, with the term in which the flux
+turns the wave, is the next target.
+
+**The count.** N(s) is the number of (X₁, …, X₄) modulo p on a piece (the fast count agrees with the plain one at
+23 of 23 cases). On the free mesh the level is shared between the directions on a line, t = s − b. On piece B it is
+shared on a conic, t² = b² + s b + s² − 3 with t = a₁ + a₂ + a₃, and with b = X₄ + 1/X₄ this is the elliptic curve
+y² = X⁴ + s X³ + (s² − 1) X² + s X + 1.
+
+| s | 0 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Curve of piece B | 24.a4 | 240.a3 | 360.a2 | 1008.d3 | 210.a2 | 720.c6 |
+
+The number of points (X₄, t) is p − 3 − a_p at 258 of 258 good primes below 200, and
+N_B = (p − 3 − a_p)(p − 1)³/p + a remainder between −1.8 p² and +1.7 p². At s = 1 and s = 2 the conic touches or
+splits and there is no curve. Pieces A and C have no such term: (N − p³)/p² stays between −6.4 and +1.5 at all
+46 primes and 8 values of s. The remainders, of size p², are not identified.
+
+## Group Elements With Entries Modulo p: Two Steps on a Face, Counted by Flux (2026-12-21, `group_mod_p.py`)
+
+**The question (user).** The counting of SU(3) field solutions is stuck in its formulation. For QED the roots of
+unity were counted modulo p; the case that does not commute has not been cracked.
+
+**What each earlier count had as its unknown.**
+
+| Script | Unknown | Equation | Where p enters |
+|---|---|---|---|
+| `sl3_gap.py` | the group modulo N | none (energy levels) | no count is made |
+| `gear_extensions.py`, `gluon_gear.py`, `woven_pieces.py` | the step factors of a wave, with the gluon field frozen | the wave's equation | the step factors, which is the commuting part |
+| `rotor_count.py` | group elements with whole-number parts of size n | a flat face | n is a size and not a modulus |
+| `unit_solutions.py` | group elements, the 216 units | the field equation | nowhere |
+
+In QED the roots of unity did two jobs: they were the values of the photon's turns modulo p, and they were the
+tool of the count. For SU(3) the two jobs separate, and no count above has a group element with entries modulo p
+as its unknown. `unit_solutions.py` has the right unknown and the right equation over a ring with no prime in it.
+
+**The formulation.** The equations of `su3_stencil.py` and `unit_solutions.py` are polynomial identities in the
+entries of the group elements, and they are kept as they are. The entries are read modulo p, so every edge ranges
+over the group modulo p.
+
+| Group | Modulo p | Number of elements |
+|---|---|---|
+| U(1) | a + b i with a² + b² = 1 | p − 1 for p = 1 mod 4, p + 1 for p = 3 mod 4 (14 of 14 primes from 3 to 47) |
+| SU(2) | rotors with a² + b² + c² + d² = 1 | p³ − p (5 of 5) |
+| SU(3) | SL(3, F_p) at the primes that split in the ring of the entries; the unitary group over the field of p² elements at the others | p³ (p² − 1)(p³ − 1) for SL(3, F_p) |
+
+By hand, U(1) at p = 3: (±1, 0) and (0, ±1), which is p + 1 = 4. The gear of the photon modulo p therefore has
+p − 1 or p + 1 teeth, by how p splits in Z[i]. The gears of SL(3, F_p) have (p − 1)², p² − 1 and p² + p + 1 teeth:
+the three copies fixed, two swapped, and three cycled. The orders of the elements that are prime to p divide
+p² − 1 or p² + p + 1 at p = 2, 3, 5 (3 of 3), and the largest are 7, 13 and 31.
+
+This is not the stand-in of `sl3_gap.py` again. That script asked the group modulo N for energy levels, which
+need elements near 1. A count of solutions needs none: the units modulo p are not near the circle either.
+
+**The counting tool.** A character of a group is the diagonal sum of its elements written as arrays that do not
+split into smaller blocks, and its value at 1 is the size of the array.
+
+| | Commuting (the photon) | Not commuting (the gluon) |
+|---|---|---|
+| Group | a gear of N teeth | G, for example SU(3) modulo p |
+| Characters | χ_k(g) = zᵏᵍ, the roots of unity | one for each kind of array |
+| Size χ(1) | 1 | differs from one character to the next |
+| The test for g = 1 | (1/N) Σ χ_k(g) | (1/\|G\|) Σ χ(1) χ(g) |
+| Pairs with A B = F B A | N² if F = 1, none otherwise | \|G\| Σ χ(F)/χ(1) (Frobenius, 1896) |
+
+The division by χ(1) comes from one step: the mean of B A⁻¹ B⁻¹ over all B, inside an array that does not split,
+is a multiple of 1, and the multiple is χ(A⁻¹)/χ(1).
+
+By hand, the eight quaternions ±1, ±i, ±j, ±k. Four characters have size 1 and the value 1 at both 1 and −1; one
+has size 2, the quaternions as rotors, with the values 2 and −2. Pairs with flux 1: 8 × (4 + 2/2) = 40. Pairs with
+flux −1: 8 × (4 − 2/2) = 24, which is 6 × 4, since each of ±i, ±j, ±k anticommutes with four others. The direct
+count gives 40 and 24 of the 64 pairs. The characters of size 1 see only the commuting part and give the same sum
+at both fluxes; the character of size 2 separates them. A gear of N teeth, the clock and the shift, is a
+character of size N.
+
+**Measured: SU(2).** Two constant steps A, B, the flux F = A B A⁻¹ B⁻¹, and counts per frame (pairs divided by the
+order of the group).
+
+| p | Rotors | Flat (rule p + 4) | Flux −1 | Flux with 2⟨F⟩ = k against the surface | Field equation on one plane |
+|---|---|---|---|---|---|
+| 3 | 24 | 7 | 1 | 2 of 2 | 8 |
+| 5 | 120 | 9 | 1 | 4 of 4 | 10 |
+| 7 | 336 | 11 | 1 | 6 of 6 | 12 |
+| 11 | 1,320 | 15 | 1 | 10 of 10 | 16 |
+| 13 | 2,184 | 17 | 1 | 12 of 12 | 18 |
+
+- The surface. With x, y, z twice the scalar parts of A, B and AB, twice the scalar part of F is
+  x² + y² + z² − xyz − 2. For k ≠ 2 the pairs with 2⟨F⟩ = k number the order of the group times the points modulo
+  p of x² + y² + z² − xyz − 2 = k (34 of 34 values of k). The three numbers are the form of u = X + 1/X for steps
+  that do not commute, and k = 2 holds the commuting steps of QED.
+- The rule. The surface has p² + [3 (k − 2 | p) + (k² − 4 | p)] p + 1 points, with (a | p) equal to +1 when a is a
+  square modulo p, −1 when it is not, and 0 when p divides a: 312 of 312 cases, p < 48, k ≠ 2. A first guess with
+  (k + 2 | p) in the place of (k² − 4 | p) passed 15 of 29 cases and was dropped.
+- The fields. The turn λ of the flux solves λ² − kλ + 1 = 0, whose discriminant is k² − 4, so (k² − 4 | p) is +1
+  when the turn lies in the gear of p − 1 teeth and −1 when it lies in the gear of p + 1 teeth. k − 2 is the square
+  of λ^½ − λ^−½, the same for the half turn. For a gear of N teeth, k = 2 cos(2π/N), these are the fields of the
+  roots of 1 of order N and 2N.
+- By hand at p = 3. The 24 rotors are the unit quaternions with whole or half-whole parts. Flux −1 is k = 1 modulo
+  3, the surface has the single point (0, 0, 0), and the rule gives 9 − 9 + 1 = 1.
+- The field equation holds only for flat flux and for flux −1: p + 5 per frame at 5 of 5 primes.
+
+**Measured: SU(3) as SL(3, F_p).**
+
+| p | Order | Flat | Rule | Flux a multiple of 1, not 1 | F² = 1, F ≠ 1 | Field equation: all | Of a kind the real group lacks |
+|---|---|---|---|---|---|---|---|
+| 2 | 168 | 6 | 6 | 0 | 11 | 20 | 3 |
+| 3 | 5,616 | 12 | 12 | 0 | 130 | | |
+| 5 | 372,000 | 30 | 30 | 0 | 856 | 892 | 6 |
+| 7 | 5,630,688 | 64 | 64 | 2 | 3,438 | 3,576 | 72 |
+
+- Flat settings per frame are p² + p, and 8 more when p = 1 mod 3: 4 of 4 primes. This is the number of classes,
+  the column "Classes" of the table of `sl3_gap.py`, read as a count of solutions.
+- The centre gear of 3 teeth exists at p = 7, where the two elements w of the centre have one setting per frame
+  each, as predicted before the run. At p = 2, 3, 5 SL(3, F_p) has no centre.
+- The field equation on one plane is: P(F) commutes with A and with B, with P(F) = F − F⁻¹ less the mean of its
+  diagonal. The direct form of `unit_solutions.py` gives the same number of solutions (3,360 at p = 2 and
+  331,824,000 at p = 5). It is not counted at p = 3, where the mean of the diagonal has no meaning.
+- Every solution has flat flux, flux in the centre, or F² = 1, as among the units of `unit_solutions.py`, except
+  for the last column. There all three turns of F equal 1, F is not 1, and P(F)² = 0 (a separate run at p = 5 and
+  7). The real group has no such element.
+- At p = 2 the half turn −1 equals 1, and the column F² = 1 holds elements of another kind.
+
+**Reading.** The group modulo p is the range of an edge, the characters are the tool, and the roots of unity
+return one level up: the characters of the group modulo p are labelled by a gear of one of the three kinds and a
+root-of-unity character of that gear (the standard theory of Green and of Deligne and Lusztig, quoted and not
+recomputed). The flat and centre counts are polynomials in p that depend on p modulo 3, so their L-function is
+made of shifted zeta functions and the character of Q(√−3), the field of the centre's three teeth. A flux that is
+not in the centre gives a surface with square roots of its own.
+
+**Literature (searched 21 December 2026).** The gears with flux in the centre are the twist eaters of the twisted
+Eguchi–Kawai model (González-Arroyo and Okawa, 1983): known. The flat and centre counts by Frobenius's formula are
+those of Hausel and Rodriguez-Villegas (2008) and Mereb: known. The count of the surface is known (Carlitz for
+k = −2; de Courcy-Ireland and Lee). The field equation with flux, counted with group elements modulo p, was not
+found in two searches.
+
+**Next targets.** (1) Four directions with entries modulo p, the form of `unit_solutions.py`: the solutions that
+balance across planes, the weave among them, as families with a count for each prime. (2) The unitary group over
+the field of p² elements at the primes that do not split, where the centre gear exists for p = 2 mod 3. (3) The
+count by flux from the characters, whose sizes are polynomials in p. (4) The quark's and the gluon's pieces on
+each family; `woven_pieces.py` is this on one member.
