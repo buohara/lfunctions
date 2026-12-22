@@ -5294,3 +5294,204 @@ balance across planes, the weave among them, as families with a count for each p
 the field of p² elements at the primes that do not split, where the centre gear exists for p = 2 mod 3. (3) The
 count by flux from the characters, whose sizes are polynomials in p. (4) The quark's and the gluon's pieces on
 each family; `woven_pieces.py` is this on one member.
+
+## The SU(2) Field on a Surface, Summed Modulo p: Tooth-Number Kloosterman Sums on Two Gears, and the Nets Inside (2026-12-21, `kloosterman_faces.py`)
+
+**The question (user).** Whether the Kloosterman sum has a generalization for groups that do not commute, and a
+trial of it: the SU(2) form of `tooth_count.py`.
+
+**The system.** A torus cut into n faces: the plane mesh of n sites in a row, closed in both directions, with a
+rotor of SU(2) modulo p on each of its 2n edges. A face with flux F has the weight e(β · 2⟨F⟩/p), the photon's
+weight χ(x (g + 1/g)) with a group element in the place of the turn: 2⟨F⟩ is the sum of the two turns of F. Two
+faces are the two-site cell on one plane. The sum over all fields is
+
+    Z_n(β) = Σ over s of fields_n(s) e(β s/p),      fields_n(s) = the number of fields whose faces have total 2⟨F⟩ = s.
+
+What is not in it: the quark, and the two-site cell of the 4D mesh, where three planes share an edge and the faces
+of the other three planes carry A_j A_k A_j⁻¹ A_k⁻¹. On a surface every edge lies in two faces.
+
+**The coefficients are the photon's sums in tooth numbers, on two gears.** The face weight is a sum over the
+characters, w = Σ c_χ χ. The group has p + 4 characters, and for every one of them
+
+    (p² − 1) c_χ / χ(1) =  K_k(β) = Σ over the gear of p − 1 teeth of wᵏ e(β (x + 1/x)/p),   or
+                          −K′_k(β), the same sum over the gear of p + 1 teeth,
+
+with k the tooth number of the character: 3,788 of 3,788 cases (p = 3 to 31, every character, every β ≠ 0). The
+gear of p + 1 teeth is the elements of unit norm in the field of p² elements. The plain sum on it is minus the
+Kloosterman sum, K′₀ = −K₀ (10⁻¹⁴). K_k is the sum that `tooth_count.py` attaches to the tooth number k of a photon
+gear; SU(2) uses the same sums and adds the second gear.
+
+By hand at p = 3. K(1) = e(2/3) + e(1/3) = −1. The 24 rotors have scalar part 0 (six: ±i, ±j, ±k), 1 (nine) and −1
+(nine), so the weight summed over the group is 6 + 9 (e(2/3) + e(1/3)) = −3 = p K.
+
+**A surface is summed exactly.** Z_n = |G|²ⁿ Σ over χ of (c_χ/χ(1))ⁿ, which is the form of Migdal's sum. Against
+the direct sum over all fields, with no characters: n = 1 to 4 at p = 3, 5, 7, 11 and every β, 104 of 104 values, to
+10⁻¹⁶ of the largest.
+
+**The nets inside.** Read as a count by action, the sum is made of counts on meshes:
+
+    2 (p² − 1)ⁿ fields_n(s)/|G|²ⁿ = 2 M_n(s) + (p − 1) N_n(s) + (−1)ⁿ (p + 1) N′_n(s) + 3 (signed counts) + a constant in s
+
+| Piece | What it counts | From which characters |
+|---|---|---|
+| M_n(s) | step factors x₁, …, x_n modulo p with Σ (x + 1/x) = s: the free mesh of n directions at energy s | the trivial character and the one of size p |
+| N_n(s) | the same with the product of the step factors equal to 1 | the characters of the gear of p − 1 teeth |
+| N′_n(s) | the same on the gear of p + 1 teeth | the characters of the gear of p + 1 teeth |
+| signed counts | each step factor with the sign of its tooth, the product free | the four characters of half size |
+
+50 of 50 cases, p = 3 to 31 and n = 1 to 5. Each face brings one step factor, the turn of its flux. The signed
+counts are powers of a Gauss sum and hold only Legendre symbols.
+
+| Faces | Free mesh M_n | Net with product 1 |
+|---|---|---|
+| 2 | the square net | 2 (x + 1/x) = s, no curve |
+| 3 | the simple cubic mesh | the triangular net x + 1/x + y + 1/y + xy + 1/(xy) = s |
+| 4 | the 4D mesh | four step factors of product 1, the net with 8 neighbours (the body-centred cubic) |
+
+**The curves.** At a whole energy s the square net and the triangular net are elliptic curves, the entries of the
+knowledge base (`semiconductor/square`, `semiconductor/triangular`).
+
+| s | −6 | −5 | −4 | −3 | −2 | −1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Square net | 120.b5 | 15.a6 | | 21.a6 | 24.a5 | 15.a7 | | 15.a7 | 24.a5 | 21.a6 | | 15.a6 | 120.b5 | 231.a4 |
+| Triangular net | 36.a2 | 66.a3 | 20.a3 | | | 14.a5 | 36.a4 | 30.a8 | 20.a4 | 90.a4 | 84.b4 | 14.a6 | | 30.a6 |
+
+- On the gear of p − 1 teeth the square net has p − 3 − a_p points and the triangular net p − 5 − a_p; on the gear
+  of p + 1 teeth both have p + 1 − a_p. All 21 curves pass at every good prime from 5 to 31 (7 to 9 primes each,
+  on both gears).
+- Two faces: fields₂(s) = −p⁴ (p² − 1)² a_p(square net at energy s) + terms in Legendre symbols. The SU(2) field
+  on the two-site cell of one plane, counted by its action, carries the square net's curve: 15.a at s = ±1 and ±5.
+- Three faces: the two gears combine to ½ (p − 1)(−a_p) − ½ (p + 1)(−a_p) = +a_p, so
+  fields₃(s) = p⁶ (p² − 1)³ [M₃(s) + a_p(triangular net at energy s)] + terms in p and Legendre symbols.
+- Four faces hold the count of the 4D mesh at energy s, the mesh of the free electron and photon, whose special
+  values carry 6.4.a.a.
+
+**SU(3).** The face weight e(β (tr g + tr g⁻¹)/p) summed over SL(3, F_p) is the triangular net's sum on the three
+gears,
+
+    Σ over g = |G| [ Tri₁/(6 (p − 1)²) + Tri₂/(2 (p² − 1)) + Tri₃/(3 (p² + p + 1)) ],
+
+with Tri the sum of the same weight over the gear of (p − 1)², p² − 1 and p² + p + 1 teeth: 12 of 12 values of β at
+p = 3, 5, 7 (−15,636.077 at p = 5, β = 1, both ways). On the first gear the turns are x, y, 1/(xy), and
+tr g + tr g⁻¹ is the left side of the triangular net's equation. The numbers 6, 2, 3 are the sizes of the three
+kinds of reordering of three copies. The Kloosterman sum of SU(2) is the chain x + 1/x; that of SU(3) is the
+triangular net.
+
+**Reading.** A gauge field on a surface, summed modulo p, is a combination of free meshes: one direction for each
+face, with the product of the step factors tied to 1 by the characters of each gear and left free by the trivial
+character. The group sets the net of one face (the chain for SU(2), the triangular net for SU(3)), and the number
+of faces sets the number of copies. The L-functions are those of nets already in the knowledge base, so a row of a
+gauge field on a surface is read from rows of materials. This is the surface only; where faces share edges three
+at a time the sum does not reduce this way.
+
+**Literature (searched 21 December 2026).** The sum over characters on a surface is Migdal's (1975), the
+characters of SL(2, F_p) are classical, and the sum of an additive character of the trace over GL(n, F_p) is known
+(Kim 1998; Erdélyi and Tóth 2024). A gauge field on a surface summed modulo p, with the nets inside, was not found
+in one search.
+
+**Next targets.** (1) SU(3) on a surface of n faces: the prediction is the triangular net taken n times, with the
+turns tied by the characters of the three gears. (2) Three faces round a shared edge, the first cell that is not a
+surface, by the same characters with the rule for three characters meeting on an edge. (3) The quark's weight in
+characters on the two-site cell of one plane. (4) The count at a special value of the 4D mesh for four faces, and
+whether the gauge sum has a zero or a constant there.
+
+## A Covariant Derivative With the Symmetry SU(3) and No Mesh: Its Variety, Its Sums Modulo p, and the L-Functions by Representation (2026-12-21, `kloosterman_su3.py`)
+
+**The question (user).** Whether the mesh can be skipped: from a covariant derivative, find its variety, the
+Kloosterman sums, the L-functions and the characters, and read constants from them. The trial is a derivative with
+the symmetry SU(3), with asymptotic freedom and the mass gap in view.
+
+**The derivative.** On the line of one coupling t,
+
+    D = d + (N + t E) dt/t,      N = e₁₂ + e₂₃ (one step up the three copies),   E = e₃₁ (the step that closes the ring).
+
+The field N + tE lies in the algebra of SL(3). A flat section is (f, θf, θ²f) with θ = t d/dt, and it obeys
+θ³ f = t f, so f = Σ tⁿ/n!³. For two copies the same construction gives θ² f = t f and f = I₀(2√t), the photon's
+face of `tooth_count.py`.
+
+**The variety.** f is the mean of exp(x + y + t/(xy)) over the two turns x, y: the term without x and y in the
+expansion is Σ tⁿ/n!³. The variety is x + y + z = s with xyz = t. It is the weight exp(β tr U) of one face on the
+three turns of U in SU(3), with t = β³: the weight of `su3_three_faces.py` (tr U alone). The derivative in the
+coupling and the count by action are the two transforms of one object.
+
+**Modulo p.** The sum of e((x + y + t/(xy))/p) over the units x, y is the Kloosterman sum Kl₃(t). For each t it is
+α₁ + α₂ + α₃ with |α| = p and α₁α₂α₃ = p³ (Deligne), so the numbers α/p are a class θ_t of SU(3). Each prime gives
+p − 1 classes in the compact group itself, with three numbers per prime and per t. The group of the family is
+SU(3) (Katz).
+
+**The sums by representation.** B(a, b; p) = p^(a+b) Σ over t of χ_(a,b)(θ_t), exactly, for the 15 representations
+with a + b ≤ 6 and a ≥ b, at the 76 primes from 5 to 397. The arithmetic is done modulo three primes ℓ = 1 mod p,
+where a p-th root of 1 exists, and joined by the Chinese remainder theorem.
+
+By hand. B(1,0) = Σ Kl₃(t) is the cube of the sum of e(x/p) over the units, (−1)³ = −1. From Gauss sums,
+Σ |Kl₃(t)|² = (1 + (p − 2) p³)/(p − 1) = p³ − p² − p − 1, so B(1,1) = −(p + 1); at p = 5 this is 94 − 100 = −6.
+Both hold at 76 of 76 primes, with B(2,0) = −1 − p².
+
+**The split.** −B = (the end t = 0) + (the end t = ∞) + (a pure part).
+
+| End | What it contributes | Source |
+|---|---|---|
+| t = 0, strong coupling | p^(a+b−j) for each piece of spin j of the representation under the rotations SO(3) inside SU(3) | N is one chain through the three copies |
+| t = ∞, weak coupling | p^(a+b) times a sign, for each vector of weight zero fixed by the turn of the three copies | the three solutions exp(3ωʲ t^(1/3)), one for each element of the centre |
+| pure part | rank = (dimension − zero weights)/3 − pieces under SO(3) − fixed vectors | |
+
+| (a, b) | Dimension | Rank of the pure part | Result | Cases |
+|---|---|---|---|---|
+| (1,0), (1,1), (2,0) | 3, 8, 6 | 0 | −B = 1, p + 1, p² + 1 | 76 of 76 each |
+| (3,0) | 10 | 0 | −B = 1 + p² + χ₋₃(p) p³ | 76 of 76 |
+| (2,1) | 15 | 2 | p³ a_p(14.2.a.a) | 75 of 75 |
+| (4,0) | 15 | 2 | p³ a_p(14.4.a.b) | 75 of 75 |
+| (2,2) | 27 | 2 | p³ a_p(6.4.a.a), end at ∞ equal to p⁴ | 76 of 76 |
+| (3,1) | 24 | 4 | p³ c_p, c_p = −9, −27, −12, 15, 6, −59, … at p = 5, 7, 11, … | no form found |
+| (5,0) | 21 | 4 | p³ c_p, c_p = 35, 81, 588, 645, 582, −356, … | no form found |
+| (6,0), (4,1), (3,2), (3,3) | 28, 35, 42, 64 | 4, 6, 8, 10 | counted, not split | |
+
+- The three forms are forms of this repository: 14.a is the curve of the triangular net at energies −1 and 5,
+  6.4.a.a is the form of the constants of the 4D mesh and of the constant of asymptotic freedom, and both arrive
+  here from one derivative with no mesh and no gauge field summed.
+- The end at ∞ of (3,0) is the character of Q(√−3), the field of the centre of SU(3).
+- The primes of the level divide the norms of the weights of the representation, m₁ + m₂ω + m₃ω²: 2 and 7 for
+  (2,1) and (4,0), 2 and 3 for (2,2); 3 of 3. The norms are the energies of the states on a loop (the lattice of the
+  triangular net, norms 3 and 7 lowest). Prediction: the primes 2, 7, 13 for (3,1) and 2, 5, 7, 13 for (5,0).
+- The pieces of rank 4: c_p is not a_p(f) + p a_p(g) with f, g rational forms of level up to 3000, and not the
+  trace of a pair of conjugate forms of level up to 4000 (weights 2, 4, 6). They are candidates for L-functions of
+  degree 4 with no counterpart among the cards.
+
+**Literature (searched 21 December 2026).** The derivative is Frenkel and Gross (2009); the sums for a general
+group are Heinloth, Ngô and Yun (2013). The three forms of rank 2 are Theorem 1.7 of Y. Qin, "L-functions of
+Kloosterman sheaves" (arXiv 2305.04882), read in the paper itself: Sym⁴ Kl₃ with 14.4.a.b, Kl₃^(2,1) with
+14.2.a.a, Kl₃^(2,2) with 6.4.a.a. The count here is independent and reproduces it. The same paper notes that
+6.4.a.a is also the form of the sixth moment of Kl₂ and asks for a geometric reason (its Conjecture 5.19). The
+pieces of rank 4 are not in that theorem.
+
+**Reading: the route without a mesh.** For a group with one face the route is: derivative in the coupling, its
+equation, its variety, sums modulo p, classes of the group, L-functions by representation. The row is filled with no
+enumeration: three numbers per prime of size p, the group SU(3), the transitions t = 0 and t = ∞. The mesh returns
+when faces share edges, because the derivative then has one coupling line for each way the faces are tied.
+
+**Reading: the two ends.** At t = 0 the solutions are series in t, the expansion in characters, and the end
+contributes powers of p. At t = ∞ they are exp(3ωʲβ) times series in 1/β, the expansion around the three elements
+of the centre, and the end contributes the character of Q(√−3). One face has no running; the running of
+`asymptotic_freedom.py` belongs to the volume of the 4D mesh, and its form 6.4.a.a comes from the free mesh for
+every SU(n). The classes θ_t are a stand-in for SU(3) with small steps, which `sl3_gap.py` lacked: p − 1 classes
+of the compact group, spread by Haar measure with error √p/p in every representation. Classes serve a surface,
+where only characters enter.
+
+**The count by action (user and Claude, 21 December 2026).** The square of the mesh derivative is
+D² = D·D + D∧D: the hopping, and the flux F on a face, which is the amount by which two steps fail to commute. The
+weight sees only the class of F, so the variety of a field with a force lies in the turns of its faces. The sum
+over one edge is a Kloosterman sum in the class of what the edge touches. The object to count is the number of
+fields with action s. For one face of SU(2), s = 2⟨F⟩:
+
+    real numbers:  ρ(s) = √(4 − s²)/2π          ∫ ρ(s) e^(βs) ds = I₁(2β)/β
+    modulo p:      N(s) = p² + p χ(s² − 4)       Σ N(s) e(βs/p) = p K(β)
+
+At p = 3 the count is 6, 9, 9 at s = 0, 1, −1 (the 24 rotors), and at p = 5 the total is 125 − 5 = 120. The square
+root is the Legendre symbol, and both obey one equation in s. The method for a cell: count N(s) at several primes
+with the edges summed out one at a time, read ρ(s), and take the mean of the action at a real β as one integral.
+
+**Next targets.** (1) The pieces of rank 4, (3,1) and (5,0): the sums over the field of p² elements give the full
+factor for each prime, and the prediction of the primes 2, 7, 13 and 2, 5, 7, 13 is tested. (2) Qin's conjecture in
+the language of the mesh: the sixth moment of Kl₂ is the free mesh of six directions at energy 0, and Kl₃^(2,2)
+lies in two faces and two reversed faces of SU(3); the identity of surfaces and meshes of `kloosterman_faces.py`
+is the tool. (3) The usual action tr U + tr U⁻¹, a derivative on two coupling lines. (4) Three faces round an edge.
