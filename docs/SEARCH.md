@@ -903,6 +903,83 @@ the cell of two sites. The numbers are in `experiments/mesh_lfunction/NOTES.md`.
 | Iwasawa ladders for towers of covers of a graph | known: the number of spanning trees follows the growth law with μ, λ, ν (Vallières and others). No tower with a gauge field was found |
 | The partition sum of a gauge field as a character sum modulo p | nothing found |
 
+## The Derivative Without a Mesh (22 December 2026)
+
+The user's proposal: physics need not be attached to a mesh. The geometric covariant derivative, with its
+connection and the signature of its space, determines the variety, the Kloosterman sums and the characters.
+
+**The mesh is a lattice.** A step is T_μ = exp(D_μ). The square D² is a quadratic form Q over the rational
+numbers, fixed by its dimension, its discriminant and one sign at every prime; the signature is the sign at the
+infinite prime. The signs multiply to +1 over all primes, so a change of signature is paid for at a finite prime.
+The null cone Q = 0 in four variables has p³ + χ(det Q)(p² − p) points: 33 at p = 3 for a² + b² + c² + d², and 21
+for t² − x² − y² − z², whose determinant is −1. The two forms differ at the primes that are 3 modulo 4, the
+character of Q(i).
+
+| What D Carries | Arithmetic |
+|---|---|
+| the rotors of a plane with bivector B | the elements of norm 1 of a quadratic field; modulo p they number p − χ(p), the factor of L(χ, 1). For the circle the product over p of p/(p − χ₋₄(p)) is π/4. |
+| the mass shell uv = m² of a plane | u and v are a step factor and its inverse, and the sum of e((u + v)/p) over the shell is the Kloosterman sum |
+| the dimension n | the transform of the quadric Q = m² is a Kloosterman sum for even n and a Salié sum, with a closed form, for odd n; over the real numbers these are Bessel functions of whole and of half-whole order |
+| the group | #SL₂(F_p) = p³(1 − p⁻²), and the product of p³/# over the primes is ζ(2) = π²/6; for SL₃ it is ζ(2) ζ(3) |
+| the characters of the group modulo p | a torus and a character of it: a gear and a tooth number |
+| the part that does not commute | a class of the group at each prime, whose trace is the Kloosterman sum |
+
+**A solution is what one turn round its source does.**
+
+    D = d − ½ dt/t        D f = 0  gives  f = √t        one turn round t = 0:  exp(∮ ½ dt/t) = −1
+
+This is Cauchy's integral of a simple pole, and Stokes's theorem says the same: the integral of the connection round
+a loop is the flux inside. Modulo 7 the squares are 1, 2 and 4, and the solution is the row
+
+    t      1   2   3   4   5   6
+    √t     +   +   −   +   −   −
+
+Across the primes, √5 has the sign + at 11 and 19 (4² = 5 modulo 11, 9² = 5 modulo 19) and − at 3, 7 and 13. The
+source is the bad prime.
+
+**Two kinds of source.**
+
+    mild:    D = d − a dt/t     f = t^a     modulo p: a character χ(t), a tooth number
+    sharp:   D = d − dt         f = e^t     modulo p: e(t/p)
+
+The form dt has a double pole at ∞ with residue zero, so Cauchy's integral does not see a sharp source. With both
+kinds, ∫ t^a e^(−t) dt/t is the Gamma function and Σ χ(t) e(t/p) is the Gauss sum. Cauchy's formula for a
+coefficient becomes a sum over the gear of p − 1 teeth:
+
+    I_k(2β) = (1/2πi) ∮ e^(β(z + 1/z)) z^(−k) dz/z            K_k(β) = Σ over x ≠ 0 of e(β(x + 1/x)/p) x^(−k)
+
+A Kloosterman sum is Cauchy's integral formula on the gear, and the tooth number k is the power of z that is
+picked out.
+
+**For a group.** One turn round a source gives an element of the group, and its class survives a change of frame.
+For SU(3) the class is three numbers of product 1. The translation of D F = J:
+
+| D F = J | Arithmetic |
+|---|---|
+| a solution with F = 0 away from the sources | a representation into the group |
+| one turn round a source | the class of a prime |
+| its trace in a representation V | the number of that prime, a Kloosterman sum for the 3 of SU(3) |
+| the places of J | the bad primes |
+| J = 0 everywhere | unramified everywhere, which over the rational numbers leaves only the trivial case (Minkowski) |
+
+A solution that its sources fix completely is called rigid, and the rigid solutions are the candidates for the
+elements of the table. The smallest for SU(3) is d + (N + tE) dt/t, with a mild source at 0 and a sharp source at
+∞. The mild sources with rational data have eigenvalues that are roots of 1, closed under conjugation, of product
+1: {1, 1, 1}, {1, −1, −1}, {1, ω, ω²}, {1, i, −i}, {1, ζ₆, ζ₆⁻¹}. A class at 0, a class at ∞ and one simple
+source at a third point give a hypergeometric equation of order 3, whose numbers per prime are products of Gauss
+sums.
+
+**Solutions with flux.** In 4D the equation D F = 0 has the first-order form F = ±F I, with I the unit 4-volume,
+which needs I² = +1: over the rational numbers for Euclid's signature, and after adjoining i for Minkowski's. The
+action of such a solution is a whole number k, the solutions of action k form a variety cut out by quadratic
+equations in arrays, and the count by action is a series in q^k in which the coupling is the variable of a modular
+form.
+
+**The running and the gap.** K₀(x), the solution of θ² f = x² f, is −log x + (log 2 − γ) near 0 and
+√(π/2x) e^(−x) far away. The coefficient of a logarithm is a residue: c(s) = (2s)² − 1/3 = 4 B₂(s + ½) for a
+charge of spin s, with (2s)² from D∧D and −1/3 = 4 ζ(−1) from D·D. A gap is a sharp end at long distance, and its
+value in units of the scale of the running is the constant that connects the two ends.
+
 ## Three Proposals With Wide Reach (20 December 2026)
 
 Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the

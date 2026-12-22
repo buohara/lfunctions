@@ -5495,3 +5495,83 @@ factor for each prime, and the prediction of the primes 2, 7, 13 and 2, 5, 7, 13
 the language of the mesh: the sixth moment of Kl₂ is the free mesh of six directions at energy 0, and Kl₃^(2,2)
 lies in two faces and two reversed faces of SU(3); the identity of surfaces and meshes of `kloosterman_faces.py`
 is the tool. (3) The usual action tr U + tr U⁻¹, a derivative on two coupling lines. (4) Three faces round an edge.
+
+## The Count by Action Where Three Faces Share an Edge: Two Sites Joined by k Edges, and the Crystal Inside (2026-12-21, `two_site_edges.py`)
+
+**The question (user).** Whether a count modulo p can serve the mean values of a gauge field at a real coupling.
+The trial is the count by action on the first cell that is not a surface.
+
+**The cell.** Two sites, k edges from the first to the second with rotors g₁ … g_k of SU(2), and a face for every
+pair of edges, with flux F_ij = g_i g_j⁻¹. Each edge lies in k − 1 faces: one face for k = 2, a closed surface for
+k = 3, three faces round every edge for k = 4, and six for k = 7, as on the 4D mesh. The action is
+
+    s = Σ over i < j of 2⟨g_i g_j⁻¹⟩ = |g₁ + … + g_k|² − k,        m = s + k = the norm of the sum of the rotors.
+
+Source: 2⟨g h⁻¹⟩ is twice the inner product of g and h as vectors of four parts. Limit: k = 2 is one face.
+
+**The count.** The sum over one edge depends only on the norm of what the edge touches, so the fields are followed
+through the p + 1 classes of the sum (zero, norm zero, norm 1 to p − 1), exactly, for k = 1 to 7 and p = 3 to 31.
+Every field at p = 3, k = 3 gives 5400, 4536, 3888 at m = 0, 1, 2, as counted. With K(u) the Kloosterman sum,
+
+    N_k(m) = p⁻⁴ [ |G|^(k+1) + p^(k+1) ( (−1)^(k+1) (p² − 1)(p + 1) + (p³ − p) Σ over u of K(u)^k K(mu) ) ]
+
+at 1,036 of 1,036 values. One face: N₂(m) = |G| (p² + p χ(m(m − 4))) at 148 of 148.
+
+**The crystal inside.** With A_k(m) the number of step factors x₁ … x_(k−1) modulo p with
+(1 + x₁ + … + x_(k−1))(1 + 1/x₁ + … + 1/x_(k−1)) = m,
+
+    N_k(m) = p^k (p² − 1) A_k(m) + R_k(p),      R_k a polynomial in p with no character,
+
+at every m ≠ 0: 146 of 146 for k = 2, 3 and 4 (p = 5 to 31), 48 of 48 for k = 5 and 10 of 10 for k = 6.
+
+| Edges | Faces at an edge | Crystal | Row |
+|---|---|---|---|
+| 2 | 1 | the chain, (1 + x)(1 + 1/x) = m | χ(m(m − 4)) |
+| 3 | 2 | honeycomb at E² = m, the triangular net at energy m − 3 | `semiconductor/triangular`: 14.a, 36.a, 20.a, 90.a, 84.b, 14.a, 30.a at m = 2, 3, 5, 6, 7, 8, 10 (7 of 7 against the table of `kloosterman_faces.py`) |
+| 4 | 3 | diamond at E² = m, the face-centred cubic net at energy m − 4 | the rows fcu and dia of `mining/crystals-3d`, three numbers per prime |
+| 5, 6 | 4, 5 | the same equation with 4 and 5 step factors | |
+
+The cell where three faces meet at every edge is the crystal of silicon. The transitions are m = 0, 4 and 16, the
+edges and the break of the band of the face-centred cubic net.
+
+**Over the real numbers.** ρ_k(m) is the density of m for rotors spread evenly over SU(2), and D_k(m) is the
+density of states of the crystal. Their moments are whole numbers: 1, 4, 28, 256, 2716 (the closed paths of
+diamond) and 1, 4, 22, 148, 1144 for k = 4. The densities are tied by an operator with polynomial coefficients,
+
+    k = 2:   ρ = ½ m (4 − m) D
+    k = 3:   ρ = (1/12) m (m − 1)(m − 9) [ D + (m + 3) D′ ]
+    k = 4:   ρ = −(1/288) [ m (m³ + 6m² − 72m − 256) D + m (3m⁴ + 50m³ − 1344m² + 1920m + 4096) D′
+                            + m² (m − 4)(m − 16)(m² + 40m + 64) D″ ]
+
+found from 10, 18 and 30 moments and exact on 140, 132 and 120 further moments. The leading coefficient vanishes
+at the transitions of the count modulo p: 0, 4 for k = 2; 0, 1, 9 for k = 3; 0, 4, 16 for k = 4. The square root of
+one face and its Legendre symbol are the case k = 2.
+
+**The mean of the action at a real coupling.** For 4 edges and the weight exp(βs), the mean of s follows from the
+closed paths of diamond through the operator. It is compared with one integral over a radius,
+Z = 2 ∫ r³ exp(−r²) (I₁(2√β r)/(√β r))⁴ dr, which is the real form of the sum over u of K(u)⁴ K(mu).
+
+| β | Mean of s from the paths of diamond | Bessel integral | Sample of 2,000,000 fields |
+|---|---|---|---|
+| 0.1 | 0.6614045598387936 | the same 16 digits | 0.6632 |
+| 0.25 | 1.87755471839504 | the same | 1.8777 |
+| 0.5 | 4.21342840779707 | the same | 4.2024 |
+| 1 | 7.550441627930718 | the same | 7.5128 |
+| 2 | 9.75323172321468 | the same | 9.7118 |
+
+The mean of one face is the sixth part. The sample is reweighted from β = 0, and its effective size falls from
+1,860,548 to 630 along the table.
+
+**Reading.** On this cell the whole route runs: the count modulo p names the crystal, the crystal's closed paths
+give the density of the action, and one sum gives the mean at any real coupling. The gauge field with three faces
+at every edge is a crystal of ordinary matter seen through a differential operator.
+
+**Literature (searched 21 December 2026).** The sum of k unit vectors in four dimensions is a random walk, and its
+moments are known (Borwein, Straub and Vignat 2016; the sequence 1, 4, 22, 148 is A253095). The reading as a gauge
+cell, the count modulo p with the crystal inside, and the operator from the crystal's density were not found in
+one search.
+
+**Next targets.** (1) SU(3) on the same cell: the sum of k elements of SU(3) is a 3 × 3 array, and the sum over
+one edge depends on its class. (2) The cell of 7 edges, six faces at every edge as on the 4D mesh, and its card.
+(3) The periodic cell of the 4D mesh with two sites, where the faces of the other planes carry
+g_i g_j g_i⁻¹ g_j⁻¹. (4) The operator for every k, and the constant of the count at m = 0.

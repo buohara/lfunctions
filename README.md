@@ -144,6 +144,46 @@ cell of the 4D mesh: the counts N(s) over the primes determine ρ(s), and the me
 β is ∫ s ρ(s) e^(βs) ds divided by ∫ ρ(s) e^(βs) ds. Two faces give the curve of the square net. The first cells
 with an unknown answer are those in which three faces share an edge.
 
+A third form under test reads the derivative itself, without a mesh. A step of a mesh is T_μ = exp(D_μ), so a mesh
+is a choice of lattice inside a quadratic form, and the arithmetic belongs to the form and to the group. An
+L-function is a product over the primes together with one factor at the infinite prime, which is made of Gamma
+functions. The conjecture is that D is the source of that factor, and that its Kloosterman sums are the same object
+at a finite prime.
+
+| At the Infinite Prime | At the Prime p |
+|---|---|
+| e^(−x) | e(x/p) |
+| Γ(s) = ∫ x^s e^(−x) dx/x | the Gauss sum g(χ) = Σ χ(x) e(x/p) |
+| Γ(s) Γ(1 − s) = π/sin πs | g(χ) g(χ̄) = χ(−1) p |
+| the Bessel function, from Γ(s)² | the Kloosterman sum, from g(χ)² |
+| the equation θⁿ f = t f with θ = t d/dt, from Γ(s)ⁿ | Kl_n, from g(χ)ⁿ |
+| Cauchy's integral round a circle: (1/2πi) ∮ zᵏ dz/z is 1 for k = 0 and 0 otherwise | the sum of xᵏ over the nonzero x, which is −1 modulo p when p − 1 divides k and 0 otherwise |
+| the signature of D² | the discriminant character and one sign at each prime |
+
+A solution of D F = J is then read as an L-function, and J is its label. The simplest case is D = d − ½ dt/t, whose
+solution is √t. The field vanishes away from t = 0, and one turn round the source multiplies √t by
+exp(∮ ½ dt/t) = −1, which is Cauchy's integral of a simple pole. Modulo 7 the same solution is the row of signs
++ + − + − − at t = 1, …, 6, which states whether t is a square. Read across the primes, √5 has the sign + at 11
+and 19 and − at 3, 7 and 13, and the source appears as the bad prime 5. A mild source is a simple pole, t^a, and
+its twin modulo p is a character χ(t) with a tooth number. A sharp source is a pole of higher order, e^t, and its
+twin is e(t/p). For a group, one turn round a source gives a class of the group. For SU(3) the class is three
+numbers of product 1, and the derivative d + (N + tE) dt/t of the Results, with a mild source at 0 and a sharp
+source at ∞, gives three numbers at each t whose sum is Kl₃(t). The mild sources of SU(3) with rational data are
+five classes, with eigenvalues {1, 1, 1}, {1, −1, −1}, {1, ω, ω²}, {1, i, −i} and {1, ζ₆, ζ₆⁻¹}, of orders 1, 2, 3,
+4 and 6. A solution that its sources fix completely is the candidate for an element of the table.
+
+The two ends of one equation carry the running of a coupling and the mass gap. The Kloosterman equation
+θ² f = x² f has the solution K₀(x), which is −log x + (log 2 − γ) near x = 0 and √(π/2x) e^(−x) far away: a
+logarithm at the mild end and an exponential decay at the sharp end.
+
+| Statement | In This Language | State |
+|---|---|---|
+| The coupling runs with a logarithm. | The coefficient of a logarithm is a residue, a fraction. For a charge of spin s it is c(s) = (2s)² − 1/3 = 4 B₂(s + ½), with B₂(x) = x² − x + 1/6: −1/3, 2/3 and 11/3 for spin 0, ½ and 1. The term (2s)² is the flux turning the spin, from the outer part D∧D, and −1/3 = 4 ζ(−1) is the hopping, from the inner part D·D. Asymptotic freedom is (2s)² > 1/3 for a boson. | The formula is known. The fractions measured on the 4D mesh are 1/3 for the scalar, 4/3 for the electron with its two spin states, and 22/3 for the gluons of SU(2). |
+| The field has a mass gap. | The end at long distance is sharp: e^(−mr) in place of r^(−a). The mass m is the leading coefficient of a double pole, as a is the residue of a simple pole. In arithmetic the two cases are tame and wild, and the measure of wildness is a whole number, which is 1 for Kl₂ and Kl₃. | A reading. |
+| The gap has a value. | One equation with a logarithm at one end and an exponential at the other has a constant that connects them, log 2 − γ for K₀. The gap in units of the scale of the running is a constant of this kind, built from γ, logarithms and values of L-functions, as F0 = γ + 4 ln 2 + 2 L(f, 2) is on the free 4D mesh. | A conjecture. The target is the equation of the gluon field in the distance and the constant between its two ends. |
+
+The worked examples of this form are in [docs/SEARCH.md](docs/SEARCH.md).
+
 ## Results
 
 **The running of the couplings from the geometry and the arithmetic (21 December 2026).** Two inputs give the
@@ -217,6 +257,7 @@ number, 3.9124443414966574754…, whose L-function is the next target. The scrip
 | Group elements with entries modulo p, counted on one face. In QED the roots of unity are both the values of the photon's turns modulo p and the tool of the count; for a group that does not commute the first becomes the group itself modulo p and the second becomes its characters. Two constant steps A, B have the flux F = A B A⁻¹ B⁻¹, and Frobenius's formula gives the pairs with flux F as \|G\| Σ χ(F)/χ(1). SU(2) modulo p is the rotors with a² + b² + c² + d² = 1. Per frame it has p + 4 flat settings, 1 with flux −1, and for a flux of scalar part k/2 the points of the surface x² + y² + z² − xyz − 2 = k, which number p² + [3 (k − 2 \| p) + (k² − 4 \| p)] p + 1. Here x, y, z are twice the scalar parts of A, B and AB, the form of X + 1/X for steps that do not commute, and the two square roots are the fields of the flux's turn and of its half. SU(3) modulo a prime that splits is SL(3, F_p): p² + p flat settings per frame, 8 more when p = 1 mod 3, and one for each element of the centre. The gluon field equation on one plane is counted with the same unknowns. | SU(2) at 5 of 5 primes from 3 to 13 for each count; the surface at 34 of 34 fluxes and its rule at 312 of 312 cases, p < 48. SU(3) flat at 4 of 4 primes (2, 3, 5, 7); the centre at p = 7, predicted before the run. The field equation: p + 5 solutions per frame for SU(2), flat and flux −1 only; 892 at p = 5 and 3,576 at p = 7 for SU(3). The hand case is the eight quaternions: 40 commuting pairs and 24 with flux −1. The flat and centre counts and the surface rule are known; the count with flux was not found in the literature. The unitary form at the primes that do not split is the next target. |
 | A gauge field on a surface, summed modulo p. A torus of n faces carries a rotor of SU(2) modulo p on every edge, and a face with flux F has the weight e(β · 2⟨F⟩/p), the photon's Kloosterman weight with a group element in the place of the turn. The coefficients of the weight in the characters are the photon's Kloosterman sums in tooth numbers, on two gears: the units modulo p, with p − 1 teeth, and the elements of unit norm in the field of p² elements, with p + 1 teeth. The surface is then summed exactly. Counted by action s, the fields are made of free meshes with one direction for each face: the free mesh of n directions at energy s, and the net whose n step factors have product 1. Two faces carry the square net's curve at energy s (15.a at s = ±1, ±5), three faces the triangular net's (14.a, 20.a, 30.a, 36.a, …) beside the simple cubic mesh, and four faces the 4D mesh. For SU(3) the face weight summed over the group is the triangular net's sum on the three gears of (p − 1)², p² − 1 and p² + p + 1 teeth. | The coefficients at 3,788 of 3,788 cases, p = 3 to 31. The sum over characters against the direct sum over all fields at 104 of 104 values (n = 1 to 4; p = 3, 5, 7, 11). The decomposition into nets at 50 of 50 cases (n = 1 to 5). The 21 curves at every good prime from 5 to 31 on both gears, with labels that are those of the knowledge base's square and triangular nets. SU(3) at 12 of 12 values, p = 3, 5, 7. A surface only: the quark and the cells where three faces share an edge are the next targets. The parts are known; the nets inside the sum were not found in the literature. |
 | A covariant derivative with the symmetry SU(3) and no mesh. On the line of one coupling t the derivative D = d + (N + tE) dt/t, with N one step up the three copies and E the step that closes the ring, has the equation θ³f = t f, θ = t d/dt, and the variety x + y + t/(xy), the weight of one face on the turns of SU(3). Its sums modulo p are the Kloosterman sums Kl₃(t), and each t gives a class of SU(3). The sums of the characters over the classes split by representation: (2,1) carries 14.2.a.a, (4,0) carries 14.4.a.b and (2,2) carries 6.4.a.a, and the weak end of (3,0) carries the character of Q(√−3). The primes of each level divide the norms of the weights of the representation. The pieces (3,1) and (5,0) have four numbers per prime and no label. | 75 or 76 primes of 75 or 76 from 5 to 397 for each form, an independent count that reproduces a theorem of Qin (arXiv 2305.04882). 3 of 3 levels for the rule of the norms. |
+| The count by action where three faces share an edge. Two sites are joined by k edges with a rotor of SU(2) on each, and every pair of edges is a face; with 4 edges, three faces meet at every edge, which is the incidence of the vectors and bivectors of a 4D algebra. The action is the norm of the sum of the rotors, m = s + k. Modulo p the count is N_k(m) = p^k (p² − 1) A_k(m) plus a polynomial in p, with A_k the count of the crystal (1 + Σx)(1 + Σ1/x) = m: the triangular net for 3 edges, and diamond at E² = m, the face-centred cubic net, for 4. Over the real numbers the density of the action is a differential operator with polynomial coefficients applied to the crystal's density of states, ρ = ½ m(4 − m) D for one face. The mean of the action at a real coupling follows from the closed paths of diamond. | 496 of 496 values of m for k = 2 to 6. 392 of 392 moments beyond those used for the operators. The mean against a Bessel integral: 16 digits at 5 of 5 couplings. |
 | The mean of log P over the electron's step factors is a value of the L-function of P = 0. On the square net with 2 teeth on every face at E = 3 it is 6 L'(15.a, 0), and the count modulo p gives 15.a. On the flat 4D mesh it is the slope of 6.4.a.a. Its curvature in the gear is the vacuum polarization. | Ratio 6 to 30 digits and a_p at 8 of 8 primes. The 4D mesh with a gear of 2 teeth gives 3.9124443414966574754…, with no relation to the flat numbers in 4 searches. |
 | The running of the charge on the 4D mesh. The electron stiffens a photon gear of wavelength N by δβ(N, m), computed from the second-order change of det(D + m). For a long wave and a light electron the change of 1/e² is (1/(3π²)) [ln(16/m²) + 6 L(6.4.a.a, 2)]. The logarithm has the textbook coefficient of QED, 1/(12π²) for each of the 4 electrons in the 16 parts, and the constant of the mesh is a value of the same L-function as the three first-order constants. | The coefficient of the logarithm exactly, as the fraction 2/3. The constant to 48 digits. The formula against the determinant on 3 of 3 finite meshes. One loop; the constant was not found in the literature. |
 | Interacting QED on the two-site cell of the 4D mesh, in tooth numbers. The electron's weight is P⁸, and its mean over the turns outside the photon's weight is a table over whole numbers k on the three gears, the number of teeth by which the electron's walks turn each gear. One table gives the sum with Bessel functions (the laboratory), with N teeth, and with Kloosterman sums (modulo p). At m² = 1 and stiffness 1 the mean gear of a face rises from 0.6977746580 without the electron to 0.8023291987 on the plane with time and 0.8381557587 on the planes of space. | The table exactly at 5 of 5 random points modulo a prime, and against the direct sum over 18⁷ settings at 5,832 of 5,832 gear settings. One cell; three of the six planes carry a gear. |
@@ -271,6 +312,11 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
    gluon surface is likewise a wiring diagram, and its constant can be read on a circuit.
 8. Real materials. A band of a material carries the label of the net whose equation it follows. The test is
    whether materials with one label share a measured curve.
+9. The derivative without a mesh. The card of a derivative is read from its signature, its group and its
+   representation. The next cases are the solutions of SU(3) fixed by two mild sources, one class at 0 and one at
+   ∞ among the five rational classes, compared with the hypergeometric families already counted; the derivative at
+   one point of a 4D space, with a face for each bivector, in the signs of Euclid and of Minkowski; SU(3) on the
+   cell of two sites; and the equation of the gluon field in the distance, with the constant between its two ends.
 
 The plan of the search and the dated lists of earlier steps are in [docs/SEARCH.md](docs/SEARCH.md).
 
