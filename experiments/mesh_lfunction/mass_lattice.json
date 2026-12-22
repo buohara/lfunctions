@@ -1,0 +1,586 @@
+{
+"test": {
+"(2, 1)": {
+"5": {
+"massless states": 0,
+"S": [
+0,
+-10,
+0
+],
+"predicted": "full",
+"found": "full"
+},
+"7": {
+"massless states": 3,
+"S": [
+1,
+1,
+1
+],
+"predicted": "drop",
+"found": "drop"
+},
+"11": {
+"massless states": 0,
+"S": [
+0,
+-22,
+0
+],
+"predicted": "full",
+"found": "full"
+},
+"13": {
+"massless states": 0,
+"S": [
+-4,
+-10,
+92
+],
+"predicted": "full",
+"found": "full"
+},
+"17": {
+"massless states": 0,
+"S": [
+6,
+2,
+-90
+],
+"predicted": "full",
+"found": "full"
+},
+"19": {
+"massless states": 0,
+"S": [
+2,
+-34,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"23": {
+"massless states": 0,
+"S": [
+0,
+-46,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"29": {
+"massless states": 0,
+"S": [
+-6,
+-22,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"31": {
+"massless states": 0,
+"S": [
+-4,
+-46,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"37": {
+"massless states": 0,
+"S": [
+2,
+-70,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"41": {
+"massless states": 0,
+"S": [
+6,
+-46,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"43": {
+"massless states": 0,
+"S": [
+8,
+-22,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"47": {
+"massless states": 0,
+"S": [
+-12,
+50,
+null
+],
+"predicted": "full",
+"found": "full"
+}
+},
+"(4, 0)": {
+"5": {
+"massless states": 0,
+"S": [
+-12,
+-106,
+2772
+],
+"predicted": "full",
+"found": "full"
+},
+"7": {
+"massless states": 3,
+"S": [
+7,
+49,
+343
+],
+"predicted": "drop",
+"found": "drop"
+},
+"11": {
+"massless states": 0,
+"S": [
+48,
+-358,
+-81072
+],
+"predicted": "full",
+"found": "full"
+},
+"13": {
+"massless states": 0,
+"S": [
+56,
+-1258,
+-193480
+],
+"predicted": "full",
+"found": "full"
+},
+"17": {
+"massless states": 0,
+"S": [
+-114,
+3170,
+198702
+],
+"predicted": "full",
+"found": "full"
+},
+"19": {
+"massless states": 0,
+"S": [
+2,
+-13714,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"23": {
+"massless states": 0,
+"S": [
+-120,
+-9934,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"29": {
+"massless states": 0,
+"S": [
+-54,
+-45862,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"31": {
+"massless states": 0,
+"S": [
+236,
+-3886,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"37": {
+"massless states": 0,
+"S": [
+146,
+-79990,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"41": {
+"massless states": 0,
+"S": [
+126,
+-121966,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"43": {
+"massless states": 0,
+"S": [
+-376,
+-17638,
+null
+],
+"predicted": "full",
+"found": "full"
+},
+"47": {
+"massless states": 0,
+"S": [
+-12,
+-207502,
+null
+],
+"predicted": "full",
+"found": "full"
+}
+},
+"(3, 1)": {
+"5": {
+"massless states": 0,
+"S": [
+-9,
+121,
+-4644
+],
+"c1": -9,
+"c2": "-20",
+"predicted": "full",
+"found": "full"
+},
+"7": {
+"massless states": 3,
+"S": [
+-27,
+519,
+-3975
+],
+"c1": -27,
+"c2": "105",
+"predicted": "drop",
+"found": "drop"
+},
+"11": {
+"massless states": 0,
+"S": [
+-12,
+3136,
+-103500
+],
+"c1": -12,
+"c2": "-1496",
+"predicted": "full",
+"found": "full"
+},
+"13": {
+"massless states": 3,
+"S": [
+15,
+-4221,
+-10977
+],
+"c1": 15,
+"c2": "2223",
+"predicted": "drop",
+"found": "drop"
+},
+"17": {
+"massless states": 0,
+"S": [
+6,
+-7376,
+21942
+],
+"c1": 6,
+"c2": "3706",
+"predicted": "full",
+"found": "full"
+},
+"19": {
+"massless states": 0,
+"S": [
+-59,
+1885,
+null
+],
+"c1": -59,
+"c2": "798",
+"predicted": "full",
+"found": "full"
+},
+"23": {
+"massless states": 0,
+"S": [
+33,
+-37643,
+null
+],
+"c1": 33,
+"c2": "19366",
+"predicted": "full",
+"found": "full"
+},
+"29": {
+"massless states": 0,
+"S": [
+39,
+-59495,
+null
+],
+"c1": 39,
+"c2": "30508",
+"predicted": "full",
+"found": "full"
+},
+"31": {
+"massless states": 0,
+"S": [
+409,
+-491,
+null
+],
+"c1": 409,
+"c2": "83886",
+"predicted": "full",
+"found": "full"
+},
+"37": {
+"massless states": 0,
+"S": [
+58,
+-124952,
+null
+],
+"c1": 58,
+"c2": "64158",
+"predicted": "full",
+"found": "full"
+},
+"41": {
+"massless states": 0,
+"S": [
+-396,
+-42116,
+null
+],
+"c1": -396,
+"c2": "99466",
+"predicted": "full",
+"found": "full"
+},
+"43": {
+"massless states": 0,
+"S": [
+-185,
+-87035,
+null
+],
+"c1": -185,
+"c2": "60630",
+"predicted": "full",
+"found": "full"
+},
+"47": {
+"massless states": 0,
+"S": [
+-213,
+26005,
+null
+],
+"c1": -213,
+"c2": "9682",
+"predicted": "full",
+"found": "full"
+}
+},
+"(5, 0)": {
+"5": {
+"massless states": 3,
+"S": [
+35,
+-2025,
+-362125
+],
+"c1": 35,
+"c2": "1625",
+"predicted": "drop",
+"found": "drop"
+},
+"7": {
+"massless states": 3,
+"S": [
+81,
+-30189,
+-1463055
+],
+"c1": 81,
+"c2": "18375",
+"predicted": "drop",
+"found": "drop"
+},
+"11": {
+"massless states": 0,
+"S": [
+588,
+-403004,
+-173004300
+],
+"c1": 588,
+"c2": "374374",
+"predicted": "full",
+"found": "full"
+},
+"13": {
+"massless states": 3,
+"S": [
+645,
+-487449,
+-417529419
+],
+"c1": 645,
+"c2": "451737",
+"predicted": "drop",
+"found": "drop"
+},
+"17": {
+"massless states": 0,
+"S": [
+582,
+1734016,
+3894297606
+],
+"c1": 582,
+"c2": "-697646",
+"predicted": "full",
+"found": "full"
+},
+"19": {
+"massless states": 0,
+"S": [
+-356,
+3709300,
+null
+],
+"c1": -356,
+"c2": "-1791282",
+"predicted": "full",
+"found": "full"
+},
+"23": {
+"massless states": 0,
+"S": [
+534,
+13694248,
+null
+],
+"c1": 534,
+"c2": "-6704546",
+"predicted": "full",
+"found": "full"
+},
+"29": {
+"massless states": 0,
+"S": [
+5736,
+-25830380,
+null
+],
+"c1": 5736,
+"c2": "29366038",
+"predicted": "full",
+"found": "full"
+},
+"31": {
+"massless states": 0,
+"S": [
+8404,
+-70535996,
+null
+],
+"c1": 8404,
+"c2": "70581606",
+"predicted": "full",
+"found": "full"
+},
+"37": {
+"massless states": 0,
+"S": [
+796,
+-65620508,
+null
+],
+"c1": 796,
+"c2": "33127062",
+"predicted": "full",
+"found": "full"
+},
+"41": {
+"massless states": 0,
+"S": [
+-1986,
+-145281536,
+null
+],
+"c1": -1986,
+"c2": "74612866",
+"predicted": "full",
+"found": "full"
+},
+"43": {
+"massless states": 0,
+"S": [
+-8540,
+45751300,
+null
+],
+"c1": -8540,
+"c2": "13590150",
+"predicted": "full",
+"found": "full"
+},
+"47": {
+"massless states": 0,
+"S": [
+-20556,
+-36136460,
+null
+],
+"c1": -20556,
+"c2": "229342798",
+"predicted": "full",
+"found": "full"
+}
+}
+},
+"passed": 52,
+"tried": 52
+}

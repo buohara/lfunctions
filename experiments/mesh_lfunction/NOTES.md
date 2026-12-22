@@ -5575,3 +5575,239 @@ one search.
 one edge depends on its class. (2) The cell of 7 edges, six faces at every edge as on the 4D mesh, and its card.
 (3) The periodic cell of the 4D mesh with two sites, where the faces of the other planes carry
 g_i g_j g_i⁻¹ g_j⁻¹. (4) The operator for every k, and the constant of the count at m = 0.
+
+## The Two Ends of the Derivative of SU(n): The Gap as the Sharp Pole, the Constants Between the Ends, and the Sources With a Closed Formula (2026-12-22, `gap_two_ends.py`)
+
+**The picture (user).** The covariant derivative itself carries what is needed to count. Cauchy's integral formula
+extends to a field with a group, with residues that are elements of the group. Asymptotic freedom and the mass gap
+are connected, the gap is a special pole, and Kloosterman sums, Frobenius, characters and varieties are the tools
+for a closed formula. The trial is the derivative of `kloosterman_su3.py`, with no mesh:
+
+    D = d + (N + t E) dt/t,      θⁿ f = t f,   θ = t d/dt
+
+**The two ends.**
+
+| End | The connection there | One turn round it | The solutions |
+|---|---|---|---|
+| t = 0, mild | a simple pole with residue N | exp(2πi N), one block: (T − 1)ⁿ = 0 | polynomials of degree n − 1 in log t |
+| t = ∞, sharp | a double pole; the characteristic equation of N + tE is λⁿ = t | the n roots λ = ζʲ t^(1/n) move one place round | exp(n λ) |
+
+The whole number n is read at both ends: the size of the block at the mild end and the root t^(1/n) at the sharp
+end. The scale is Λ = t^(1/n), the exponents are n ζʲ Λ, and the distance between two of them is n |1 − ζᵏ| Λ =
+2n sin(πk/n) Λ: 4 for SU(2), 3√3 for SU(3), in the field of the centre. For n = 2 the equation is θ² f = t f and
+the solution is K₀(2√t).
+
+**Cauchy's formula for this derivative.**
+
+    real numbers:  K_n(t) = (1/2πi) ∫ Γ(s)ⁿ t^(−s) ds          modulo p:  Kl_n(t) = (1/(p − 1)) Σ_a g(a)ⁿ χ_a(t)⁻¹
+
+Γ(s) has its pole at s = 0. The Gauss sum g(a) has size √p at every tooth number but a = 0, where it is −1
+(76 of 76 primes from 5 to 397).
+
+**A. The constants between the ends.** K_n is the solution that decays at the sharp end, and its mild end is the
+residue of Γ(s)ⁿ t^(−s) at s = 0. With A = log t + nγ:
+
+| n | Mild end | Sharp end |
+|---|---|---|
+| 2 | −A | √π t^(−1/4) e^(−2√t) |
+| 3 | A²/2 + π²/4 | (2π/√3) t^(−1/3) e^(−3 t^(1/3)) |
+| 4 | −A³/6 − 2ζ(2) A − (4/3) ζ(3) | (2π)^(3/2)/2 · t^(−3/8) e^(−4 t^(1/4)) |
+
+Both ends agree with the integral: the difference at the mild end falls with t (10⁻¹⁰ at t = 10⁻¹² for n = 3), and
+the ratio at the sharp end is 0.9986 at x = 240 for n = 3 and rises to 1 as 1 − c/x; 3 of 3 values of n. In the
+distance x = n t^(1/n), where the decay is e^(−x), A = n log(x e^γ / n). The gap in units of the scale of the
+logarithm is n e^(−γ): 1.1229 for SU(2), which is the constant log 2 − γ of K₀, and 1.6844 for SU(3). SU(3) adds
+ζ(2) and SU(4) adds ζ(3): the constants are γ and ζ(2), …, ζ(n − 1).
+
+**C. The source with a closed formula.** Keep the sharp end and change the mild source to the class with
+eigenvalues the n-th roots of 1: the tooth numbers 0, (p − 1)/n, …, (n − 1)(p − 1)/n on the n turns. Then
+
+    Σ over x₁⋯x_n = t of χ₁(x₁)⋯χ_n(x_n) e((x₁ + … + x_n)/p)  =  C_n · Σ over u with uⁿ = t of e(n u/p)
+
+with C_n = g(ψ) g(ψ²) ⋯ g(ψⁿ⁻¹), at every t: 76, 37, 37, 17 and 37 primes of 76, 37, 37, 17 and 37 for n = 2, 3,
+4, 5, 6. The right side is the n exponentials exp(nλ), λⁿ = t, read modulo p. Over the real numbers the same
+source gives θ(θ − 1/n)⋯(θ − (n − 1)/n) f = t f, with the solutions exp(n ζʲ t^(1/n)) and no logarithm.
+
+By hand at p = 7, n = 3. The cube roots of 1 are 1, 2, 4, and C₃ = 7. At t = 1 the sum is
+7 (e(3/7) + e(6/7) + e(5/7)) = 7 (−1 − √−7)/2. At t = 2, 3, 4, 5, which are not cubes, it is 0. Against this,
+Kl₃(1)/7 = 0.143 + 0.378 i has no such form.
+
+**D. The five mild sources of SU(3).** The mean over t of |trace|², |trace|⁴, |trace|⁶ of the class, over the
+primes from 200 to 397:
+
+| Mild source | Order | Moments | Reads as |
+|---|---|---|---|
+| {1, 1, 1} | 1 | 1.000, 1.991, 5.903 | SU(3): 1, 2, 6 |
+| {1, −1, −1} | 2 | 0.997, 1.978, 5.825 | SU(3) |
+| {1, i, −i} | 4 | 0.993, 1.953, 5.750 | SU(3) |
+| {1, ζ₆, ζ₆⁻¹} | 6 | 0.993, 1.955, 5.753 | SU(3) |
+| {1, ω, ω²} | 3 | 0.993, 4.925, 30.276 | three phases of product 1 where t is a cube, 0 elsewhere: 1, 5, 31 |
+
+Four sources spread their classes over SU(3) and one, the class of the centre's field, has the closed formula.
+
+**Reading.** In this derivative the gap is the sharp pole, and it is the same pole for all five sources and for
+every n. The running is the block at the mild end. The closed formula for each prime belongs to the one source with
+no logarithm; with the logarithm the numbers for each prime are classes of SU(3), and the closed formula moves to
+the constants between the ends: γ and values of ζ over the real numbers, Gauss sums modulo p. The identity of C is
+the twin of Gauss's multiplication formula for Γ, which is also what turns Γ(s)ⁿ into exp(−n t^(1/n)).
+
+**A clue from known gaps (literature, as a guide).** The distances between the exponents, 2n sin(πk/n) Λ, are the
+pattern m_k = m sin(πk/n)/sin(π/n) of the levels of the SU(n) fields in 2D whose gap is known exactly, and the
+known gap there is m/Λ = √(8π/e) sin(π/n)/(π/n) = √(2/πe) · n |1 − ζ_n| (Balog, Naik, Niedermayer and Weisz 1992):
+a constant with e and π times the distance between two neighbouring roots of λⁿ = t.
+
+**What this is not.** The derivative has one coupling line. It is not the gap of the 4D field. In the variable
+t = exp(−8π²/g²) the 4D field of SU(n) has the scale Λ = μ t^(3/11n) to leading order, from c(1) = 11/3: the whole
+number in the place of n is 11n/3, which is 11 for SU(3) and is whole only when 3 divides n.
+
+**Literature (from memory, not searched again on this date).** C is the product formula of Hasse and Davenport,
+and n = 2 is the Salié sum; in Katz, "Exponential Sums and Differential Equations", the source {1, ω, ω²} is the
+case induced from a root, and the others have the full group. The constants of A are the Gamma class of the
+projective plane (Galkin, Golyshev and Iritani). The equation θ³ f = t f is also that of the supersymmetric sigma
+model on the projective plane (Cecotti and Vafa), whose masses are the distances 3 |1 − ω| Λ.
+
+**Next targets.** (1) The 2D field of SU(n) with the known gap: its equation in this language, and whether the
+factor √(2/πe) is the constant between two ends. (2) The sums by representation for the sources of order 2, 4 and
+6, as `kloosterman_su3.py` did for {1, 1, 1}: new L-functions with the same sharp end. (3) The twin modulo p of
+n e^(−γ): the Gauss sums as values of the p-adic Γ. (4) A derivative with 11 in the place of n for SU(3).
+
+## The Masses at the Sharp End Lie on the Lattice of Q(√−3), and Frobenius Reads Them: A Prime Is Bad Where a State Is Massless (2026-12-22, `mass_lattice.py`)
+
+**The question (user).** The two ends of `gap_two_ends.py` are too simple a link between the derivative and the
+gap. The clue should involve Frobenius, varieties and characters.
+
+**The masses.** At the sharp end of D = d + (N + tE) dt/t the characteristic equation is λ³ = t, with roots λ, ωλ,
+ω²λ. A state of a representation is a weight (m₁, m₂, m₃): how many times each of the three copies is used. Its
+solution goes as
+
+    exp(3 (m₁ + m₂ω + m₃ω²) λ),      mass = 3 |m₁ + m₂ω + m₃ω²| Λ,      mass²/9Λ² = norm = ½ Σ (mᵢ − mⱼ)²
+
+The mass of a state is a whole number of Q(√−3), and the norms are the numbers a² + ab + b²: 1, 3, 4, 7, 9, 12, 13, …
+For SU(2) the same construction gives the whole numbers 2 |m₁ − m₂|.
+
+| Representation | States by norm |
+|---|---|
+| (1,0), the three copies | 1: 3 states. These are the three solutions of θ³ f = t f. |
+| (1,1), the eight | 0: 2, 3: 6 |
+| (2,1) | 1: 6, 4: 3, 7: 6 |
+| (4,0) | 1: 3, 4: 3, 7: 6, 16: 3 |
+| (3,1) | 1: 6, 4: 6, 7: 6, 13: 6 |
+| (5,0) | 1: 3, 4: 3, 7: 6, 13: 6, 25: 3 |
+
+**Modulo p.** A state is massless modulo p where p divides m₁ + m₂ω + m₃ω². By hand: (2,1) has the state (1, 3, 0),
+with norm 1 + 9 − 3 = 7. Modulo 7 the cube root of 1 is ω = 2, and 1 + 3·2 = 7 = 0. The state and its two turns,
+(3, 0, 1) and (0, 1, 3), are massless modulo 7 and at no other prime.
+
+**The prediction.** At a prime where no state of the representation is massless, the pure part of its numbers of
+Frobenius has full rank. At a prime where one triple of states is massless, one pair of numbers is replaced by a
+single number of smaller size.
+
+**The count.** B(a, b; q) exactly for q = p, p² (13 primes from 5 to 47) and q = p³ (5 primes from 5 to 17): the
+sums of the first, second and third powers of the numbers of Frobenius. With the ends at t = 0 removed, S₁ and S₂
+fix the pure part and S₃ is predicted with nothing left to fit.
+
+| Representation | Rank | Primes with a massless state | Found there | Other primes |
+|---|---|---|---|---|
+| (2,1) | 2 | 7 | the single number 1 | a full pair, 12 of 12 |
+| (4,0) | 2 | 7 | the single number 7 | a full pair, 12 of 12 |
+| (3,1) | 4 | 7, 13 | a pair and the number 7; a pair and the number 13 | two full pairs, 11 of 11 |
+| (5,0) | 4 | 5, 7, 13 | a pair and −25; a pair and 49; a pair and 169 | two full pairs, 10 of 10 |
+
+Prediction and count agree at 52 of 52 cases. The third power was counted at 20 of them, all 7 massless cases
+among them. At the 16 cases of rank 4 with p from 19 to 47 the test is that the four numbers fitted from S₁ and S₂
+have the size p^(w/2), which they do.
+
+- The primes 7 and 13 for (3,1) and 5, 7 and 13 for (5,0) were predicted on 21 December from the norms, before the
+  count.
+- A massless triple gives the number ±p^(a+b), the same as a triple of states of weight zero. The end at ∞
+  therefore counts the states that are massless at that prime, and the states of weight zero are massless at every
+  prime. The sign is − at p = 5 for (5,0), where 5 does not split in Q(√−3) and the state is (5, 0, 0).
+- The conductor of the L-function of a representation is made of the masses of its states: 14 = 2 · 7 for (2,1)
+  and (4,0), from the norms 4 and 7.
+- The pieces of rank 4 now have their full factor at each prime: 1 − c₁T + c₂T² − p^w c₁T³ + p^(2w)T⁴ with
+  (c₁, c₂) = (−9, −20), (−12, −1496), (6, 3706), (−59, 798) at p = 5, 11, 17, 19 for (3,1), w = 3. They remain
+  unidentified.
+
+**Reading: the gap.** The states split by their charge under the centre. A state with charge has a norm that is 1
+modulo 3, and the lightest has norm 1. A state without charge, as a gluon is, has the form (1 − ω) z, and its norm
+is 3 times a norm: 3, 9, 12, 21, … The lightest is 3, the mass 3√3 Λ, and it is massless only at the prime 3, where
+ω = 1 and the three roots of λ³ = t coincide. The centre of SU(3) is the whole numbers of Q(√−3) modulo 1 − ω.
+The prime 3 is outside the range counted.
+
+**Literature (from memory, not searched on this date).** The local factors of the L-functions of symmetric powers
+of Kloosterman sums at the primes below the power are in Fu and Wan (2005) and in Yun (2015) for SU(2), where the
+rule gives the odd primes up to k for Sym^k; the three forms of rank 2 are Qin (2023). The reading as masses of
+states is this repository's.
+
+**Next targets.** (1) The L-functions of (3,1) and (5,0), of degree 4 and conductor from 2, 7, 13 and 2, 5, 7, 13.
+(2) The prime 3 and the prime 2, where the gap of the states without charge closes. (3) The same test for the four
+other mild sources, which share the sharp end and so the masses. (4) A derivative with two coupling lines, where
+the masses depend on a ratio.
+
+## The Mass Gap From Lattice Simulations, in Units of the Pole of the Running (2026-12-22, `gap_lattice_targets.py`)
+
+**The picture under test (user).** The derivative is the limit of a boundary sum divided by the volume, as the
+boundary shrinks. For SU(n) the boundary sum round a source depends on the size of the boundary, which is the
+running, and the gap is the size where the sum has its pole. The user's proposal: set the arithmetic of this
+repository against the gap that large simulations have computed, and look for matches. The user calls the picture
+a speculation.
+
+**The pole is already in closed form.** The running on the 4D mesh with its constant is the result of
+`asymptotic_freedom.py`. The scale Λ of the pole, in the units of the mesh and in the convention of the continuum:
+
+    Λ_MSbar / Λ_mesh = 4 exp( 3π²/22 − 1/22 + (21/11) L(6.4.a.a, 2) − 3π²/(11 n²) )
+
+It is 19.8231594623 for SU(2), 28.8093381395 for SU(3) (published: 28.80934(1)) and 38.8527359123 at large n. The
+term −1/22 is the constant of the continuum calculation and is taken from outside.
+
+**The gap, from outside.** Athenodorou and Teper (arXiv:2106.00364, first version, read in its Tables 17, 44, 45
+and 47 and equation 20): the lightest state in units of the string tension, m/√σ, and Λ_MSbar/√σ, for n = 2 to 12
+in the continuum limit. The gap in units of the pole is the quotient. The bracket is the paper's systematic error
+of Λ, which is shared between the values of n.
+
+| n | m/√σ | Λ_MSbar/√σ | Gap / pole, m/Λ_MSbar | In units of the mesh |
+|---|---|---|---|---|
+| 2 | 3.781(23) | 0.5806 | 6.51(5)[64] | 129.1 |
+| 3 | 3.405(21) | 0.5424 | 6.28(4)[21] | 180.9 |
+| 4 | 3.271(27) | 0.5222 | 6.26(5)[28] | 205.7 |
+| 5 | 3.156(31) | 0.5174 | 6.10(6)[29] | 212.8 |
+| 6 | 3.102(32) | 0.5158 | 6.01(6)[29] | 216.8 |
+| 8 | 3.099(26) | 0.5115 | 6.06(6)[30] | 225.7 |
+| 10 | 3.102(37) | 0.5044 | 6.15(8)[33] | 232.6 |
+| 12 | 3.151(33) | 0.5071 | 6.21(7)[33] | 237.0 |
+| ∞ | 3.072(14) | 0.5055 | 6.08(3)[30] | 236.1 |
+
+**Measured.**
+
+- The gap in units of the pole is close to one number for every SU(n). In the fit a (1 + c/n²) with statistical
+  errors, c = 0.28(4) for m/Λ_MSbar against c = 0.93(4) for m/√σ: three times flatter. In the units of the mesh
+  c = −1.78(2); the convention of the continuum is the flat one.
+- At SU(3) the value is 6.278(42)[214]. Two constants were written down before the comparison: 2π = 6.283 lies at
+  0.03 of the total error, and 6 at 1.27. The error is 3.5 percent, so this separates the two weakly, and it is
+  one match among two candidates.
+
+**Failed, recorded in `TRIED.md`.**
+
+- The dependence on n of `gap_two_ends.py`, sin(π/n)/(π/n), against m(n)/m(∞): 0 of 8 within two errors. The
+  candidate rises with n and the measured gap falls.
+- The masses without charge of `mass_lattice.py`, 1 : √3 : 2 : √7 : 3, against the ratios of the seven lowest
+  states of SU(3) to the lightest: 2 of 7 within two errors, and the two lowest states, at 1.437(11) and
+  1.549(16), have no candidate.
+
+Both candidates come from the derivative on one coupling line, which is not the 4D field. They are ruled out as
+descriptions of its gap.
+
+**Reading.** The first half of the picture has a closed form in this repository: the size of the boundary where
+the running has its pole, with a value of an L-function in the exponent. The second half is one number, the gap
+in units of that size, 6.28(4)[21] for SU(3), and the simulations say it is nearly the same number for every n.
+A formula for the gap has to produce that number from the pole alone.
+
+**Without a mesh (user, later on 22 December 2026).** The mesh is left out of this thread. The gap in units of
+the pole, m/Λ_MSbar, is a number of the continuum and stands as it is. The closed form above converts the pole to
+the units of a mesh and is not needed.
+
+**Next targets.** (1) The boundary as a sphere. In 4D the boundary of a region round a point is a 3-sphere, which
+is the group SU(2): modulo p the sphere x·x = 1 has p³ − p points, the 24 unit rotors at p = 3. A boundary sum in
+4D is a sum over the group. (2) The solutions of D F = 0 in 4D sorted by the whole number that the boundary sphere
+carries, counted modulo p, and the series of the counts in the coupling, with its poles. (3) The second state: the
+ratio 1.437(11) of the 2++ to the 0++ at SU(3) and 1.497(8) at large n, as a second number for any candidate.

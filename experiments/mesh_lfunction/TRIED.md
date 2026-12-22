@@ -434,6 +434,12 @@ from 1; the idea of the ladder is not.
   tell about gauge choices that relate families of solutions. One fact that fits: a piece of a count multiplied
   by p is the same function read at s - 1 (the "3 p times the curve" piece of the 4D count).
 
+- The gap of the 4D field of SU(n) from the derivative on one coupling line, D = d + (N + tE) dt/t
+  (`gap_two_ends.py`, `mass_lattice.py`), set against lattice simulations (`gap_lattice_targets.py`, 22 December
+  2026). Its dependence on n, sin(π/n)/(π/n), rises where the measured gap falls: 0 of 8 values of n. Its masses
+  without charge, 1 : √3 : 2 : √7 : 3, match 2 of the 7 lowest states of SU(3), and not the two lowest. The
+  derivative on one coupling line does not describe the 4D gap.
+
 ## Pattern so far
 
 The method gives physical values when the counts make an L-function with two numbers per prime (line, plane,
