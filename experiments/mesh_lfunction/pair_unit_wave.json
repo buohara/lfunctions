@@ -1,0 +1,147 @@
+{
+ "scale": {
+  "R": 1.316957896925,
+  "log_2_plus_sqrt3": 1.316957896925
+ },
+ "by_hand_p_13": [
+  -0.463599,
+  0.463599,
+  -0.463599,
+  0.463599
+ ],
+ "unit": {
+  "lam_of_unit": 1.316957896925
+ },
+ "waves": {
+  "k = 1": {
+   "a": 4.770984,
+   "frequency_times_scale": 6.283185,
+   "D2": 5.9406,
+   "mirror_symmetry_bits_K": {
+    "36": 2,
+    "72": 3,
+    "144": 131,
+    "288": 3,
+    "432": 3
+   },
+   "mirror_symmetry_bits_Q_sqrt3": {
+    "3": 1,
+    "4": 2,
+    "12": 221,
+    "36": 2,
+    "48": 2
+   },
+   "turn_at_primes_below_3000": [
+    428,
+    428
+   ],
+   "S": [
+    2.1682,
+    2.1867,
+    2.1961,
+    2.2008,
+    2.2036
+   ]
+  },
+  "k = 2": {
+   "a": 9.541968,
+   "frequency_times_scale": 12.566371,
+   "D2": 23.0123,
+   "mirror_symmetry_bits_K": {
+    "36": 2,
+    "72": 0,
+    "144": 120,
+    "288": 1,
+    "432": 0
+   },
+   "mirror_symmetry_bits_Q_sqrt3": {
+    "3": 4,
+    "4": 4,
+    "12": 203,
+    "36": 4,
+    "48": 3
+   },
+   "turn_at_primes_below_3000": [
+    428,
+    428
+   ],
+   "S": [
+    8.9481,
+    9.7276,
+    10.1617,
+    10.3913,
+    10.5089
+   ]
+  },
+  "k = 3": {
+   "a": 14.312953,
+   "frequency_times_scale": 18.849556,
+   "D2": 51.4652,
+   "mirror_symmetry_bits_K": {
+    "36": 1,
+    "72": 0,
+    "144": 100,
+    "288": 1,
+    "432": 0
+   },
+   "mirror_symmetry_bits_Q_sqrt3": {
+    "3": 2,
+    "4": 4,
+    "12": 193,
+    "36": 5,
+    "48": 2
+   },
+   "turn_at_primes_below_3000": [
+    428,
+    428
+   ],
+   "S": [
+    17.8643,
+    22.491,
+    25.9397,
+    28.0858,
+    29.2905
+   ]
+  },
+  "frequency moved off, 1.1 a": {
+   "a": 5.248083,
+   "frequency_times_scale": 6.911504,
+   "D2": 7.1356,
+   "mirror_symmetry_bits_K": {
+    "36": 2,
+    "72": 4,
+    "144": 3,
+    "288": 2,
+    "432": 2
+   },
+   "mirror_symmetry_bits_Q_sqrt3": {
+    "3": 1,
+    "4": 2,
+    "12": 4,
+    "36": 2,
+    "48": 1
+   },
+   "turn_at_primes_below_3000": [
+    428,
+    428
+   ],
+   "S": [
+    -1.939,
+    -5.2058,
+    -11.4374,
+    -23.1191,
+    -44.3487
+   ]
+  }
+ },
+ "gap_in_units_of_the_scale": {
+  "first_frequency": 4.770984192,
+  "times_scale": 6.283185307,
+  "simulations": "6.28(4)[21]",
+  "D2_first": 5.940573
+ },
+ "errors": [
+  "lfuncheckfeq: impossible inverse in gdiv: 0.E0",
+  "lfuncheckfeq: impossible inverse in gdiv: 0.E4"
+ ]
+}

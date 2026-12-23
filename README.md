@@ -631,8 +631,102 @@ field has the residue π² log(2 + √3)/36 = 0.361051485 at s = 1.
 | D over 4D with SU(3), the 12th roots of 1 | the states below | log(2 + √3) |
 
 The lowest states of the pair on which neither centre acts are the vector at D² = 3/2, the bivector at 2, the
-eight at 3, and the gluon, the bivector with the eight, at 5. The next target is the gap in units of the scale,
-against the 6.28(4)[21] of the simulations.
+eight at 3, and the gluon, the bivector with the eight, at 5.
+
+**The Gap in Units of the Scale (23 December 2026).** A unit is a gauge choice, so the turn of a prime must not
+depend on it (`experiments/mesh_lfunction/pair_unit_wave.py`). The field of the 12th roots of 1 has two sides,
+and a whole number x has a size at each, |x₁|² and |x₂|². A prime P with the number x is given the turn
+exp(−i a λ), with λ = ½ log(|x₁|²/|x₂|²), the size on one side against the size on the other. The unit has
+λ = log(2 + √3), so the wave exists exactly where
+
+    frequency × scale = 2πk.
+
+| | k = 1 | k = 2 | k = 3 | Frequency Moved by a Tenth |
+|---|---|---|---|---|
+| Frequency | 4.770984 | 9.541968 | 14.312953 | 5.248083 |
+| Frequency × scale | 6.283185 | 12.566371 | 18.849556 | 6.911504 |
+| Mirror symmetry at the conductor 144, four numbers per prime, bits | 131 | 120 | 100 | 3 |
+| Mirror symmetry over Q(√3) at the conductor 12, two numbers per prime, bits | 221 | 203 | 193 | 4 |
+
+At the four other conductors tried on each side the mirror symmetry holds to 5 bits or fewer. With the
+frequency moved by a tenth the sum Σ a_n e^(−n/X) runs from −1.9 to −44.3, and at k = 1 it settles at 2.20. By
+hand at p = 13 = (4 + √3)(4 − √3), the prime 4 + √3 reads ½ log((4 + √3)/(4 − √3)) = 0.4636. Read over Q(√3)
+the wave has the conductor 12 and the character χ₁₂, the level and the character of the function of D². The gap
+in units of the scale is 2π = 6.2832, and the gap over the pole in the simulations is 6.28(4)[21]. The first
+wave on a circle of any length has this product, so the number tests the reading of the gap as the frequency and
+of the pole as the scale, and no other part of the theory.
+
+The ratios of the next states are the test that depends on the particulars, and the first attempt failed. With
+the rule fixed before the comparison, that the states are the waves at k = 1, 2, 3 and the mass is the
+frequency, the second and third over the first are 2 and 3, against 1.437(11) and 1.549(16) in the simulations:
+0 of 2. The three are one wave and its overtones and carry no rotor label, where the measured states differ in
+spin and in mirror symmetry. The field allows a wave to carry rotor labels (n₁, n₂) at its two sides where
+n₁ + 5 n₂ is divisible by 12, and by hand the unit's turns, −π/4 and 3π/4, place the labels (2, 2) at
+frequency × scale = π. A second rule, the mass as the norm of the label, places that tensor below the scalar,
+against the order of the simulations (by hand, not run).
+
+**The Rotor of D as an Exponential (23 December 2026).** The user's picture: "the rotors themselves will pick
+up SU(3) characters along with usual DSTA bivectors and be exponentials." In the field of the pair, i and ω lie
+in one plane. With i as the volume element I of the algebra, ω is the exponential exp(2πI/3), and every whole
+number of the pair is an exponential with a stretch and a turn.
+
+| Number of the Pair | As exp(stretch + I · turn), at One Side |
+|---|---|
+| i | exp(I π/2), a quarter turn: the volume element |
+| ω | exp(2πI/3), a third of a turn: the centre of SU(3) |
+| the 12th root of 1 | exp(I π/6): by hand, 2π/3 − π/2 = π/6 |
+| the unit (1 + √3)/(1 + i) | exp(0.6585 − I π/4): a stretch and a turn, with no prime in it |
+| the prime 2 − i | exp(0.8047 − 0.4636 I): the stretch is ½ log 5 |
+
+A rotor of D is then the exponential of a bivector times stretch + I · turn. The stretch is the boost, and the
+turn holds the characters of SU(3) beside the ordinary rotation.
+
+| Statement | Content |
+|---|---|
+| A wave reads a rotor through its exponent | The wave is exp(i (frequency × stretch + label × turn)). The frequency pairs with the stretch, and the rotor and colour labels pair with the turn. Every wave built in these sections has this form. |
+| Exponents add | For a combination of two states the stretches add and the turns add. A state with no colour is one whose colour turns cancel. The mass is the stretch, the logarithm of the size. |
+
+The second statement is the rule for the mass of a combination, which the theory lacked. The next target is the
+list of the lowest combinations with no colour under this rule, set beside the seven lowest states of SU(3) in
+the simulations.
+
+**The Wave as Three Whole Numbers (23 December 2026).** The user's guess: "the harmonic side of Langlands might
+encode both 4D and SU(3) in its waves." It does (`experiments/mesh_lfunction/pair_wave_labels.py`). The field of
+the 12th roots of 1 has three subfields of degree 2, and a number x of the field has a norm down to each:
+y in Q(√3), γ in Q(i) and β in Q(ω), with x² · norm(x) = y γ β (149 of 149 numbers). The logarithm of x has one
+part from each, and a wave is the exponential exp(i α·θ) of the three parts θ with three whole numbers α.
+
+| Part of θ | Field | Whole Number in α | Frobenius Keeps It Where |
+|---|---|---|---|
+| The stretch, ½ log(y₁/y₂) | Q(√3) | N, with frequency × scale = πN | p ≡ 11 modulo 12 |
+| The turn of 4D, the angle of γ | Q(i) | j₄ | p ≡ 5 |
+| The turn of colour, the angle of β | Q(ω) | j₃ | p ≡ 7 |
+
+Frobenius at p is p modulo 12, which is the pair (p modulo 4, p modulo 3): what it does to I and what it does to
+ω. It keeps the part of the field it fixes and flips the other two (149 of 149 for each of the three), and at
+p ≡ 1 it keeps all three.
+
+The gauge choices are the units of the field: the 12 roots of 1 and the unit u = (1 + √3)/(1 + i). The roots of
+1 make j₄ and j₃ whole. The unit stretches and turns, and by hand u² = (2 + √3) · i · (−1): one step of
+stretch, a quarter turn in Q(i) and a half turn in Q(ω). The wave reads exp(iπ(N + j₄ + j₃)) on the unit, so
+the waves of the pair are the triples with
+
+    N + j₄ + j₃ even.
+
+The rule was tested on the mirror symmetry of the product of each wave at the conductor 144, for 12 pairs
+(j₄, j₃) and 3 pairs of labels that the roots of 1 do not allow, each at N = 0, 1, 2. The symmetry holds to
+119 bits or more exactly where the rule gives a wave and to 9 bits or fewer elsewhere: 44 of 44.
+
+| Labels (j₄, j₃) | Lowest Frequency × Scale |
+|---|---|
+| (0, 0) | 0, the vacuum, and then 2π |
+| (1, 0) and (0, 1) | π, with no wave at 0 |
+| (1, 1) and (2, 0) | 0 |
+
+The step of the frequency is π over the scale, and its parity is set by the labels. The ladder at 2πk of the
+section above is the row with no labels. A wave with j₄ + j₃ odd has no state at frequency 0, and its floor,
+π/log(2 + √3) = 2.3855, comes from the unit alone. The next target is D² of a wave as a function of
+(N, j₄, j₃), fixed before the comparison with the seven lowest states of SU(3) in the simulations.
 
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).

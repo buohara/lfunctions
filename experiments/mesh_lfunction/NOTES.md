@@ -7651,3 +7651,138 @@ which neither part has. The pair has a scale, log(2 + √3) = 1.3170, and the pa
 
 **Next targets.** (1) The gap in units of this scale, against 6.28(4)[21]. (2) The running read from the
 value at s = 1 of χ₁₂.
+
+## The First Wave of the Pair Tied by Its Unit, and the Gap in Units of the Scale (2026-12-23, `pair_unit_wave.py`)
+
+**The question (user).** The gap in units of the scale.
+
+**The setup.** The field K of the 12th roots of 1 has two sides, z → e^(2πi/12) and z → e^(2πi·5/12). A whole
+number x has a size at each, |x₁|² and |x₂|², with product |norm x|. The unit u = (1 + √3)/(1 + i) has the
+sizes 2 + √3 and 2 − √3, and the roots of 1 have the size 1 at both. A prime P with the number x is given the
+turn
+
+    ψ(P) = exp(−i a λ(P)),      λ(P) = ½ log(|x₁|²/|x₂|²).
+
+The number of P is fixed up to a unit, a unit is a gauge choice, and λ(u) = log(2 + √3) = R. The turn depends on
+P alone exactly when
+
+    a R = 2πk:      frequency × scale = 2πk.
+
+The class at p holds the turns of the primes of K over p, four numbers per prime, and D² = ¼ + a²/4. Sign and
+limit: at a = 0 the product is the zeta function of K. By hand at p = 13 = (4 + √3)(4 − √3):
+λ = ½ log((4 + √3)/(4 − √3)) = 0.4636, and the four primes over 13 have ±0.4636 in two pairs.
+
+| | k = 1 | k = 2 | k = 3 | Frequency Moved to 1.1 a |
+|---|---|---|---|---|
+| a | 4.770984 | 9.541968 | 14.312953 | 5.248083 |
+| Frequency × scale | 6.283185 | 12.566371 | 18.849556 | 6.911504 |
+| D² | 5.9406 | 23.0123 | 51.4652 | |
+| Mirror symmetry at the conductor 144, four numbers per prime, bits | 131 | 120 | 100 | 3 |
+| The same at 36, 72, 288, 432 | 2, 3, 3, 3 | 2, 0, 1, 0 | 1, 0, 1, 0 | 2, 4, 2, 2 |
+| Mirror symmetry over Q(√3) at the conductor 12, two numbers per prime, bits | 221 | 203 | 193 | 4 |
+| The same at 3, 4, 36, 48 | 1, 2, 2, 2 | 4, 4, 4, 3 | 2, 4, 5, 2 | 1, 2, 2, 1 |
+| Σ a_n e^(−n/X) at X = 200, 800, 3,200 | 2.168, 2.196, 2.204 | 8.95, 10.16, 10.51 | 17.9, 25.9, 29.3 | −1.9, −11.4, −44.3 |
+
+Over K the entries were built at 115 digits and tested at 38 digits (126 bits); over Q(√3) both at 77 digits.
+The wave is read through the norm from K to Q(√3), which is why it also has a product with two numbers per
+prime, at the conductor 12 and with the character χ₁₂: the level and the character of the function of D² in
+`pair_partition.py`.
+
+**Measured.** The wave exists exactly at frequency × scale = 2πk (3 of 3 values of k, and not at 1.1 a). The
+gap in units of the scale is the first of these, 2π = 6.283185. The gap over the pole in the simulations is
+6.28(4)[21].
+
+**Next targets.** (1) The states above the first: the ratios of the masses of the seven lowest states of
+SU(3) in the simulations. (2) The same construction for the other groups with two labels, where the lattice is
+the square or the hexagon.
+
+**Failed, recorded in `TRIED.md`.** The ratios of the next states. With the rule fixed before the comparison
+(states = the waves at k = 1, 2, 3, mass = frequency) the second and third over the first are 2 and 3, against
+1.437(11) and 1.549(16): 0 of 2. The three are one wave and its overtones, with no rotor label. The field allows
+a wave to carry rotor labels (n₁, n₂) at its two sides where n₁ + 5 n₂ is divisible by 12; by hand, the unit has
+the angles −π/4 and 3π/4 at the two sides, so the labels (2, 2) have frequency × scale = π modulo 2π. The mass of
+a wave that carries rotor labels is the definition still to be fixed.
+
+
+## The Rotor of D as an Exponential: Stretch and Turn (2026-12-23, by hand)
+
+**The picture (user).** "The rotors themselves will pick up SU(3) characters along with usual DSTA bivectors
+and be exponentials."
+
+**Reading.** In the field of the 12th roots of 1, i and ω lie in one plane. With i as the volume element I, ω is
+exp(2πI/3), the 12th root of 1 is exp(Iπ/6) (2π/3 − π/2 = π/6), and a whole number x is exp(stretch + I · turn)
+at each side. The unit (1 + √3)/(1 + i) is exp(0.658479 − Iπ/4) at one side and exp(−0.658479 + 3Iπ/4) at the
+other; the prime 2 − i is exp(0.804719 − 0.463648 I). A wave of `pair_unit_wave.py`, with rotor labels allowed,
+is exp(i (frequency × stretch + label × turn)): the frequency pairs with the stretch and the labels with the
+turn. Exponents add under products, so for a combination the stretches add and the turns add, and the mass is
+the stretch, the logarithm of the size, as in the first definition of this thread.
+
+**Next target.** The lowest combinations with no colour under this rule, beside the seven lowest states of
+SU(3) in the simulations, with the rule fixed before the comparison and the count of chance beside any match.
+
+
+## The Wave of the Pair as Three Whole Numbers, and the Rule of the Unit (2026-12-23, `pair_wave_labels.py`)
+
+**The question (user).** "My guess is the harmonic side of Langlands might encode both 4D and SU(3) in its
+waves," with the waves as exponentials whose frequency components come from the 12 roots of 1.
+
+**The setup.** The field K of the 12th roots of 1 has two sides, and a number x has log x_j = s_j + i θ_j at
+each. K has three subfields of degree 2 and x has a norm down to each: y = x x̄ in Q(√3), γ = x σ₅(x) in Q(i),
+β = x σ₇(x) in Q(ω), where σ_k sends a root of 1 to its k-th power (σ₅ keeps i, σ₇ keeps ω, σ₁₁ is the
+conjugation). The three parts of the logarithm are
+
+| Part | Formula | Field |
+|---|---|---|
+| Stretch | s₁ − s₂ = ½ log(y₁/y₂) | Q(√3) |
+| Turn of 4D | θ₁ + θ₂ = the angle of γ | Q(i) |
+| Turn of colour | θ₁ − θ₂ = the angle of β | Q(ω) |
+
+and x² · norm(x) = y γ β. The fourth part, s₁ + s₂ = log of the norm, pairs with s. A wave gives the prime P
+with the number x the turn exp(i (a (s₁ − s₂) + n₁θ₁ + n₂θ₂)) with n₁ = 2j₄ + 3j₃ and n₂ = 2j₄ − 3j₃, so j₄
+pairs with the turn of 4D and j₃ with the turn of colour. Sign and limit: with a = 0 and no labels the product
+is the zeta function of K. By hand on the unit u = (1 + √3)/(1 + i): u ū = (1 + √3)²/2 = 2 + √3,
+u σ₅(u) = (1 + √3)(1 − √3)/(1 + i)² = i, u σ₇(u) = (1 + √3)(1 − √3)/2 = −1, and
+u² = (4 + 2√3)/(2i) = −i (2 + √3).
+
+**The rule.** The units are the gauge choices. The 12 roots of 1 are read as 1 exactly when n₁ + 5n₂ is
+divisible by 12, which is the form above with j₄ and j₃ whole. The unit has the stretch R = log(2 + √3), the
+turn of 4D π/2 and the turn of colour −π, so the wave reads exp(iπ(N + j₄ + j₃)) on it, with a R = πN:
+
+    N + j₄ + j₃ even.
+
+| Check | Passed of Tried |
+|---|---|
+| x² · norm(x) = y γ β on the unit, i, ω and the numbers of the primes over p < 300 | 149 of 149 |
+| σ₁₁ keeps the stretch and flips both turns | 149 of 149 |
+| σ₅ keeps the turn of 4D and flips the other two | 149 of 149 |
+| σ₇ keeps the turn of colour and flips the other two | 149 of 149 |
+| Mirror symmetry at the conductor 144 present (100 bits or more) exactly where the rule gives a wave | 44 of 44 |
+
+| (j₄, j₃) | (n₁, n₂) | Bits at N = 0 | N = 1 | N = 2 |
+|---|---|---|---|---|
+| (0, 0) | (0, 0) | the zeta function of K | 2 | 131 |
+| (1, 0) | (2, 2) | 4 | 129 | 2 |
+| (0, 1) | (3, −3) | 4 | 128 | 3 |
+| (2, 0) | (4, 4) | 128 | 6 | 125 |
+| (1, 1) | (5, −1) | 129 | 5 | 126 |
+| (0, 2) | (6, −6) | 123 | 9 | 121 |
+| (−1, 1) | (1, −5) | 129 | 4 | 127 |
+| (1, −1) | (−1, 5) | 129 | 4 | 127 |
+| (2, −1) | (1, 7) | 4 | 126 | 3 |
+| (2, 1) | (7, 1) | 4 | 126 | 3 |
+| (3, 0) | (6, 6) | 5 | 119 | 6 |
+| (3, −2) | (0, 12) | 5 | 127 | 6 |
+| not allowed | (1, 1) | 2 | 3 | 3 |
+| not allowed | (2, −2) | 3 | 6 | 2 |
+| not allowed | (3, 3) | 6 | 6 | 3 |
+
+The entries were built at 77 digits to n = 40,000 and tested at 38 digits (126 bits). The Γ factors are
+Γ_C(s + |n₁|/2 ± ia/2) Γ_C(s + |n₂|/2 ∓ ia/2), with both signs tried.
+
+**Measured.** The waves of the pair are the triples (N, j₄, j₃) of whole numbers with an even sum. The step of
+the frequency is π/R, and its parity is set by the labels. A wave with j₄ + j₃ odd has no state at frequency 0;
+its floor is π/R = 2.385492. The ladder at 2πk of `pair_unit_wave.py` is the row with no labels. The waves at
+N = 0 with labels, for example (1, 1) and (2, 0), have no frequency and their entries are algebraic numbers.
+
+**Next target.** D² of a wave as a function of (N, j₄, j₃), fixed before the comparison with the seven lowest
+states of SU(3) in the simulations.

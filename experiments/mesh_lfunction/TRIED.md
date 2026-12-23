@@ -492,6 +492,15 @@ from 1; the idea of the ladder is not.
   on ∛3 the sign is 1 at n = 1, 2, 3. The setup ruled out is the conductor as the reader of n modulo 3, and
   with ∛3 the sign as a rule that forces n = 3. The value 2π of frequency × mass at n = 3 has no rule behind
   it yet.
+- **The waves of the pair tied by its unit, against the ratios of the lowest states of SU(3)**
+  (`pair_unit_wave.py`, 23 December 2026). The rule, fixed before the comparison: the states are the waves at
+  frequency × scale = 2πk, and a mass is the frequency. The second and third over the first are 2 and 3 (1.968
+  and 2.943 with the mass as the root of D²), against 1.437(11) and 1.549(16) in the simulations: 0 of 2. The
+  three waves are one wave and its overtones and carry no rotor label, where the measured states differ in
+  spin and mirror. The setup ruled out is the ladder of one wave as the list of states. A wave that carries
+  rotor labels (n₁, n₂) at the two sides, n₁ + 5 n₂ divisible by 12, is allowed by the field, and by hand the
+  unit's angles −π/4 and 3π/4 put the frequency of the labels (2, 2) at frequency × scale = π; its mass has
+  no definition yet.
 
 ## Pattern so far
 
