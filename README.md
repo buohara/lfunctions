@@ -167,30 +167,6 @@ The gap of 3 is a statement about D on one copy of the group. Whether it is the 
 dimensions is open. The test is the seven ratios of states measured in simulations of the gluon field. The full
 record is in the last section of [docs/RESULTS.md](docs/RESULTS.md).
 
-## Background
-
-A statistical model has a partition function, and the model changes phase where that function diverges or
-vanishes. For some models the partition function is a zeta function or an L-function, with s as the inverse
-temperature: ζ(s) for the system of Bost and Connes, and ζ(s − 1)/ζ(s) for the spin chain of Knauf. The free
-energies of several planar models are values of L-functions. Kapustin and Witten derived the geometric Langlands
-programme from a gauge theory of four dimensions. A literature search on 18 December 2026 found no prior use of
-L-functions to classify materials or their phases.
-
-## Terminology
-
-| Term | Meaning |
-|---|---|
-| Action | The quantity whose variation gives the equation of a system. |
-| Geometric derivative | ∇, the derivative of spacetime in geometric algebra, in the sense of Hestenes. For a gauge field D = ∇ + A. |
-| Bivector, rotor | A bivector is a directed plane, the generator of a rotation or a boost. A rotor is the exponential of a bivector. |
-| Character | The trace of a group element in one of its representations. Its value at 1 is the dimension. On a mesh the characters of the translations are the step factors. |
-| Step factor | The number X by which a wave is multiplied for one step along a direction of a mesh. |
-| Field extension | A field made from Q by adding the roots of a polynomial: Q(i) adds a root of x² + 1, and Q(ω) a root of x² + x + 1. |
-| Whole number of an extension | A number a + bi in Q(i) or a + bω in Q(ω), with a and b ordinary whole numbers. The sets are written Z[i] and Z[ω]. |
-| Frobenius | The map x → xᵖ, read modulo p. It permutes the roots of a polynomial, and the permutation gives the factor of the prime. |
-| L-function | The product over all primes of the factors that Frobenius gives. A label such as 15.a identifies its entry in the LMFDB, the public database of L-functions. |
-| D² | The square of the derivative on a character, a pure number. |
-
 ## Repository Layout
 
 | Folder | Contents |
