@@ -7508,3 +7508,43 @@ It has a source: the conductor 324 = 108 · 3.
 **Next targets.** (1) The same for other cubic fields: D² − 1 = π²/(3m²) falls as the unit grows and stays
 above 0. (2) A wave with no source, such as the first of the fifteen at D² = 240.31, for which no field is
 known.
+
+## The Wave of a Cubic Field on Four Fields: the Floor D² = 1, and the Label n Modulo 3 (2026-12-23, `cubic_field_floor.py`)
+
+**The question.** Next target (1) of the last section, and a guess named before the run: n modulo 3 is a charge
+of order 3 that shows in the conductor at the prime 3, with n = 3 the first wave of the vacuum's kind.
+
+**The setup.** The fields of θ³ = d for d = 2, 3, 5, 6, each with class number 1, one real root and one complex
+pair. The turn, the label a = 2πn/(3m) with m = ½ log ε, and the class at p are those of `cubic_field_wave.py`.
+Sign and limit: at a = 0 every turn is 1.
+
+| Field | Discriminant | m | D² at n = 1, 2, 3 | Frequency × Mass at n = 1 | Conductor | Bits at n = 1, 2, 3 | Sign at n = 1, 2, 3 |
+|---|---|---|---|---|---|---|---|
+| ∛2 | −108 | 0.673688674 | 8.2487, 29.9948, 66.2383 | 2.09440 | 324 | 229, 215, 198 | ω², ω, 1 |
+| ∛3 | −243 | 1.262340702 | 3.0645, 9.2582, 19.5809 | 2.09440 | 729 | 242, 231, 220 | 1, 1, 1 |
+| ∛5 | −675 | 2.405993270 | 1.5683, 3.2733, 6.1148 | 2.09440 | 2025 | 241, 238, 236 | ω, ω², 1 |
+| ∛6 | −972 | 2.894966071 | 1.3925, 2.5702, 4.5329 | 2.09440 | 2916 | 242, 242, 236 | ω², ω, 1 |
+
+On ∛2 the run continues to n = 6: the conductor is 324, the bits are 182, 166, 149 and the signs are ω², ω, 1.
+At the four other conductors tried for each field (the discriminant times 1/3, 1, 9, 27) the mirror symmetry
+holds to 9 bits or fewer. The entries were built at 77 digits from the primes below 30,000. The class at n = 1
+is a turn of SU(3) at 3,243, 3,244, 3,243 and 3,243 primes below 30,000, all that do not divide 3d.
+
+**Measured.**
+
+- D² at n = 1 falls toward 1 as the unit grows: 8.2487, 3.0645, 1.5683, 1.3925. The wave of ∛2 is not the
+  lightest of its kind, and D² − 1 = π²/(3m²) is above 0 for every unit.
+- Frequency × mass is 2π/3 at n = 1 in 4 of 4 fields, and 2π = 6.28319 at n = 3.
+- The conductor is 3 × the discriminant at 15 of 15 waves and does not depend on n. The guess fails as named.
+- The sign of the mirror symmetry is a cube root of 1 that follows n modulo 3 and is 1 where 3 divides n, at 12
+  of 12 waves on ∛2, ∛5, ∛6. By hand on ∛2: the prime over 3 has the number 1 + θ, and (1 + θ)³ = 3ε, so its
+  turn is e^(−2πin/3). On ∛3 the number is θ, θ³ = 3 with no unit, and the sign is 1 at n = 1, 2, 3.
+
+**Reading.** The floor of these waves is D² = 1, approached and not reached. The label n modulo 3 is a charge
+of order 3 read at the prime over 3 where the cube of that prime's number holds the unit. Nothing here forces
+n = 3, so the value 2π of frequency × mass has no rule behind it.
+
+**Reference.** Known mathematics: characters of Hecke of cubic fields and their root numbers.
+
+**Next targets.** (1) The count of the classes with whole entries by mass, the other side of the swap: the
+vacuum's growing term and what remains. (2) The 11 of asymptotic freedom in the terms of the field.

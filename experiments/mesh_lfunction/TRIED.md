@@ -484,6 +484,14 @@ from 1; the idea of the ladder is not.
   over X from 125 to 4,000, as classes drawn at random do, where a true L-function of conductor 1 stays at 0.352.
   The setup ruled out is one strength of the wave read at every prime. The counts over all strengths, which are
   counts on one equation, are not ruled out: they gave the forms of level 6 and 3.
+- **The label n modulo 3 of a wave tied by a cubic field, as a charge read in the conductor at 3**
+  (`cubic_field_floor.py`, 23 December 2026). The guess, named before the run: n = 1 and 2 carry the charge of
+  the centre, n = 3 is the first wave of the vacuum's kind, and the difference shows in the conductor at the
+  prime 3. The conductor is 324 at n = 1 to 6 on the field of ∛2 (6 of 6). The label shows in the sign of the
+  mirror symmetry instead, a cube root of 1 that is 1 where 3 divides n (12 of 12 waves on ∛2, ∛5, ∛6), and
+  on ∛3 the sign is 1 at n = 1, 2, 3. The setup ruled out is the conductor as the reader of n modulo 3, and
+  with ∛3 the sign as a rule that forces n = 3. The value 2π of frequency × mass at n = 3 has no rule behind
+  it yet.
 
 ## Pattern so far
 
