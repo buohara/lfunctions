@@ -29,10 +29,15 @@ The work is numerical. Each identity is reported with its digits, and each rule 
 
 The motivating example is a gauge field. Its derivative is the geometric covariant derivative, D = ∇ + A. Here
 ∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is the gauge field, a vector of
-spacetime with values in the generators of the group. The square of D is a geometric product, D² = D·D + D∧D.
-The scalar part D·D is the wave operator with the gauge field in it, and the bivector part is the field
-strength, F = D∧D, which written out is ∇∧A + A∧A. The action is the scalar part of F² over spacetime, and the
-equation that follows from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
+spacetime with values in the generators of the group. The field is the square of the derivative, F = D², with
+the derivative acting on A:
+
+    F = D² = ∇A + A².
+
+For the photon this is the F = ∇A of Hestenes. The product is geometric, so F holds a scalar part, ∇·A + A·A,
+and a bivector part, ∇∧A + A∧A. On a wave f the square of D is D² f = (∇² + 2A·∇) f + F f, so F is the part of
+D² that multiplies the wave. The action is the scalar part of F² over spacetime, and the equation that follows
+from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
 
 D carries two groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group,
 from A. Each has its characters, and the chain has the same steps for this field as for an electron on a crystal
@@ -40,7 +45,7 @@ net.
 
 | Step | On a Mesh | For a Gauge Field |
 |---|---|---|
-| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F = D∧D. |
+| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F = D². |
 | Derivative | The derivative of the mesh. | The geometric covariant derivative D = ∇ + A: the geometric derivative of spacetime with the gauge field. |
 | Characters | The step factors: a wave is multiplied by X for each step along a direction. They are the characters of the translations. | The characters of the group, with labels such as (a, b) for SU(3). |
 | Numbers | The solutions of one equation in the step factors, (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M, with M an energy or a mass. | The whole numbers of an extension: Q(i) for the rotations of four dimensions, Q(ω) for SU(3). |
@@ -119,13 +124,48 @@ The columns are filled in this order.
 
 1. The table of systems above, one pass of its columns at a time.
 2. The partition function and the expectation values of a system, built from the factors of the primes.
-3. The gauge field of SU(3): the rule for the product of two of its waves, and the comparison with the states
-   measured in simulations of the gluon field.
+3. The gauge field of SU(3) and its extension ladder, described below.
 4. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
 5. Interacting QED on a cell of four sites of the mesh of four dimensions.
 6. Real materials: whether materials with one L-function share a measured curve.
 
 The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
+
+### The Gauge Field of SU(3) and Its Extension Ladder
+
+The gauge field of SU(3) was the first system explored, and the chain has been carried furthest on it. Its two
+groups of rotations give two extensions of Q, and the two together give a third.
+
+```
+                      Q(i, ω)                 the 12th roots of 1: both rotations together
+                    /    |    \
+                Q(i)   Q(√3)   Q(ω)
+           rotations   stretch   rotations
+          of spacetime            of SU(3)
+                    \    |    /
+                         Q                    the gauge choices
+```
+
+The results below are measured on one copy of the group.
+
+| Result | Evidence |
+|---|---|
+| Each character of SU(3) is a whole number of Q(ω). The label (a, b) is the number a + b(1 + ω), with norm a² + ab + b². The character of dimension 1, the vacuum, is √−3, the prime at which the two roots coincide. | exact algebra |
+| Frobenius at p leaves ω in place where p = 1 modulo 3 and sends it to ω² where p = 2 modulo 3. The factors of the primes multiply to ζ(s) L(s, χ₋₃). | 166 of 166 primes |
+| The gauge choices are the rational numbers times the units, where the character vanishes. The states are the whole numbers that are not rational. | 3,720 of 3,720 |
+| A possible mass gap. The characters that the centre of the group leaves alone are √−3 times a whole number β, and on them D² = norm(β) − 1. The norms run 1, 3, 4, 7. No number has norm 2, because 2 stays prime in Q(ω), and the number of norm 3 is rational and so gauge. The first state above the vacuum is the character of dimension 8, which is the gluon's, at D² = 3. | 8,100 of 8,100 labels for the centre; 2,700 of 2,700 for D² |
+| The rotations of spacetime give the same structure in Q(i). The vacuum is 1 + i, D² = (norm − 1)/2, and the bivector lies at D² = 2. | 4,050 of 4,050 |
+| The two extensions together are Q(i, ω), the field of the 12th roots of 1, which holds √3 = −i · √−3. A wave on its numbers has three whole numbers as frequencies: j₄ for the turns of spacetime, j₃ for the turns of SU(3), and N for a stretch. Frobenius at p is p modulo 12, and the waves are the triples with N + j₄ + j₃ even. | 149 of 149 numbers; 44 of 44 cases |
+| The sums of D over its characters at one class are the forms η(4z)⁶ for the rotations of spacetime and η(3z)⁸ for SU(3). Their entries at each prime multiply into one wave of Q(i, ω). | 2,500 of 2,500 terms for each; 365 of 365 primes |
+| The product of two characters shifts the whole number of one by each term of the other. The terms of the character of dimension 3 are 1, ω and ω². | 625 of 625 pairs of labels |
+
+By hand, the gap: the vacuum is √−3 times 1, with D² = 1 − 1 = 0, and the gluon's character is √−3 times 2,
+with D² = 4 − 1 = 3. Between them no whole number of Q(ω) has norm 2, and the number of norm 3 gives √−3 times
+√−3 = −3, which is rational and so gauge.
+
+The gap of 3 is a statement about D on one copy of the group. Whether it is the gap of the field in four
+dimensions is open. The test is the seven ratios of states measured in simulations of the gluon field. The full
+record is in the last section of [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Background
 
