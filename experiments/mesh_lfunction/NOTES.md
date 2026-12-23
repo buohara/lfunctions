@@ -7267,3 +7267,184 @@ at the real prime.
 **Next targets.** (1) The first object whose classes are turns of no finite order: a number of a real field such
 as Q(√5) read at each prime, where the label at the real prime is fixed by the unit of the field. (2) The object
 behind a wave with no source, such as the first of the fifteen.
+
+## Frobenius on the Generators of the Waves: The Charge of the Centre Times p, and the Eight as the Lightest Term at the Prime 3 (2026-12-23, `frobenius_on_generators.py`)
+
+**The question (user).** The characters are the generators of the waves. What the primes and Frobenius do to
+the waves and to the mass is to be found.
+
+**The statement.** Frobenius is x → xᵖ on the eigenvalues. It sends the character χ(x, y, z) to χ(xᵖ, yᵖ, zᵖ),
+which is a whole combination of characters with counts of either sign. Sign and limit: the vacuum goes to the
+vacuum. By hand at p = 3, the three x + y + z goes to x³ + y³ + z³ = the ten − the eight + the vacuum, of
+dimension 10 − 8 + 1 = 3. The cube of the three as a product is the ten + 2 eights + the vacuum, and the counts
+differ by 0, 3 and 0.
+
+| Fact | Cases |
+|---|---|
+| Frobenius of a character and its p-th power agree modulo p, count by count. | 42 of 42 (p = 2, 3, 5) |
+| Every term of Frobenius of (a, b) has a′ − b′ = p (a − b) modulo 3: the charge of the centre is multiplied by p, as ω is. | 80 of 80 (p = 2, 3, 5, 7, 11) |
+| At p = 3 every term has residue 0 and a norm divisible by 3. | 16 of 16 |
+| Frobenius of the character of the number z, times the character of p times the vacuum's number, is the character of p z. | 45 of 45 |
+| The vacuum is the one character that Frobenius leaves in place. | p = 2, 3, 5, labels up to (4, 4) |
+
+**The terms.**
+
+| p | Frobenius of the Three | Lightest Term Above the Vacuum, With D² |
+|---|---|---|
+| 2 | the six − the mirror three | the mirror three, 4/3 |
+| 3 | the ten − the eight + the vacuum | the eight, 3 |
+| 5 | (6, 1) − (4, 2) + the six | the six, 10/3 |
+
+At p = 3 the lightest term above the vacuum is the eight at 15 of 15 characters with labels up to (4, 4). At
+p = 2, 5 and 7 it varies: three kinds at 5 and at 7, six kinds at 2.
+
+**Reading.** The three actions of Frobenius on ω are its three actions on the kinds of confinement: p = 1 modulo
+3 keeps the kind, p = 2 modulo 3 swaps the kind of the three with that of its mirror, and 3 sends every
+generator to the kind of the vacuum. The candidate rule for the allowed combinations, residue 0 modulo √−3, is
+what Frobenius at 3 produces, and its lightest term above the vacuum is the eight with D² = 3.
+
+**Reference.** The map is the Adams operation of the characters, and the first fact is its known congruence.
+
+**Next targets.** (1) The unit: whether the factor p on the number, norm times p², read along 3, 9, 27 gives
+the logarithm of the running. (2) The square root of Frobenius at 3, multiplication by √−3 itself, which sends
+the vacuum's number to 3 on the wall.
+
+## The Ladder 3, 9, 27: Powers on One Generator, and a Logarithm Over All Generators With the Coefficient L(1, χ₋₃) (2026-12-23, `frobenius_ladder.py`)
+
+**The lead under test.** Frobenius multiplies the number of a generator by p and its norm by p². The running is
+a logarithm whose coefficient for SU(3) is the whole number 11. The test is whether Frobenius at 3, repeated,
+gives that logarithm.
+
+**One generator.** A logarithm would be a quantity that grows by a fixed amount at each step.
+
+| Generator | Frobenius at | Terms | Count of the Vacuum | Norm of the Lightest Term Above the Vacuum | Norm of the Top Term |
+|---|---|---|---|---|---|
+| the three | 3, 9, 27 | 3, 3, 3 | 1, 0, 0 | 12, 57, 651 | 21, 111, 813 |
+| the eight | 3, 9, 27 | 7, 7, 7 | 2, 2, 2 | 12, 192, 2028 | 48, 300, 2352 |
+| the six | 3, 9, 27 | 6, 6, 6 | 1, 0, 0 | 12, 57, 651 | 57, 381, 3081 |
+
+The sum of count × dimension × D² over the terms is 9ᵏ times that of the generator, exactly (9 of 9). Every size
+grows by the factor 9 a step and every count settles: powers, and no logarithm.
+
+**All generators.** Sign and limit: the generators of norm up to 9 are (1, 1), (1, 2) and (2, 1), and
+1/3 + 1/7 + 1/7 = 0.6190.
+
+| k | Sum of 1/Norm up to 9ᵏ | Growth From the Step Before |
+|---|---|---|
+| 1 | 0.61905 | |
+| 3 | 2.95032 | 1.24681 |
+| 5 | 5.57296 | 1.31985 |
+| 7 | 8.22626 | 1.32754 |
+
+The growth tends to 2 log 3 × L(1, χ₋₃) = 1.32844, and each kind of confinement holds a third of it (0.44254,
+0.44250, 0.44250 at k = 7). The sum is a logarithm of the norm with the coefficient L(1, χ₋₃) = π/(3√3) =
+0.60460. The coefficient is the product over the primes of the factor of Frobenius on ω: 1/(1 − 1/p) where
+Frobenius leaves ω, 1/(1 + 1/p) where it swaps ω and ω², and 1 at 3. The primes below 10⁶ give 0.60467.
+
+**Result.** The lead fails as stated: 3, 9, 27 on a generator give powers, and the whole number 11 does not
+appear. A logarithm belongs to a sum over all the generators, and its coefficient is built prime by prime from
+Frobenius.
+
+**Reference.** The coefficient is the class number formula for Q(ω). The 11 is (11/3) × 3, where 3 is D² of
+the eight and 11/3 is the same for SU(2).
+
+**Next targets.** (1) The 11/3 on the other half of the derivative: the volume element I, a root of x² + 1,
+with the field Q(i) and the prime 2. (2) The sum over the generators with the weight of the eight inside.
+
+## Langlands' Recipe With the Derivative's Own Class at Each Prime: Turns of SU(3), No Pole, and No Mirror Symmetry (2026-12-23, `derivative_product.py`)
+
+**The question (user).** Where products over the primes, the L-functions, are found. Langlands' recipe takes a
+class of the group at each prime and a generator to read it. The class tried here is the derivative's own.
+
+**The statement.** K(p) = Σ e((x + y + z)/p) over x y z = 1 modulo p, a_p = K(p)/p, and the class at p has the
+equation x³ − a_p x² + conj(a_p) x − 1. The product read by the three is Π 1/(1 − a_p T + conj(a_p) T² − T³),
+T = p⁻ˢ. Sign and limit: K(2) = e(3/2) = −1, and K(3) = 1 + 3ω² = −0.5 − 2.598 i by hand and by the script.
+K(p) is computed as the mean of the cubes of the Gauss sums modulo p.
+
+| Check | Result |
+|---|---|
+| The class is a turn of SU(3) | 9,592 of 9,592 primes below 100,000; the largest size of a_p is 2.86 |
+| Mean reading of the three, the eight, the six, the ten | 0.009 − 0.022 i, −0.001, −0.015 + 0.012 i, 0.001 + 0.010 i, against 0.010 for chance |
+| Mean square of the three | 0.9991, against 1 |
+
+The product has no pole for any of the four generators.
+
+**The mirror symmetry.** Every prime gives a class, so an L-function would have the conductor 1, and the sum
+S(X) = Σ a_n e^(−n/X) of an L-function of conductor 1 settles to a constant as X grows.
+
+| X | Derivative | Classes Drawn at Random | Square of Ramanujan's Form (a True L-Function) | √(X/2) |
+|---|---|---|---|---|
+| 125 | 3.67 | 6.83 | 0.352 | 7.9 |
+| 500 | 8.36 | 7.94 | 0.352 | 15.8 |
+| 2,000 | 18.65 | 22.11 | 0.352 | 31.6 |
+| 4,000 | 27.78 | 24.43 | 0.352 | 44.7 |
+
+The derivative's sum grows as X^0.58 and does not settle. The product is not an L-function: the classes at
+different primes are not tied to each other.
+
+**A drift.** The sum of a_p over the primes below 100,000 is 82 − 206 i, against 69 for chance in each part. The
+imaginary part is −119 over the first half of the primes and −87 over the second, and −67 and −138 over the
+primes that are 1 and 2 modulo 3. It is three times the size of chance and is not settled at this number of
+primes.
+
+**Reading.** A sum modulo p at one strength of the wave gives a class at p with nothing that ties p to another
+prime. Frobenius on the roots of one polynomial is tied, because one polynomial is read at every prime. The sums
+of `three_kinds.py`, taken over all strengths of the wave, are counts on one equation, and their entries are
+those of the forms 6.4.a.a, 6.6.a.a, 3.6.a.a and 6.5.b.a, which are L-functions.
+
+**Reference.** The classes are those of Deligne and Katz; whether their product over the primes is an
+L-function was asked by Katz for SU(2).
+
+**Next targets.** (1) The drift with the primes up to 10⁶. (2) The product from the counts over all strengths,
+read by the eight.
+
+## The Swap of Generators and Classes as the Tie Between the Primes: Three Checks (2026-12-23, `poisson_swap.py`)
+
+**The guess.** The tie between the primes is Poisson summation on the whole numbers of Q(ω), which exchanges
+the lattice of the generators with its dual. The two differ by the vacuum's number √−3.
+
+**The measure.** A generator z has the size norm(z)/3, the measure of D². In it the generators are the lattice
+P of all whole numbers of Q(ω), and the kind of the vacuum, residue 0 modulo √−3, is Q = √−3 P.
+
+**Check 1, the swap.** With res z = a − b modulo 3,
+
+    Σ over P of ω^(j res z) e^(−2πt norm(z)/3)  =  (√3/t) Σ over the kind j of e^(−2π norm(z)/(3t))
+
+| t | j = 0 | j = 1 and 2 | Digits |
+|---|---|---|---|
+| 0.5 | 3.46417409818748756 | 0.15759590208995867 | 38 |
+| 1 | 1.75145790952349681 | 0.64107808854478673 | 38 |
+| 1.7 | 1.17069420864753054 | 0.91485960635193188 | 38 |
+
+It holds at 9 of 9 cases. The three characters of the centre on one side are the three kinds on the other. With
+j = 0, all the generators are exchanged with the kind of the vacuum.
+
+**Check 2, the tie.** Frobenius's factors on ω multiply to ζ(s) L(s, χ₋₃). The function
+(√q/2π)^s Γ(s) ζ(s) L(s, χ₋₃) is unchanged under s → 1 − s to 38 digits with q = 3 and to 0 digits with
+q = 1, 2, 4 and 9, at three values of s. The 3 is the norm of √−3.
+
+**Check 3, a wave.** Each prime π of Q(ω) is given the turn of its number cubed, ψ(π) = ε(π) π³, with ε the sign
+of the residue modulo √−3. ψ is 1 on the six units (6 of 6), so it depends on the prime and not on the choice of
+its number. The entry at p = π π̄ is (ψ + ψ̄)/p^(3/2); π and π̄ are different primes, so π/π̄ is not a root of 1
+and the turn has no finite order. At p = 2 modulo 3 the class is a quarter turn, and at 3 the factor is 1. Sign
+and limit: at p = 7, π = 2 + 3ω has ε = −1 and π³ = −19 − 18ω, whose sum with its mirror is −20, and the entry
+is 20.
+
+| Test | Result |
+|---|---|
+| Entries against those of η(3z)⁸ | 1,124 of 1,124 primes that are 1 modulo 3 below 20,000; 0 at 1,137 of 1,137 that are 2 modulo 3 |
+| Mirror symmetry, by conductor | 62 bits at 9; 0, 1 and 2 bits at 1, 3 and 27 |
+| S(X) = Σ a_n e^(−n/X) at X = 125, 500, 2,000, 4,000 | 0.6128, 0.6140, 0.6143, 0.6143 |
+| The same turns dealt to the primes in another order | 0.59, −0.18, −3.27, −4.62 |
+
+The sum settles, where the derivative's sum of `derivative_product.py` grew to 27.8. The conductor 9 is 3 from
+the field and 3 from ε, both from √−3.
+
+**Reading.** A turn of no finite order at each prime is tied across the primes when it is one number of Q(ω)
+read at every prime, here by its cube. The swap gives the mirror symmetry, and the vacuum's number sets the
+conductor. For SU(2) the mismatch with the dual is 2 and the vacuum's number is 1.
+
+**Reference.** Check 1 is Poisson's formula for the two lattices of SU(3), check 2 is Hecke's, and the wave is
+the form 9.4.a.a.
+
+**Next targets.** (1) The class of SU(3) at each prime from the same number, read by the eight. (2) The unit.

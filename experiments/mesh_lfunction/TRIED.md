@@ -471,6 +471,19 @@ from 1; the idea of the ladder is not.
   the eight appear in the series of SU(3) at s = −1. Continued by a contour integral (3 of 3 checks at s = 1, 2,
   3), the series of SU(3) is 0 at s = −1, −2 and −3 and 1/3 at s = 0. The setup ruled out is the colour group's
   series read at s = −1. The spin group's series there, and a weight inside each closed word, are not ruled out.
+- **The ladder 3, 9, 27 as the logarithm of the running** (`frobenius_ladder.py`, 23 December 2026). Frobenius
+  multiplies the number of a generator by p and its norm by p². The target was a quantity that grows by a fixed
+  amount at each step of Frobenius at 3, with the whole number 11. On the three, the eight and the six every
+  norm grows by the factor 9 a step and every count settles (9 of 9 cases): powers and no logarithm. The sum of
+  1/norm over all generators is a logarithm, with the coefficient L(1, χ₋₃) = 0.6046 and not 11. The setup ruled
+  out is Frobenius repeated on one generator. A sum over the generators with a weight inside, and the field Q(i)
+  of the volume element, are not ruled out.
+- **The derivative's own class at each prime as the source of an L-function** (`derivative_product.py`, 23
+  December 2026). The class at p from K(p) = Σ e((x + y + z)/p) over x y z = 1 is a turn of SU(3) at 9,592 of
+  9,592 primes, and the product read by the three has no pole. The sum Σ a_n e^(−n/X) grows from 3.7 to 27.8
+  over X from 125 to 4,000, as classes drawn at random do, where a true L-function of conductor 1 stays at 0.352.
+  The setup ruled out is one strength of the wave read at every prime. The counts over all strengths, which are
+  counts on one equation, are not ruled out: they gave the forms of level 6 and 3.
 
 ## Pattern so far
 

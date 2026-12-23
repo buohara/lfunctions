@@ -371,6 +371,56 @@ in the third item: SU(3) is the first group in which Frobenius has something to 
 For SU(3) the vacuum lies on a prime, and that one prime sets both the step and the sorting by confinement. The
 conjecture is that the first two open items, the allowed combinations and the unit, are both read at the prime 3.
 
+**Frobenius on the Generators, and the Tie Between the Primes (23 December 2026).** Frobenius is x → xᵖ on the
+eigenvalues of a character, and the result is a whole combination of characters
+(`experiments/mesh_lfunction/frobenius_on_generators.py`). By hand at p = 3, the three x + y + z goes to
+x³ + y³ + z³ = the ten − the eight + the vacuum. Frobenius of a character agrees with its p-th power modulo p,
+count by count (42 of 42), and it multiplies the charge of the centre by p, as it does ω (80 of 80).
+
+| Prime | Frobenius on ω | Frobenius on a Generator |
+|---|---|---|
+| p = 1 modulo 3 | leaves it | keeps its kind |
+| p = 2 modulo 3 | swaps ω and ω² | swaps the kind of the three with that of its mirror |
+| p = 3 | the roots coincide | sends every generator to the kind of the vacuum |
+
+At p = 3 every term has a norm divisible by 3 (16 of 16), and the lightest term above the vacuum is the eight,
+D² = 3, at 15 of 15 generators. The vacuum is the one generator that Frobenius leaves in place. The candidate
+rule for the allowed combinations, residue 0 modulo √−3, is what Frobenius at 3 produces.
+
+A measured mass is a real number, and a real number comes from the factors of all the primes multiplied
+together, as π/(3√3) = (2/3)(5/6)(7/6)(11/12)(13/12) ⋯ comes from Frobenius on ω. The missing piece is the law
+that ties the primes into one product for a wave. Langlands' recipe for a product takes a class of the group at
+each prime and a generator to read it.
+
+| Source of the Class at p | One Object Read at Every Prime | L-Function |
+|---|---|---|
+| Frobenius on the roots of a polynomial | the polynomial | yes |
+| the derivative's sum at one strength of the wave, Σ e((x + y + z)/p) over x y z = 1 | none | no |
+| the derivative's sums over all strengths of the wave | one equation | yes: 6.4.a.a, 6.6.a.a, 3.6.a.a, 6.5.b.a |
+
+The second row was tested (`experiments/mesh_lfunction/derivative_product.py`). The class is a turn of SU(3) at
+9,592 of 9,592 primes below 100,000 and the product has no pole, but the sum Σ a_n e^(−n/X) grows from 3.7 to
+27.8 over X from 125 to 4,000, as it does for classes drawn at random, where a true L-function of conductor 1
+stays at 0.352. Two leads for the unit failed and are recorded in `TRIED.md`: Frobenius at 3 repeated on one
+generator gives powers and no logarithm (`frobenius_ladder.py`), and this product.
+
+The conjecture for the tie is the swap of generators and classes, which is Poisson summation on the whole
+numbers of Q(ω). In the measure of D², norm/3, the generators are the lattice of all whole numbers and the kind
+of the vacuum is that lattice times √−3. The vacuum's number is the mismatch between SU(3) and its dual group,
+which is SU(3) with its centre removed, and the mass gap is conjectured to be that mismatch. Three checks pass
+(`experiments/mesh_lfunction/poisson_swap.py`).
+
+| Check | Result |
+|---|---|
+| The swap | The sum of e^(−2πt · norm/3) over all generators with the j-th character of the centre equals √3/t times the same sum at 1/t over the kind j: 38 digits at 9 of 9 cases. The three characters of the centre are exchanged with the three kinds. |
+| The tie | The mirror symmetry of ζ(s) L(s, χ₋₃) holds to 38 digits with the 3 of √−3 and to 0 digits with 1, 2, 4 or 9. |
+| A wave | Each prime π of Q(ω) is turned by the cube of its number, with the sign of its residue modulo √−3. The sum Σ a_n e^(−n/X) settles at 0.6143, the mirror symmetry holds to 62 bits at the conductor 9, and the same turns dealt to the primes in another order wander to −4.6. |
+
+By hand at p = 7, the prime 2 + 3ω has the cube −19 − 18ω and the entry 20. A turn of no finite order is tied
+across the primes when one number of the field is read at every prime. The wave of the third check is the form
+9.4.a.a, with two numbers per prime. For SU(2) the mismatch with the dual is 2 and the vacuum's number is 1, so
+the conjecture is special to SU(3). The unit remains open.
+
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
 

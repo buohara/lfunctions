@@ -1,0 +1,320 @@
+{
+ "frobenius_is_pth_power_modulo_p": [
+  42,
+  42
+ ],
+ "centre_charge_times_p": [
+  80,
+  80
+ ],
+ "at_3_every_term_has_norm_divisible_by_3": [
+  16,
+  16
+ ],
+ "frobenius_times_p_vacuum_is_p_times_number": [
+  45,
+  45
+ ],
+ "fixed_by_frobenius": {
+  "2": [
+   "vacuum"
+  ],
+  "3": [
+   "vacuum"
+  ],
+  "5": [
+   "vacuum"
+  ]
+ },
+ "terms": [
+  {
+   "p": 2,
+   "of": "three",
+   "D2_of": "4/3",
+   "terms": [
+    "-1 mirror three (norm 7, D2 4/3)",
+    "+1 six (norm 13, D2 10/3)"
+   ],
+   "lightest_above_vacuum": "mirror three",
+   "its_D2": 1.3333333333333333
+  },
+  {
+   "p": 2,
+   "of": "mirror three",
+   "D2_of": "4/3",
+   "terms": [
+    "-1 three (norm 7, D2 4/3)",
+    "+1 (1, 3) (norm 13, D2 10/3)"
+   ],
+   "lightest_above_vacuum": "three",
+   "its_D2": 1.3333333333333333
+  },
+  {
+   "p": 2,
+   "of": "eight",
+   "D2_of": "9/3",
+   "terms": [
+    "+1 vacuum (norm 3, D2 0/3)",
+    "-1 mirror ten (norm 21, D2 18/3)",
+    "-1 ten (norm 21, D2 18/3)",
+    "+1 twenty-seven (norm 27, D2 24/3)"
+   ],
+   "lightest_above_vacuum": "mirror ten",
+   "its_D2": 6.0
+  },
+  {
+   "p": 2,
+   "of": "six",
+   "D2_of": "10/3",
+   "terms": [
+    "+1 (1, 3) (norm 13, D2 10/3)",
+    "-1 (3, 2) (norm 19, D2 16/3)",
+    "+1 (5, 1) (norm 31, D2 28/3)"
+   ],
+   "lightest_above_vacuum": "(1, 3)",
+   "its_D2": 3.3333333333333335
+  },
+  {
+   "p": 2,
+   "of": "ten",
+   "D2_of": "18/3",
+   "terms": [
+    "-1 mirror ten (norm 21, D2 18/3)",
+    "+1 twenty-seven (norm 27, D2 24/3)",
+    "-1 (5, 2) (norm 39, D2 36/3)",
+    "+1 (7, 1) (norm 57, D2 54/3)"
+   ],
+   "lightest_above_vacuum": "mirror ten",
+   "its_D2": 6.0
+  },
+  {
+   "p": 2,
+   "of": "(3, 2)",
+   "D2_of": "16/3",
+   "terms": [
+    "-1 mirror three (norm 7, D2 4/3)",
+    "+1 six (norm 13, D2 10/3)",
+    "+1 (1, 5) (norm 31, D2 28/3)",
+    "-1 (3, 4) (norm 37, D2 34/3)",
+    "-1 (6, 1) (norm 43, D2 40/3)",
+    "+1 (5, 3) (norm 49, D2 46/3)"
+   ],
+   "lightest_above_vacuum": "mirror three",
+   "its_D2": 1.3333333333333333
+  },
+  {
+   "p": 3,
+   "of": "three",
+   "D2_of": "4/3",
+   "terms": [
+    "+1 vacuum (norm 3, D2 0/3)",
+    "-1 eight (norm 12, D2 9/3)",
+    "+1 ten (norm 21, D2 18/3)"
+   ],
+   "lightest_above_vacuum": "eight",
+   "its_D2": 3.0
+  },
+  {
+   "p": 3,
+   "of": "mirror three",
+   "D2_of": "4/3",
+   "terms": [
+    "+1 vacuum (norm 3, D2 0/3)",
+    "-1 eight (norm 12, D2 9/3)",
+    "+1 mirror ten (norm 21, D2 18/3)"
+   ],
+   "lightest_above_vacuum": "eight",
+   "its_D2": 3.0
+  },
+  {
+   "p": 3,
+   "of": "eight",
+   "D2_of": "9/3",
+   "terms": [
+    "+2 vacuum (norm 3, D2 0/3)",
+    "-1 eight (norm 12, D2 9/3)",
+    "+1 mirror ten (norm 21, D2 18/3)",
+    "+1 ten (norm 21, D2 18/3)",
+    "-1 (2, 5) (norm 39, D2 36/3)",
+    "-1 (5, 2) (norm 39, D2 36/3)",
+    "+1 (4, 4) (norm 48, D2 45/3)"
+   ],
+   "lightest_above_vacuum": "eight",
+   "its_D2": 3.0
+  },
+  {
+   "p": 3,
+   "of": "six",
+   "D2_of": "10/3",
+   "terms": [
+    "+1 vacuum (norm 3, D2 0/3)",
+    "-1 eight (norm 12, D2 9/3)",
+    "+1 mirror ten (norm 21, D2 18/3)",
+    "+1 ten (norm 21, D2 18/3)",
+    "-1 (5, 2) (norm 39, D2 36/3)",
+    "+1 (7, 1) (norm 57, D2 54/3)"
+   ],
+   "lightest_above_vacuum": "eight",
+   "its_D2": 3.0
+  },
+  {
+   "p": 3,
+   "of": "ten",
+   "D2_of": "18/3",
+   "terms": [
+    "+1 vacuum (norm 3, D2 0/3)",
+    "-1 eight (norm 12, D2 9/3)",
+    "+1 mirror ten (norm 21, D2 18/3)",
+    "+1 ten (norm 21, D2 18/3)",
+    "-1 (2, 5) (norm 39, D2 36/3)",
+    "-1 (5, 2) (norm 39, D2 36/3)",
+    "+1 (4, 4) (norm 48, D2 45/3)",
+    "+1 (7, 1) (norm 57, D2 54/3)",
+    "-1 (8, 2) (norm 84, D2 81/3)",
+    "+1 (10, 1) (norm 111, D2 108/3)"
+   ],
+   "lightest_above_vacuum": "eight",
+   "its_D2": 3.0
+  },
+  {
+   "p": 3,
+   "of": "(3, 2)",
+   "D2_of": "16/3",
+   "terms": [
+    "+2 vacuum (norm 3, D2 0/3)",
+    "-2 eight (norm 12, D2 9/3)",
+    "+1 mirror ten (norm 21, D2 18/3)",
+    "+2 ten (norm 21, D2 18/3)",
+    "-1 (2, 5) (norm 39, D2 36/3)",
+    "-1 (5, 2) (norm 39, D2 36/3)",
+    "+1 (4, 4) (norm 48, D2 45/3)",
+    "+1 (1, 7) (norm 57, D2 54/3)",
+    "+1 (7, 1) (norm 57, D2 54/3)",
+    "-1 (5, 5) (norm 75, D2 72/3)",
+    "-1 (8, 2) (norm 84, D2 81/3)",
+    "+1 (7, 4) (norm 93, D2 90/3)"
+   ],
+   "lightest_above_vacuum": "eight",
+   "its_D2": 3.0
+  },
+  {
+   "p": 5,
+   "of": "three",
+   "D2_of": "4/3",
+   "terms": [
+    "+1 six (norm 13, D2 10/3)",
+    "-1 (4, 2) (norm 28, D2 25/3)",
+    "+1 (6, 1) (norm 43, D2 40/3)"
+   ],
+   "lightest_above_vacuum": "six",
+   "its_D2": 3.3333333333333335
+  },
+  {
+   "p": 5,
+   "of": "mirror three",
+   "D2_of": "4/3",
+   "terms": [
+    "+1 (1, 3) (norm 13, D2 10/3)",
+    "-1 (2, 4) (norm 28, D2 25/3)",
+    "+1 (1, 6) (norm 43, D2 40/3)"
+   ],
+   "lightest_above_vacuum": "(1, 3)",
+   "its_D2": 3.3333333333333335
+  },
+  {
+   "p": 5,
+   "of": "eight",
+   "D2_of": "9/3",
+   "terms": [
+    "+2 vacuum (norm 3, D2 0/3)",
+    "-1 (4, 4) (norm 48, D2 45/3)",
+    "+1 (3, 6) (norm 63, D2 60/3)",
+    "+1 (6, 3) (norm 63, D2 60/3)",
+    "-1 (4, 7) (norm 93, D2 90/3)",
+    "-1 (7, 4) (norm 93, D2 90/3)",
+    "+1 (6, 6) (norm 108, D2 105/3)"
+   ],
+   "lightest_above_vacuum": "(4, 4)",
+   "its_D2": 15.0
+  },
+  {
+   "p": 5,
+   "of": "six",
+   "D2_of": "10/3",
+   "terms": [
+    "+1 (1, 3) (norm 13, D2 10/3)",
+    "-1 (2, 4) (norm 28, D2 25/3)",
+    "+1 (1, 6) (norm 43, D2 40/3)",
+    "+1 (8, 1) (norm 73, D2 70/3)",
+    "-1 (9, 2) (norm 103, D2 100/3)",
+    "+1 (11, 1) (norm 133, D2 130/3)"
+   ],
+   "lightest_above_vacuum": "(1, 3)",
+   "its_D2": 3.3333333333333335
+  },
+  {
+   "p": 5,
+   "of": "ten",
+   "D2_of": "18/3",
+   "terms": [
+    "+1 vacuum (norm 3, D2 0/3)",
+    "-1 (4, 4) (norm 48, D2 45/3)",
+    "+1 (3, 6) (norm 63, D2 60/3)",
+    "+1 (6, 3) (norm 63, D2 60/3)",
+    "-1 (4, 7) (norm 93, D2 90/3)",
+    "-1 (7, 4) (norm 93, D2 90/3)",
+    "+1 (6, 6) (norm 108, D2 105/3)",
+    "+1 (13, 1) (norm 183, D2 180/3)",
+    "-1 (14, 2) (norm 228, D2 225/3)",
+    "+1 (16, 1) (norm 273, D2 270/3)"
+   ],
+   "lightest_above_vacuum": "(4, 4)",
+   "its_D2": 15.0
+  },
+  {
+   "p": 5,
+   "of": "(3, 2)",
+   "D2_of": "16/3",
+   "terms": [
+    "+2 six (norm 13, D2 10/3)",
+    "-2 (4, 2) (norm 28, D2 25/3)",
+    "+2 (6, 1) (norm 43, D2 40/3)",
+    "+1 (1, 8) (norm 73, D2 70/3)",
+    "-1 (2, 9) (norm 103, D2 100/3)",
+    "-1 (9, 4) (norm 133, D2 130/3)",
+    "+1 (1, 11) (norm 133, D2 130/3)",
+    "+1 (8, 6) (norm 148, D2 145/3)",
+    "+1 (11, 3) (norm 163, D2 160/3)",
+    "-1 (9, 7) (norm 193, D2 190/3)",
+    "-1 (12, 4) (norm 208, D2 205/3)",
+    "+1 (11, 6) (norm 223, D2 220/3)"
+   ],
+   "lightest_above_vacuum": "six",
+   "its_D2": 3.3333333333333335
+  }
+ ],
+ "lightest_term_above_vacuum_by_prime": {
+  "2": {
+   "three": 3,
+   "six": 2,
+   "ten": 1,
+   "mirror three": 3,
+   "mirror ten": 4,
+   "(1, 3)": 2
+  },
+  "3": {
+   "eight": 15
+  },
+  "5": {
+   "(1, 3)": 5,
+   "six": 5,
+   "(4, 4)": 5
+  },
+  "7": {
+   "(1, 5)": 5,
+   "(5, 1)": 5,
+   "(6, 6)": 5
+  }
+ },
+ "su2_frobenius_at_2_of_the_two_is_three_less_vacuum": true
+}
