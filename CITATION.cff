@@ -5,10 +5,18 @@ type: software
 authors:
   - family-names: "O'Hara"
     given-names: "Ben"
-doi: 10.5281/zenodo.24902116
+version: "1.2"
+doi: 10.5281/zenodo.25581588
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25581588
+    description: "Version 1.2, released on 23 December 2026"
+  - type: doi
+    value: 10.5281/zenodo.24902116
+    description: "All versions; this DOI always resolves to the latest one"
 repository-code: "https://github.com/buohara/lfunctions"
 license: MIT
-date-released: 2026-12-18
+date-released: 2026-12-23
 keywords:
   - L-functions
   - geometric algebra
@@ -16,6 +24,15 @@ keywords:
   - Mahler measure
   - lattice Green function
   - partition functions
+  - gauge theory
+  - SU(3)
+  - mass gap
+  - field extensions
+  - Frobenius
+  - Langlands programme
+  - characters
+  - rotors
+  - periodic table
 preferred-citation:
   type: unpublished
   title: "Meshes, Duals and Primes"
@@ -24,7 +41,7 @@ preferred-citation:
       given-names: "Ben"
   year: 2026
   month: 12
-  doi: 10.5281/zenodo.24902116
+  doi: 10.5281/zenodo.25581588
   url: "https://github.com/buohara/lfunctions/blob/main/docs/lfunction/lfunction2.pdf"
   abstract: >-
     Numbers on the cells of a mesh obey flux conservation, on the mesh and on its dual. The two
