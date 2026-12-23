@@ -75,6 +75,44 @@ numbers each prime contributes, and a group with one of its representations dete
 an element of SU(2) is the step X + 1/X of the meshes used here. An entry of the table is a family, which is an
 equation together with its parameter.
 
+**Characters, Source and Primes (22 December 2026).** The user restated how an L-function is attached to a
+system: the first object to find for a system is its list of characters; the L-function is shaped by the source
+terms; and the primes are tied to the residues of the differential operator. For SU(2) the three statements hold
+in one example. The solutions of D f = 0, with D the geometric covariant derivative and the step taken in the
+group, have the dimensions d = 1, 2, 3, …, and each has one character.
+
+| Source | Series over the Solutions | L-Function |
+|---|---|---|
+| none | 1 + 1/2ˢ + 1/3ˢ + 1/4ˢ + 1/5ˢ + ⋯ | ζ(s) |
+| the closed word a b a⁻¹ b⁻¹ held at the turn of four, with eigenvalues i and −i | 1 + 0 − 1/3ˢ + 0 + 1/5ˢ − ⋯ | L(s, χ₋₄) |
+| the closed word held at the turn of three | 1 − 1/2ˢ + 0 + 1/4ˢ − 1/5ˢ + ⋯ | L(s, χ₋₃) |
+
+The terms of the series are the solutions, one for each character. The source places the value of each
+character at the source in front of its term, and so selects the L-function. In the residue formula of D the
+poles lie at the characters, the series is the sum of their residues, and the primes are the poles of prime
+dimension, which build the others: the term at 15 is the term at 3 times the term at 5. The step of Frobenius,
+x → xᵖ on the eigenvalues, gives the factor of the prime p: i³ = −i and i⁵ = i, which are χ₋₄(3) = −1 and
+χ₋₄(5) = 1.
+
+An entry of the table is then read in four steps.
+
+| Step | Content |
+|---|---|
+| 1 | The derivative D of the system and its group. |
+| 2 | The characters, which are the solutions of D f = 0. |
+| 3 | The source, which selects the L-function. |
+| 4 | The primes: the poles of D from which the others are built. |
+
+For SU(3) a solution has two labels (a, b), which are exponents of the eigenvalues, and the dimension
+ab(a + b)/2. Frobenius multiplies both labels by p and the dimension by p³, so the labels lie on rays from the
+origin, and on each ray SU(3) repeats the pattern of SU(2) with 3s in the place of s. On the ray of the labels
+(n, n), with dimension n³, the character at the turn of three is χ₋₃(n), so this ray gives L(3s, χ₋₃); the same
+holds with χ₋₄ at the class (1, i, −i) and with χ₋₇ at the turn of seven (120 of 120 labels). The series without
+a source is ζ(3s) times the sum over the first labels of the rays, the pairs (a, b) without a common factor
+(10 digits at s = 2). The dimensions of different rays do not multiply: 3 and 10 occur and 30 does not. The open
+part of step 4 for SU(3) is the list of the rays and how they combine. With one closed word at the turn of three
+the whole series is 4/3 of its ray (n, n).
+
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -250,7 +288,7 @@ not zero. The user named the ingredients for the next steps.
 | Ingredient | What Is in Hand |
 |---|---|
 | Cauchy | Cauchy's formula is Fourier analysis on the circle. A character inside a sum over a group picks a term as z⁻ᵏ does, and the term of the trivial character is the residue. |
-| characters and cocharacters | The classes and the characters of a group are the two sides of its Fourier transform, and the multiplication of loops is a plain product on the side of the characters. The cocharacters have not been used yet. |
+| characters and cocharacters | The classes and the characters of a group are the two sides of its Fourier transform, and the multiplication of loops is a plain product on the side of the characters. A cocharacter t ↦ (tᵐ, tⁿ, t^(−m−n)) read at a number of order N gives a class of order N, and the closed word counted there is a Dirichlet L-value. |
 | the geometric covariant derivative | D∧D = F is not zero. In a group the closed word a b a⁻¹ b⁻¹ is the identity when the group commutes, and Frobenius's formula N(c) = \|G\| Σ_χ χ(c)/χ(1) counts where it lands otherwise: 18, 9 and 9 of the 36 pairs for the permutations of three. |
 | Kloosterman sums | A wave e(β trace(U)/p) summed over the stretches of a group. For SU(2) at p = 7 it is 2.049, and over the whole group, 336 elements, 7 × 2.049. |
 | Poisson summation | The formula that builds a Kloosterman sum from Gauss sums: a sum over the eigenvalues with product 1 equals a sum over the characters. At p = 3 both sides are −1 at t = 1 and 2 at t = 2. |
@@ -259,6 +297,40 @@ not zero. The user named the ingredients for the next steps.
 [docs/SEARCH.md](docs/SEARCH.md) holds the dictionary and the cases by hand. A reading of these sums on one
 coupling line, with the running at one end and the mass at the other, was tried on the same day and set aside as
 imported.
+
+The first step from that aim: with the step taken in the group, D f = 0 reads f(gx) = ρ(g) f(x), so the inverse
+of the derivative applied to the vacuum is the list of the characters of the group. For the photon they are xᵏ,
+all of dimension 1, and the closed word a b a⁻¹ b⁻¹ is 1 on each: at p = 7 the closed word of 3 and 5 is
+3 · 5 · 5 · 3 = 225 = 1. For SU(3) only the vacuum has dimension 1, and each closed word divides a solution of
+dimension d by d².
+
+| Solution | d | One Closed Word | Two Multiplied | Rate per Closed Word |
+|---|---|---|---|---|
+| every solution of the photon, and the vacuum of SU(3) | 1 | 1 | 1 | 0 |
+| the three | 3 | 0.3341(4), against 1/3 | 0.0372(4), against 1/27 | log 9 |
+| the eight, the field's own | 8 | 0.1244(6), against 1/8 | 0.0020(5), against 1/512 | log 64 |
+
+The step above the vacuum is finite because no dimension lies between 1 and 3. The number of closed words is the
+variable s of the series Z(s) = Σ_χ χ(1)^(−s), which is ζ(s) for SU(2) and 4π⁶/2835 for SU(3) at two closed
+words. The −1/3 of the running 11/3 = 4 − 1/3 is 4 ζ(−1) = −2 ζ(2)/π² in the series of SU(2), the group of the
+spin. The series of the colour group SU(3), continued in s by Cauchy's contour, is 1/3 at s = 0 and zero at
+s = −1, −2 and −3, so the running of SU(3) is not read there. These sums give every element equal weight.
+
+The characters fix the solutions up to the choice of gauge. A character of dimension d cuts out a block of d²
+solutions by a sum that uses the character alone: 168 = 1 + 9 + 9 + 36 + 49 + 64 on the group of 168 elements
+inside SU(3) (6 of 6), and on SU(3) the function g₁₁g₂₂ splits into a solution of the six and one of the mirror
+three (12 of 12). Every count that does not depend on the gauge is then a sum over the characters. The count of
+the closed word at a class of SU(3) is the sum of two residues at the origin, in a formula whose poles are the
+characters, and at a class of finite order it is a Dirichlet L-value: (4/3) L(3, χ₋₃) at the turn of three,
+2 L(3, χ₋₄) at (1, i, −i) and (1/2) L(3, χ₋₇) at the turn of seven.
+
+With the derivative's own weight e(β trace/p) on the closed word, for the groups with entries modulo p, the factor
+1/d² is replaced by factors of one size, and the vacuum's factor alone has a further term with the phase of the
+wave at the identity. Its whole number is 3 for SU(2) (182 of 182 waves, ten primes) and 8 for SU(3) at the
+primes that are 1 modulo 3 (36 of 36 levels at p = 5, 7, 11 and 13). The mean square of the vacuum's factor is
+10 times that of the others for SU(2), and 70 against 0.15 to 3.4 for SU(3) at p = 7. At p = 5, where SU(3)
+modulo p has no centre, the term is absent and a character exceeds the vacuum in 42 of 116 cases. These sizes are
+pure numbers and carry no scale. The formulas are in [NOTES.md](experiments/mesh_lfunction/NOTES.md).
 
 ## Results
 
@@ -416,9 +488,12 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
     Q(√−2) and a new L-function of degree 4, and six candidates named in advance do not match the gap. The next
     cases are the characters of order 3, 4 and 6 of the level, and a character forced by the loop: the character
     of the centre on the eigenvalues. The levels of SU(3) have three swaps, which are Fourier transforms on the
-    points of order 2 and 3 of the curve of the level. The next step starts from the inverse of the geometric
-    covariant derivative applied to the vacuum, with characters and cocharacters, Cauchy's formula, Kloosterman
-    sums and Poisson summation, and with the values of the L-functions as clues.
+    points of order 2 and 3 of the curve of the level. The inverse of the geometric covariant derivative applied
+    to the vacuum is the list of the characters of the group; the closed word a b a⁻¹ b⁻¹ divides a character of
+    dimension d by d², and the count of closed words is the s of the series Σ χ(1)^(−s). With the weight e(trace/p) inside the
+    closed word the vacuum's factor has a term of its own, with the whole numbers 3 for SU(2) and 8 for SU(3).
+    The next case is step 4 of the entry for SU(3): the rays of the labels, on each of which Frobenius gives the
+    primes of SU(2) at 3s, and the rule by which the rays combine.
     Two laws of the arithmetic apply to it: the distances between the roots of λⁿ = t give
     sin(πk/n)/sin(π/n), and the Casimir of the character gives k(n − k)/(n − 1). The simulations have the same
     ratio for n = 4 to 12 and k = 2, 3, 4.
@@ -448,7 +523,7 @@ The plan of the search and the dated lists of earlier steps are in [docs/SEARCH.
 | [route](route/) | The code that takes a planar system through the method and writes the knowledge base. |
 | [mining](mining/) | One folder for each agent run, and the list of pieces found to date ([CARDS.md](mining/CARDS.md)). |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | Scripts ([index](experiments/mesh_lfunction/INDEX.md)), measured results ([NOTES.md](experiments/mesh_lfunction/NOTES.md)), and the approaches that failed ([TRIED.md](experiments/mesh_lfunction/TRIED.md)). |
-| [docs](docs/) | The plan of the search ([SEARCH.md](docs/SEARCH.md)), the detailed tables ([RESULTS.md](docs/RESULTS.md)), and the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) with an [interactive figure](docs/lfunction/waves.html). |
+| [docs](docs/) | The plan of the search ([SEARCH.md](docs/SEARCH.md)), the detailed tables ([RESULTS.md](docs/RESULTS.md)), and the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) with an [interactive figure](docs/lfunction/waves.html). A separate note, [The Intelligence Net](docs/intelligence_net/README.md), treats a model written into matter as a code with costs. |
 | [archive](archive/) | Earlier work: hardware from algebras, integer rotors, a learning-cell chip, and two [earlier threads](archive/docs/lfunction_threads.md) of the L-function work. |
 
 ```sh

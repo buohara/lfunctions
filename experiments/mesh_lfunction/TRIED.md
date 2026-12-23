@@ -465,6 +465,13 @@ from 1; the idea of the ladder is not.
   ruled out is the square character of the level; the characters of order 3, 4 and 6 and a character of the
   eigenvalues are not ruled out.
 
+- The running of SU(3) from the series of the dimensions of its characters at s = −1 (`closed_word_series.py`,
+  22 December 2026). The series Z(s) = Σ_χ χ(1)^(−s) counts the closed words a b a⁻¹ b⁻¹ at s = 0, 2, 4, …, and for
+  SU(2) it is ζ(s), with 4 ζ(−1) = −1/3, the second term of 11/3 = 4 − 1/3. The target was that the 4 and the 3 of
+  the eight appear in the series of SU(3) at s = −1. Continued by a contour integral (3 of 3 checks at s = 1, 2,
+  3), the series of SU(3) is 0 at s = −1, −2 and −3 and 1/3 at s = 0. The setup ruled out is the colour group's
+  series read at s = −1. The spin group's series there, and a weight inside each closed word, are not ruled out.
+
 ## Pattern so far
 
 The method gives physical values when the counts make an L-function with two numbers per prime (line, plane,

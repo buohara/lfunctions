@@ -130,6 +130,7 @@ in a new direction, check the literature and report one-line verdicts.
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | earlier scripts (`INDEX.md`), measured results (`NOTES.md`), what was tried and failed (`TRIED.md`) |
 | [docs/SEARCH.md](docs/SEARCH.md), [docs/RESULTS.md](docs/RESULTS.md) | the plan of the search (the axes of the table, the cards, the directions, the mass gap) and the detailed tables of results; the README holds the short version of both |
 | [docs/lfunction](docs/lfunction/) | the article and working notes; its own `CLAUDE.md` holds the article's rules |
+| [docs/intelligence_net](docs/intelligence_net/) | a note apart from the search (user, 2026-12-22): a model written into matter as a code with costs, the language of node, wire and rewrite, the matched-medium conjecture, and `cost_code.py` |
 | [archive](archive/) | earlier hardware, rotor and chip work, with its own `CLAUDE.md` |
 
 Systems are classified by physics area (user, 2026-12-18): QED, electroweak, strong, nuclear, Ising models,

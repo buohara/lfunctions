@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence net diagrams</title>
+<meta name="claude:search" content="Six hand-drawn diagrams that follow the Shannon entropy of a token through a predictive compressor: the loop of stream, tokens, prediction and cost, the split of entropy into a predicted part and a paid part, a dictionary that flattens its tokens, the temperature of a medium with unequal costs, telling, holding and teaching between two nets, and the barrier of a memory against the time it lasts. A reading page with figures, captions and one summary table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one reading column of 720px; each section is a heading, one figure, one caption with a hand case */
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --ink: #15212c;
+  --muted: #5a6a79;
+  --rule: #d2d9e0;
+  --bar: #b9c4cf;
+  --paid: #c22f4a;   /* what is paid: a cost in the medium */
+  --saved: #1c6f8f;  /* what the wires take: the predicted part */
+  --on-fill: #ffffff;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --panel: #161e26; --ink: #e4ebf1; --muted: #93a2b0; --rule: #2b3743; --bar: #46586a;
+    --paid: #f27d90; --saved: #62bad8; --on-fill: #0f151b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --panel: #161e26; --ink: #e4ebf1; --muted: #93a2b0; --rule: #2b3743; --bar: #46586a;
+  --paid: #f27d90; --saved: #62bad8; --on-fill: #0f151b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 18px; line-height: 1.55;
+}
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; display: flex; flex-direction: column; gap: 44px; }
+header { display: flex; flex-direction: column; gap: 12px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.25; font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 66ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.num { font-family: var(--ui); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.plate { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; overflow-x: auto; }
+.plate svg { display: block; width: 100%; min-width: 600px; height: auto; }
+figcaption { font-size: 16.5px; color: var(--ink); max-width: 68ch; }
+figcaption .hand { display: block; margin-top: 6px; color: var(--muted); }
+.key { font-family: var(--ui); font-size: 13.5px; font-weight: 600; }
+.key.pd { color: var(--paid); } .key.sv { color: var(--saved); }
+table { border-collapse: collapse; width: 100%; font-size: 16.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--ui); font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.wrap { overflow-x: auto; }
+/* drawing */
+svg text { font-family: var(--ui); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.tx { fill: var(--ink); } .mu { fill: var(--muted); } .pd { fill: var(--paid); } .sv { fill: var(--saved); } .of { fill: var(--on-fill); }
+.b { font-weight: 600; }
+.ln { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.lp { stroke: var(--paid); stroke-width: 1.6; fill: none; }
+.rl { stroke: var(--rule); stroke-width: 1; fill: none; }
+.ds { stroke-dasharray: 5 4; }
+.bx { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; }
+.fp { fill: var(--paid); } .fs { fill: var(--saved); } .fb { fill: var(--bar); } .fi { fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Intelligence Net Diagrams</h1>
+  <p>Six diagrams follow the entropy of a token from the stream to its cost in matter. Figures 1 to 4 are identities, each with a case that is checked by hand. Figures 5 and 6 hold a guess, and the physical numbers in Figure 6 are from memory and were not searched.</p>
+</header>
+
+<section>
+  <span class="num">Figure 1</span>
+  <h2>The Loop</h2>
+  <figure>
+    <div class="plate">
+      <svg viewBox="0 0 720 216" role="img" aria-label="A stream is cut into tokens that carry the entropy H of a token. The prediction takes the part shared with the context. The rest is the cost, and the cost returns as rewrites of the prediction and of the dictionary.">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fi"/></marker>
+          <marker id="a1p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fp"/></marker>
+        </defs>
+        <text x="251" y="52" text-anchor="middle" class="tx b">H(token)</text>
+        <text x="446" y="52" text-anchor="middle" class="sv b">takes I(context; token)</text>
+        <text x="640" y="52" text-anchor="middle" class="pd b">H(token | context)</text>
+        <rect x="16" y="70" width="110" height="60" rx="3" class="bx"/>
+        <text x="71" y="96" text-anchor="middle" class="tx b">Stream</text>
+        <text x="71" y="114" text-anchor="middle" class="mu">any kind</text>
+        <rect x="186" y="70" width="130" height="60" rx="3" class="bx"/>
+        <text x="251" y="96" text-anchor="middle" class="tx b">Tokens</text>
+        <text x="251" y="114" text-anchor="middle" class="mu">the dictionary</text>
+        <rect x="376" y="70" width="140" height="60" rx="3" class="bx"/>
+        <text x="446" y="96" text-anchor="middle" class="tx b">Prediction</text>
+        <text x="446" y="114" text-anchor="middle" class="mu">wires and tables</text>
+        <rect x="576" y="70" width="128" height="60" rx="3" class="bx"/>
+        <text x="640" y="96" text-anchor="middle" class="tx b">Cost</text>
+        <text x="640" y="114" text-anchor="middle" class="mu">−log q per token</text>
+        <line x1="126" y1="100" x2="184" y2="100" class="ln" marker-end="url(#a1)"/>
+        <line x1="316" y1="100" x2="374" y2="100" class="ln" marker-end="url(#a1)"/>
+        <line x1="516" y1="100" x2="574" y2="100" class="ln" marker-end="url(#a1)"/>
+        <text x="155" y="92" text-anchor="middle" class="mu">cut</text>
+        <text x="345" y="92" text-anchor="middle" class="mu">context</text>
+        <text x="545" y="92" text-anchor="middle" class="mu">q</text>
+        <path d="M640 130 V180 H251 V133" class="lp" marker-end="url(#a1p)"/>
+        <path d="M446 180 V133" class="lp" marker-end="url(#a1p)"/>
+        <text x="445" y="202" text-anchor="middle" class="pd">rewrite: a change is kept when it lowers the total</text>
+      </svg>
+    </div>
+    <figcaption>The dictionary cuts the stream into tokens, and the tokens carry the entropy H(token). The wires take the part of it that the context already holds. The rest is the cost, and the cost is the one signal that returns.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="num">Figure 2</span>
+  <h2>Where the Entropy Goes</h2>
+  <figure>
+    <div class="plate">
+      <svg viewBox="0 0 720 234" role="img" aria-label="Three bars of one bit each. A copy of an earlier flip is taken in full by the wires. A pixel of the frame is taken by 0.654 bit and paid by 0.346 bit. A fair coin flip is paid in full.">
+        <text x="460" y="28" text-anchor="middle" class="tx b">H(token) = <tspan class="sv">I(context; token)</tspan> + <tspan class="pd">H(token | context)</tspan></text>
+        <text x="16" y="68" class="tx b">Copy of an earlier flip</text>
+        <text x="16" y="84" class="mu">predicted in full</text>
+        <rect x="260" y="56" width="400" height="30" class="fs"/>
+        <text x="460" y="76" text-anchor="middle" class="of b">1.000 taken by the wires</text>
+        <text x="16" y="124" class="tx b">Pixel of the frame</text>
+        <text x="16" y="140" class="mu">predicted in part</text>
+        <rect x="260" y="112" width="262" height="30" class="fs"/>
+        <rect x="522" y="112" width="138" height="30" class="fp"/>
+        <text x="391" y="132" text-anchor="middle" class="of b">0.654</text>
+        <text x="591" y="132" text-anchor="middle" class="of b">0.346 paid</text>
+        <text x="16" y="180" class="tx b">Fair coin flip</text>
+        <text x="16" y="196" class="mu">noise</text>
+        <rect x="260" y="168" width="400" height="30" class="fp"/>
+        <text x="460" y="188" text-anchor="middle" class="of b">1.000 paid</text>
+        <line x1="260" y1="210" x2="660" y2="210" class="ln"/>
+        <line x1="260" y1="206" x2="260" y2="214" class="ln"/>
+        <line x1="660" y1="206" x2="660" y2="214" class="ln"/>
+        <text x="260" y="229" text-anchor="middle" class="mu">0</text>
+        <text x="660" y="229" text-anchor="middle" class="mu">1 bit</text>
+      </svg>
+    </div>
+    <figcaption>The entropy of a token is the sum of two parts: the part <span class="key sv">taken by the wires</span>, which is the information the context holds about the token, and the part <span class="key pd">paid</span>, which is what is sent or stored. Only the second part costs anything in matter.
+      <span class="hand">By hand: each token here has two values at even odds, so H = 1 bit. The frame of 100 pixels costs 1.4 + 33.2 = 34.6 bits, or 0.346 per pixel, and 1 − 0.346 = 0.654. A net with wrong probabilities pays the divergence on top of the red part.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="num">Figure 3</span>
+  <h2>The Dictionary Flattens the Tokens</h2>
+  <figure>
+    <div class="plate">
+      <svg viewBox="0 0 720 280" role="img" aria-label="Three dictionaries for a source with A at three quarters and B at one quarter. With two tokens the entropy is 81 percent of the most possible, with three tokens 90 percent, and with four tokens 94 percent. The cost per symbol at equal cost per token falls from 1.000 to 0.906 to 0.865 bit.">
+        <!-- panel 1: x0 = 16 -->
+        <text x="120" y="24" text-anchor="middle" class="tx b">2 tokens</text>
+        <rect x="63" y="65" width="44" height="135" class="fb"/>
+        <rect x="133" y="155" width="44" height="45" class="fb"/>
+        <line x1="16" y1="200" x2="224" y2="200" class="ln"/>
+        <line x1="16" y1="110" x2="224" y2="110" class="lp ds"/>
+        <text x="224" y="105" text-anchor="end" class="pd">1/2</text>
+        <text x="85" y="59" text-anchor="middle" class="tx">3/4</text>
+        <text x="155" y="149" text-anchor="middle" class="tx">1/4</text>
+        <text x="85" y="216" text-anchor="middle" class="mu">A</text>
+        <text x="155" y="216" text-anchor="middle" class="mu">B</text>
+        <text x="120" y="246" text-anchor="middle" class="tx">H = 0.811 of 1 bit, 81%</text>
+        <text x="120" y="266" text-anchor="middle" class="tx b">1.000 bit per symbol</text>
+        <!-- panel 2: x0 = 256 -->
+        <text x="360" y="24" text-anchor="middle" class="tx b">3 tokens</text>
+        <rect x="278" y="98.75" width="44" height="101.25" class="fb"/>
+        <rect x="338" y="155" width="44" height="45" class="fb"/>
+        <rect x="398" y="166.25" width="44" height="33.75" class="fb"/>
+        <line x1="256" y1="200" x2="464" y2="200" class="ln"/>
+        <line x1="256" y1="140" x2="464" y2="140" class="lp ds"/>
+        <text x="464" y="135" text-anchor="end" class="pd">1/3</text>
+        <text x="300" y="93" text-anchor="middle" class="tx">9/16</text>
+        <text x="360" y="133" text-anchor="middle" class="tx">4/16</text>
+        <text x="420" y="160" text-anchor="middle" class="tx">3/16</text>
+        <text x="300" y="216" text-anchor="middle" class="mu">AA</text>
+        <text x="360" y="216" text-anchor="middle" class="mu">B</text>
+        <text x="420" y="216" text-anchor="middle" class="mu">AB</text>
+        <text x="360" y="246" text-anchor="middle" class="tx">H = 1.420 of 1.585 bits, 90%</text>
+        <text x="360" y="266" text-anchor="middle" class="tx b">0.906 bit per symbol</text>
+        <!-- panel 3: x0 = 496 -->
+        <text x="600" y="24" text-anchor="middle" class="tx b">4 tokens</text>
+        <rect x="506" y="124.06" width="38" height="75.94" class="fb"/>
+        <rect x="556" y="155" width="38" height="45" class="fb"/>
+        <rect x="606" y="166.25" width="38" height="33.75" class="fb"/>
+        <rect x="656" y="174.69" width="38" height="25.31" class="fb"/>
+        <line x1="496" y1="200" x2="704" y2="200" class="ln"/>
+        <line x1="496" y1="155" x2="704" y2="155" class="lp ds"/>
+        <text x="704" y="134" text-anchor="end" class="pd">1/4</text>
+        <text x="525" y="118" text-anchor="middle" class="tx">27/64</text>
+        <text x="575" y="148" text-anchor="middle" class="tx">16/64</text>
+        <text x="625" y="148" text-anchor="middle" class="tx">12/64</text>
+        <text x="675" y="148" text-anchor="middle" class="tx">9/64</text>
+        <text x="525" y="216" text-anchor="middle" class="mu">AAA</text>
+        <text x="575" y="216" text-anchor="middle" class="mu">B</text>
+        <text x="625" y="216" text-anchor="middle" class="mu">AB</text>
+        <text x="675" y="216" text-anchor="middle" class="mu">AAB</text>
+        <text x="600" y="246" text-anchor="middle" class="tx">H = 1.876 of 2 bits, 94%</text>
+        <text x="600" y="266" text-anchor="middle" class="tx b">0.865 bit per symbol</text>
+      </svg>
+    </div>
+    <figcaption>A source emits A with probability 3/4 and B with 1/4, and its entropy is 0.811 bit per symbol. A larger dictionary brings the tokens toward <span class="key pd">equal use</span>, the dashed line. The entropy of a token then approaches the logarithm of the size of the dictionary, and statements of equal cost approach the least cost. In a medium with unequal costs cᵢ the target is the share x₀^(−cᵢ) for token i in place of the flat line.
+      <span class="hand">By hand, for four tokens: the mean token is 3 × 36/64 + 2 × 12/64 + 1 × 16/64 = 2.3125 symbols long and costs 2 bits, so a symbol costs 2/2.3125 = 0.865 bit, against 1.000 with no dictionary and 0.811 at the least.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="num">Figure 4</span>
+  <h2>The Temperature of a Medium</h2>
+  <figure>
+    <div class="plate">
+      <svg viewBox="0 0 720 206" role="img" aria-label="The medium of dot and dash as two levels of cost 1 and 2, used with shares 0.618 and 0.382. The entropy of a token, 0.665 nat, equals the mean cost 1.382 divided by the temperature 2.078.">
+        <text x="70" y="20" text-anchor="middle" class="mu">cost</text>
+        <line x1="70" y1="30" x2="70" y2="180" class="ln"/>
+        <line x1="66" y1="180" x2="74" y2="180" class="ln"/>
+        <line x1="66" y1="120" x2="74" y2="120" class="ln"/>
+        <line x1="66" y1="60" x2="74" y2="60" class="ln"/>
+        <text x="58" y="184" text-anchor="end" class="mu">0</text>
+        <text x="58" y="124" text-anchor="end" class="mu">1</text>
+        <text x="58" y="64" text-anchor="end" class="mu">2</text>
+        <line x1="92" y1="120" x2="192" y2="120" class="ln" stroke-width="2.4"/>
+        <line x1="92" y1="60" x2="192" y2="60" class="ln" stroke-width="2.4"/>
+        <text x="142" y="111" text-anchor="middle" class="tx b">dot</text>
+        <text x="142" y="51" text-anchor="middle" class="tx b">dash</text>
+        <text x="212" y="30" class="mu">share of use</text>
+        <rect x="212" y="110" width="161" height="20" class="fb"/>
+        <rect x="212" y="50" width="99" height="20" class="fb"/>
+        <text x="381" y="125" class="tx">0.618</text>
+        <text x="319" y="65" class="tx">0.382</text>
+        <text x="470" y="56" class="tx">H = 0.959 bit = 0.665 nat</text>
+        <text x="470" y="80" class="tx">mean cost = 1.382</text>
+        <text x="470" y="104" class="tx">kT = 1 / ln 1.618 = 2.078</text>
+        <line x1="470" y1="120" x2="700" y2="120" class="rl"/>
+        <text x="470" y="146" class="pd b" style="font-size:14.5px">H = mean cost / kT</text>
+        <text x="470" y="168" class="mu">0.665 = 1.382 / 2.078</text>
+      </svg>
+    </div>
+    <figcaption>The number of messages of total cost n grows as x₀ⁿ, so the logarithm of the count rises by ln x₀ for each unit of cost. That rate is 1/kT by the definition of a temperature. In a medium used at its best, the entropy of a token in nats is therefore its mean cost divided by kT, and the mean cost of a token is kT ln 2 for each bit of its entropy.
+      <span class="hand">By hand: 0.618 + 2 × 0.382 = 1.382, and 1.382 × ln 1.618 = 0.665 nat = 0.959 bit. For the bit itself, x₀ = 2 and one statement costs exactly kT ln 2 at the medium's own temperature, which is the form of Landauer's bound.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="num">Figure 5</span>
+  <h2>One Act, Three Receivers</h2>
+  <figure>
+    <div class="plate">
+      <svg viewBox="0 0 720 286" role="img" aria-label="Two nets, with time running down. Telling goes from net A to net B now and costs the surprise of B. Holding goes from net A to net A later and costs the logarithm of the time held. Teaching writes the entry X equals AB into the dictionary of B and costs a rewrite.">
+        <defs>
+          <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fi"/></marker>
+          <marker id="a5m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+        </defs>
+        <rect x="120" y="16" width="120" height="32" rx="3" class="bx"/>
+        <text x="180" y="37" text-anchor="middle" class="tx b">Net A</text>
+        <rect x="480" y="16" width="120" height="32" rx="3" class="bx"/>
+        <text x="540" y="37" text-anchor="middle" class="tx b">Net B</text>
+        <line x1="180" y1="48" x2="180" y2="270" class="rl ds"/>
+        <line x1="540" y1="48" x2="540" y2="270" class="rl ds"/>
+        <line x1="184" y1="100" x2="534" y2="100" class="ln" marker-end="url(#a5)"/>
+        <text x="360" y="91" text-anchor="middle" class="tx b">telling</text>
+        <text x="360" y="118" text-anchor="middle" class="pd">kT ln 2 × H(token | model of B)</text>
+        <line x1="180" y1="140" x2="180" y2="262" class="ln" stroke-width="2.2" marker-end="url(#a5)"/>
+        <text x="166" y="196" text-anchor="end" class="tx b">holding</text>
+        <text x="166" y="214" text-anchor="end" class="pd">kT ln(time held / τ₀)</text>
+        <line x1="186" y1="190" x2="486" y2="190" class="ln ds" marker-end="url(#a5)"/>
+        <rect x="490" y="176" width="100" height="28" rx="3" class="bx"/>
+        <text x="540" y="195" text-anchor="middle" class="tx">X = AB</text>
+        <text x="338" y="181" text-anchor="middle" class="tx b">teaching</text>
+        <text x="338" y="208" text-anchor="middle" class="pd">the price of a rewrite in B</text>
+        <line x1="680" y1="70" x2="680" y2="246" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#a5m)"/>
+        <text x="680" y="264" text-anchor="middle" class="mu">time</text>
+      </svg>
+    </div>
+    <figcaption>This figure is a guess. A statement is always sent to a receiver that predicts, and the receiver is another net now, the same net later, or the dictionary of another net. The formulas are the least costs: the surprise of the receiver for telling, the logarithm of the time for holding, and one rewrite for teaching.
+      <span class="hand">By hand, for teaching: A spells X = AB to B for 2 bits and then says "X four times" for 2 bits, against 8 bits for ABABABAB sent raw. The entry is repaid at its second use.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <span class="num">Figure 6</span>
+  <h2>The Price of Lasting</h2>
+  <figure>
+    <div class="plate">
+      <svg viewBox="0 0 720 330" role="img" aria-label="The barrier that holds a state, in bits, against the time it is held, on a logarithmic scale. The points lie on one straight line: 1 millisecond at 20 bits, 1 second at 30 bits, 1 day at 46 bits, 10 years at 58 bits.">
+        <line x1="80" y1="200" x2="680" y2="200" class="rl"/>
+        <line x1="80" y1="120" x2="680" y2="120" class="rl"/>
+        <line x1="80" y1="40" x2="680" y2="40" class="rl"/>
+        <line x1="80" y1="280" x2="680" y2="280" class="ln"/>
+        <line x1="80" y1="280" x2="80" y2="40" class="ln"/>
+        <text x="70" y="284" text-anchor="end" class="mu">0</text>
+        <text x="70" y="204" text-anchor="end" class="mu">20</text>
+        <text x="70" y="124" text-anchor="end" class="mu">40</text>
+        <text x="70" y="44" text-anchor="end" class="mu">60</text>
+        <text x="24" y="160" text-anchor="middle" class="mu" transform="rotate(-90 24 160)">barrier, bits</text>
+        <line x1="80" y1="280" x2="680" y2="40.8" class="lp"/>
+        <line x1="80" y1="280" x2="80" y2="285" class="ln"/>
+        <line x1="180" y1="280" x2="180" y2="285" class="ln"/>
+        <line x1="280" y1="280" x2="280" y2="285" class="ln"/>
+        <line x1="380" y1="280" x2="380" y2="285" class="ln"/>
+        <line x1="544.5" y1="280" x2="544.5" y2="285" class="ln"/>
+        <line x1="663.3" y1="280" x2="663.3" y2="285" class="ln"/>
+        <text x="80" y="300" text-anchor="middle" class="mu">1 ns</text>
+        <text x="180" y="300" text-anchor="middle" class="mu">1 μs</text>
+        <text x="280" y="300" text-anchor="middle" class="mu">1 ms</text>
+        <text x="380" y="300" text-anchor="middle" class="mu">1 s</text>
+        <text x="544.5" y="300" text-anchor="middle" class="mu">1 day</text>
+        <text x="663.3" y="300" text-anchor="middle" class="mu">10 years</text>
+        <text x="330" y="321" text-anchor="middle" class="tx b">attention</text>
+        <text x="544.5" y="321" text-anchor="middle" class="tx b">weights</text>
+        <text x="663.3" y="321" text-anchor="middle" class="tx b">crystal</text>
+        <circle cx="280" cy="200.3" r="4.5" class="fp"/>
+        <circle cx="380" cy="160.4" r="4.5" class="fp"/>
+        <circle cx="544.5" cy="94.8" r="4.5" class="fp"/>
+        <circle cx="663.3" cy="47.5" r="4.5" class="fp"/>
+        <text x="268" y="193" text-anchor="end" class="tx">20 bits, 14 kT</text>
+        <text x="368" y="153" text-anchor="end" class="tx">30 bits, 21 kT</text>
+        <text x="532" y="88" text-anchor="end" class="tx">46 bits, 32 kT</text>
+        <text x="651" y="41" text-anchor="end" class="tx">58 bits, 40 kT</text>
+      </svg>
+    </div>
+    <figcaption>A state behind a barrier E lasts about τ₀ e^(E/kT), with τ₀ = 1 ns taken as the time between thermal attempts. The barrier in bits is then log₂ of the time held over τ₀, a straight line. The guess is that this barrier is the price R of a rewrite, so that the layers of a net are rungs on one line, and that a layer is matched to a source that changes every L steps when R equals log₂ L plus a few bits of margin. The three layers are placed by how long each lasts, as an illustration.
+      <span class="hand">By hand: ten years is 3.2 × 10⁸ s, or 3.2 × 10¹⁷ attempts, and ln of that is 40. At this floor the crystal costs twice what one second of memory costs.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What the Entropy of Tokens Decides</h2>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Quantity</th><th>What It Sets in Matter</th><th>Figure</th></tr></thead>
+      <tbody>
+        <tr><td>H(token), against the logarithm of the size of the dictionary</td><td>how near statements of equal cost come to the least cost: 81, 90 and 94 percent</td><td>3</td></tr>
+        <tr><td>H(token | model of the receiver)</td><td>the least energy to tell one token, kT ln 2 for each bit</td><td>2, 4, 5</td></tr>
+        <tr><td>log₂ L, the surprise of a change</td><td>the barrier of the layer that holds what changes, with a margin</td><td>6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The next check is the simulation of the rewrite rule with thermal flips at the rate 2^(−R) added to the held code. It tests whether the cheapest barrier sits at log₂ L plus a few bits.</p>
+</section>
+
+</main>
+</body>
+</html>

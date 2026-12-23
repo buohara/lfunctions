@@ -1173,6 +1173,159 @@ geometric covariant derivative, Kloosterman sums, Poisson summation, and L-funct
 | 3 | The solutions of D F = 0 that the loop leaves unchanged, for a derivative of SU(3) with the part D∧D in it, and their rate | the two cases on one line above; the triangle of masses at the weak end |
 | 4 | The place of the running in this frame: which sum has 11/3 as the coefficient of its logarithm | 11/3 = 4 − 1/3, with the 4 from D∧D |
 
+## The Closed Word and the Series of the Dimensions (22 December 2026)
+
+This section starts from the inverse of the geometric covariant derivative applied to the vacuum, with the
+ingredients the user named. The user judged the direction to be the right one on the same day. The script is
+`experiments/mesh_lfunction/closed_word_series.py`.
+
+**D⁻¹(0) is the list of the characters of the group.** With the step taken in the group itself, D f = 0 reads
+f(gx) = ρ(g) f(x): a step by g acts on f through the connection ρ. For x d/dx − k this is Euler's relation
+f(gx) = gᵏ f(x). The solution is ρ itself, its trace is the character, and the vacuum is the trivial character,
+f = 1.
+
+| | Photon | SU(3) |
+|---|---|---|
+| the group | the gear: the nonzero numbers modulo p | arrays with eigenvalues x y z = 1 |
+| D⁻¹(0) | xᵏ, one for each charge k, all of dimension 1 | the three, its mirror, the six, the eight, …; dimension 1 occurs only for the vacuum |
+| the field's own character | k = 0, since g x g⁻¹ = x | the eight |
+| the closed word a b a⁻¹ b⁻¹ | 1 for every a and b | almost never 1 |
+
+By hand for the photon at p = 7 and k = 2: the solution is x² = 1, 4, 2, 2, 4, 1 for x = 1, …, 6, and
+f(3x) = 3² f(x) = 2 f(x) holds, since f(6) = 1 and 2 f(2) = 8 = 1. The closed word of a = 3 and b = 5 is
+3 · 5 · 5 · 3 = 225 = 1, because 1/3 = 5 and 1/5 = 3. Cauchy's zero holds on every solution.
+
+By hand for SU(3): a swaps the first two eigenvalues and b swaps the first and the third, each with the sign −1
+so that the determinant is 1. Their closed word is a turn of three, and the four signs cancel. Its trace is 0 in
+the three, against 3 for the identity, and −1 in the eight, against 8.
+
+**Each closed word divides a solution of dimension d by d².** Frobenius's formula gives the mean of a character χ
+over h closed words multiplied together as χ(1)^(1 − 2h).
+
+| Solution | d | One Closed Word | Two Multiplied | Rate per Closed Word |
+|---|---|---|---|---|
+| every solution of the photon | 1 | 1 | 1 | 0 |
+| the vacuum of SU(3) | 1 | 1 | 1 | 0 |
+| the three | 3 | 0.3341(4), against 1/3 | 0.0372(4), against 1/27 | log 9 |
+| the eight, the field's own | 8 | 0.1244(6), against 1/8 | 0.0020(5), against 1/512 | log 64 |
+
+The measured columns are means over 4,000,000 random pairs of SU(3). In the sense of mass used in this search, a
+wave that does not pass, the vacuum passes and every other solution of SU(3) dies at the rate 2 log d. The step
+above the vacuum is finite because no dimension lies between 1 and 3, and every solution of the photon has the
+rate 0. These sums give every element of the group equal weight, so the rate is a statement in whole numbers and
+is not yet the gap in the units of a laboratory.
+
+By hand on the permutations of three, for the character of dimension 2: one closed word is the identity for 18
+of the 36 pairs and each turn of three for 9, and the mean of the character is 2 · ½ − ¼ − ¼ = ½. Two closed
+words multiplied give the identity with weight ¼ + 1/16 + 1/16 = 3/8 and each turn with 5/16, and the mean is
+6/8 − 5/8 = 1/8 = ½ · ¼ (162 of 1296 by direct count).
+
+**What "works" means** in the user's statement of the aim is the user's to say. One reading that these objects
+allow is that a solution works when the closed word leaves it unchanged; it has not been adopted.
+
+**The number of closed words is the variable s of a series over D⁻¹(0).** The count of h closed words that
+multiply to the identity, divided by |G|^(2h − 1), is
+
+    Z(s) = Σ over the solutions χ of χ(1)^(−s),        s = 2h − 2
+
+Frobenius's formula gives the series at s = 0, 2, 4, …; its reading at other s is a choice made here.
+
+| Group | Dimensions | Z(s) | Two Closed Words, s = 2 |
+|---|---|---|---|
+| photon | 1, 1, 1, … | the number of charges, for every s | no dependence on s |
+| permutations of three | 1, 1, 2 | 2 + 2^(−s) | 9/4 = 486/216 |
+| SU(2) | 1, 2, 3, … | ζ(s), Riemann's | π²/6 |
+| SU(3) | 1, 3, 3, 6, 6, 8, … | Σ over a, b ≥ 1 of (ab(a + b)/2)^(−s) | 1.3564574160 = 4π⁶/2835 |
+
+The series is known as Witten's series of a group (1991), where it counts the solutions without flux on a
+surface; it is used here as a reference.
+
+**The clue for the running.** The −1/3 of 11/3 = 4 − 1/3 is 4 ζ(−1), the series of SU(2) at s = −1. The mirror of
+ζ, which is Poisson summation, ties it to two closed words: 4 ζ(−1) = −2 ζ(2)/π² = −1/3.
+
+**Poisson for the closed word of SU(2).** With a class inside, the sum over the characters is a polynomial in the
+angle θ of the class, whose eigenvalues are e^(±iθ):
+
+    Σ_d χ_d(θ)/d  =  (1/sin θ) Σ_d sin(dθ)/d  =  (π − θ)/(2 sin θ)
+
+The left side is a sum over the characters and the right side is a function of the class. By hand at θ = π/2,
+the class with eigenvalues ±i, it is Leibniz's series 1 − 1/3 + 1/5 − ⋯ = π/4. The closed word of SU(2) therefore
+lands at the angle θ with the density (π − θ) sin θ/π. Over 2,000,000 random pairs the mean angle is 1.2733(4)
+against 4/π = 1.2732, where an element drawn evenly has π/2, and the eight bins of θ agree within two errors
+(8 of 8).
+
+**The series of SU(3) below s = 0 (step 1 of the plan of that day).** The factor (a + b)^(−s) is split by a
+contour integral, and the contour is moved across its poles, which is Cauchy's formula:
+
+    Σ (ab(a + b))^(−s)  =  Γ(2s − 1) Γ(1 − s)/Γ(s) · ζ(3s − 1)  +  Σ_k C(−s, k) ζ(s − k) ζ(2s + k)  +  a remainder with the factor 1/Γ(s)
+
+The formula returns 4 ζ(3) at s = 1, 4π⁶/2835 at s = 2 and the direct sum at s = 3, to 8, 16 and 12 digits
+(3 of 3 checks).
+
+| s | SU(2): ζ(s) | SU(3): Z(s) |
+|---|---|---|
+| 0 | −1/2 | 1/3 (10 digits) |
+| −1 | −1/12 | 0 (below 10⁻¹⁴) |
+| −2 | 0 | 0 (below 10⁻¹⁵) |
+| −3 | 1/120 | 0 (below 10⁻¹⁸) |
+
+By hand at s = 0: the plain product ζ(0)² = 1/4, and two terms from the poles, each −½ ζ(−1) = 1/24, give
+1/4 + 1/24 + 1/24 = 1/3. At s = −1 every term holds ζ(−2) or ζ(−4), which are zero. The poles of the series of
+SU(3) are at s = 2/3, with residue 2.80436 = 2^(2/3) Γ(1/3)³/(2π√3), at s = 1/2, with residue
+−2.06525 = √2 ζ(1/2), and at s = −1/2 and −3/2, with residues −0.00075 and −0.000022.
+
+The target of the step was that the 4 and the 3 of the running of SU(3) appear at s = −1. They do not: the
+series of SU(3) is zero there. The target mixed two groups. The number 11/3 = 4 − 1/3 belongs to the spin of the
+field, whose group is SU(2), where the series gives −1/12, and the colour group enters the running as the factor
+3 of the eight. The series of the colour group holds whole-number facts: 1/3 at s = 0, zero at every negative
+whole s that was computed, and a pole at 2/3.
+
+**Next targets.**
+
+| Target | Content | Test |
+|---|---|---|
+| the weight inside each closed word | the derivative's own weight e(trace/p) on each closed word, character by character; the factor 3 of the eight is a number of the second order in the weight and cannot come from equal weights | with the weight removed it returns 1/d² |
+| the series modulo p | Z(s) for the groups modulo p, where the dimensions are polynomials in p, assembled over the primes | the count of the classes at s = 0; the L-function it builds |
+| the closed word of SU(3) by class | the sum over the characters with a class inside, as a polynomial in the two angles of the class | SU(2) returns (π − θ)/(2 sin θ) |
+
+The user agreed on the same day that the weight inside each closed word is the next step.
+
+**Whether the characters fix the solutions (user's question, 22 December 2026).** The script is
+`experiments/mesh_lfunction/solutions_by_character.py`. The character fixes the block of d² solutions that
+belong to it, through the sum (P_χ f)(x) = χ(1)/|G| Σ_g χ(g) f(g⁻¹x), and it does not fix the function inside the
+block: ρ and h ρ h⁻¹ have the same character, and that freedom is the choice of gauge.
+
+| Group | Functions | Blocks, One per Character | Test |
+|---|---|---|---|
+| permutations of three | 6 | 1 + 1 + 4 | by hand |
+| the 168 arrays modulo 2, inside SU(3) | 168 | 1 + 9 + 9 + 36 + 49 + 64 | 6 of 6 projectors |
+| SU(3) | g₁₁g₂₂ | (g₁₁g₂₂ + g₁₂g₂₁)/2 in the six, (g₁₁g₂₂ − g₁₂g₂₁)/2 in the mirror three | 12 of 12 within 1.2 errors |
+
+Every count that does not depend on the gauge is then a sum over the characters. On the group of 168 the number
+of pairs with a b a⁻¹ b⁻¹ equal to a turn of seven is 168 (1 − 1/6 − 1/6 − 1/6 + 0 + 1/8) = 105, as counted over
+all 28,224 pairs (6 of 6 classes). On SU(3) the same sum at a class is a cubic polynomial in the angles of the
+class and the sum of two residues at the origin, whose denominator holds the three factors of the dimension
+and the factors e^z − 1, with zeros at the characters. For SU(2) at the turn of four the residue is −1/4 and
+the sum is Leibniz's π/4. A class of finite order N is a cocharacter t ↦ (tᵐ, tⁿ, t^(−m−n)) read at a number of
+order N, and there the sum is a Dirichlet L-value: (4/3) L(3, χ₋₃) at the turn of three, 2 L(3, χ₋₄) at (1, i, −i)
+and (1/2) L(3, χ₋₇) at the turn of seven. The formulas and checks are in `NOTES.md`.
+
+**The weight inside the closed word (22 December 2026).** The script is
+`experiments/mesh_lfunction/closed_word_weight.py`, on the arrays of two and of three rows modulo p. With the
+weight e(β trace/p) on the closed word the factor 1/d² is replaced by factors of one size for every character,
+and the vacuum's factor has a term that no other character has, with the phase of the wave at the identity.
+
+| Group | The Vacuum's Factor Times \|G\| | Tested | Mean Square, Vacuum Against the Others |
+|---|---|---|---|
+| SU(2) | p K(β) + 3 p (β/p) g e(2β/p) − p e(2β/p) | 182 of 182 waves, ten primes | 9.83 against 1 at p = 37, tending to 1 + 3² |
+| SU(3) | τ₀ + p³(p − 1) e(β/p) K(β) + p³(1 + c p) e(3β/p), c = 8 where p = 1 modulo 3 and 0 elsewhere | 36 of 36 levels, p = 5, 7, 11, 13 | 70.2 against 0.15 to 3.4 at p = 7 |
+
+K is the Kloosterman sum of SU(2), g the Gauss sum of the square character, and τ₀ the wave summed over the
+group. The whole numbers 3 and 8 are the numbers of directions of the two groups, and 8 is also the number of
+classes that SU(3) modulo p gains where it has its centre. At p = 7 no character exceeds the vacuum (0 of 378
+cases); at p = 5, where the centre is absent, 42 of 116 do. The sizes are pure numbers and carry no scale. The
+tables are in `NOTES.md`.
+
 ## Three Proposals With Wide Reach (20 December 2026)
 
 Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the

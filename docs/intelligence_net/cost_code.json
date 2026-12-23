@@ -1,0 +1,194 @@
+{
+ "A_roots": {
+  "bit: costs 1, 1": 1.9999999999998614,
+  "dot and dash: costs 1, 2": 1.618033988749895,
+  "costs 1, 1, 2": 2.414213562373095,
+  "costs 1, 2, 2": 2.0
+ },
+ "A_dot_dash": {
+  "x0": 1.618033988749895,
+  "p": [
+   0.6180339887498948,
+   0.38196601125010515
+  ],
+  "bits_per_symbol": 0.9594187282227442,
+  "mean_cost": 1.381966011250105,
+  "rate": 0.6942419136306174,
+  "log2_x0": 0.6942419136306174,
+  "equal_use_rate": 0.6666666666666666,
+  "messages_by_cost_0_to_12": [
+   1,
+   1,
+   2,
+   3,
+   5,
+   8,
+   13,
+   21,
+   34,
+   55,
+   89,
+   144,
+   233
+  ],
+  "count_over_x0^n": [
+   1.0,
+   0.6180339887498948,
+   0.7639320225002103,
+   0.7082039324993691,
+   0.7294901687515771,
+   0.7213595499957938,
+   0.7244651700109356,
+   0.7232789287212934,
+   0.7237320325750781,
+   0.7235589623033659,
+   0.7236250692647178,
+   0.7235998186523743,
+   0.7236094635280527
+  ],
+  "second_root_ratio": 0.3819660112501051
+ },
+ "B_excess_is_divergence": {
+  "passed": 200,
+  "tried": 200,
+  "hand_case_cost": 1.75,
+  "hand_case_entropy_bits": 1.5
+ },
+ "C_abab": {
+  "2": {
+   "one node": 2,
+   "with the wire": 3
+  },
+  "3": {
+   "one node": 3,
+   "with the wire": 3
+  },
+  "4": {
+   "one node": 4,
+   "with the wire": 3
+  },
+  "8": {
+   "one node": 8,
+   "with the wire": 3
+  }
+ },
+ "D_rewrite_rule": [
+  {
+   "L": 100,
+   "R": 8,
+   "switches": 9996,
+   "rewrites": 7334,
+   "excess_rule": 106073.0,
+   "excess_hindsight": 39542.0,
+   "excess_never": 124536.0,
+   "ratio": 2.6825400839613573,
+   "rewrites_with_surprise": 4598,
+   "excess_rule_with_surprise": 108654.0,
+   "ratio_with_surprise": 2.747812452582065
+  },
+  {
+   "L": 100,
+   "R": 32,
+   "switches": 10035,
+   "rewrites": 2173,
+   "excess_rule": 167998.0,
+   "excess_hindsight": 85227.0,
+   "excess_never": 124354.0,
+   "ratio": 1.971182841118425,
+   "rewrites_with_surprise": 1719,
+   "excess_rule_with_surprise": 158884.0,
+   "ratio_with_surprise": 1.86424489891701
+  },
+  {
+   "L": 100,
+   "R": 128,
+   "switches": 9874,
+   "rewrites": 278,
+   "excess_rule": 155333.0,
+   "excess_hindsight": 111312.0,
+   "excess_never": 122390.0,
+   "ratio": 1.395473983038666,
+   "rewrites_with_surprise": 260,
+   "excess_rule_with_surprise": 153723.0,
+   "ratio_with_surprise": 1.3810101336783096
+  },
+  {
+   "L": 1000,
+   "R": 8,
+   "switches": 1011,
+   "rewrites": 1961,
+   "excess_rule": 25342.0,
+   "excess_hindsight": 5987.0,
+   "excess_never": 121254.0,
+   "ratio": 4.232837815266411,
+   "rewrites_with_surprise": 889,
+   "excess_rule_with_surprise": 21993.0,
+   "ratio_with_surprise": 3.6734591615166194
+  },
+  {
+   "L": 1000,
+   "R": 32,
+   "switches": 1051,
+   "rewrites": 829,
+   "excess_rule": 53105.0,
+   "excess_hindsight": 24872.0,
+   "excess_never": 121120.0,
+   "ratio": 2.1351318752010293,
+   "rewrites_with_surprise": 761,
+   "excess_rule_with_surprise": 57617.0,
+   "ratio_with_surprise": 2.31654068832422
+  },
+  {
+   "L": 1000,
+   "R": 128,
+   "switches": 1020,
+   "rewrites": 461,
+   "excess_rule": 130798.0,
+   "excess_hindsight": 64661.0,
+   "excess_never": 123310.0,
+   "ratio": 2.0228267425496047,
+   "rewrites_with_surprise": 447,
+   "excess_rule_with_surprise": 132606.0,
+   "ratio_with_surprise": 2.050787955645598
+  },
+  {
+   "L": 10000,
+   "R": 8,
+   "switches": 115,
+   "rewrites": 1137,
+   "excess_rule": 13496.0,
+   "excess_hindsight": 737.0,
+   "excess_never": 107480.0,
+   "ratio": 18.312075983717776,
+   "rewrites_with_surprise": 113,
+   "excess_rule_with_surprise": 3224.0,
+   "ratio_with_surprise": 4.374491180461329
+  },
+  {
+   "L": 10000,
+   "R": 32,
+   "switches": 98,
+   "rewrites": 98,
+   "excess_rule": 6111.0,
+   "excess_hindsight": 2958.0,
+   "excess_never": 125107.0,
+   "ratio": 2.0659229208924947,
+   "rewrites_with_surprise": 98,
+   "excess_rule_with_surprise": 7483.0,
+   "ratio_with_surprise": 2.5297498309668693
+  },
+  {
+   "L": 10000,
+   "R": 128,
+   "switches": 100,
+   "rewrites": 92,
+   "excess_rule": 23681.0,
+   "excess_hindsight": 11596.0,
+   "excess_never": 114291.0,
+   "ratio": 2.0421697136943773,
+   "rewrites_with_surprise": 92,
+   "excess_rule_with_surprise": 24969.0,
+   "ratio_with_surprise": 2.153242497412901
+  }
+ ]
+}
