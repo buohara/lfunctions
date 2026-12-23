@@ -7068,3 +7068,54 @@ first L-function. (2) The exchange read backwards: the seven values below 364 ag
 whole classes of `class_field_mass.py`, which fixes the number of classes of each equation. (3) The same search
 for the form over Q(ω), an L-function of degree 6 over Q whose conductor is a power of 3. (4) The five points on
 the line q = 0.
+
+## A Search for the L-Functions of SU(3) Over Q(ω): Two Candidate Values of D², 44.92 and 51.02 (2026-12-22, `picard_search.py`)
+
+**Standing.** This is a check with tools from outside the thread's frame (user, 2026-12-22: "This feels like
+importing tools again"). It is recorded as a check and is not a step of the frame.
+
+**The setup.** The group is that of the form of signature (2, 1) over the whole numbers of Q(ω), the classes
+x³ − a x² + ā x − 1 of `class_field_omega.py`. It has one stretch, so a wave has one parameter t and D² = 1 + t².
+Its L-function over Q(ω) has the parameters (it, 0, −it) and is its own mirror image under the swap of ω and ω².
+Over Q it has degree 6 and real entries b_n, which vanish unless n is a norm of Q(ω), and
+
+    Λ(s) = 27^(s/2) Γ_C(s + it) Γ_C(s) Γ_C(s − it) L(s) = ± Λ(1 − s).
+
+The conductor 27 = 3³ is that of an L-function of degree 3 over Q(ω) with no bad prime of its own. Sign and
+limit: Γ_C(s) = Γ_R(s) Γ_R(s + 1), and at t = i the parameters (1, 0, −1) are those of the vacuum, D² = 0.
+
+**Literature.** The spectra computed under the name "Picard group" (Then; Aurich, Steiner and Then) are those of
+SL₂ over the whole numbers of Q(I) on hyperbolic space of three dimensions, a different group. Three searches
+returned no computed values for the group here.
+
+**Free entries.** With the entries on the norms up to 40 and up to 52 free, the residual is small at every t
+(10⁻⁶ to 10⁻¹³): the equations do not fix the entries, and the test of `lfunction_search.py` does not carry
+over. Two dips common to both sets of entries remain, at t = 6.62 and 7.07, for the conductor 27 and the sign +1;
+there is none for the sign −1 or for the conductors 81 and 243.
+
+**The Euler product imposed.** The unknowns are the entries at the primes (thirteen numbers for the norms up to
+64), each inside the bounds of a turn, and the entries at the other norms follow from the product rule. The scan
+is over t from 5 to 8.4 at the step 0.004.
+
+| | Sign +1 | Sign −1 |
+|---|---|---|
+| median residual | 0.0009 | 7.9 |
+| points with residual below 2 × 10⁻⁹ | 49 of 851 | 0 of 851 |
+
+The 49 points lie in four windows: at 6.628; from 7.068 to 7.080; and from 7.956 to 8.104 and from 8.120 to
+8.172, where the entries drift steadily with t and the method no longer separates values.
+
+| t | D² | Residual | Entries on a Bound | b₃ | b₄ | b₉ Found | b₉ From b₃² − b₃ |
+|---|---|---|---|---|---|---|---|
+| 7.0725 | 51.02 | 1 × 10⁻¹¹ | 0 | −1.000 | −0.820 | 2.04 | 2.00 |
+| 6.627 | 44.92 | 2 × 10⁻¹⁰ | 2 | −2.869 | 1.608 | 4.64 | 11.10 |
+
+The rule for b₉ is not imposed. It holds at the first row and fails at the second. The entries at the primes
+from 7 on change by more than their size across each window and are not determined.
+
+**Result.** Two candidate values, t = 7.0725 and t = 6.627. Neither is confirmed by a second method, and the
+method does not see past t = 7.95.
+
+**Next targets.** (1) A second route to the same values: the classes of `class_field_omega.py` with the number
+of classes of each equation. (2) Entries on the norms past 64 in higher precision, to fix the entries at 7, 13
+and 19 and test the product rule on its own.

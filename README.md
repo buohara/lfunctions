@@ -270,8 +270,39 @@ the entry is the character of the three on it. For the first L-function at p = 2
 105.49° and −135.06°. By hand, the first value of SU(2), r = 9.5337 with a₂ = −1.0683, gives as its square the
 point (19.0674, 0) with a₂ = 0.1413, and the search returns (19.06739, 0) with a₂ = 0.1413. The fifteen
 L-functions are those of the tables of Farmer, Koutsoliotas and Lemurell for SL₃ of the whole numbers; the step
-of 1 is a property of the group, and its relation to the mass gap of the field over space and time is open. The
-next target is the same search for the form of SU(3) over Q(ω).
+of 1 is a property of the group, and its relation to the mass gap of the field over space and time is open.
+
+The same search was run for the form of SU(3) over Q(ω), whose waves have one parameter t and D² = 1 + t²
+(`experiments/mesh_lfunction/picard_search.py`). Its L-function has degree 6 over Q, real entries on the norms of
+Q(ω), and the conductor 27. No computed values for this group were found in the literature. With free entries the
+equations do not fix the entries. With the product rule imposed and every entry inside the bounds of a turn, the
+residual over t from 5 to 8.4 falls below 2 × 10⁻⁹ at 49 of 851 points for the sign +1, against a median of
+0.0009, and at 0 of 851 for the sign −1. Two candidate values follow: t = 7.0725, D² = 51.02, where the entry at 3
+is −1.000 and the entry at 9 is 2.04 against 2.00 from a rule that was not imposed; and t = 6.627, D² = 44.92,
+where that rule fails. Neither is confirmed by a second method, and the search does not separate values above
+t = 7.95.
+
+These searches use tools from outside the frame of this section, and they are recorded as checks. Within the
+frame the step above the vacuum is one line: D² of a solution is its norm less the norm of the vacuum's number,
+divided by 3. The vacuum's number √−3 = ω − ω² is the Gauss sum of the character χ₋₃ at the prime 3, the one prime
+at which the roots of ω coincide.
+
+The mass gap then has the following statement. At each prime a solution gives a class of SU(3), which is a turn
+or a stretch, and the real numbers count as one more prime, where the class is the pair (p, q). A solution is a
+stretch at every prime or a turn at every prime.
+
+| Solution | At the Prime 2 | At the Real Prime | D² |
+|---|---|---|---|
+| the vacuum | a stretch: the character of the three is 2 + 1 + 1/2 = 3.5, above the bound 3 of a turn | a stretch of size 1 | 1 − 1² = 0 |
+| the first separate value | a turn with the angles 29.57°, 105.49° and −135.06° | a turn | 240.31 |
+| a value inside the gap | a turn | a stretch of size σ between 0 and 1 | 1 − σ² |
+
+The third row is what the statement excludes. The fifteen L-functions of SU(3) over Q are turns at the primes 2,
+3 and 5 (45 of 45) and at the real prime (15 of 15). The statement is the conjecture of Ramanujan and Selberg,
+which is proved in some cases and open in general; a derivation shows that the mirror symmetry, which ties the
+classes at all the primes into one L-function, excludes a mixed solution. The next target is this statement
+on the side of the sums: the Kloosterman sums of the group, each the trace of a turn at its prime, and the growth
+of their sum over the primes.
 
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
