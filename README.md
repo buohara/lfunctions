@@ -300,9 +300,45 @@ stretch at every prime or a turn at every prime.
 The third row is what the statement excludes. The fifteen L-functions of SU(3) over Q are turns at the primes 2,
 3 and 5 (45 of 45) and at the real prime (15 of 15). The statement is the conjecture of Ramanujan and Selberg,
 which is proved in some cases and open in general; a derivation shows that the mirror symmetry, which ties the
-classes at all the primes into one L-function, excludes a mixed solution. The next target is this statement
-on the side of the sums: the Kloosterman sums of the group, each the trace of a turn at its prime, and the growth
-of their sum over the primes.
+classes at all the primes into one L-function, excludes a mixed solution.
+
+On the side of the sums the statement was measured for SU(2) (`experiments/mesh_lfunction/kloosterman_turns.py`).
+The Kloosterman sum S(c) = Σ e((x + 1/x)/c) is the trace of a turn at each prime (9,592 of 9,592 primes below
+100,000). The sum of S(c)/c over the moduli up to X stays between 1.95 and 2.05 from X = 1,000 to 100,000 and
+holds oscillations in log X whose first two frequencies, 19.07 and 24.35, are twice the first two values
+r = 9.5337 and 12.1730. The frequency of an oscillation carries the real prime, and its size carries the ordinary
+primes: with the weight m x + 1/x the size is multiplied by the entry a_m (4 of 4 within 0.02). A turn at each
+prime alone allows the growth X^(1/2); the absence of growth is the cancellation between the primes.
+
+**The Mass Gap From One Field (23 December 2026).** The user asked for the simplest account of what a proof of
+the mass gap would state and how: the characters of the derivative, the field of algebraic numbers in which its
+solutions exist, and the primes permuting those solutions, with mass, confinement and asymptotic freedom read
+from that. The account is recorded here as a conjecture in four lines.
+
+| Step | Statement | By Hand |
+|---|---|---|
+| Characters | The solutions of D f = 0 are the characters of the group, and the labels (a, b) are their frequencies. | the vacuum (1, 1), the three (2, 1), the eight (2, 2) |
+| Field | A label is a whole number of Q(ω), where ω is a root of x² + x + 1, and its size is its norm a² + ab + b². | the vacuum has norm 3, the three 7, the eight 12 |
+| Primes | Frobenius x → xᵖ permutes the two roots ω and ω², and the solutions move with the roots. | 7 leaves the roots, 5 swaps them, and at 3 they coincide: x² + x + 1 = (x − 1)² modulo 3 |
+| Gap | The two roots differ by ω − ω² = √−3, of norm 3, which is the vacuum's number up to a unit. D² of a solution is (norm − 3)/3. | the vacuum 0, the three 4/3, the eight 3 |
+
+The gap is then the discriminant of the field: the two roots that Frobenius permutes are a finite step apart.
+The field of the photon is Q, which has one root and no difference, and its step is 0.
+
+| Property | Statement in the Field | State |
+|---|---|---|
+| Mass | the norm of a solution less the norm of the vacuum's number | measured: 500 of 500 labels |
+| Confinement | the residue of a solution modulo √−3, which is a − b modulo 3 and is the charge of the centre {1, ω, ω²}: 0 for the vacuum and the eight, 1 for the three, 2 for its mirror | a reading, checked by hand on these four |
+| Asymptotic freedom | none yet; the target is the whole number 11 of 11/3 | open |
+
+Mass and confinement come from the same number in this account: √−3 sets the step, and division by √−3 sorts the
+solutions into three kinds. The prime 3 is the one prime at which Frobenius does not separate ω from ω².
+
+The four lines give the step for the characters. For the waves built from them, the step is the statement above
+that a solution is a turn at every prime or a stretch at every prime, and the conjectured reason is a product
+formula: a solution is one object seen from every prime at once, as the number 2 has the size 2 at the real prime
+and 1/2 at the prime 2, with product 1. The vacuum is that case exactly, the size of a number read at each prime.
+The part to be proved is that no wave is a stretch at the real prime alone.
 
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).

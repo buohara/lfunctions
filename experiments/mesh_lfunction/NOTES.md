@@ -7119,3 +7119,89 @@ method does not see past t = 7.95.
 **Next targets.** (1) A second route to the same values: the classes of `class_field_omega.py` with the number
 of classes of each equation. (2) Entries on the norms past 64 in higher precision, to fix the entries at 7, 13
 and 19 and test the product rule on its own.
+
+## A Turn at Every Prime, on the Side of the Kloosterman Sums: No Growth, and the Values of D² as Oscillations (2026-12-22, `kloosterman_turns.py`)
+
+**The question (user).** The conjecture of Ramanujan and Selberg: a solution is a stretch at every prime or a
+turn at every prime, the real prime included.
+
+**The statement on the sums.** The Kloosterman sum S(c) = Σ e((x + 1/x)/c), over the x prime to c, is the
+boundary sum of the derivative's weight modulo c. The series Z(s) = Σ S(c) c^(−2s) has a pole at s = 1/2 + ir
+for each separate value D² = 1/4 + r², and at a real s = 1/2 + σ for a value inside the gap, D² = 1/4 − σ². On
+the sum of S(c)/c over c up to X the two cases read as follows.
+
+| At the Real Prime | Term in the Sum of S(c)/c up to X |
+|---|---|
+| a turn, D² = 1/4 + r² | X^(2ir), an oscillation in log X of frequency 2r |
+| a stretch, D² = 1/4 − σ² | X^(2σ), a growth |
+
+Sign and limit: S(1) = 1, S(2) = 1, S(3) = 2 cos(4π/3) = −1. By hand, S(5) = e(2/5) + 1 + 1 + e(3/5) =
+2 + 2 cos(4π/5) = 0.38197, against the bound 2√5 = 4.47.
+
+**A turn at each prime.** \|S(p)\| ≤ 2√p at 9,592 of 9,592 primes below 100,000; the largest ratio is 0.9992.
+Each S(p) is 2√p cos θ, the trace of a turn by θ.
+
+**No growth.**
+
+| X | Sum of S(c)/c | Sum of \|S(c)\|/c |
+|---|---|---|
+| 1,000 | 2.012 | 42.2 |
+| 3,000 | 1.972 | 71.7 |
+| 10,000 | 2.025 | 129.6 |
+| 30,000 | 2.049 | 220.6 |
+| 100,000 | 1.945 | 394.3 |
+
+The largest size of the sum up to 100,000 is 2.38. The sum of the sizes grows as X^0.485, which is what turns at
+each prime give with no cancellation between the moduli. The sum itself does not grow: the turns at different
+moduli cancel.
+
+**The oscillations.** The spectrum Σ S(c)/c W(log c) c^(−iτ), with a bell W over log c from 4 to log 100,000,
+has the resolution 1.2 in τ. Its first two peaks are at τ = 19.07 and 24.35, and 2r for the first two values of
+`lfunction_search.py` is 19.07 and 24.35: r = 9.535 and 12.175 from the Kloosterman sums alone. The third peak,
+at 28.75, holds the two values 2r = 27.56 and 28.72, which the resolution does not separate, and the later peaks
+are merged in the same way. Below τ = 15 the spectrum is at most 0.10, against 3.17 at the first peak.
+
+**The moduli divisible by a level N.** This is the case in which the statement is open. The sums are the same
+S(c), taken over the c divisible by N up to 100,000.
+
+| N | Largest Sum Over the First Tenth of the Moduli | Largest Sum Over All | Sum of the Sizes | First Peak of the Spectrum, τ |
+|---|---|---|---|---|
+| 2 | 2.180 | 2.195 | 171.0 | 10.84 |
+| 3 | 0.567 | 0.567 | 115.3 | 8.88 |
+| 5 | 0.746 | 0.746 | 66.5 | 6.06 |
+| 7 | 0.623 | 0.623 | 54.9 | 3.82 |
+| 11 | 0.589 | 0.589 | 30.8 | 4.24 |
+| 13 | 0.611 | 0.611 | 26.3 | 1.94 |
+| 17 | 0.472 | 0.472 | 21.7 | 3.38 |
+| 23 | 0.388 | 0.465 | 14.6 | 3.14 |
+| 37 | 0.266 | 0.266 | 9.2 | 3.06 |
+| 53 | 0.269 | 0.278 | 6.5 | 6.96 |
+
+The sum over all the moduli is no larger than 1.2 times its largest size over the first tenth at 10 of 10
+levels: no growth. The first peak is at a real frequency at each level; at N = 5 it gives r = 3.03.
+
+**The size of an oscillation.** With the weight m x + 1/x in the place of x + 1/x each oscillation keeps its
+frequency, and its size is multiplied by the entry a_m of the L-function of that value. The frequency carries
+the real prime (Selberg) and the size carries the ordinary primes (Ramanujan).
+
+| r | m | Size Relative to m = 1 | Size of the Entry a_m From `lfunction_search.py` |
+|---|---|---|---|
+| 9.5337 | 2 | 1.066 | 1.0683 |
+| 9.5337 | 3 | 0.454 | 0.4560 |
+| 12.1730 | 2 | 0.280 | 0.2893 |
+| 12.1730 | 3 | 1.200 | 1.2018 |
+
+The two agree within 0.02 at 4 of 4, and every size is inside the bound 2 of a turn.
+
+**Reading.** The values of D² are read here from the sums of the derivative's weight modulo c alone: a third
+route beside the classes and the mirror symmetry. The gap is the statement that the sum over the moduli holds
+oscillations and no growth. A turn at each prime alone gives the growth X^(1/2) at most; the gap needs the
+cancellation between the primes.
+
+**Reference.** The poles of the series are Selberg's and Kuznetsov's; the conjecture on the sum is Linnik's and
+Selberg's. For SU(2) over Q with no level the absence of a value in the gap is a theorem. It is open for the sums
+restricted to the moduli divisible by a level.
+
+**Next targets.** (1) The Kloosterman sums of SU(3), whose spectrum in the logarithms of their two moduli
+should hold the fifteen pairs (p, q) of `lfunction_search.py`. (2) The reason for the cancellation between the
+moduli, sought in the frame: the relation between S(c) at two moduli under Frobenius.
