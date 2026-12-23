@@ -1843,3 +1843,19 @@ pure numbers and carry no scale. The formulas are in [NOTES.md](../experiments/m
     Two laws of the arithmetic apply to it: the distances between the roots of λⁿ = t give
     sin(πk/n)/sin(π/n), and the Casimir of the character gives k(n − k)/(n − 1). The simulations have the same
     ratio for n = 4 to 12 and k = 2, 3, 4.
+
+## The Conjectures on the Gauge Field of the README up to 23 December 2026, Before the Scope Was Narrowed
+
+After an external review the conjecture of the README was kept to one chain: D, its Fourier analysis, its characters as
+algebraic numbers, Frobenius and the L-function, and the rotor waves as the spectrum of the harmonic side. The rows
+below stood in the README until then. They are kept here as a dated record and are outside the conjecture.
+
+| Conjecture | Statement | Support |
+|---|---|---|
+| The points | The points of the field are the primes: a field is a number at every prime, and a gauge choice is one number built from primes, read at all of them. | The product of the sizes of a rational number is 1. |
+| The wave | Every gluon wave is a rotor, a constant piece times an exponential in I and ω, and one number of Q(i, ω) stands behind it at every prime. | The rule for the three parts (44 of 44); the join of the two sums (365 of 365). |
+| The mass | The square of the mass of a wave is D² of its state. | The gap at 3. The seven measured ratios are the test. |
+| Confinement | The centre leaves a state alone exactly where its number is divisible by the vacuum's number √−3. | 8,100 of 8,100 labels. |
+| Asymptotic freedom | The running and the gap come from one function. For SU(3), η(3z)⁸ has weight 4 and leading power 1/3, and 4 − 1/3 = 11/3, the coefficient of the running. | The equality holds at dimension 8 alone. |
+| Gravity | The connection of gravity is a field of bivectors, so its group is the rotor group, with labels in Q(i). A boost that keeps whole numbers is a unit of a real field: (x, y) → (2x + 3y, x + 2y) keeps x² − 3y². | The sum η(4z)⁶. The graviton has no gap, which the boosts must explain. |
+
