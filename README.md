@@ -197,8 +197,36 @@ prime. The six states of the eight that carry colour have norm 3 and are massles
 which ω = 1 and the roots coincide. The primes at which a state of a solution is massless are the bad primes of
 the L-function of the sums of the derivative in that solution, at 52 of 52 cases counted (`mass_lattice.py`):
 one solution of that count has states of norm 1, 4 and 7 and the conductor 14 = 2 · 7. A pole of the derivative
-corresponds on this side to a prime at which roots coincide. The norm is the value of D² on the group alone, and
-the size of the gap in units of the laboratory is not in this picture.
+corresponds on this side to a prime at which roots coincide.
+
+On the side of the classes the mass is a real number. A class with the equation x³ − a x² + ā x − 1 and the trace
+a a whole number of Q(ω) has a stretch x, and its mass is log |x|. Of the 625 traces counted, thirteen have mass
+0: the five classes of order 1, 2, 3, 4 and 6 times the centre, which are the whole classes of SU(3) itself. The
+smallest mass above 0 is 0.67369, at the trace √−3, the number of the vacuum
+(`experiments/mesh_lfunction/class_field_omega.py`). Its field is that of the three cube roots of 2, which
+Frobenius permutes, and the three characters of that permutation group give ζ(s), L(s, χ₋₃) and L(s, ρ), the
+last with the entries of η(6z) η(18z) (428 of 428 primes). The gap is a quotient of two of them:
+
+    0.673688674165  =  ½ log(1 + ∛2 + ∛4)  =  L(1, ρ) / (2 L(1, χ₋₃))
+
+to 15 digits, and 0.67364 from Frobenius counted at the primes below 10⁶. By hand, the entry of L(s, ρ) at p is
+the number of roots of x³ = 2 modulo p, less 1: 0 at 5, where 3³ = 2; −1 at 7, where 2 is not a cube; and 2 at 31,
+where 4³ = 2.
+
+| Group | Field of the Characters | Classes of Mass 0 | Smallest Mass | As Values at s = 1 |
+|---|---|---|---|---|
+| photon | Q | all | none | |
+| SU(2) | Q | the traces from −2 to 2 | 0.96242 at the trace 3 | √5 L(1, χ₅) |
+| SU(3) | Q(ω) | thirteen | 0.67369 at the trace √−3 | L(1, ρ) / (2 L(1, χ₋₃)) |
+
+The mass of every class counted is read in the same way from the L-function that Frobenius builds on its
+eigenvalues: it is the value at s = 1, in a unit made of the square roots of the conductors, times a whole
+number or half of one. For a class with whole a and b, x³ − a x² + b x − 1, the mass is k √|D| L(1)/(2π h), with
+D the conductor and k and h whole numbers (102 of 102 classes, `class_field_mass.py`); among the 3721 such
+classes with a and b from −30 to 30, five have mass 0 and the smallest mass above 0 is 0.28120, at x³ − x − 1,
+whose L-function has the entries of η(z) η(23z) (429 of 429 primes). For the classes of SU(3) over Q(ω) whose
+equation of degree 6 does not factor, the formula holds at 48 of 48. The next target is the series of the
+classes by mass, Σ e^(−s · mass), whose poles the exchange of the two sides places at the values of D².
 
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).

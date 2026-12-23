@@ -6697,3 +6697,154 @@ The reading of the labels of SU(3) as these numbers, with the dimension as half 
 **Next targets.** (1) The side of the classes: Frobenius on the eigenvalues of a class with whole a and b, its
 L-function, and the mass as the logarithm of a stretch. (2) The meaning of the product of two solutions as
 numbers. (3) The same reading for the spin group of 4D, whose labels are the whole numbers of Q(I).
+
+## The Side of the Classes: Frobenius on the Eigenvalues of a Whole Class, Its L-Function, and a Mass With a Gap (2026-12-22, `class_field_mass.py`)
+
+**The question (user).** Whether a mass comes out of the whole numbers, conductors and poles of the field
+extension, and whether an L-function comes out of this side from Frobenius and the characteristic equation.
+
+**The objects.** A class of arrays of three rows with whole entries and eigenvalues of product 1 has the
+characteristic equation x³ − a x² + b x − 1, with a the trace and b the trace of the inverse. Its eigenvalues
+generate a field extension, of discriminant D. In the vocabulary of this thread a stretch is an eigenvalue e^m,
+and the mass of the class is the sum of log |x| over the eigenvalues larger than 1. Frobenius at p leaves the
+three eigenvalues, swaps two or turns all three, according to 3, 1 or 0 roots modulo p, with the characteristic
+equations (1 − T)³, (1 − T)(1 − T²) and 1 − T³. With the factor 1 − T of ζ(s) removed and T = p⁻ˢ, the product
+over the primes is the L-function L of the class.
+
+**Measured, on the 3721 classes with a and b from −30 to 30.**
+
+- Five classes have mass 0: (3, 3), (−1, −1), (0, 0), (1, 1) and (2, 2), of order 1, 2, 3, 4 and 6. These are the
+  five mild sources of `gap_two_ends.py`. Mass 0 and finite order agree at 3721 of 3721 classes.
+- The smallest mass above 0 is 0.2811995743, at (0, −1) and its inverse (−1, 0), with the equation x³ − x − 1 and
+  the eigenvalue 1.3247. No class has a mass between 0 and 0.2812.
+
+**Measured, on the 164 classes with mass and a, b from −6 to 6.**
+
+| Statement | Test |
+|---|---|
+| L(1), computed from the mirror symmetry of L, equals the class number formula | 164 of 164 to 9 digits |
+| the mass is a whole multiple k of the regulator R, for the classes with one independent mass | 102 of 102 |
+| mass = k √\|D\| L(1)/(2π h) with a turn, and k √D L(1)/(2h) for two rows with two stretches | 102 of 102 |
+| the product of the factors of Frobenius over the primes below 10⁶ gives L(1) | 5 of 5 classes, relative difference from 1.2 · 10⁻⁶ to 1.5 · 10⁻⁴ |
+| the bad primes of L lie among the primes at which eigenvalues coincide | 164 of 164 |
+| the two sets of primes are equal | 153 of 164 |
+| the entries of the class (0, −1), the number of roots modulo p less 1, are the coefficients of η(z) η(23z) | 429 of 429 primes below 3000 |
+
+Here h is the class number. The 62 classes with three stretches have two independent masses, and for them L(1)
+is 4hR/√D with R the area that the logarithms of the units span.
+
+| Class | Equation | Mass | D | k | L(1) |
+|---|---|---|---|---|---|
+| (0, −1) | x³ − x − 1 | 0.28120 | −23 | 1 | 0.36841 |
+| (1, 0) | x³ − x² − 1 | 0.38225 | −31 | 1 | 0.43136 |
+| (−2, 0) | (x + 1)(x² + x − 1) | 0.48121 | 5 | 1 | 0.43041 |
+| (2, 1) | x³ − 2x² + x − 1 | 0.56240 | −23 | 2 | 0.36841 |
+| (−1, 1) | x³ + x² + x − 1 | 0.60938 | −44 | 1 | 0.57722 |
+| (−2, 1) | x³ + 2x² + x − 1 | 0.76449 | −31 | 2 | 0.43136 |
+| (0, 2) | x³ + 2x − 1 | 0.79099 | −59 | 1 | 0.64703 |
+| (−1, −2) | x³ + x² − 2x − 1 | 0.80959 | 49 | two masses | 0.30026 |
+
+**By hand.** The class (4, 4) has the equation (x − 1)(x² − 3x + 1), the eigenvalue (3 + √5)/2 and the mass
+0.9624. Its L-function is L(s, χ₅), and 1 − 1/2 − 1/3 + 1/4 + 1/6 − 1/7 − ⋯ = 0.4304. The conductor is 5, and
+√5 × 0.4304 = 0.9624 (k = 2, h = 1). For (0, −1): √23 × 0.36841/(2π) = 0.28120.
+
+**Reading.** On the side of the classes the mass is a real number and it has a gap: a whole class is of finite
+order, with turns alone and mass 0, or it has a stretch of mass at least 0.2812. The mass is read from the
+L-function that Frobenius builds: it is the value at s = 1 in the unit √|D|, the square root of the conductor,
+times a ratio of whole numbers, with the factor 2π where the class has a turn. The masses 0.5624 and 0.7645 are
+twice 0.2812 and 0.3822: a class that is the square of another has twice its mass and the same L-function. A
+class of SU(3) itself has turns alone, so its whole classes are the five of mass 0; the mass sits in the
+stretches. The norm of `character_field.py` is the size on the side of the characters and comes in whole steps;
+the mass here is the size on the side of the classes.
+
+**What this is not.** It is the group with whole entries and no wave, so it is not the gap of the 4D field, and
+the number 6.28(4) of the simulations is not compared. The factor 2π of the turn is the constant named on
+22 December as a candidate for the gap over the pole; no link is shown.
+
+**Reference, used as a check.** L(1) is Dirichlet's class number formula. Mass 0 means finite order by
+Kronecker's theorem (1857), and 0.2812 is the smallest mass of an equation that is not its own mirror by Smyth's
+theorem (1971). For arrays of more rows the existence of a smallest mass is Lehmer's question, which is open.
+The identification with η(z) η(23z) is classical. The reading as the mass of a class of a gauge group, with the
+square root of the conductor as its unit, is this repository's.
+
+**Next targets.** (1) The eleven classes where a prime of coinciding eigenvalues is not a bad prime. (2) The
+classes with a and b whole numbers of Q(ω), the field of the characters, where the two sides meet. (3) The wave
+e(β trace/p) summed over the whole classes, with the mass in the exponent. (4) Arrays of two rows, where the
+masses are the logarithms of the units of the fields of √D and the primitive classes are counted by their mass.
+
+## Where the Two Sides Meet: The Classes of the Form of SU(3) With the Trace in Q(ω), and the Gap as a Quotient of Two Values at s = 1 (2026-12-22, `class_field_omega.py`)
+
+**The question.** The characters of SU(3) are the whole numbers of Q(ω) (`character_field.py`), and a whole class
+has a mass that is read from the L-function of Frobenius on its eigenvalues (`class_field_mass.py`). Here the
+trace of the class, which is the character of the three at the class, is itself a whole number of Q(ω).
+
+**The objects.** A class of SU(3) has the equation x³ − a x² + ā x − 1, with ā the mirror of the trace a. For
+a = m + nω the equation times its mirror has whole coefficients and degree 6. Its eigenvalues are x, a number u
+of size 1, and 1/x̄: one stretch, its mirror and one turn. The mass is log |x|.
+
+**Measured, on the 625 traces with m and n from −12 to 12.**
+
+- Thirteen classes have mass 0: the traces 0; 1, ω, ω²; −1, −ω, −ω²; 2, 2ω, 2ω²; 3, 3ω, 3ω². They are the five
+  classes of order 3, 4, 2, 6 and 1 multiplied by the centre, and they are the whole traces inside the curve of
+  equal eigenvalues, the classes of SU(3) itself. Mass 0 and finite order agree at 625 of 625.
+- The smallest mass above 0 is 0.673688674164692, at the six traces of norm 3: √−3 times a unit, the number of
+  the vacuum.
+
+| Mass | Norm of the Trace | Traces |
+|---|---|---|
+| 0.67369 | 3 | 6 |
+| 0.93396 | 7 | 6 |
+| 0.96242 | 4 and 16 | 6 |
+| 1.14622 | 13 | 6 |
+| 1.15670 | 7 | 6 |
+| 1.31696 | 9 and 25 | 6 |
+| 1.31812 | 12 | 6 |
+| 1.34738 | 21 | 6 |
+
+The level 1.34738 is twice the first: the square of the lightest class has the trace −3 + 2√−3 of norm 21, the
+number of the vacuum times the number of the three.
+
+**The lightest class.** With a = √−3 the equation times its mirror is x⁶ + 3x⁴ + 4x³ + 3x² + 1, and its field is
+Q(ω, ∛2), the field of the three cube roots of 2. Frobenius permutes the three cube roots: it leaves them, swaps
+two or turns all three (68, 221 and 139 of the 428 primes from 5 to 3000). The three characters of the
+permutations of three give the three L-functions ζ(s), L(s, χ₋₃) for the sign, and L(s, ρ) for the character of
+dimension 2, whose entry at p is the number of roots of x³ = 2 modulo p, less 1.
+
+| Statement | Test |
+|---|---|
+| the entries of L(s, ρ) are the coefficients of η(6z) η(18z) | 428 of 428 primes |
+| mass = ½ log(1 + ∛2 + ∛4) | 15 digits |
+| mass = L(1, ρ)/(2 L(1, χ₋₃)) = 0.814624059261/(2 × 0.604599788078) | 15 digits |
+| the same quotient from the factors of Frobenius counted at the primes below 10⁶ | 0.67364 against 0.67369 |
+
+By hand: 3³ = 27 = 2 modulo 5, one root, entry 0; 2 is not a cube modulo 7, entry −1; 4³ = 64 = 2 modulo 31,
+three roots, entry 2.
+
+**The mass of the other classes.** For the 48 traces with m, n from −4 to 4 whose equation of degree 6 does not
+factor, with L the field of the eigenvalues, F the field of x + 1/x inside it and L(s) = ζ_L(s)/ζ_F(s):
+
+    mass = k (3/4π²) (h_F/h_L) √(D_L/D_F) L(1)
+
+with 2k a whole number at 48 of 48: k = 1 at 40 classes and k = 1/2 at 8 (six traces of norm 7 and two of
+norm 48).
+
+**Reading.** The whole classes of SU(3) itself are the thirteen of mass 0. The first whole class beyond the curve
+of equal eigenvalues has the trace of the vacuum's number, and its mass is a quotient of two values at s = 1:
+the L-function of the character of dimension 2 of the permutations of the eigenvalues over that of the sign.
+These are two of the three characters of `loop_class_count.py`. The comparison with the other groups:
+
+| Group | Field of the Characters | Classes of Mass 0 | Smallest Mass | As Values at s = 1 |
+|---|---|---|---|---|
+| photon | Q | all: the units are ±1 | none | |
+| SU(2) | Q | traces −2 to 2 | 0.96242 at trace ±3 | √5 L(1, χ₅) |
+| SU(3) | Q(ω) | thirteen | 0.67369 at trace √−3 | L(1, ρ)/(2 L(1, χ₋₃)) |
+
+**Literature (from memory, not searched on this date).** The fundamental unit of Q(∛2) is 1 + ∛2 + ∛4, and
+η(6z) η(18z) is the form of x³ = 2. The classes are those of the group of the form of signature (2, 1) over
+Q(ω). The reading as the gap of the classes of a gauge group over the field of its characters was not searched
+for.
+
+**Next targets.** (1) The series of the classes by mass, Σ e^(−s · mass) over the classes that are not powers of
+another, and its poles, which the exchange of the two sides sets at the values of D². (2) The same for SU(2)
+over Q(I), the field of the spin group. (3) The eight classes with k = 1/2. (4) The classes of four rows over
+Q(I).
