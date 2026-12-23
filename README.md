@@ -225,8 +225,53 @@ number or half of one. For a class with whole a and b, x³ − a x² + b x − 1
 D the conductor and k and h whole numbers (102 of 102 classes, `class_field_mass.py`); among the 3721 such
 classes with a and b from −30 to 30, five have mass 0 and the smallest mass above 0 is 0.28120, at x³ − x − 1,
 whose L-function has the entries of η(z) η(23z) (429 of 429 primes). For the classes of SU(3) over Q(ω) whose
-equation of degree 6 does not factor, the formula holds at 48 of 48. The next target is the series of the
-classes by mass, Σ e^(−s · mass), whose poles the exchange of the two sides places at the values of D².
+equation of degree 6 does not factor, the formula holds at 48 of 48.
+
+The two sides are exchanged by a sum over the classes weighted by a bell in the mass. For SU(2) over Q the
+weight of the trace t is a sum of values L(1, χ_d) over the conductors d with d u² = t² − 4; at the trace 3 it is
+2 L(1, χ₅) = 0.86082. Summed over the traces up to 30,000, the vacuum's term is 0.99995, no value of D² lies at
+r from 4 to 8.5, and ten separate values of D² = 1/4 + r² follow, the first at r = 9.5337, D² = 91.14
+(`experiments/mesh_lfunction/classes_by_mass.py`).
+
+The value of D² on a solution with the label (a, b) is norm/3 − 1, and the 1 is the norm 3 of the vacuum's
+number divided by 3. A wave on the stretches has the label i (α, β) with α and β real, for which the norm changes
+sign and the vacuum's term does not: D² = 1 + (α² + αβ + β²)/3 (500 of 500 labels,
+`experiments/mesh_lfunction/vacuum_gap.py`). The vacuum's number is half the sum of the numbers of the field's own
+states of positive charge. For SU(3) these are 1 − ω, ω − ω² and 1 − ω²; half their sum is 1 − ω², of norm 3.
+
+| Group | The Field's Own States With Positive Charge | Vacuum's Number | D² of the Vacuum | D² of the Waves Starts At | First Separate Value of D² |
+|---|---|---|---|---|---|
+| photon | none | 0 | 0 | 0 | |
+| SU(2) | one | 1/2 | 0 | 1/4 | 91.14 |
+| SU(3) | three, each of norm 3 | 1 − ω², of norm 3 | 0 | 1 | 240.31 |
+
+The separate values of SU(3) over Q are found from the mirror symmetry of their L-functions alone
+(`experiments/mesh_lfunction/lfunction_search.py`). The symmetry Λ(s) = Λ̃(1 − s), written with several test
+functions, gives linear equations in the entries a₂, …, a₁₀, and these have a solution only at the parameters of
+an L-function. For SU(2) the search returns the ten values of the classes within 0.0001 (10 of 10). For SU(3) the
+parameters are (p, q, −p − q) and D² = 1 + p² + pq + q², the norm of p − qω plus 1. With p + q up to 22 the search
+returns fifteen L-functions of degree 3 and conductor 1, seven of them with D² below 364, where the list is
+complete.
+
+| p | q | D² | a₂ | a₃ |
+|---|---|---|---|---|
+| 14.14164 | 2.38039 | 240.31 | −0.1052 + 0.7507i | 1.2360 − 0.0391i |
+| 16.40312 | 0.17112 | 272.90 | −0.4217 + 1.0680i | −0.7680 − 1.3133i |
+| 13.59658 | 4.76468 | 273.35 | 1.0485 − 0.3752i | −0.4990 − 0.2790i |
+| 16.05436 | 1.98365 | 294.52 | −0.8522 + 0.4180i | 0.6743 − 0.3315i |
+| 15.31863 | 4.19173 | 317.44 | 0.3354 + 0.3459i | −0.2726 − 0.9728i |
+| 18.19482 | 0.49255 | 341.26 | −1.1544 + 1.9098i | 0.3367 − 0.1075i |
+| 17.50093 | 1.90553 | 344.26 | −0.2845 + 0.0117i | 0.4242 + 0.4622i |
+
+The entries are free in the search, and the product rules a₄ = a₂² − conj(a₂) and a₆ = a₂ a₃ hold at 15 of 15.
+The characteristic equation at a prime p is x³ − a_p x² + conj(a_p) x − 1, the equation of a class of SU(3), and
+its three roots lie on the unit circle at 45 of 45 cases (p = 2, 3, 5): Frobenius at p is a turn of SU(3), and
+the entry is the character of the three on it. For the first L-function at p = 2 the turn has the angles 29.57°,
+105.49° and −135.06°. By hand, the first value of SU(2), r = 9.5337 with a₂ = −1.0683, gives as its square the
+point (19.0674, 0) with a₂ = 0.1413, and the search returns (19.06739, 0) with a₂ = 0.1413. The fifteen
+L-functions are those of the tables of Farmer, Koutsoliotas and Lemurell for SL₃ of the whole numbers; the step
+of 1 is a property of the group, and its relation to the mass gap of the field over space and time is open. The
+next target is the same search for the form of SU(3) over Q(ω).
 
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).

@@ -6848,3 +6848,223 @@ for.
 another, and its poles, which the exchange of the two sides sets at the values of D². (2) The same for SU(2)
 over Q(I), the field of the spin group. (3) The eight classes with k = 1/2. (4) The classes of four rows over
 Q(I).
+
+## The Series of the Classes by Mass and the Values of D²: Ten Values for SU(2) Over Q From Sums of L(1) (2026-12-22, `classes_by_mass.py`)
+
+**The question.** The classes carry masses and the characters carry values of D². The step tests the exchange of
+the two sides: whether the series of the classes by mass has its poles at the values of D². It is done for SU(2)
+over Q, the arrays of two rows with whole entries, where the number of classes of each trace is known.
+
+**The class side.** A class of trace t ≥ 3 has the stretch x = (t + √(t² − 4))/2 and the mass log x. For each way
+of writing t² − 4 = d u², with d equal to 0 or 1 modulo 4, there are h⁺(d) classes of trace t, each a power of a
+class of stretch ε_d that is not itself a power. The weight of the trace in the series is
+
+    W(t) = Σ over (d, u) of h⁺(d) 2 log ε_d / √(t² − 4) = 2 Σ over (d, u) of L(1, χ_d)/u
+
+by the formula mass = k √D L(1)/(2h) of `class_field_mass.py`. The class side is a sum of values at s = 1.
+W(3) = 2 L(1, χ₅) = 0.86082, and the mean of W over the traces from 3 to 30,000 is 1.9993.
+
+**The exchange.** For a test function h(r) with Fourier transform g(u),
+
+    Σ over the values r_j of h(r_j) = Σ over t of W(t) g(2 log x_t) + the smooth terms
+
+where D² has the value 1/4 + r_j². The smooth terms are the term of the volume, r tanh(πr)/6, and the terms of
+the band of values from 1/4 upward, which are made of the logarithmic derivatives of Γ and of ζ on the line
+1 + 2ir. The function h is a bell of width 0.3 at r₀, so the left side counts the values of D² near r₀.
+
+**Measured, with the traces up to 30,000.**
+
+- The vacuum: Σ W(t) √(t² − 4) over t ≤ T, divided by T², is 0.99995. The count of the classes by mass grows as
+  e^(2 · mass), and the rate 2 is the vacuum's pole.
+- The count of values is below 0.003 for every r₀ from 4 to 8.5.
+- Bells of height 1 fitted to the scan from 4 to 20.3 (largest residual 0.003) give ten values:
+
+| r | D² = 1/4 + r² | Tabulated r |
+|---|---|---|
+| 9.5337 | 91.14 | 9.53369526 |
+| 12.1730 | 148.43 | 12.17300832 |
+| 13.7798 | 190.13 | 13.77975135 |
+| 14.3585 | 206.42 | 14.35850952 |
+| 16.1381 | 260.69 | 16.13807317 |
+| 16.6443 | 277.28 | 16.64425920 |
+| 17.7386 | 314.91 | 17.73856338 |
+| 18.1809 | 330.80 | 18.18091783 |
+| 19.4235 | 377.52 | 19.42348147 |
+| 19.4848 | 379.91 | 19.48471385 |
+
+Each lies within 0.0001 of the tabulated value (10 of 10). The count of values up to r = 21 is 11.2.
+
+**Reading.** The values of D² of the system are read from the masses of its classes, and each mass enters as a
+value L(1) of an L-function built by Frobenius. D² has the vacuum at 0, a band from 1/4 upward, and separate
+values that begin at 91.14. Each separate value is a character of the system with an L-function of its own.
+
+**Reference, used as a check.** The exchange is Selberg's trace formula, and the tabulated values are those of
+Hejhal and of Then for this group, quoted from memory.
+
+**Next targets.** (1) The same exchange for the form of SU(3) over Q(ω): the weights of the traces are the values
+L(1) of `class_field_omega.py` with the numbers of classes of each equation, and the first separate value of D²
+is the gap of SU(3) in this frame. (2) The L-function of the character at r = 9.5337 from its own entries.
+(3) SU(2) over Q(I) and Q(ω).
+
+## The Gap of D² Above the Vacuum Is the Norm of the Vacuum's Number: Photon 0, SU(2) 1/4, SU(3) 1 (2026-12-22, `vacuum_gap.py`)
+
+**The question (user).** The exchange of `classes_by_mass.py` for SU(3).
+
+**The band of SU(3).** A solution with the label (a, b) has the Casimir number norm/3 − 1, and the − 1 is the
+norm 3 of the vacuum's number divided by 3. The formula is a polynomial in the label. A solution on the turns
+has a whole label. A solution on the stretches is a wave in the mass, and its label is i (α, β) with α and β
+real. For it the norm changes sign and the vacuum's term does not:
+
+    D² = 1 + (α² + αβ + β²)/3
+
+(500 of 500 random labels against the formula in the top exponents). D² is 0 for the vacuum and at least 1 for
+every wave on the stretches.
+
+**The vacuum's number.** It is half the sum of the numbers of the field's own states of positive charge. For the
+eight these are x/y, y/z and x/z, the numbers 1 − ω, ω − ω² and 1 − ω², each of norm 3. Their sum is 2 − 2ω², and
+half of it is 1 − ω², of norm (1 − ω²)(1 − ω) = 3. For SU(2) the one state x/y gives the half 1/2 and the gap
+1/4. The photon's field has no state of its own with charge, its vacuum's number is 0, and D² = r² starts at 0.
+
+| Group | States of the Field With Positive Charge | Vacuum's Number | D² of the Waves on the Stretches |
+|---|---|---|---|
+| photon | none | 0 | r², from 0 |
+| SU(2) | one | 1/2 | 1/4 + r², from 1/4 |
+| SU(3) | three | 1 − ω², of norm 3 | 1 + (α² + αβ + β²)/3, from 1 |
+
+By hand for SU(2): the number of elements at the stretch m grows as e^m, a wave spread over them is e^((−1/2 + ir) m),
+and (−1/2 + ir)² + (−1/2 + ir) = −(1/4 + r²) (200 of 200).
+
+**Measured for SU(2) over Q.** The sum over the classes of trace up to T of twice the mass of the class that is
+not a power is T² plus a remainder:
+
+| T | Sum | Remainder | log \|Remainder\| / log T |
+|---|---|---|---|
+| 1,000 | 999,143 | −857 | 0.98 |
+| 3,000 | 9,001,849 | 1,849 | 0.94 |
+| 10,000 | 99,982,855 | −17,145 | 1.06 |
+| 30,000 | 899,958,521 | −41,479 | 1.03 |
+
+A value of D² between 0 and 1/4 would add a term with an exponent between 1 and 2. The remainder has the exponent
+1, and the ten separate values of `classes_by_mass.py` are all above 1/4, the smallest at 91.14.
+
+**The separate values of SU(3).** They were not obtained. The classes of SU(3) over Q(ω) number e^(4 · mass)
+against e^(2 · mass) for SU(2), and a bell of width 0.3 needs 10⁴³ traces where SU(2) needed the traces up to
+45,800. The number of classes of each equation is also not computed.
+
+**Reading.** The gap is the norm of the vacuum's number, and the vacuum's number is made of the field's own
+charged states. A field that carries the charge of its own group has a vacuum that is not the zero label, and
+every wave of it starts a fixed step above the vacuum.
+
+**Reference.** The step from the vacuum to the band is the half-sum of the positive roots in the Casimir
+operator. That SL₃ of the whole numbers has no value between 0 and 1 is a theorem of Miller (2001), quoted from
+memory.
+
+**Next targets.** (1) The remainder of the count of the classes of SU(3) over Q(ω) after the vacuum's term
+e^(4 · mass): a value of D² between 0 and 1 would show as a second exponent, and the test needs the number of
+classes of each equation and no bell. (2) The exchange with Kloosterman sums in the place of the classes, where
+the sums of SU(3) of `kloosterman_su3.py` enter.
+
+## The L-Functions of SU(3) Over Q From Their Mirror Symmetry: Fifteen of Degree 3, the First at D² = 240.31 (2026-12-22, `lfunction_search.py`)
+
+**The question (user).** The exchange of `classes_by_mass.py` for SU(3). The bell needs 10⁴³ traces
+(`vacuum_gap.py`), so the separate values of D² are taken from the L-functions themselves.
+
+**The method.** A wave on the stretches with the parameters μ₁, μ₂, μ₃ (sum 0) has an L-function
+L(s) = Σ a_n n^(−s). Completed by γ(s) = Γ_R(s + iμ₁) Γ_R(s + iμ₂) Γ_R(s + iμ₃), it has the mirror symmetry
+Λ(s) = Λ̃(1 − s), where Λ̃ has the conjugate entries. Cauchy's formula on ∫ Λ(s + z) g(z) dz/z between the lines
+Re z = 1 and Re z = −1, with the mirror symmetry on the left line, gives for every g with g(0) = 1
+
+    Λ(s) = Σ a_n n^(−s) F₁(n) + Σ conj(a_n) n^(s−1) F₂(n),   F₁(n) = (1/2πi) ∫ γ(s + z) g(z) n^(−z) dz/z,
+
+and F₂ the same with the conjugate parameters at 1 − s and g(−z). The left side does not depend on g. With
+g(z) = e^(ibz) at seven values of b and six values of s, the differences are 72 linear equations in a₂, …, a₁₀
+(a₁ = 1). They have a solution only at the parameters of an L-function. The residual of the least-squares
+solution is scanned over the parameters and each minimum is refined. The typical residual is 0.19, and at an
+L-function it is below 2 × 10⁻⁸. The entries are free in the search, so the product rule of the entries is an
+independent test.
+
+**Sign and limit: SU(2).** With γ(s) = Γ_R(s + k + ir) Γ_R(s + k − ir), k = 0 for the even waves and k = 1 with
+the sign −1 for the odd ones, the search returns eleven values of r up to 20.3. The ten values of
+`classes_by_mass.py` agree within 0.0001 (10 of 10), and a₄ = a₂² − 1 holds within 0.011 (11 of 11).
+
+| r From the Symmetry | r From the Classes | Kind | a₂ | a₃ |
+|---|---|---|---|---|
+| 9.53370 | 9.5337 | odd | -1.0683 | -0.4560 |
+| 12.17301 | 12.1730 | odd | 0.2893 | -1.2018 |
+| 13.77975 | 13.7798 | even | 1.5493 | 0.2469 |
+| 14.35851 | 14.3585 | odd | -0.2309 | 0.6956 |
+| 16.13807 | 16.1381 | odd | 1.1619 | -1.2820 |
+| 16.64426 | 16.6443 | odd | -1.5402 | 0.9775 |
+| 17.73856 | 17.7386 | even | -0.7655 | -0.9778 |
+| 18.18092 | 18.1809 | odd | 0.3741 | 0.1020 |
+| 19.42348 | 19.4235 | even | -0.6928 | 1.5624 |
+| 19.48471 | 19.4848 | odd | -1.7001 | -0.6147 |
+
+The eleventh value is 20.10670, odd, with a₂ = 0.8588 and a₃ = 0.1873.
+
+**SU(3).** The parameters are (p, q, −p − q) with p ≥ q ≥ 0; the other order is the conjugate L-function. The
+scan covers p + q ≤ 22 at the step 0.05 (48,565 points). The value of D² is 1 + p² + pq + q², which is
+1 + (α² + αβ + β²)/3 of `vacuum_gap.py` at the label (α, β) = (p − q, p + 2q), and p² + pq + q² is the norm of
+p − qω.
+
+| p | q | D² | a₂ | a₃ |
+|---|---|---|---|---|
+| 14.14164 | 2.38039 | 240.31 | −0.1052 + 0.7507i | 1.2360 − 0.0391i |
+| 16.40312 | 0.17112 | 272.90 | −0.4217 + 1.0680i | −0.7680 − 1.3133i |
+| 13.59658 | 4.76468 | 273.35 | 1.0485 − 0.3752i | −0.4990 − 0.2790i |
+| 16.05436 | 1.98365 | 294.52 | −0.8522 + 0.4180i | 0.6743 − 0.3315i |
+| 15.31863 | 4.19173 | 317.44 | 0.3354 + 0.3459i | −0.2726 − 0.9728i |
+| 18.19482 | 0.49255 | 341.26 | −1.1544 + 1.9098i | 0.3367 − 0.1075i |
+| 17.50093 | 1.90553 | 344.26 | −0.2845 + 0.0117i | 0.4242 + 0.4622i |
+| 19.06739 | 0.00000 | 364.57 | 0.1413 + 0.0000i | −0.7919 + 0.0000i |
+| 16.75957 | 4.03941 | 365.90 | 0.4348 − 0.6441i | 0.6780 − 0.2702i |
+| 18.80117 | 1.64028 | 388.01 | −0.9052 + 0.3779i | −0.7398 − 0.4106i |
+| 18.93481 | 2.03103 | 402.11 | 0.8325 + 0.3226i | 0.3942 + 0.3309i |
+| 20.04495 | 0.31271 | 409.17 | −0.5811 + 1.1455i | 0.2035 + 0.2259i |
+| 18.36248 | 3.77090 | 421.64 | 0.6797 − 0.3458i | −0.0856 + 0.4870i |
+| 19.94423 | 1.60031 | 433.25 | −0.5668 − 0.5828i | 0.2766 + 0.8723i |
+| 21.25492 | 0.64042 | 466.79 | −1.0175 + 1.4616i | −0.8335 + 1.1414i |
+
+The list is complete for D² up to 364, which holds seven L-functions. The first separate value of D² is 240.31,
+against the band from 1 and the vacuum at 0.
+
+**Checks.**
+
+| Check | Passed |
+|---|---|
+| a₄ = a₂² − conj(a₂), within 10⁻⁵ | 15 of 15 |
+| a₆ = a₂ a₃, within 6 × 10⁻⁵ | 15 of 15 |
+| the three roots of x³ − a_p x² + conj(a_p) x − 1 on the unit circle, p = 2, 3, 5 | 45 of 45 |
+| the point moves by less than 2 × 10⁻⁶ with twelve entries in the place of ten | 15 of 15 |
+| the sign −1 in the place of +1: points kept | 0 of 60 refined minima |
+
+**By hand.** The first value of SU(2) is r = 9.5337 with a₂ = −1.0683 and a₃ = −0.4560. Its square as an
+L-function of SU(3) has the parameters (2r, 0, −2r) and the entries a_p² − 1: the point (19.0674, 0) with
+a₂ = 0.1413 and a₃ = −0.7921. The search returns (19.06739, 0.00000) with a₂ = 0.1413 and a₃ = −0.7919.
+
+**Frobenius.** The characteristic equation at the prime p is x³ − a_p x² + conj(a_p) x − 1. It is the equation
+of a class of SU(3) with its trace a_p, the same form as the classes of `class_field_omega.py`, and here every
+class is a turn: Frobenius at p is a turn of SU(3) and the entry a_p is the character of the three on it. For
+the first L-function at p = 2 the turn has the angles 29.57°, 105.49° and −135.06°, which add to 0.
+
+**Points Without the Product Rule.** Twenty points have a residual below 10⁻⁵ after the first refinement. Five of them lie
+on the line q = 0, fail the product rules and are not L-functions with a characteristic equation at each prime.
+
+| p (q = 0) | Residual | Error of the Rule for a₄ | Moved With Twelve Entries |
+|---|---|---|---|
+| 16.45312 | 8e-07 | 1.1 | 1e-05 |
+| 19.62145 | 1e-04 | 4.1 | 1e-03 |
+| 20.44520 | 6e-06 | 0.4 | 7e-05 |
+| 21.61174 | 9e-07 | 0.3 | 3e-04 |
+| 21.99717 | 9e-07 | 0.4 | 4e-04 |
+
+**Reference.** The values (16.40312, 0.17112) and 14.1416 agree with the tables of Farmer, Koutsoliotas and
+Lemurell for SL₃ of the whole numbers and with the LMFDB, quoted from memory. The method of test functions is
+theirs. The reading of the entries as characters of turns of SU(3) and of D² − 1 as the norm of p − qω is this
+thread's.
+
+**Next targets.** (1) The entries at more primes, and the spread of the turns of Frobenius over SU(3) for the
+first L-function. (2) The exchange read backwards: the seven values below 364 against the sums of L(1) over the
+whole classes of `class_field_mass.py`, which fixes the number of classes of each equation. (3) The same search
+for the form over Q(ω), an L-function of degree 6 over Q whose conductor is a power of 3. (4) The five points on
+the line q = 0.
