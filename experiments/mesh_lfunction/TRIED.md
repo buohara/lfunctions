@@ -501,6 +501,13 @@ from 1; the idea of the ladder is not.
   rotor labels (n₁, n₂) at the two sides, n₁ + 5 n₂ divisible by 12, is allowed by the field, and by hand the
   unit's angles −π/4 and 3π/4 put the frequency of the labels (2, 2) at frequency × scale = π; its mass has
   no definition yet.
+- **The unit of the field of the 12th roots of 1 as the mechanism of the gap, tested on SU(2)**
+  (`own_sum_powers.py`, 23 December 2026). The construction that gave SU(3) with 4D its unit was applied to
+  SU(2). Joined prime by prime, the entry of SU(2) is p χ₋₄(p), rational, and the join stays in Q(i), which
+  has no unit of infinite order. Joined by adding D², the sum is η(8z)⁹, not 0 at 2,500 of 2,500 terms, with
+  no field. SU(2) gets no unit: 0 of 1. The setup ruled out is the unit as the reason every non-commuting
+  group has a gap. The two joins are different operations (the sum of the lattices of labels and their
+  product), and the unit needs the second where D's own sum for a product of groups is the first.
 
 ## Pattern so far
 

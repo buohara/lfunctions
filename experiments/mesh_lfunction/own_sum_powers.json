@@ -1,0 +1,71 @@
+{
+ "SU(2) own sum = prod (1 - q^n)^3": [
+  400,
+  400
+ ],
+ "SU(2) first terms": {
+  "0": 1,
+  "1": -3,
+  "3": 5,
+  "6": -7,
+  "10": 9
+ },
+ "sums by adding D^2": {
+  "rotors of 4D": {
+   "dimension": 6,
+   "terms": 5000,
+   "not_zero": 2509,
+   "not_zero_off_the_norms_of_Q_w": 1609,
+   "not_zero_off_the_norms_of_Q_i": 0
+  },
+  "SU(3)": {
+   "dimension": 8,
+   "terms": 6667,
+   "not_zero": 2823,
+   "not_zero_off_the_norms_of_Q_w": 0,
+   "not_zero_off_the_norms_of_Q_i": 1735
+  },
+  "rotors x SU(3)": {
+   "dimension": 14,
+   "terms": 1667,
+   "not_zero": 1024,
+   "not_zero_off_the_norms_of_Q_w": 0,
+   "not_zero_off_the_norms_of_Q_i": 1024,
+   "entries_at_primes": {
+    "7": 1,
+    "19": -14,
+    "31": 77,
+    "43": -182,
+    "67": 924,
+    "79": -1547,
+    "103": 3003,
+    "127": -1729
+   }
+  },
+  "rotors x SU(2)": {
+   "dimension": 9,
+   "terms": 2500,
+   "not_zero": 2500,
+   "not_zero_off_the_norms_of_Q_w": 1700,
+   "not_zero_off_the_norms_of_Q_i": 2500
+  },
+  "SU(2) x SU(3)": {
+   "dimension": 11,
+   "terms": 833,
+   "not_zero": 833,
+   "not_zero_off_the_norms_of_Q_w": 833,
+   "not_zero_off_the_norms_of_Q_i": 833
+  },
+  "rotors x SU(2) x SU(3)": {
+   "dimension": 17,
+   "terms": 833,
+   "not_zero": 833,
+   "not_zero_off_the_norms_of_Q_w": 833,
+   "not_zero_off_the_norms_of_Q_i": 286
+  }
+ },
+ "join prime by prime": {
+  "rotors with SU(3)": "the field of the 12th roots of 1, unit (1 + sqrt 3)/(1 + i)",
+  "rotors with SU(2)": "Q(i), no unit of infinite order"
+ }
+}

@@ -7786,3 +7786,84 @@ N = 0 with labels, for example (1, 1) and (2, 0), have no frequency and their en
 
 **Next target.** D² of a wave as a function of (N, j₄, j₃), fixed before the comparison with the seven lowest
 states of SU(3) in the simulations.
+
+
+## The Galois Side of the Waves of the Pair: D's Own Sums at the Special Class (2026-12-23, `pair_eta_sides.py`)
+
+**The question.** The rule N + j₄ + j₃ even leaves a wave with one odd label no state at frequency 0. What does
+the Galois side, the sums over the nonzero numbers modulo p, give at the odd labels, and how does it join the
+waves of `pair_wave_labels.py`?
+
+**The setup.** The labels and D² are those of `vacuum_ramified_prime.py`. For the rotors of 4D a label is a pair
+(m, n) of dimensions of the two halves, with norm(γ) = (m² + n²)/2 and D² = (norm(γ) − 1)/2; the special class
+is the quarter turn, the class of I, with the numbers (i, −i) in each half. For SU(3) a label is (a, b) with
+dimension ab(a + b)/2, norm(β) = (a² + ab + b²)/3 and D² = norm(β) − 1; the special class is the turn of three,
+with the numbers (1, ω, ω²). D's own sum for a group is
+
+    F(q) = Σ over the labels of (dimension) × (character at the special class) × q^norm.
+
+Sign and limit: the vacuum (1, 1) has dimension 1, character 1 and norm 1, so both sums begin with q. By hand:
+the bivector, (3, 1) and (1, 3), has character i² + 1 + i⁻² = −1 and norm 5, entry −6; the eight, (2, 2), has
+character |1 + ω + ω²|² − 1 = −1 and norm 4, entry −8.
+
+| Check | Passed of Tried |
+|---|---|
+| F of the rotors = η(4z)⁶, term by term to q^2500 | 2,500 of 2,500 |
+| F of SU(3) = η(3z)⁸, term by term to q^2500 | 2,500 of 2,500 |
+| The character at the turn of three is 0 where the centre acts on the label | 2,962 of 2,962 |
+| Entry of η(4z)⁶ at p ≡ 1 mod 4 = g₄⁴/p + its mirror, g₄ the Gauss sum of a character of order 4 | 180 of 180 |
+| Entry of η(3z)⁸ at p ≡ 1 mod 3 = −(g₃⁹/p³ + its mirror), g₃ the Gauss sum of a character of order 3 | 178 of 178 |
+| S(p) = ½ × (entry of η(12z)²) × (entry of η(4z)⁶) × (entry of η(3z)⁸), primes 5 ≤ p < 2500 | 365 of 365 |
+
+S(p) is the sum of γ²β³ over the primes of the field of the 12th roots of 1 over p, the entry of the wave
+(N, j₄, j₃) = (0, 1, 1) times p^(5/2). Both sides are 0 at the 279 primes that are 5, 7 or 11 modulo 12 and not
+0 at the 86 that are 1. By hand at 13: the entries are −2, 10, −70 and S = ½ (−2)(10)(−70) = 700; at 37 they
+are 2, −70, 110 and S = −7,700.
+
+The first terms are q − 6q⁵ + 9q⁹ + 10q¹³ − 30q¹⁷ for the rotors and q − 8q⁴ + 20q⁷ − 70q¹³ + 64q¹⁶ for SU(3).
+The two identities for the sums are Jacobi's (the cube of η, twice) and Macdonald's for SU(3); the exponents 6
+and 8 are the dimensions of the two groups. The entry of η(12z)² at p ≡ 1 modulo 12 is 2 where −3 is a fourth
+power modulo p and −2 where it is not: it is the form of the field of the 12th roots of 1 with a square root of
+the vacuum's number √−3.
+
+**Measured.** At an odd label the Galois side is D's own sum, and it is tied to the vacuum of its group:
+η(4z)⁶ has the level 16, a power of the prime under 1 + i, and η(3z)⁸ has the level 9, a power of the prime
+under √−3. Neither is a wave of the pair with no source: under the unit, whose norms are i in Q(i) and −1 in
+Q(ω), γ² and β³ each change sign. Their product does not, and with the sign η(12z)² it is the wave (0, 1, 1)
+with no source at the conductor 144 = 16 × 9. A wave with one odd label and no source has no object on the
+Galois side, and its floor is the frequency π/log(2 + √3).
+
+**Next target.** D² of the wave at the floor from its factor at the real prime, set beside the D² = norm − 1 of
+the sums.
+
+
+## The Test of the Unit on SU(2), and D's Own Sum as a Power of η (2026-12-23, `own_sum_powers.py`)
+
+**The question.** Is the unit of the field of the 12th roots of 1 the mechanism of the gap, or special to
+SU(3)? The same construction is applied to SU(2).
+
+**The setup.** With the gluon of each group at 1 (c = D²/2 for SU(2) and for each half of the rotors, D²/3 for
+SU(3)), D's own sum is Σ dimension × character at the special class × q^c = Π (1 − qⁿ)^dim, with dim the
+dimension of the group: 3 for SU(2) (400 of 400 terms; by hand 1 − 3q + 5q³ − 7q⁶), 6 for the rotors, 8 for
+SU(3). Every sum begins 1 − dim · q: the vacuum, then the gluon. There are two ways to join two groups.
+
+| Join | Rotors with SU(3) | Rotors with SU(2) |
+|---|---|---|
+| Prime by prime: the entries multiply | the field of the 12th roots of 1, with the unit (1 + √3)/(1 + i) | the entry of SU(2) at p is p χ₋₄(p), rational, and the join stays in Q(i): no unit |
+| By adding D²: the own sum of the product group, the sums multiply | η(12z)¹⁴: not 0 at 1,024 of 1,667 terms, all of them norms of Q(ω) (0 off the norms), and 1,024 off the norms of Q(i) | η(8z)⁹: not 0 at 2,500 of 2,500 terms, with no field |
+
+Also by adding D²: SU(2) with SU(3) gives η¹¹ (833 of 833 terms not 0) and all three give η¹⁷ (833 of 833).
+The entries of η(12z)¹⁴ sit at the primes that are 7 modulo 12, where Frobenius keeps ω and flips I: 1 at 7,
+−14 at 19, 77 at 31, −182 at 43.
+
+**Measured.** SU(2) gets no unit under either join: 0 of 1. The unit of the 12th roots of 1 belongs to SU(3)
+with 4D and to the join prime by prime. Inside the rotors the two halves were joined by adding D² (η³ twice
+gives η⁶ and the field Q(i)), and between the rotors and SU(3) the join was prime by prime: the two joins are
+different operations, the sum of the lattices of labels and their product. D's own sum for a product of groups
+is the first. Under it the pair's sum is a sum over the whole numbers of Q(ω) alone, and SU(3) is the one
+group of the three whose sum with 4D stays a sum over the whole numbers of a field: 6 + 8 = 14.
+
+**By hand.** For SU(3) the weight of η⁸ is 4 and its leading power is 1/3, and 4 − 1/3 = 11/3, the coefficient
+of the running. In general these are dim/2 and dim/24, so the equality holds at dimension 8 alone.
+
+**Recorded in `TRIED.md`.** The unit as the mechanism of the gap for every group.

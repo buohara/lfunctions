@@ -1582,3 +1582,264 @@ variables the curve at a special value degenerates, and the numbers are logarith
 
 Further counts of the free field at new energies or on larger meshes are not planned, because the row of the free
 field is now a rule. 
+
+## The Forms Under Test and the Directions of the README up to 23 December 2026
+
+The README carried this text until 23 December 2026, when it was shortened. It is kept here as a dated record.
+
+A further conjecture, the author's, concerns the number fields behind the L-functions: a free field carries a small
+extension of the rational numbers, and an interaction stacks further extensions on it. A crystal net carries one
+field of square roots. The electron is the photon with four more square roots. A photon value q on one plane, which
+is the amount by which two steps fail to commute, brings roots of 1 into the special values and enlarges the group
+of the L-function. The rows of the Results on the RCSR nets, the field of the 4D mesh, the electron and the photon value bear
+on it. Two tests of 20 December 2026 locate the extension. The group of the numbers per prime is the same large
+group for every force tried, so the extension of a force is not there. It is in the special values: with the
+electron and a free photon value counted together, the special values generate a field built in three layers, a
+square root, a cube root and a square root, where the free systems have one layer of square roots.
+
+The working form of this conjecture is a tower. The Galois group of a system is as large as the symmetries of its
+equation allow. The spin of the electron gives four square roots. The centre of the force group gives a layer of
+roots of 1: every order for U(1), cube roots for SU(3). The rest of the force group fixes the number of loop
+variables, and the group on them is a full symmetric group for the special values and a full symplectic group for
+the numbers per prime. The predicted towers for QED, the electroweak theory and QCD, and what would refute them,
+are in [docs/SEARCH.md](SEARCH.md).
+
+For a system with a force the steps do not commute, T_μ T_ν = F_μν T_ν T_μ, and the count needs a new form. The
+form under test is the gear form: the photon is a gear on every face, a gear with N teeth is an N-th root of 1,
+and a cell of N sites is the steps written as arrays of N rows. The problem unrolls into ordinary polynomials over
+a tower of fields, one layer for each rung ℓ, ℓ², ℓ³ of teeth. The conjecture is that this ladder is of the kind
+Iwasawa studied and that one object governs every rung. The predicted ladders and what would refute them are in
+[docs/SEARCH.md](SEARCH.md).
+
+A second form under test is the count by action. The square of the mesh derivative has two parts,
+D² = D·D + D∧D. The inner part is the hopping, which gives the equation of the free mesh. The outer part is the
+flux F on a face, the amount by which two steps fail to commute. The weight of a face depends only on the class of
+F, and the class is commuting data: its turns, x and 1/x for SU(2), and x, y and 1/(xy) for SU(3). The variety of
+a field with a force therefore lies in the turns of its faces, tied where faces share an edge. The sum over one
+edge is a Kloosterman sum that depends only on the class of what the edge touches. The object that is counted is
+the number of fields with action s, which is a density ρ(s) over the real numbers and a count N(s) modulo p. For
+one face of SU(2), with s twice the scalar part of F:
+
+| | Real Numbers | Modulo p |
+|---|---|---|
+| Fields with action s | ρ(s) = √(4 − s²)/2π | N(s) = p² + p χ(s² − 4), with χ the Legendre symbol |
+| Sum with a weight | ∫ ρ(s) e^(βs) ds = I₁(2β)/β | Σ N(s) e(βs/p) = p K(β), with K the Kloosterman sum |
+
+The square root over the real numbers is the Legendre symbol modulo p, and both obey one equation in s. At p = 3
+the count is 6, 9 and 9 at s = 0, 1 and −1, which are the 24 rotors. The conjecture is that the same holds for a
+cell of the 4D mesh: the counts N(s) over the primes determine ρ(s), and the mean of the action at a real coupling
+β is ∫ s ρ(s) e^(βs) ds divided by ∫ ρ(s) e^(βs) ds. Two faces give the curve of the square net. The first cells
+with an unknown answer are those in which three faces share an edge.
+
+A third form under test reads the derivative itself, without a mesh. A step of a mesh is T_μ = exp(D_μ), so a mesh
+is a choice of lattice inside a quadratic form, and the arithmetic belongs to the form and to the group. An
+L-function is a product over the primes together with one factor at the infinite prime, which is made of Gamma
+functions. The conjecture is that D is the source of that factor, and that its Kloosterman sums are the same object
+at a finite prime.
+
+| At the Infinite Prime | At the Prime p |
+|---|---|
+| e^(−x) | e(x/p) |
+| Γ(s) = ∫ x^s e^(−x) dx/x | the Gauss sum g(χ) = Σ χ(x) e(x/p) |
+| Γ(s) Γ(1 − s) = π/sin πs | g(χ) g(χ̄) = χ(−1) p |
+| the Bessel function, from Γ(s)² | the Kloosterman sum, from g(χ)² |
+| the equation θⁿ f = t f with θ = t d/dt, from Γ(s)ⁿ | Kl_n, from g(χ)ⁿ |
+| Cauchy's integral round a circle: (1/2πi) ∮ zᵏ dz/z is 1 for k = 0 and 0 otherwise | the sum of xᵏ over the nonzero x, which is −1 modulo p when p − 1 divides k and 0 otherwise |
+| the signature of D² | the discriminant character and one sign at each prime |
+
+A solution of D F = J is then read as an L-function, and J is its label. The simplest case is D = d − ½ dt/t, whose
+solution is √t. The field vanishes away from t = 0, and one turn round the source multiplies √t by
+exp(∮ ½ dt/t) = −1, which is Cauchy's integral of a simple pole. Modulo 7 the same solution is the row of signs
++ + − + − − at t = 1, …, 6, which states whether t is a square. Read across the primes, √5 has the sign + at 11
+and 19 and − at 3, 7 and 13, and the source appears as the bad prime 5. A mild source is a simple pole, t^a, and
+its twin modulo p is a character χ(t) with a tooth number. A sharp source is a pole of higher order, e^t, and its
+twin is e(t/p). For a group, one turn round a source gives a class of the group. For SU(3) the class is three
+numbers of product 1, and the derivative d + (N + tE) dt/t of the Results, with a mild source at 0 and a sharp
+source at ∞, gives three numbers at each t whose sum is Kl₃(t). The mild sources of SU(3) with rational data are
+five classes, with eigenvalues {1, 1, 1}, {1, −1, −1}, {1, ω, ω²}, {1, i, −i} and {1, ζ₆, ζ₆⁻¹}, of orders 1, 2, 3,
+4 and 6. A solution that its sources fix completely is the candidate for an element of the table.
+
+The two ends of one equation carry the running of a coupling and the mass gap. The Kloosterman equation
+θ² f = x² f has the solution K₀(x), which is −log x + (log 2 − γ) near x = 0 and √(π/2x) e^(−x) far away: a
+logarithm at the mild end and an exponential decay at the sharp end.
+
+| Statement | In This Language | State |
+|---|---|---|
+| The coupling runs with a logarithm. | The coefficient of a logarithm is a residue, a fraction. For a charge of spin s it is c(s) = (2s)² − 1/3 = 4 B₂(s + ½), with B₂(x) = x² − x + 1/6: −1/3, 2/3 and 11/3 for spin 0, ½ and 1. The term (2s)² is the flux turning the spin, from the outer part D∧D, and −1/3 = 4 ζ(−1) is the hopping, from the inner part D·D. Asymptotic freedom is (2s)² > 1/3 for a boson. | The formula is known. The fractions measured on the 4D mesh are 1/3 for the scalar, 4/3 for the electron with its two spin states, and 22/3 for the gluons of SU(2). |
+| The field has a mass gap. | The end at long distance is sharp: e^(−mr) in place of r^(−a). The mass m is the leading coefficient of a double pole, as a is the residue of a simple pole. In arithmetic the two cases are tame and wild, and the measure of wildness is a whole number, which is 1 for Kl₂ and Kl₃. | A reading. |
+| The gap has a value. | One equation with a logarithm at one end and an exponential at the other has a constant that connects them, log 2 − γ for K₀. The gap in units of the scale of the running is a constant of this kind, built from γ, logarithms and values of L-functions, as F0 = γ + 4 ln 2 + 2 L(f, 2) is on the free 4D mesh. | A conjecture. The target is the equation of the gluon field in the distance and the constant between its two ends. |
+
+The worked examples of this form are in [docs/SEARCH.md](SEARCH.md).
+
+A fourth form, proposed by the user on 22 December 2026, reads a gauge loop as a residue. The derivative is the
+limit of a boundary sum divided by the volume as the boundary shrinks, which is Cauchy's integral in the form that
+Hestenes gave it. With a gauge field the sum round a loop does not vanish, and what the loop returns is an element
+of the group. The proposal is that this loop reasoning is carried out on the variety of the covariant derivative
+alone, with Frobenius, Kloosterman sums and characters, and that neither a mesh nor a continuum is the frame. The
+user states it as a speculation to be tested by experiment. For the derivative of SU(3) above, the terms are these.
+
+| Gauge Loop | On the Variety of the Derivative |
+|---|---|
+| a loop at a point | Frobenius at that point |
+| its residue | a class of SU(3): three numbers of product 1 |
+| the boundary sum | the Kloosterman sum, which is the trace of that class |
+| the loop in a representation | the character of the class |
+| Cauchy's theorem | the sum over all loops equals the numbers of Frobenius of the whole variety |
+| a longer loop | a power of Frobenius, counted over the fields of p², p³, … elements |
+
+The first five rows are established mathematics and are counted in this repository. The reading as gauge loops and
+the last row are the conjecture. At p = 7 there are six points and six loops, with the traces 0.14 + 0.38i,
+0.64 − 0.57i, −0.86 + 1.13i and their conjugates. Their sum is exactly −1/7, and in the representation (2,1) the
+sum over all loops is a coefficient of the modular form 14.2.a.a together with powers of p.
+
+| Statement | In This Language | State |
+|---|---|---|
+| Asymptotic freedom and the mass gap are connected. | For the photon the sum round a charge is the same for every loop. For SU(3) it depends on the size of the loop, which is the running, and the gap is the size at which the sum has its pole. | A speculation. Lattice simulations give the gap in units of the pole of the running as 6.28(4)[21] for SU(3), and nearly the same number for every SU(n). |
+| The gap is read from the loops. | The mean of a loop over all points falls as the loop lengthens, and the rate of the fall is the gap. | A guess. For the representations counted, the leading rate is half a power of p for each step. What takes the place of the pole of the running is not identified. |
+
+The user's further guess (22 December 2026) is that SU(3) knots up on itself in a way that the other gauge groups
+do not. This has an exact form. The residue of a loop is fixed by its eigenvalues, the roots of x² − s x + 1 for
+SU(2) and of x³ − a x² + b x − 1 for SU(3), and Frobenius permutes the roots. Two roots are swapped or not, which is
+a sign with a rule in p modulo a fixed number. Three roots are permuted, the permutations do not commute, and the
+count of the loops acquires a term that follows no such rule and is the coefficient of a modular form. The classes
+where two eigenvalues coincide form a curve with three sharp points, one at each element of the centre, and a loop
+round a sharp point braids the three eigenvalues in the pattern of the trefoil knot. For SU(2) the same classes are
+two points and there is no knot. The sharp point at the centre is the candidate for the special pole of the mass
+gap; the link to the gap is not shown.
+
+The user's reading of mass (22 December 2026) is that a wave does not pass through the residue of a loop, and the
+expectation values return to the real world through the residues at the primes. A wave through a loop is
+multiplied by an eigenvalue x of the residue. For SU(2) the eigenvalue either is a number modulo p, x = gᵐ, or is
+not. The first kind is a stretch: over the real numbers it is x = eᵐ, the wave dies at the rate m, and m is the
+mass of the loop. The second kind is a turn: over the real numbers it is x = e^(iθ). SU(3) has a third kind, three
+eigenvalues that Frobenius turns one place, and it has no counterpart over the real numbers, because a cubic with
+real coefficients always has a real root. The sum of a wave over the whole group modulo p is p times the stretches
+minus the turns, and it equals p times a sum over the masses m alone. These leftovers at the primes build an
+L-function, and its value is a real number: six leftovers of SU(2) together give the form 6.4.a.a, whose value at
+s = 2 is the constant Z0 of the 4D mesh and enters the pole of the running of SU(3). Two leftovers of SU(3)
+together give the same form. The sum of a wave over the turn of three equals the sum over the stretches less 3p
+times one pure wave, and for SU(2) the turn is minus the stretch with nothing between. Three and four leftovers of
+SU(3) bring three further forms, 6.5.b.a, 6.6.a.a and 3.6.a.a. The gap in units of the pole is the number still to
+be read in this way. A search among the values of these three forms at whole s matches the gap and the mass ratios
+of the lowest states at the rate of chance, so the gap needs a candidate derived from the sum over the loops, as
+the pole was derived from the running. A character of the level of the action inside the sums brings a second
+field beside that of the centre: the levels t and −8/t hold the same number of loops, so with the square
+character the sums vanish wherever −2 is not a square. One loop then leaves the form 32.3.d.a, and two loops leave
+an L-function of degree 4 over Q(√−2), of conductor 3072, that the LMFDB does not hold. Its values do not give
+the gap or the ratio of the two lowest masses.
+
+The aim in the user's words (22 December 2026): the mass gap is a finite step Δ of the gluon field above the
+vacuum, and the inverse of the geometric covariant derivative applied to the vacuum, which is the set of
+solutions of D F = 0, holds only solutions with a mass. The user's guess is that the residue is related to this
+and is not quite the object: Cauchy's closed integral is zero because derivatives commute, and for SU(3) it is
+not zero. The user named the ingredients for the next steps.
+
+| Ingredient | What Is in Hand |
+|---|---|
+| Cauchy | Cauchy's formula is Fourier analysis on the circle. A character inside a sum over a group picks a term as z⁻ᵏ does, and the term of the trivial character is the residue. |
+| characters and cocharacters | The classes and the characters of a group are the two sides of its Fourier transform, and the multiplication of loops is a plain product on the side of the characters. A cocharacter t ↦ (tᵐ, tⁿ, t^(−m−n)) read at a number of order N gives a class of order N, and the closed word counted there is a Dirichlet L-value. |
+| the geometric covariant derivative | D∧D = F is not zero. In a group the closed word a b a⁻¹ b⁻¹ is the identity when the group commutes, and Frobenius's formula N(c) = \|G\| Σ_χ χ(c)/χ(1) counts where it lands otherwise: 18, 9 and 9 of the 36 pairs for the permutations of three. |
+| Kloosterman sums | A wave e(β trace(U)/p) summed over the stretches of a group. For SU(2) at p = 7 it is 2.049, and over the whole group, 336 elements, 7 × 2.049. |
+| Poisson summation | The formula that builds a Kloosterman sum from Gauss sums: a sum over the eigenvalues with product 1 equals a sum over the characters. At p = 3 both sides are −1 at t = 1 and 2 at t = 2. |
+| L-functions and their values | Clues. The pole of the running is a value of 6.4.a.a, and the sums of SU(3) bring 6.5.b.a, 6.6.a.a, 3.6.a.a and the new L-function over Q(√−2). |
+
+[docs/SEARCH.md](SEARCH.md) holds the dictionary and the cases by hand. A reading of these sums on one
+coupling line, with the running at one end and the mass at the other, was tried on the same day and set aside as
+imported.
+
+The first step from that aim: with the step taken in the group, D f = 0 reads f(gx) = ρ(g) f(x), so the inverse
+of the derivative applied to the vacuum is the list of the characters of the group. For the photon they are xᵏ,
+all of dimension 1, and the closed word a b a⁻¹ b⁻¹ is 1 on each: at p = 7 the closed word of 3 and 5 is
+3 · 5 · 5 · 3 = 225 = 1. For SU(3) only the vacuum has dimension 1, and each closed word divides a solution of
+dimension d by d².
+
+| Solution | d | One Closed Word | Two Multiplied | Rate per Closed Word |
+|---|---|---|---|---|
+| every solution of the photon, and the vacuum of SU(3) | 1 | 1 | 1 | 0 |
+| the three | 3 | 0.3341(4), against 1/3 | 0.0372(4), against 1/27 | log 9 |
+| the eight, the field's own | 8 | 0.1244(6), against 1/8 | 0.0020(5), against 1/512 | log 64 |
+
+The step above the vacuum is finite because no dimension lies between 1 and 3. The number of closed words is the
+variable s of the series Z(s) = Σ_χ χ(1)^(−s), which is ζ(s) for SU(2) and 4π⁶/2835 for SU(3) at two closed
+words. The −1/3 of the running 11/3 = 4 − 1/3 is 4 ζ(−1) = −2 ζ(2)/π² in the series of SU(2), the group of the
+spin. The series of the colour group SU(3), continued in s by Cauchy's contour, is 1/3 at s = 0 and zero at
+s = −1, −2 and −3, so the running of SU(3) is not read there. These sums give every element equal weight.
+
+The characters fix the solutions up to the choice of gauge. A character of dimension d cuts out a block of d²
+solutions by a sum that uses the character alone: 168 = 1 + 9 + 9 + 36 + 49 + 64 on the group of 168 elements
+inside SU(3) (6 of 6), and on SU(3) the function g₁₁g₂₂ splits into a solution of the six and one of the mirror
+three (12 of 12). Every count that does not depend on the gauge is then a sum over the characters. The count of
+the closed word at a class of SU(3) is the sum of two residues at the origin, in a formula whose poles are the
+characters, and at a class of finite order it is a Dirichlet L-value: (4/3) L(3, χ₋₃) at the turn of three,
+2 L(3, χ₋₄) at (1, i, −i) and (1/2) L(3, χ₋₇) at the turn of seven.
+
+With the derivative's own weight e(β trace/p) on the closed word, for the groups with entries modulo p, the factor
+1/d² is replaced by factors of one size, and the vacuum's factor alone has a further term with the phase of the
+wave at the identity. Its whole number is 3 for SU(2) (182 of 182 waves, ten primes) and 8 for SU(3) at the
+primes that are 1 modulo 3 (36 of 36 levels at p = 5, 7, 11 and 13). The mean square of the vacuum's factor is
+10 times that of the others for SU(2), and 70 against 0.15 to 3.4 for SU(3) at p = 7. At p = 5, where SU(3)
+modulo p has no centre, the term is absent and a character exceeds the vacuum in 42 of 116 cases. These sizes are
+pure numbers and carry no scale. The formulas are in [NOTES.md](../experiments/mesh_lfunction/NOTES.md).
+
+1. Interacting QED on the 4D mesh. The action, the electron's hypersurface and the field equations are set up
+   on a periodic cell, and the cell of two sites is solved. The next cases are the cell of four sites, the first
+   with a face of four different edges, where the electron's equation has degree 32; the partition sum modulo p
+   on the cell of two sites and its numbers per prime; and the same construction with a rotor on every edge.
+2. Real crystal nets. Twenty nets of the RCSR database have been scanned, and 235 more have at most four vertices
+   in the cell. The prediction that every constant has a formula failed for nets whose equation has order 4 or
+   more. The next targets are a formula of a second kind for those six constants, and the 55 fields that no net
+   has reached.
+3. The stacked triangular net. Five of its special values belong to no L-function of the kinds found so far, which
+   makes it the first candidate for a new entry of the table in three dimensions.
+4. The slope formula. The next cases are the special values inside the range of the parameter, the family with
+   two zeros, and the whole number in the fraction of each system.
+5. Gluons and exotic regimes. The gluon surface closed on an element of the centre of SU(3), a mesh with a cone
+   of curvature, and surfaces for other groups each give a new row of the table. The running of the couplings is
+   measured for the electron, a charged scalar and the gluons of SU(n). The next cases are quarks as SU(3) turns
+   on the rotor, the two gears of SU(2) × U(1) with a scalar on the vertices, and the variety of a gear of 2 teeth
+   on the 4D mesh, which is two square nets tied by one equation.
+6. Gauge fields counted with group elements modulo p. The field equation of the gluons is a polynomial identity
+   in the entries of the group elements on the edges. It is counted with every edge ranging over the group modulo
+   p, and the characters of that group take the place that the roots of unity have in QED. One face is counted,
+   and a surface of n faces is summed exactly with Kloosterman weights: it is a combination of free meshes, the
+   square, triangular and 4D meshes among them. The next cases are SU(3) on a surface; three faces round a shared
+   edge, the first cell that is not a surface; the quark's weight in characters; four directions with entries
+   modulo p, where the solutions that balance across planes form families with a count for each prime; the
+   unitary form of SU(3) at the primes that do not split; the count by flux from the characters, whose sizes are
+   polynomials in p; and the pieces of the quark and the gluon on each family. The card of a gauge field is then
+   a family of solutions, with its count and its field, together with the pieces of the waves on it.
+   The count by action is the method for these cells: the edges are summed out one at a time, the counts over
+   the primes give the density of the action, and one integral gives the mean of a face at a real coupling.
+7. A time direction. A net of three dimensions with a step of time is a mesh of four variables, where the new
+   constants occur. The guess is that a crystal driven in steps shows constants that no static crystal has. A
+   gluon surface is likewise a wiring diagram, and its constant can be read on a circuit.
+8. Real materials. A band of a material carries the label of the net whose equation it follows. The test is
+   whether materials with one label share a measured curve.
+9. The derivative without a mesh. The card of a derivative is read from its signature, its group and its
+   representation. The next cases are the solutions of SU(3) fixed by two mild sources, one class at 0 and one at
+   ∞ among the five rational classes, compared with the hypergeometric families already counted; the derivative at
+   one point of a 4D space, with a face for each bivector, in the signs of Euclid and of Minkowski; SU(3) on the
+   cell of two sites; and the equation of the gluon field in the distance, with the constant between its two ends.
+10. The gauge loop as a residue. The loop at a point of the variety is Frobenius, its residue is a class of the
+    group, and the mass gap is sought as a statement about loops, with the gap of the simulations in units of the
+    pole, 6.28(4)[21], as the number to match. The first case is the loop round a sharp point of the classes of
+    SU(3), at an element of the centre: the element of a group that it returns, and its count modulo p. A second
+    case is the loop with charge k under the centre of SU(n).
+    The reading of mass is the stretch number m of a loop, with s = gᵐ + g⁻ᵐ modulo p in place of 2 cosh m, and
+    the wave over all loops is a sum over m. The loops with no root, whose turn of three exists at every prime
+    and not over the real numbers, differ from the stretches by one pure wave. The values at whole s of the
+    forms 6.5.b.a, 6.6.a.a and 3.6.a.a, built from three and four leftovers of SU(3), were searched for the gap
+    over the pole and the mass ratios, and the matches are at the rate of chance. A character of the level inside
+    the sums of one and two loops picks a term as z⁻ᵏ does for Cauchy; the square character gives the field
+    Q(√−2) and a new L-function of degree 4, and six candidates named in advance do not match the gap. The next
+    cases are the characters of order 3, 4 and 6 of the level, and a character forced by the loop: the character
+    of the centre on the eigenvalues. The levels of SU(3) have three swaps, which are Fourier transforms on the
+    points of order 2 and 3 of the curve of the level. The inverse of the geometric covariant derivative applied
+    to the vacuum is the list of the characters of the group; the closed word a b a⁻¹ b⁻¹ divides a character of
+    dimension d by d², and the count of closed words is the s of the series Σ χ(1)^(−s). With the weight e(trace/p) inside the
+    closed word the vacuum's factor has a term of its own, with the whole numbers 3 for SU(2) and 8 for SU(3).
+    The next case is step 4 of the entry for SU(3): the rays of the labels, on each of which Frobenius gives the
+    primes of SU(2) at 3s, and the rule by which the rays combine.
+    Two laws of the arithmetic apply to it: the distances between the roots of λⁿ = t give
+    sin(πk/n)/sin(π/n), and the Casimir of the character gives k(n − k)/(n − 1). The simulations have the same
+    ratio for n = 4 to 12 and k = 2, 3, 4.

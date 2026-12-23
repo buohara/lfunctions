@@ -1,0 +1,109 @@
+{
+ "own_sums": {
+  "rotors: terms equal to eta(4z)^6": [
+   2500,
+   2500
+  ],
+  "SU(3): terms equal to eta(3z)^8": [
+   2500,
+   2500
+  ],
+  "SU(3): character 0 at the turn of three where the centre acts": [
+   2962,
+   2962
+  ],
+  "first terms, rotors": {
+   "1": 1,
+   "5": -6,
+   "9": 9,
+   "13": 10,
+   "17": -30,
+   "25": 11,
+   "29": 42
+  },
+  "first terms, SU(3)": {
+   "1": 1,
+   "4": -8,
+   "7": 20,
+   "13": -70,
+   "16": 64,
+   "19": 56,
+   "25": -125,
+   "28": -160
+  }
+ },
+ "gauss_sums": {
+  "entry of eta(4z)^6 = g4^4/p + mirror": [
+   180,
+   180
+  ],
+  "entry of eta(3z)^8 = -(g3^9/p^3 + mirror)": [
+   178,
+   178
+  ]
+ },
+ "unit": {
+  "norm to Q(i)": [
+   0.0,
+   1.0
+  ],
+  "norm to Q(w)": [
+   -1.0,
+   -0.0
+  ],
+  "gamma^2 is multiplied by": -1.0,
+  "beta^3 is multiplied by": -1.0,
+  "gamma^2 beta^3 is multiplied by": 1.0
+ },
+ "join": {
+  "S(p) = (1/2) x eta(12z)^2 x eta(4z)^6 x eta(3z)^8 at p": [
+   365,
+   365
+  ],
+  "primes where both sides are not 0": 86,
+  "by p modulo 12": {
+   "1": [
+    86,
+    86
+   ],
+   "5": [
+    94,
+    94
+   ],
+   "7": [
+    92,
+    92
+   ],
+   "11": [
+    93,
+    93
+   ]
+  },
+  "by hand": {
+   "13": {
+    "S": 700,
+    "eta12_2": -2,
+    "eta4_6": 10,
+    "eta3_8": -70
+   },
+   "37": {
+    "S": -7700,
+    "eta12_2": 2,
+    "eta4_6": -70,
+    "eta3_8": 110
+   },
+   "61": {
+    "S": -4004,
+    "eta12_2": 2,
+    "eta4_6": -22,
+    "eta3_8": 182
+   }
+  }
+ },
+ "levels": {
+  "eta(4z)^6": 16,
+  "eta(3z)^8": 9,
+  "eta(12z)^2": 144,
+  "the wave (0, 1, 1)": 144
+ }
+}
