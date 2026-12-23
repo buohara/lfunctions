@@ -340,6 +340,37 @@ formula: a solution is one object seen from every prime at once, as the number 2
 and 1/2 at the prime 2, with product 1. The vacuum is that case exactly, the size of a number read at each prime.
 The part to be proved is that no wave is a stretch at the real prime alone.
 
+**The Characters as the Generators of the Waves (23 December 2026).** The user's picture: the characters are
+the generators of the waves, a solution is a whole combination of characters, and the waves are built from
+these. A whole combination is a sum of characters with whole-number counts, and every product of characters is
+one. By hand, the three times its mirror is the vacuum plus the eight: (2, 1) × (1, 2) = (1, 1) + (2, 2), with
+the dimensions 3 · 3 = 1 + 8. D² is read term by term, and the mass of a wave is the D² of its lightest term. The
+norms of the characters run 3, 7, 12, 13, and no norm lies between 3 and 7, so no D² lies between 0 and 4/3.
+
+Three items are open.
+
+| Open Item | What Is Missing |
+|---|---|
+| Which combinations are waves | The step from 3 to 7 holds for single characters. No rule yet states which whole combinations the field allows, so the lightest allowed term is not fixed: the three gives 4/3 and the eight gives 3. |
+| The unit | D² is a pure number here. The measured gap has a unit, set by the running, and asymptotic freedom has no statement yet. |
+| What the primes add | The step from 3 to 7 needs only that the norms are whole numbers. Frobenius has not yet been used for the mass itself. |
+
+A candidate for the first item is confinement, the residue 0 modulo √−3. It removes the three and leaves the norms
+divisible by 3: the vacuum at 3 and then the eight at 12, which gives the step D² = 3. SU(2) has a step of the
+same kind, from 0 to 3/4, so the step alone does not single out SU(3). The conjecture is that the difference lies
+in the third item: SU(3) is the first group in which Frobenius has something to move.
+
+| | SU(2) | SU(3) |
+|---|---|---|
+| Field of the characters | Q | Q(ω) |
+| Frobenius | moves nothing | permutes ω and ω² |
+| The vacuum's number | 1, which has no prime in it | √−3, the prime over 3 |
+| Prime at which the roots coincide | none | 3 |
+| Confinement reads modulo | 2, which is not the vacuum's number | √−3, the vacuum's number |
+
+For SU(3) the vacuum lies on a prime, and that one prime sets both the step and the sorting by confinement. The
+conjecture is that the first two open items, the allowed combinations and the unit, are both read at the prime 3.
+
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
 

@@ -7205,3 +7205,65 @@ restricted to the moduli divisible by a level.
 **Next targets.** (1) The Kloosterman sums of SU(3), whose spectrum in the logarithms of their two moduli
 should hold the fifteen pairs (p, q) of `lfunction_search.py`. (2) The reason for the cancellation between the
 moduli, sought in the frame: the relation between S(c) at two moduli under Frobenius.
+
+## A Solution as One Object Seen From Every Prime: The Size of a Number, and a Field With D² = 1 Exactly (2026-12-23, `one_object.py`)
+
+**The question (user).** A wave or a solution is a turn at every prime or a stretch at every prime, and the
+reason sought is a product formula.
+
+**The statement.** Two kinds of solution satisfy it by algebra alone, because each is one object read at every
+prime.
+
+| Solution | The One Object | At an Ordinary Prime p | At the Real Prime | D² |
+|---|---|---|---|---|
+| the vacuum | the size of a number | the stretch (p, 1, 1/p) | the stretch (1, 0, −1) | 0 |
+| a solution of a field | a polynomial f; Frobenius permutes its roots | a permutation, of finite order: a turn | complex conjugation, of order 1 or 2: a sign and no size | 1 exactly |
+| a wave | not known | a turn of no finite order | a turn (p, q) | above 1 |
+
+Sign and limit: 12 = 2² · 3 has the sizes 1/4 at 2, 1/3 at 3 and 12 at the real prime, with product 1. The
+polynomial x⁴ − x³ − 7x² + 2x + 9 modulo 2 is (x + 1)(x³ + x + 1): one root and a cycle of three, so the entry
+is 1 − 1 = 0 and the class is the turn (1, ω, ω²).
+
+**The vacuum.** The product formula holds at 999 of 999 whole numbers from 2 to 1000. The character of the three
+on the class (p, 1, 1/p) is 3.5, 4.33, 6.2 and 8.14 at p = 2, 3, 5 and 7, above the bound 3 of a turn at each.
+The exponent is the same at every prime, the real prime included.
+
+**A field, for SU(3).** f = x⁴ − x³ − 7x² + 2x + 9 has four real roots, the group of the twelve even permutations
+of four roots, and the discriminant 163². The entry a_p is the number of roots of f modulo p less 1, and the
+class at p has the equation x³ − a_p x² + a_p x − 1.
+
+| Frobenius on the Four Roots | Class | Entry | Primes Below 20,000 | Share Expected |
+|---|---|---|---|---|
+| leaves all four | the identity | 3 | 186 | 1/12 |
+| two swaps | (1, −1, −1) | −1 | 569 | 3/12 |
+| a cycle of three | (1, ω, ω²) | 0 | 1,506 | 8/12 |
+
+The class is a turn at 2,261 of 2,261 primes. At the real prime Frobenius is complex conjugation, which leaves
+four real roots in place: the label is (0, 0) and D² = 1 + 0 = 1, the lower edge of the waves.
+
+**The real prime is fixed by the ordinary primes.** The mirror symmetry of the L-function of these entries, with
+the conductor 163², was tried with other classes at the real prime (bits to which the symmetry holds).
+
+| Class at the Real Prime | Size 0 | 0.1 | 0.25 | 0.5 | 1 |
+|---|---|---|---|---|---|
+| a stretch (σ, 0, −σ) | 42 | 10 | 7 | 5 | |
+| a turn (it, 0, −it) | 42 | 10 | 7 | 5 | 2 |
+
+The symmetry holds to 42 bits at the label 0 and fails in the third digit at 0.1 on either side.
+
+**SU(2) with its mirror images.** f = x³ − 4x − 1 has three real roots, all six permutations and the discriminant
+229. The classes have order 1, 2 and 3 with entries 2, 0 and −1 at 360, 1,148 and 753 primes (shares 1/6, 3/6,
+2/6), turns at 2,261 of 2,261. The mirror symmetry holds to 39 bits at the label 0, D² = 1/4, and to 10 bits or
+fewer at the seven other labels tried.
+
+**Reading.** A solution on which the primes permute roots is a turn at every ordinary prime because a
+permutation has finite order, and it sits at the edge D² = 1 because the real prime's Frobenius has order at
+most 2. The edge of the gap is where the solutions with a Frobenius of a field lie. The mirror symmetry plays for
+a solution the part that the product formula plays for a number: the classes at the ordinary primes fix the class
+at the real prime.
+
+**Reference, used as a check.** The L-functions are Artin's; the mirror symmetry is a theorem for both fields.
+
+**Next targets.** (1) The first object whose classes are turns of no finite order: a number of a real field such
+as Q(√5) read at each prime, where the label at the real prime is fixed by the unit of the field. (2) The object
+behind a wave with no source, such as the first of the fifteen.
