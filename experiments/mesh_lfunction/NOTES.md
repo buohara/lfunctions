@@ -7586,3 +7586,68 @@ gauge. The partition function ζ(s) L(s, χ₋₃) − ζ(2s) is a free gas of t
 
 **Next targets.** (1) The partition function of the pair, in the field of the 12th roots of 1, and its values
 at whole s. (2) The running read from the pair.
+
+## The Pair of D Over 4D With SU(3): the Function of D², the Four Characters of the 12th Roots of 1, and the Unit 2 + √3 (2026-12-23, `pair_partition.py`)
+
+**The question (user: "Go for it").** The partition function of the pair of the last section and its values at
+whole s.
+
+**The setup.** A label of the pair is (α, β), α = m + ni for the rotors of 4D and β = a + b(1 + ω) for SU(3).
+D² adds over the two groups:
+
+    D² = (N(α) − 2)/4 + (N(β) − 3)/3,        12 D² + 18 = 3 N(α) + 4 N(β) = n.
+
+Sign and limit: the vacuum (1 + i, 2 + ω) has n = 6 + 12 = 18 and D² = 0. Among all pairs of whole numbers,
+n = 3 holds the four units of Q(i) with β = 0, and n = 4 the six units of Q(ω) with α = 0.
+
+**The function of D².** The count R(n) of all pairs of whole numbers with 3 N(α) + 4 N(β) = n is
+
+    R(n) = Σ over d | n of d [ χ₁₂(n/d) − χ₁₂(d) + χ₋₄(n/d) χ₋₃(d) − χ₋₃(n/d) χ₋₄(d) ]
+
+at 20,000 of 20,000 values of n, and its series is
+
+    Σ R(n) n⁻ˢ = ζ(s−1) L(s, χ₁₂) − ζ(s) L(s−1, χ₁₂) + L(s, χ₋₄) L(s−1, χ₋₃) − L(s, χ₋₃) L(s−1, χ₋₄).
+
+By hand at n = 7 = 3 + 4: the four units times the six units give 24, and the formula gives −4 at d = 1 and
+7 · 4 = 28 at d = 7. The four characters 1, χ₋₄, χ₋₃, χ₁₂ are those of the field of the 12th roots of 1, and
+each term pairs two whose product is χ₁₂. The space of weight 2, level 12 and character χ₁₂ has dimension 4,
+all of it Eisenstein, so no cusp form enters.
+
+| s | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|
+| Value | 0.434257922646 | 0.0916118124599 | 0.0246839507298 | 0.00727668795837 |
+
+The value at s = 3 agrees with the direct sum to 10 digits. The pole is at s = 2, with the residue
+L(2, χ₁₂) = π²/(6√3) = 0.949703126, and the term ζ(s) L(s−1, χ₁₂) is 1.250719032 there, which is
+(π²/6) log(2 + √3)/√3.
+
+**The states.** The states are the pairs off the walls, counted once: 24 S(n) = R(n) less the gauge terms, at
+60,000 of 60,000 values of n.
+
+| D² | 0 | 3/2 | 2 | 3 | 4 | 9/2 | 9/2 | 5 |
+|---|---|---|---|---|---|---|---|---|
+| Rotors | vacuum | vector | bivector | vacuum | (3, 3) | vector | (4, 2) | bivector |
+| SU(3) | vacuum | vacuum | vacuum | eight | vacuum | eight | vacuum | eight |
+
+These are the states on which neither centre acts. The gluon, the bivector with the eight, is at D² = 5.
+
+**The unit.**
+
+| Field | Roots of 1 | Units of Infinite Order | log of the Unit |
+|---|---|---|---|
+| Q(i) | 4 | 0 | |
+| Q(ω) | 6 | 0 | |
+| The 12th roots of 1 | 12 | 1 | 1.316957896924 |
+
+The unit is (1 + √3)/(1 + i), with √3 = −i √−3, and its size squared is 2 + √3. By hand,
+(2 + √3)(2 − √3) = 1. At the prime 2 the vacuum of the rotors, 1 + i, and the number 1 + √3 are the same prime
+of the pair, and the unit is their quotient. L(1, χ₁₂) = log(2 + √3)/√3 = 0.760345996300946 (15 digits), and
+the zeta function of the field has the residue (π/4)(π/(3√3)) L(1, χ₁₂) = π² log(2 + √3)/36 = 0.361051484876
+at s = 1 (15 digits, and from PARI).
+
+**Reading.** The function of D² for the pair is built from the four characters of the 12th roots of 1. The
+character χ₁₂ belongs to neither part: it is the character of Q(√3), and it brings a unit of infinite order,
+which neither part has. The pair has a scale, log(2 + √3) = 1.3170, and the parts have none.
+
+**Next targets.** (1) The gap in units of this scale, against 6.28(4)[21]. (2) The running read from the
+value at s = 1 of χ₁₂.

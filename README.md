@@ -589,8 +589,50 @@ the pair of the bivector and the eight.
 | First state | the vector, 3/2 | the eight, 3 |
 | The gluon | (1 + i)(2 − i), D² = 2 | 2 √−3, D² = 3 |
 
-The next target is the partition function of the pair and its values at whole s, which are the expectation
-values of the theory.
+**The Pair Has a Scale: the Four Characters of the 12th Roots of 1 and the Unit 2 + √3 (23 December 2026).**
+A label of the pair is (α, β), with α in Q(i) for the rotors of 4D and β in Q(ω) for SU(3), and D² adds over
+the two groups (`experiments/mesh_lfunction/pair_partition.py`):
+
+    D² = (norm(α) − 2)/4 + (norm(β) − 3)/3,        12 D² + 18 = 3 norm(α) + 4 norm(β) = n.
+
+The function of D² for the pair is the sum of n⁻ˢ over all the pairs of whole numbers,
+
+    ζ(s−1) L(s, χ₁₂) − ζ(s) L(s−1, χ₁₂) + L(s, χ₋₄) L(s−1, χ₋₃) − L(s, χ₋₃) L(s−1, χ₋₄),
+
+at 20,000 of 20,000 values of n. The four characters 1, χ₋₄, χ₋₃ and χ₁₂ are those of the field of the 12th
+roots of 1, each term pairs two whose product is χ₁₂, and no other function enters. By hand at n = 7 = 3 + 4,
+the four units of Q(i) times the six units of Q(ω) give 24, and the formula gives −4 at the divisor 1 and 28 at
+the divisor 7. The states are these pairs less the gauge terms, counted once (60,000 of 60,000).
+
+| s | Value | Reading |
+|---|---|---|
+| 1, of χ₁₂ | log(2 + √3)/√3 = 0.760345996 | the scale |
+| 2 | a pole, with the residue π²/(6√3) | |
+| 3 | 0.434257922646 | 10 digits against the direct sum |
+
+The character χ₁₂ belongs to neither part. It is the character of Q(√3), since √3 = −i √−3, and it brings a
+unit of infinite order.
+
+| Field | Roots of 1 | Units of Infinite Order | Logarithm of the Unit |
+|---|---|---|---|
+| Q(i), the rotors of 4D | 4 | none | |
+| Q(ω), SU(3) | 6 | none | |
+| The 12th roots of 1, the pair | 12 | one, of size² 2 + √3 | 1.316957897 |
+
+By hand, (2 + √3)(2 − √3) = 1. The unit is (1 + √3)/(1 + i): at the prime 2 the vacuum of the rotors, 1 + i,
+and the number 1 + √3 are the same prime of the pair, and the unit is their quotient. The zeta function of the
+field has the residue π² log(2 + √3)/36 = 0.361051485 at s = 1.
+
+| System | Gap | Scale |
+|---|---|---|
+| The photon, Q | none | none |
+| The rotors of 4D alone, Q(i) | 3/2 | none |
+| SU(3) alone, Q(ω) | 3 | none |
+| D over 4D with SU(3), the 12th roots of 1 | the states below | log(2 + √3) |
+
+The lowest states of the pair on which neither centre acts are the vector at D² = 3/2, the bivector at 2, the
+eight at 3, and the gluon, the bivector with the eight, at 5. The next target is the gap in units of the scale,
+against the 6.28(4)[21] of the simulations.
 
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
