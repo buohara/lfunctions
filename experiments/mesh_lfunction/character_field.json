@@ -1,0 +1,126 @@
+{
+ "D2_on_a_term": [
+  2197,
+  2197
+ ],
+ "casimir_is_norm_over_3_less_1": [
+  1600,
+  1600
+ ],
+ "series_of_norms": [
+  {
+   "s": 2,
+   "direct": 0.2028677217730112,
+   "closed": 0.2028677217730112,
+   "diff": 7.395570986446986e-32,
+   "no_charge_direct": 0.12943697850341573,
+   "no_charge_closed": 0.12943697982279267,
+   "no_charge_diff": 1.3193769384693048e-09
+  },
+  {
+   "s": 3,
+   "direct": 0.04530386348719201,
+   "closed": 0.04530386348719201,
+   "diff": 3.0814879110195774e-32,
+   "no_charge_direct": 0.03796176121502035,
+   "no_charge_closed": 0.03796176121502039,
+   "no_charge_diff": 3.647873768879414e-17
+  },
+  {
+   "s": 4,
+   "direct": 0.013334278500498696,
+   "closed": 0.013334278500498696,
+   "diff": 2.7733391199176196e-32,
+   "no_charge_direct": 0.012407600221669859,
+   "no_charge_closed": 0.012407600221669859,
+   "no_charge_diff": 3.6825443014819384e-24
+  }
+ ],
+ "solutions_of_norm_n": [
+  3000,
+  3000
+ ],
+ "density": {
+  "X": 1000000,
+  "solutions": 603593,
+  "ratio": 0.603593,
+  "L(1, chi_-3)": 0.6045997880780726
+ },
+ "frobenius_on_omega_and_norm_p": [
+  166,
+  166
+ ],
+ "curve_entry_is_number_plus_mirror": [
+  80,
+  80
+ ],
+ "eta8_is_cube_plus_mirror_cube": [
+  80,
+  80
+ ],
+ "eta8_squared_plus_108_d_squared": [
+  80,
+  80
+ ],
+ "entries_zero_at_p_2_mod_3": [
+  86,
+  86
+ ],
+ "table": [
+  {
+   "p": 7,
+   "solution": [
+    2,
+    1
+   ],
+   "dimension": 3,
+   "A": -2,
+   "curve_entry": 4,
+   "eta8_coefficient": 20
+  },
+  {
+   "p": 13,
+   "solution": [
+    3,
+    1
+   ],
+   "dimension": 6,
+   "A": 1,
+   "curve_entry": 2,
+   "eta8_coefficient": -70
+  },
+  {
+   "p": 19,
+   "solution": [
+    3,
+    2
+   ],
+   "dimension": 15,
+   "A": 4,
+   "curve_entry": -8,
+   "eta8_coefficient": 56
+  },
+  {
+   "p": 31,
+   "solution": [
+    5,
+    1
+   ],
+   "dimension": 15,
+   "A": -2,
+   "curve_entry": 4,
+   "eta8_coefficient": 308
+  },
+  {
+   "p": 37,
+   "solution": [
+    4,
+    3
+   ],
+   "dimension": 42,
+   "A": -5,
+   "curve_entry": -10,
+   "eta8_coefficient": 110
+  }
+ ]
+}

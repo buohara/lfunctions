@@ -6642,3 +6642,58 @@ cases. The sizes are pure numbers and carry no scale.
 (2) The same count for arrays of four rows, where the prediction is 15 at the primes that are 1 modulo 4.
 (3) Two closed words multiplied: λ₀² against λ_χ², and the L-function that the vacuum's extra term builds over the
 primes. (4) The ratios of log |λ₀/λ_χ| between the characters of SU(3) at a second prime with the centre, p = 13.
+
+## The Characters of SU(3) as the Whole Numbers of Q(ω): The Norm as the Value of D², and the Entries of Two L-Functions (2026-12-22, `character_field.py`)
+
+**The question (user).** The clues and the machinery of the gauge thread had become untidy, and the user asked for
+the essence. The statement tried: the characters of SU(3) are the whole numbers of the field Q(ω), and the size
+of a character is its norm, not its dimension.
+
+**Where the field comes from.** A solution of D f = 0 is a sum of terms x^m₁ y^m₂ z^m₃. Since x y z = 1 the
+exponents count up to the addition of (1, 1, 1), and since 1 + ω + ω² = 0 the number m₁ + m₂ω + m₃ω² ignores that
+addition. The label (a, b), a, b ≥ 1, is the number a + b (1 + ω), of norm a² + ab + b², taken up to the six
+units. The numbers with b = 0 are the plain whole numbers and are the walls, where no solution lies.
+
+**Measured.**
+
+| Statement | Test |
+|---|---|
+| D² on a term gives 2/3 of the norm | 2197 of 2197 terms with exponents from −6 to 6 |
+| the Casimir number of (a, b) is the norm over 3, less 1 | 1600 of 1600 labels up to 40 |
+| Σ (a² + ab + b²)⁻ˢ = ζ(s) L(s, χ₋₃) − ζ(2s) | 30 digits at s = 2, 3, 4: 0.2028677217730112 at s = 2 |
+| the solutions without charge: 3⁻ˢ ζ(s) L(s, χ₋₃) − 9⁻ˢ ζ(2s) | 9, 16 and 23 digits at s = 2, 3, 4 (the direct sum converges slowly at s = 2) |
+| the number of solutions of norm n is Σ over d dividing n of χ₋₃(d), less 1 at a square | 3000 of 3000 |
+| the number of solutions of norm up to 10⁶ | 603,593, against L(1, χ₋₃) · 10⁶ = 604,600; the difference is the walls |
+| x² + x + 1 has a root modulo p, p = 1 modulo 3, and a solution of norm p exists: the three agree | 166 of 166 primes from 5 to 997 |
+| the entry of y² = x³ − 1 at p = A² + 3B², A = 1 modulo 3, is χ₋₄(p) 2A | 80 of 80 primes |
+| the coefficient of η(3z)⁸ at p is 2(A³ − 9AB²), the cube of A + B√−3 plus the cube of its mirror | 80 of 80 |
+| coefficient² + 108 d² = 4p³, with d the dimension of the solution of norm p | 80 of 80 |
+| both entries are zero at p = 2 modulo 3 | 86 of 86 |
+
+| p | Solution of Norm p | Dimension | A | Entry of y² = x³ − 1 | Coefficient of η(3z)⁸ |
+|---|---|---|---|---|---|
+| 7 | (2, 1) | 3 | −2 | 4 | 20 |
+| 13 | (3, 1) | 6 | 1 | 2 | −70 |
+| 19 | (3, 2) | 15 | 4 | −8 | 56 |
+| 31 | (5, 1) | 15 | −2 | 4 | 308 |
+| 37 | (4, 3) | 42 | −5 | −10 | 110 |
+
+**By hand.** The vacuum (1, 1) is √−3 up to a unit, of norm 3 and Casimir number 0. The three (2, 1) is −2 + √−3,
+of norm 7 and Casimir number 4/3. The eight (2, 2) is 2√−3, of norm 12 and Casimir number 3. At p = 7 the curve
+y² = x³ − 1 has the points x = 1, 2, 4 with y = 0 and the point at infinity, so the entry is 7 + 1 − 4 = 4, and
+400 + 108 · 9 = 1372 = 4 · 7³.
+
+**Reading.** The dimension of a solution does not multiply and the norm does, so the series by norm has an Euler
+product and the primes of SU(3) in this sense are the primes of Q(ω). Frobenius z → zᵖ leaves ω where
+p = 1 modulo 3 and swaps ω and ω² where p = 2 modulo 3, with the characteristic equations (1 − T)² and 1 − T² of
+the permutation of the two roots. The dimension and the form η(3z)⁸ are the difference and the sum of one cube.
+The sign χ₋₄(p) in the entry of the curve is Frobenius on the unit I. The product of two solutions as numbers is
+not the product of two representations, and its meaning for the system is open.
+
+**Literature (from memory, not searched on this date).** The series of the norms is the zeta function of Q(ω),
+and the two entries are the L-functions of characters of Q(ω) with complex multiplication, which are classical.
+The reading of the labels of SU(3) as these numbers, with the dimension as half of a cube, was not searched for.
+
+**Next targets.** (1) The side of the classes: Frobenius on the eigenvalues of a class with whole a and b, its
+L-function, and the mass as the logarithm of a stretch. (2) The meaning of the product of two solutions as
+numbers. (3) The same reading for the spin group of 4D, whose labels are the whole numbers of Q(I).

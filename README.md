@@ -113,6 +113,93 @@ a source is ζ(3s) times the sum over the first labels of the rays, the pairs (a
 part of step 4 for SU(3) is the list of the rays and how they combine. With one closed word at the turn of three
 the whole series is 4/3 of its ray (n, n).
 
+The unit I of Cauchy's formula, with I² = −1, is in this frame a root of x² + 1, and Frobenius moves it:
+Iᵖ = χ₋₄(p) I, so I³ = −I and I⁵ = I, and 2² = −1 modulo 5. A group brings roots of its own through the eigenvalues
+of its classes: the centre of SU(3) brings ω, a root of x² + x + 1, on which Frobenius gives χ₋₃(p), and the turn
+of seven brings a root of x² + x + 2, with χ₋₇(p) (68 of 68 cases for the three roots at the primes from 5 to
+97). The character of the L-function is Frobenius acting on the root that the source brings. In Langlands'
+form: at each prime the system leaves a class in its group, and each character of the group applied to those
+classes gives one L-function. The term with 8 in the vacuum's factor of SU(3), described below, is present at
+the primes where Frobenius fixes ω.
+
+**The Characters as the Whole Numbers of a Field (22 December 2026).** The user asked for the essence behind the
+clues collected so far. The statement that follows is offered as that essence. Its checks are in
+`experiments/mesh_lfunction/character_field.py`.
+
+A solution of D f = 0 on SU(3) is a sum of terms x^m₁ y^m₂ z^m₃ in the eigenvalues. The condition x y z = 1 makes
+the exponents count only up to the addition of (1, 1, 1), and the number m₁ + m₂ω + m₃ω² ignores exactly that
+addition, since 1 + ω + ω² = 0. A term of a solution is therefore a whole number of the field Q(ω), and the field
+comes from the condition on the group of D. The three is x + y + z, and its terms are the numbers 1, ω and ω². A
+turn of the three eigenvalues multiplies the number by ω, and a swap of two exchanges ω and ω², which is the
+Galois group of the field. The label (a, b) of a solution is the number a + b (1 + ω).
+
+| Group | Condition | Relation | Numbers of the Solutions |
+|---|---|---|---|
+| photon | none | none | the whole numbers |
+| SU(2) | x y = 1 | 1 + (−1) = 0 | the whole numbers |
+| SU(3) | x y z = 1 | 1 + ω + ω² = 0 | the whole numbers of Q(ω) |
+
+The size of a solution in this picture is its norm, the number times its mirror, which is a² + ab + b². The norm
+is what D² reads: on a term, D² gives 2/3 of the norm (2197 of 2197 terms), as it gives m² on the term xᵐ of the
+photon, and on a solution the Casimir number is the norm divided by 3, less 1 (1600 of 1600 labels).
+
+| Solution | Number | Norm | Casimir Number |
+|---|---|---|---|
+| vacuum, (1, 1) | √−3 | 3 | 0 |
+| the three, (2, 1) | −2 + √−3 | 7 | 4/3 |
+| the eight, (2, 2) | 2√−3 | 12 | 3 |
+
+The dimension of a solution does not multiply, and the norm does. The series of the norms over the solutions is
+an Euler product less the numbers on the walls:
+
+    Σ over a, b ≥ 1 of (a² + ab + b²)⁻ˢ  =  ζ(s) L(s, χ₋₃) − ζ(2s)
+
+It holds to 30 digits at s = 2, 3 and 4. The number of solutions of norm n is the sum of χ₋₃(d) over the divisors
+d of n, less 1 where n is a square (3000 of 3000), and the number of solutions of norm up to X is L(1, χ₋₃) X to
+leading order: 603,593 at X = 10⁶ against π/(3√3) = 0.6046. The primes of SU(3) in this sense are the primes of
+Q(ω). By hand, 21 = 3 · 7: the vacuum times the three is the number −3 − 2√−3 of norm 21, the solution (1, 4) of
+dimension 10. Each number is taken up to the six units ±1, ±ω, ±ω². The product of two solutions as numbers is not the product of two representations, which adds the
+top exponents; its meaning for the system is open.
+
+Frobenius is z → zᵖ on these numbers, read modulo p. It leaves the plain whole numbers and moves ω.
+
+| Prime | ωᵖ | Frobenius | Solutions of Norm p | Characteristic Equation in T = p⁻ˢ |
+|---|---|---|---|---|
+| p = 1 modulo 3 | ω | leaves both roots | two, a solution and its mirror | (1 − T)² |
+| p = 2 modulo 3 | ω² | swaps them | none | 1 − T² |
+| p = 3 | ω = 1 modulo 3 | the roots coincide | the vacuum | 1 − T |
+
+The three columns agree at 166 of 166 primes from 5 to 997. The product over the primes of the inverses of the
+last column is ζ(s) L(s, χ₋₃). This is the Galois side of the L-function: it is built from Frobenius on the roots
+of the extension alone. For three roots, the eigenvalues of a class with the equation x³ − a x² + b x − 1,
+Frobenius leaves all three, swaps two or turns all three, with the equations (1 − T)³, (1 − T)(1 − T²) and
+1 − T³.
+
+The solutions also supply the entries of L-functions with two numbers per prime. At a prime p = 1 modulo 3 the
+solution of norm p has the number A + B√−3 with A = 1 modulo 3.
+
+| L-Function | Entry at p | At p = 7, Where A + B√−3 = −2 + √−3 | Test |
+|---|---|---|---|
+| the curve y² = x³ − 1 | χ₋₄(p) times the number plus its mirror | 4; the curve has 4 points modulo 7 | 80 of 80 primes |
+| η(3z)⁸, the form 9.4.a.a | the cube of the number plus the cube of its mirror | 20 | 80 of 80 |
+
+At the primes that are 2 modulo 3 both entries are zero (86 of 86). The cube also holds the dimension d of the
+solution, as the difference of the two cubes divided by 6√−3 and taken without its sign, so that
+
+    (entry of η(3z)⁸ at p)² + 108 d² = 4p³
+
+at 80 of 80 primes: 400 + 108 · 9 = 1372 = 4 · 7³ for the three, and 4900 + 108 · 36 = 8788 = 4 · 13³ for the six.
+The sign χ₋₄(p) in the first row is Frobenius on the unit I.
+
+A state with the number z is massless modulo p where p divides the norm of z, and a whole number is zero exactly
+when it is zero modulo every prime. The photon's own solution has the number 0 and is massless modulo every
+prime. The six states of the eight that carry colour have norm 3 and are massless modulo 3 alone, the prime at
+which ω = 1 and the roots coincide. The primes at which a state of a solution is massless are the bad primes of
+the L-function of the sums of the derivative in that solution, at 52 of 52 cases counted (`mass_lattice.py`):
+one solution of that count has states of norm 1, 4 and 7 and the conductor 14 = 2 · 7. A pole of the derivative
+corresponds on this side to a prime at which roots coincide. The norm is the value of D² on the group alone, and
+the size of the gap in units of the laboratory is not in this picture.
+
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
 

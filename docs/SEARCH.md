@@ -1326,6 +1326,90 @@ classes that SU(3) modulo p gains where it has its centre. At p = 7 no character
 cases); at p = 5, where the centre is absent, 42 of 116 do. The sizes are pure numbers and carry no scale. The
 tables are in `NOTES.md`.
 
+## An Idea: The Ladder of Closed Words (22 December 2026)
+
+This section records an idea. It has not been adopted as the plan. The user judged on the same day that it
+drifts back to mesh and loop thinking; the frame of this thread is Langlands, characters, Frobenius and field
+extensions.
+
+The entries of the table so far are of two kinds. In the nets the steps commute, every character has dimension
+1, the characters are the step factors X and Y, and the source is the energy, as in X + 1/X + Y + 1/Y = E. For
+SU(3) the group was studied alone, without steps. A physical system has steps that carry a group, and its
+characters have not been found. The idea is to reach SU(3) by a ladder, with the closed word of two steps as the
+rung.
+
+| Rung | The Closed Word of Two Steps | Characters | State |
+|---|---|---|---|
+| 1 | always 1 | the step factors, of dimension 1 | the nets of the knowledge base |
+| 2 | a fixed number c | dimension 1 where c acts as 1, and dimension N where c has order N | one check, below |
+| 3 | an element of SU(2) | open | |
+| 4 | an element of SU(3) | open | |
+
+Rung 2 is the photon in a constant field. It is the smallest system with a closed word that is not 1, and its
+gap is exact. In the character of dimension N the step a is the clock, b is the shift, and the top level of
+a + 1/a + b + 1/b stops short of the value 4 that it has in a character of dimension 1. The script is
+`experiments/mesh_lfunction/two_step_closed_word.py`.
+
+| N | Shortfall of the Top Level | φ − φ²/8, with φ = 2π/N the Angle of c |
+|---|---|---|
+| 3 | 1.26795 | 1.54608 |
+| 7 | 0.79670 | 0.79689 |
+| 23 | 0.26395 | 0.26385 |
+| 101 | 0.06173 | 0.06173 |
+
+By hand at N = 3 the levels are the roots of E³ − 6E − 4, which are −2 and 1 ± √3, so the top level is 2.732.
+The expression φ − φ²/8 is the lowest level of the scalar in a uniform gear found in `su3_stencil.py`.
+
+On this rung the dimension of a character says whether a frame is obstructed, and the angle of the closed word
+says by how much: the gap is the angle. The full entry for rung 2 would hold its characters, its source, its
+L-function and this rule. Rungs 3 and 4 then ask what replaces the angle when the closed word is an element of a
+group. The guess is the angles of its class, which are the coordinates on the side of the cocharacters. Rung 2
+is known physics and would serve as the calibration; the new work begins at rung 3.
+
+## The Volume Element as a Field Extension (22 December 2026)
+
+The user's question: Cauchy's formula and the derivative depend on a volume element, the unit I with I² = −1;
+does it change with a gauge field? A first answer used closed circuits, planes and their duals, and the user
+judged it imported. The answer in the frame of this thread follows. The script is
+`experiments/mesh_lfunction/frobenius_on_roots.py`.
+
+**I is a field extension.** I² = −1 says that I is a root of x² + 1. Whether the root is a number modulo p depends
+on the prime, and Frobenius, x → xᵖ, is what moves it: Iᵖ = χ₋₄(p) I.
+
+| p | Iᵖ | I Modulo p |
+|---|---|---|
+| 3 | −I | not a number modulo 3; it lies in the field of 9 numbers |
+| 5 | I | 2, since 2² = 4 = −1 |
+| 7 | −I | not a number modulo 7 |
+| 13 | I | 5, since 5² = 25 = −1 |
+
+The record of the sign over all the primes is the character χ₋₄, and its L-function is L(s, χ₋₄). In this frame
+I does change, and Frobenius is what changes it.
+
+**A group brings roots of its own**, through the eigenvalues of its classes.
+
+| Root | Equation | Frobenius Gives | Where It Appeared | Roots Modulo p Against the Character |
+|---|---|---|---|---|
+| I | x² + 1 | χ₋₄(p) | SU(2), the class (i, −i): the series is L(s, χ₋₄) | 23 of 23 primes from 5 to 97 |
+| ω, the centre of SU(3) | x² + x + 1 | χ₋₃(p) | the turn of three: (4/3) L(3, χ₋₃) | 23 of 23 |
+| (−1 + √−7)/2, the trace of the turn of seven | x² + x + 2 | χ₋₇(p) | the turn of seven: (1/2) L(3, χ₋₇) | 22 of 22 |
+
+For SU(3) the root ω has the part that I has for the plain derivative.
+
+**Two results of the same day read this way.** The term with 8 in the vacuum's factor of SU(3) is present at
+p = 7 and 13 and absent at p = 5 and 11: it is present where Frobenius fixes ω (ω⁷ = ω, and ω⁵ = ω²). The term
+with 3 in the vacuum's factor of SU(2) carries the Gauss sum g of the square character, and g² = χ₋₄(p) p
+(23 of 23 primes), so g holds I at the primes where I is not a number modulo p. By hand at p = 3:
+g = e(1/3) − e(2/3) = I√3 and g² = −3.
+
+**The reading, offered once.** The part that the volume element has in Cauchy's formula is taken here by the
+root that the group brings and by its Gauss sum, and Frobenius acting on that root is the character of the
+L-function. In Langlands' form, the entry of a system is this: at each prime the system leaves a class in its
+group, and each character of the group applied to those classes gives one L-function.
+
+**Open.** Whether the whole numbers 3 and 8 of the vacuum's factor are numbers of this kind (counts of roots
+that Frobenius fixes); the root that SU(4) brings is I itself, at the primes that are 1 modulo 4.
+
 ## Three Proposals With Wide Reach (20 December 2026)
 
 Three proposals were made on 20 December 2026 in answer to the question of what would be understood outside the
