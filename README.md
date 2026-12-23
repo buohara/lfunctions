@@ -421,6 +421,52 @@ across the primes when one number of the field is read at every prime. The wave 
 9.4.a.a, with two numbers per prime. For SU(2) the mismatch with the dual is 2 and the vacuum's number is 1, so
 the conjecture is special to SU(3). The unit remains open.
 
+**A Wave of SU(3) Tied by One Number of a Field, and the Mass Gap as One Claim (23 December 2026).** The tie was
+carried to SU(3) with the field K of a cube root of 2, which has three numbers per prime
+(`experiments/mesh_lfunction/cubic_field_wave.py`). A whole number x of K has two sizes, |x_r| at the real root
+and |x_c|² at the complex pair. A prime P of K with the number x and the norm p^f is turned by exp(−i a λ), with
+λ = (3/2) log |x_r| − (f/2) log p, and the class of SU(3) at p is made of the turns of the primes of K over p.
+
+| Check | Result |
+|---|---|
+| The class is a turn of SU(3) | 17,982 of 17,982 primes below 200,000 |
+| Mirror symmetry of the product read by the three | 229 bits at the conductor 324; 7 bits or fewer at 36, 108, 972 and 2916 |
+| The label at the real prime moved by a tenth | 9 bits, and the sum Σ a_n e^(−n/X) grows from 1.65 to 3.43 where the fixed label settles at 2.26 |
+| The reading of the eight | the entry of L(s, ρ) at 14,995 of 14,995 primes that do not split in three |
+
+The number of a prime is fixed only up to the unit ε = 1 + ∛2 + ∛4 of K, and the turn must not depend on that
+choice. This fixes the label a at the real prime:
+
+    a · (3/2) log ε = 2πn,       frequency × mass = (2π/3) n,       m = ½ log ε = 0.67369.
+
+The mass m is the smallest mass on the side of the classes, found above as L(1, ρ)/(2 L(1, χ₋₃)). The first wave
+has a = 3.1088 and D² = 1 + 3a²/4 = 1 + π²/(3m²) = 8.2487. By hand, 3.1088 · 1.5 · 1.3474 = 6.2832 = 2π.
+
+A stretch at the real prime is the label a = iσ, which reads the unit as exp(σ (3/2) log ε), and this is 1 only
+for σ = 0. The unit has the size 1 at every ordinary prime, and the tie requires the real prime to read it as 1
+also. For the waves of this kind, the statement that a solution is a turn at every prime follows from the unit
+not being 1, with no estimate.
+
+| Piece | Statement |
+|---|---|
+| The gap | A wave tied by a number of a field is not a stretch, because it does not see the field's unit. |
+| The swap | The frequency of the wave times the mass of the class is a whole multiple of 2π/3. |
+| The value | D² − 1 = π²/(3m²), and m is a quotient of two products over the primes read at s = 1. |
+
+The conjecture is then one claim: every wave of SU(3) has an object behind it that all the primes read, as a
+number of a field is read here, and the mass gap follows from that object in the way it follows from the unit.
+The claim is Langlands' conjecture for these waves, so the question of the gap is reduced to it and is not
+proved. Three items remain open.
+
+| Open Item | State |
+|---|---|
+| Every wave | The argument needs a field behind the wave. For a wave with no source, such as the first of the fifteen at D² = 240.31, no field is known. |
+| The gap of the gluon field | The wave here has D² = 8.2487 and a source, the conductor 324. It is not shown to be the lightest state of the field. |
+| The measured scale | D² is a pure number. |
+
+The wave is a character of Hecke of a cubic field carried to three numbers per prime, which is known
+mathematics read in the terms of this section.
+
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
 

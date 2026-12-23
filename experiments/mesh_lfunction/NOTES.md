@@ -7448,3 +7448,63 @@ conductor. For SU(2) the mismatch with the dual is 2 and the vacuum's number is 
 the form 9.4.a.a.
 
 **Next targets.** (1) The class of SU(3) at each prime from the same number, read by the eight. (2) The unit.
+
+## A Wave of SU(3) Tied Across the Primes: One Number of the Field of ∛2, With the Label at the Real Prime Fixed by the Unit (2026-12-23, `cubic_field_wave.py`)
+
+**The question (user).** The tie of `poisson_swap.py`, one number of a field read at every prime, carried to
+SU(3), with three numbers per prime.
+
+**The field.** K = Q(θ), θ³ = 2, has unique factoring and the units ±εᵏ, ε = 1 + θ + θ² = 1/(θ − 1). A whole
+number x of K has two sizes, |x_r| at the real root and |x_c|² at the complex pair, with product |norm x|.
+
+**The turn.** A prime P of K with the number x and the norm p^f is given the turn
+
+    ψ(P) = exp(−i a λ(P)),      λ(P) = (3/2) log |x_r| − (f/2) log p.
+
+The number of P is fixed up to a unit, and λ(ε) = (3/2) log ε. The turn depends on P alone exactly when
+
+    a (3/2) log ε = 2πn,      a = 2πn/(3m),      m = ½ log ε = 0.673688674,
+
+and m is the smallest mass on the side of the classes (`class_field_omega.py`). By hand at n = 1:
+3.108847 · 1.5 · 1.347377 = 6.28319. Sign and limit: at a = 0 every turn is 1. At p = 5 the number 1 + θ² has the
+norm 1 + 4 = 5 and x_r = 2.5874, so λ = 0.6213.
+
+| How p Factors in K | Class at p, With the Sign χ₋₃(p) |
+|---|---|
+| three primes | (ψ(P₁), ψ(P₂), ψ(P₃)) |
+| one prime | (1, ω, ω²) |
+| two primes, f = 1 and 2 | χ₋₃(p) (ψ(P₁), ±√ψ(P₂)) |
+
+The label at the real prime is (a, −a/2, −a/2), and D² = 1 + 3a²/4 = 1 + π²n²/(3m²).
+
+| | n = 1 | n = 2 | Label Moved to 1.1 a |
+|---|---|---|---|
+| a | 3.108847 | 6.217694 | 3.419732 |
+| D² | 8.2487 | 29.9948 | |
+| A turn of SU(3), primes below 200,000 | 17,982 of 17,982 | 17,982 of 17,982 | 17,016 of 17,982 |
+| Mirror symmetry at the conductor 324, bits | 229 | 215 | 9 |
+| The same at 36, 108, 972, 2916 | 5, 5, 5, 6 | 6, 5, 7, 5 | 7, 5, 5, 5 |
+| Σ a_n e^(−n/X) at X = 200, 400, 800, 1,200 | 2.130, 2.206, 2.244, 2.256 | 4.33, 5.25, 5.79, 5.98 | 2.09, 2.51, 3.08, 3.43 |
+
+The mirror symmetry was tested with the entries built at 77 digits.
+
+**No stretch.** A stretch at the real prime is the label a = iσ, for which the unit would be read as
+exp(σ (3/2) log ε), and this is 1 only for σ = 0. The unit has the size 1 at every ordinary prime, and the tie
+requires the real prime to read it as 1 also. For the waves of this kind the statement "a turn at every prime"
+follows from the unit not being 1.
+
+**The eight.** Its reading of the class is |a_p|² − 1. At the primes that do not split in three it is the entry
+of L(s, ρ), the number of roots of x³ = 2 modulo p less 1, at 14,995 of 14,995. At the 2,987 primes that split
+in three its mean is 2.0002, against the entry 2. The value L(1, ρ) is the one in m = L(1, ρ)/(2 L(1, χ₋₃)), so
+D² − 1 = (4π²/3) (L(1, χ₋₃)/L(1, ρ))² at n = 1.
+
+**Reading.** The frequency of the wave times the mass of the class is a whole multiple of 2π/3. A wave of SU(3)
+with turns of no finite order is tied across the primes by one number of a field of three numbers per prime, and
+its label at the real prime is fixed by the field's unit.
+
+**Reference.** The wave is a character of Hecke of the cubic field, carried to three numbers per prime over Q.
+It has a source: the conductor 324 = 108 · 3.
+
+**Next targets.** (1) The same for other cubic fields: D² − 1 = π²/(3m²) falls as the unit grows and stays
+above 0. (2) A wave with no source, such as the first of the fifteen at D² = 240.31, for which no field is
+known.
