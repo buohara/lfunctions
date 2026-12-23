@@ -1,0 +1,208 @@
+{
+ "terms as numbers c0 + c1 w, with multiplicity": {
+  "quark state (2, 1)": [
+   [
+    [
+     -1,
+     -1
+    ],
+    1
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    1
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    1
+   ]
+  ],
+  "mirror quark state (1, 2)": [
+   [
+    [
+     -1,
+     0
+    ],
+    1
+   ],
+   [
+    [
+     0,
+     -1
+    ],
+    1
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    1
+   ]
+  ],
+  "gluon state (2, 2)": [
+   [
+    [
+     -2,
+     -1
+    ],
+    1
+   ],
+   [
+    [
+     -1,
+     -2
+    ],
+    1
+   ],
+   [
+    [
+     -1,
+     1
+    ],
+    1
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    2
+   ],
+   [
+    [
+     1,
+     -1
+    ],
+    1
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    1
+   ],
+   [
+    [
+     2,
+     1
+    ],
+    1
+   ]
+  ]
+ },
+ "norms of the terms": {
+  "quark state": [
+   1,
+   1,
+   1
+  ],
+  "mirror quark state": [
+   1,
+   1,
+   1
+  ],
+  "gluon state": [
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "SU(3): the rule equals the product taken apart, pairs of labels up to 5": [
+  625,
+  625
+ ],
+ "SU(3): terms that dropped on a wall, and terms that were reflected": [
+  3744,
+  4723
+ ],
+ "by hand": {
+  "quark x mirror quark": {
+   "(2, 2)": 1,
+   "(1, 1)": 1
+  },
+  "quark x quark": {
+   "(3, 1)": 1,
+   "(1, 2)": 1
+  },
+  "gluon x gluon": {
+   "(3, 3)": 1,
+   "(4, 1)": 1,
+   "(1, 4)": 1,
+   "(2, 2)": 2,
+   "(1, 1)": 1
+  }
+ },
+ "times the vacuum occurs in a product of n gluon waves": {
+  "1": 0,
+  "2": 1,
+  "3": 2,
+  "4": 8
+ },
+ "SU(3): the top term of a product has the sum of the two numbers less the vacuum's": [
+  625,
+  625
+ ],
+ "rotors of 4D: the rule equals the product taken apart, pairs of labels up to 6": [
+  1296,
+  1296
+ ],
+ "rotors of 4D: terms as m + n i": {
+  "spinor (2, 1)": [
+   [
+    -1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "spinor (1, 2)": [
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "vector (2, 2)": [
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "norms of the vector's terms": [
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

@@ -7867,3 +7867,40 @@ group of the three whose sum with 4D stays a sum over the whole numbers of a fie
 of the running. In general these are dim/2 and dim/24, so the equality holds at dimension 8 alone.
 
 **Recorded in `TRIED.md`.** The unit as the mechanism of the gap for every group.
+
+## D Defines a Fourier Analysis, and the Rule for Multiplying Two Waves (2026-12-23, `wave_product_rule.py`)
+
+The user's idea (2026-12-23): "D generates a specific, generalized Fourier analysis." The waves are the
+characters, the frequencies are the whole numbers of the extension, and the Fourier analysis of a circle is the
+case that ∇ generates alone. The partition function of SU(3), ζ(s) L(s, χ₋₃) − ζ(2s), is the sum over the whole
+numbers of Q(ω) less the sum over the rational ones, and ζ(2s) is the same sum for the circle. The gauge part is
+the ordinary Fourier analysis.
+
+**The rule for a product.** Each term of a character is a whole number of the extension.
+
+| Wave | Terms |
+|---|---|
+| quark state (2, 1) | 1, ω, ω² |
+| mirror quark state (1, 2) | −1, −ω, −ω² |
+| gluon state (2, 2) | 0 twice, and six numbers of norm 3 |
+| spinors of 4D, (2, 1) and (1, 2) | ±1 and ±i |
+| vector of 4D, (2, 2) | ±1 ± i, four numbers of norm 2 |
+
+The product of the wave with the number L by a wave with the terms t is the sum of the waves with the numbers
+L + t; a number on a wall drops out, and a number beyond a wall is reflected back with a minus sign.
+
+| Check | Result |
+|---|---|
+| The rule against the product of the two characters taken apart from its top term downward, labels of SU(3) up to 5 | 625 of 625 pairs |
+| Terms that dropped on a wall, and terms that were reflected, in those pairs | 3,744 and 4,723 |
+| The top term of a product has the sum of the two numbers less the vacuum's, once | 625 of 625 pairs |
+| The same rule for the rotors of 4D, labels up to 6 | 1,296 of 1,296 pairs |
+| Times the vacuum occurs in a product of 1, 2, 3, 4 gluon waves | 0, 1, 2, 8 |
+
+**By hand.** The quark state 3 + ω shifted by −1, −ω, −ω² gives 2 + ω (the vacuum), 3 (rational, dropped) and
+4 + 2ω (the gluon state): 3 × 3 = 8 + 1. The gluon state times itself gives the labels (3, 3), (4, 1), (1, 4),
+(2, 2) twice and (1, 1): 64 = 27 + 10 + 10 + 8 + 8 + 1.
+
+**Status.** The rule is the known rule for the product of two characters, written in the whole numbers of the
+extension. The next target is the mass of a state with no colour from the rotor labels of its product.
+
