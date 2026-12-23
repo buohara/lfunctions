@@ -2,19 +2,40 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
-This repository studies the L-functions of physical systems. It has two aims. The first is an extended periodic
-table, in which L-functions classify physical systems as the shells classify the elements. The second is an
-account of gauge fields built from four pieces: characters, the bivectors of spacetime, algebraic numbers, and
-the rotors that these generate. The gauge field of SU(3) is the main case. The frequencies of its waves are
-built from the rotations of four dimensions and the characters of SU(3) taken together, and they live in the
-field extension Q(i, ω) of the rational numbers Q.
+This repository attaches L-functions to physical systems and arranges the systems in an extended periodic table.
+One chain runs through all of it.
+
+```
+system ─► derivative D ─► characters ─► numbers of an extension of Q ─► Frobenius at each prime ─► L-function ─► entry of the table
+```
+
+A system is defined by its derivative D. The solutions of D f = 0 are its characters, which are its kinds of
+oscillation. The characters are algebraic numbers, and they lie in a field extension of the rational numbers Q.
+Frobenius, x → xᵖ, permutes those numbers at each prime p, and the L-function is the record of the permutations.
+The extension and the L-function place the system in the table, as the shells place an element, and the
+constants of the system are read from them.
+
+The main entry is the gauge field of SU(3) in four dimensions. Its waves are exponentials whose frequencies are
+built from the rotations of four dimensions and the characters of SU(3) taken together, and they lie in the
+extension Q(i, ω).
 
 The work is numerical. Each identity is reported with its digits, and each rule with the cases tested.
 
 ## The Central Picture
 
-A field is defined by its derivative D. For a gauge field, D is the geometric covariant derivative: the
-derivative of spacetime together with the connection of the group. Four pieces follow from D.
+The chain has the same steps for an electron on a crystal net and for a gauge field.
+
+| Step | On a Mesh | For a Gauge Field |
+|---|---|---|
+| Derivative | The derivative of the mesh. | The geometric covariant derivative: the derivative of spacetime with the connection of the group. |
+| Characters | The step factors: a wave is multiplied by X for each step along a direction. They are the characters of the translations. | The characters of the group, with labels such as (a, b) for SU(3). |
+| Numbers | The solutions of one equation in the step factors, (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M, with M an energy or a mass. | The whole numbers of an extension: Q(i) for the rotations of four dimensions, Q(ω) for SU(3). |
+| Frobenius | The count of the solutions modulo p, which is the number of solutions that Frobenius leaves in place. | The permutation of the roots: i goes to ±i, and ω to ω or ω². |
+| L-function | Identified in the LMFDB, the public database, by a label such as 15.a. One that is absent is recorded as new. | Built from the factors that Frobenius gives, such as ζ(s) L(s, χ₋₃). |
+| Constants | Values of the L-function at whole numbers s, compared with direct sums on the mesh. | D² of each state, a pure number, and the ratios of the masses. |
+
+A gauge field brings two further pieces: the bivectors of spacetime, and the rotors that the numbers generate.
+The four pieces together are the account of a gauge field.
 
 | Piece | Content | For SU(3) in Four Dimensions |
 |---|---|---|
@@ -33,20 +54,10 @@ derivative of spacetime together with the connection of the group. Four pieces f
                          Q                            the gauge choices
 ```
 
-The extension Q(i, ω)/Q has degree 4, and it holds a number that neither Q(i) nor Q(ω) has: √3 = −i · √−3,
+The extension Q(i, ω)/Q is the field of the 12th roots of 1. It has degree 4, and it holds a number that neither Q(i) nor Q(ω) has: √3 = −i · √−3,
 with √−3 = 2ω + 1. Its Galois group is {1, 5, 7, 11} under multiplication modulo 12, and Frobenius at a prime p
 is p modulo 12. Each of the three middle fields is the part that one element keeps: 5 keeps Q(i), 7 keeps Q(ω)
-and 11 keeps Q(√3).
-
-```
-D ──► characters ──► whole numbers of an extension ──► Frobenius at each prime ──► L-function
-          │                     │
-          │                     └──► gauge choices: the numbers of Q, built from primes
-          └──► with the bivectors and I: exponentials, which are the rotors and the waves
-```
-
-The L-function of a gauge field is the record of Frobenius over all the primes, and the constants of the field
-are read from the numbers. Each piece has a case that can be checked by hand.
+and 11 keeps Q(√3). Each step of the chain has a case that can be checked by hand.
 
 | Statement | By Hand |
 |---|---|
@@ -55,9 +66,70 @@ are read from the numbers. Each piece has a case that can be checked by hand.
 | A number is a rotor. | 2 − i = exp(0.8047 − 0.4636 I): the stretch is ½ log 5 and the turn is −0.4636. |
 | A state has a mass. | A state the centre leaves alone is the vacuum times a number β, and its D² is norm(β) − 1. No number of Q(ω) has norm 2, because Frobenius at 2 swaps ω and ω². The first state above the vacuum is the gluon state, at D² = 3. |
 
+## The Extended Periodic Table
+
+An entry of the table is a system with its extension and its L-function. The periodic table orders the elements
+by the shells, which are representations of the rotation group, and the standard model orders the particles by
+the representations of its gauge groups. An L-function is likewise attached to a representation, so the same
+format continues into regimes the known tables do not cover: gluon fields, Feynman diagrams, and meshes of four
+and more dimensions. The table is ordered by the geometry of a system and by its group.
+
+| Entry | Extension | L-Function |
+|---|---|---|
+| SU(2) with no source | Q | ζ(s) |
+| SU(2) with a source held at a quarter turn | Q(i) | L(s, χ₋₄) |
+| SU(2) with a source held at a third of a turn | Q(ω) | L(s, χ₋₃) |
+| An electron on the square net at energy 5 | the points of a curve of genus one | 15.a |
+| A crystal net of three dimensions at a special value | one field Q(√D), among 65 possible, of which the nets counted occupy 10 | for the simple cubic net, 24.3.h.a |
+| The mesh of four dimensions at its top value | a field for each prime ℓ | 6.4.a.a |
+| The electron on the mesh of four dimensions | the photon's extension with four more square roots | the photon's, in the squares of the step factors |
+| The gauge field of SU(3) | Q(ω) | ζ(s) L(s, χ₋₃), and the form η(3z)⁸ |
+| The gauge field of SU(3) in four dimensions | Q(i, ω) | the waves with three frequencies |
+
+By hand, the solutions of D f = 0 on SU(2) have the dimensions 1, 2, 3, …, and with no source their series is
+1 + 1/2ˢ + 1/3ˢ + ⋯ = ζ(s). A source held at a quarter turn has the eigenvalues i and −i, and it puts the value
+of each character in front of its term: 1 − 1/3ˢ + 1/5ˢ − ⋯ = L(s, χ₋₄). Frobenius gives the signs: i³ = −i and
+i⁵ = i.
+
 [![The extended table so far: one tile for each L-function, with the systems that carry it](docs/table.png)](docs/table.html)
 
+The table has three columns so far, by the number of zeros of the L-function at its centre.
+
+| Zeros at the Centre | Constants of the System | Systems |
+|---|---|---|
+| 0 | Every constant is a value of the L-function. | The 4D mesh at its top value; the nets of two and three dimensions (29 of 29). |
+| 1 | One new constant, tied to the slope of the L-function at its centre. | 18 systems, among them the gluon surface and the four-loop Feynman diagram. |
+| 2 | Two new constants are expected. | One family, with the L-function 864.4.a.a. |
+
+The new constants occur only in four variables. This is the first measured structure that the regimes beyond
+ordinary matter have and ordinary crystals do not.
+
+## Example
+
+The simplest entry is an electron on the square net. It shows the chain on a mesh.
+
+An electron on the square net gains the factor X for each step in one direction and Y in the other, and its
+energy is E = X + 1/X + Y + 1/Y. At energy 5 the equation is
+
+```
+X + 1/X + Y + 1/Y = 5
+```
+
+| Stage | At Energy 5 |
+|---|---|
+| Count modulo a prime | Modulo 7 the values of X + 1/X for X = 1, …, 6 are 2, 6, 1, 6, 1, 5. Two of them sum to 5 only as 6 + 6, which occurs for 4 pairs (X, Y). These are the solutions that Frobenius leaves in place. |
+| Number at each prime | The equation is a curve of genus one, and its count modulo a good prime p is p − 3 − a_p. Hence a_7 = 0. The count is 12 modulo 11 and modulo 13, so a_11 = −4 and a_13 = −2. |
+| L-function | These numbers are those of the L-function 15.a in the LMFDB. |
+| Physical value | The average of 1/(5 − X − 1/X − Y − 1/Y) over all waves is 0.254049840024. It is the response of the net at the point where it is driven, and it equals a period of the curve divided by 2π. |
+| Conductor | The equation degenerates at E = −4, 0 and 4, the edges and the middle of the band. The distances from 5 are 9, 5 and 1, with prime factors 3 and 5, and the conductor is 15. |
+
+The same L-function occurs for a screened charge on the square net, and for the electron in a magnetic field of
+half a unit of flux per face at E = ±3.
+
 ## The Gauge Field of SU(3)
+
+The main entry is the gauge field of SU(3). Here the chain is read from D itself, with no mesh, and each of the
+four pieces has its own part below.
 
 ### Characters as Algebraic Numbers
 
@@ -230,69 +302,13 @@ at p, times p^(5/2),
 at 365 of 365 primes below 2,500. By hand, S(13) = ½ (−2)(10)(−70) = 700. The same construction for SU(2) stays
 in Q(i), so the extension Q(i, ω) belongs to SU(3) with four dimensions (`TRIED.md`).
 
-### Conjectures on the Gauge Field
-
-| Conjecture | Statement | Support |
-|---|---|---|
-| The points | The points of the field are the primes: a field is a number at every prime, and a gauge choice is one number built from primes, read at all of them. | The product of the sizes of a rational number is 1. |
-| The wave | Every gluon wave is a rotor, a constant piece times an exponential in I and ω, and one number of Q(i, ω) stands behind it at every prime. | The rule for the three parts (44 of 44); the join of the two sums (365 of 365). |
-| The mass | The square of the mass of a wave is D² of its state. | The gap at 3. The seven measured ratios are the test. |
-| Confinement | The centre leaves a state alone exactly where its number is divisible by the vacuum's number √−3. | 8,100 of 8,100 labels. |
-| Asymptotic freedom | The running and the gap come from one function. For SU(3), η(3z)⁸ has weight 4 and leading power 1/3, and 4 − 1/3 = 11/3, the coefficient of the running. | The equality holds at dimension 8 alone. |
-| Gravity | The connection of gravity is a field of bivectors, so its group is the rotor group, with labels in Q(i). A boost that keeps whole numbers is a unit of a real field: (x, y) → (2x + 3y, x + 2y) keeps x² − 3y². | The sum η(4z)⁶. The graviton has no gap, which the boosts must explain. |
-
-## Background
-
-A statistical model has a partition function, and the model changes phase where that function diverges or
-vanishes. For some models the partition function is a zeta function or an L-function, with s as the inverse
-temperature: ζ(s) for the system of Bost and Connes, and ζ(s − 1)/ζ(s) for the spin chain of Knauf. The free
-energies of several planar models are values of L-functions. Kapustin and Witten derived the geometric Langlands
-programme from a gauge theory of four dimensions. A literature search on 18 December 2026 found no prior use of
-L-functions to classify materials or their phases.
-
-## Method
-
-For a system on a mesh, such as a crystal net, the L-function is found in four stages.
-
-| Stage | Description |
-|---|---|
-| 1. Geometry | The system is placed on a mesh, and a wave is multiplied by a step factor X for each step along a direction. This gives one equation with whole-number coefficients and one parameter M, which is an energy, a mass or a temperature. For a free field on n directions it is (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M. |
-| 2. Counting | The solutions are counted modulo each prime p. Each prime contributes a fixed set of numbers. |
-| 3. Identification | These numbers define an L-function. It is looked up in the LMFDB, the public database, and receives a label such as 6.4.a.a. One that is absent is recorded as new. |
-| 4. Constants | Constants of the mesh are computed directly and compared with values of the L-function at whole numbers s. |
-
-For a gauge field the same stages are read from the derivative itself. The characters of the group take the
-place of the step factors, and Frobenius takes the place of the count.
-
-## Example
-
-An electron on the square net gains the factor X for each step in one direction and Y in the other, and its
-energy is E = X + 1/X + Y + 1/Y. At energy 5 the equation is
-
-```
-X + 1/X + Y + 1/Y = 5
-```
-
-| Stage | At Energy 5 |
-|---|---|
-| Count modulo a prime | Modulo 7 the values of X + 1/X for X = 1, …, 6 are 2, 6, 1, 6, 1, 5. Two of them sum to 5 only as 6 + 6, which occurs for 4 pairs (X, Y). |
-| Number at each prime | The equation is a curve of genus one, and its count modulo a good prime p is p − 3 − a_p. Hence a_7 = 0. The count is 12 modulo 11 and modulo 13, so a_11 = −4 and a_13 = −2. |
-| L-function | These numbers are those of the L-function 15.a in the LMFDB. |
-| Physical value | The average of 1/(5 − X − 1/X − Y − 1/Y) over all waves is 0.254049840024. It is the response of the net at the point where it is driven, and it equals a period of the curve divided by 2π. |
-| Conductor | The equation degenerates at E = −4, 0 and 4, the edges and the middle of the band. The distances from 5 are 9, 5 and 1, with prime factors 3 and 5, and the conductor is 15. |
-
-The same L-function occurs for a screened charge on the square net, and for the electron in a magnetic field of
-half a unit of flux per face at E = ±3.
-
 ## Conjectures
 
 ### The Extended Periodic Table
 
 The L-functions of physical systems form a table that classifies those systems, and the constants and
-transitions of each system are read from its L-functions. The table is ordered by the geometry of a system and
-by its group, and it continues into regimes the known tables do not cover: gluon fields, Feynman diagrams, and
-meshes of four and more dimensions. An entry is a family: an equation with its parameter. The conjecture has
-eight parts.
+transitions of each system are read from its L-functions. An entry is a family: an equation or a derivative with
+its parameter. The conjecture has eight parts.
 
 | Part | Statement | State |
 |---|---|---|
@@ -305,53 +321,28 @@ eight parts.
 | Group | The group of the L-function is the symmetry group of the system. | Holds for the geometry. Fails for the force: the group is the full symplectic group in 10 of 10 systems, whatever the force. The force appears in the field of the special values. |
 | Prediction | A row of the table predicts a property before it is computed. | Three confirmed: the rows of 7 and 9 directions, one named constant among 14 families, the slope for the gluon surface. |
 
-The table has three columns so far.
-
-| Zeros at the Centre | Constants of the System | Systems |
-|---|---|---|
-| 0 | Every constant is a value of the L-function. | The 4D mesh at its top value; the nets of two and three dimensions (29 of 29). |
-| 1 | One new constant, tied to the slope of the L-function at its centre. | 18 systems, among them the gluon surface and the four-loop Feynman diagram. |
-| 2 | Two new constants are expected. | One family, with the L-function 864.4.a.a. |
-
-The new constants occur only in four variables. This is the first measured structure that the regimes beyond
-ordinary matter have and ordinary crystals do not.
-
 ### Field Extensions
 
-A free field carries a small extension of the rational numbers, and an interaction stacks further extensions on
-it.
+A free field carries a small extension of Q, and an interaction stacks further extensions on it. The gauge
+choices are the numbers of Q, the states are the numbers outside Q, and the mass of a state is read from its
+norm. The entries above are the cases so far: Q for the photon, Q(√D) for a crystal net, Q(ω) for SU(3) and
+Q(i, ω) for SU(3) in four dimensions.
 
-| System | Extension |
-|---|---|
-| A crystal net at a special value | one field Q(√D), among 65 possible, of which the nets counted occupy 10 |
-| The 4D mesh at a general value | a field for each prime ℓ |
-| The electron on the 4D mesh | the photon with four more square roots |
-| A photon value on one plane | roots of 1 in the special values |
-| The electron with a free photon value | three layers: a square root, a cube root, a square root |
-| The gauge field of SU(3) in four dimensions | Q(i) from the rotations and Q(ω) from the characters, joined in Q(i, ω), the field of the 12th roots of 1 |
+### The Gauge Field
 
-An entry is read in Langlands' form. At each prime the system leaves a class in its group, and each character
-of the group applied to those classes gives one L-function.
-
-| Step | Content |
-|---|---|
-| 1 | The derivative D of the system and its group. |
-| 2 | The characters, which are the solutions of D f = 0. |
-| 3 | The source, which selects the L-function. |
-| 4 | The primes, which come from Frobenius on the numbers of the characters. |
-
-For SU(2) the solutions have the dimensions 1, 2, 3, …, and the source puts the value of each character in
-front of its term.
-
-| Source | Series over the Solutions | L-Function |
+| Conjecture | Statement | Support |
 |---|---|---|
-| none | 1 + 1/2ˢ + 1/3ˢ + 1/4ˢ + 1/5ˢ + ⋯ | ζ(s) |
-| a quarter turn, with eigenvalues i and −i | 1 + 0 − 1/3ˢ + 0 + 1/5ˢ − ⋯ | L(s, χ₋₄) |
-| a third of a turn | 1 − 1/2ˢ + 0 + 1/4ˢ − 1/5ˢ + ⋯ | L(s, χ₋₃) |
+| The points | The points of the field are the primes: a field is a number at every prime, and a gauge choice is one number built from primes, read at all of them. | The product of the sizes of a rational number is 1. |
+| The wave | Every gluon wave is a rotor, a constant piece times an exponential in I and ω, and one number of Q(i, ω) stands behind it at every prime. | The rule for the three parts (44 of 44); the join of the two sums (365 of 365). |
+| The mass | The square of the mass of a wave is D² of its state. | The gap at 3. The seven measured ratios are the test. |
+| Confinement | The centre leaves a state alone exactly where its number is divisible by the vacuum's number √−3. | 8,100 of 8,100 labels. |
+| Asymptotic freedom | The running and the gap come from one function. For SU(3), η(3z)⁸ has weight 4 and leading power 1/3, and 4 − 1/3 = 11/3, the coefficient of the running. | The equality holds at dimension 8 alone. |
+| Gravity | The connection of gravity is a field of bivectors, so its group is the rotor group, with labels in Q(i). A boost that keeps whole numbers is a unit of a real field: (x, y) → (2x + 3y, x + 2y) keeps x² − 3y². | The sum η(4z)⁶. The graviton has no gap, which the boosts must explain. |
 
 ## Results
 
-The results on the gauge field are in its section above. The principal results of the rest of the search follow.
+The results on the gauge field are in its section above. The table below holds further entries of the table and
+the constants read from them.
 
 | Result | Evidence |
 |---|---|
@@ -389,6 +380,15 @@ The full tables are in [docs/RESULTS.md](docs/RESULTS.md), every measurement is 
 
 The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 
+## Background
+
+A statistical model has a partition function, and the model changes phase where that function diverges or
+vanishes. For some models the partition function is a zeta function or an L-function, with s as the inverse
+temperature: ζ(s) for the system of Bost and Connes, and ζ(s − 1)/ζ(s) for the spin chain of Knauf. The free
+energies of several planar models are values of L-functions. Kapustin and Witten derived the geometric Langlands
+programme from a gauge theory of four dimensions. A literature search on 18 December 2026 found no prior use of
+L-functions to classify materials or their phases.
+
 ## Terminology
 
 | Term | Meaning |
@@ -414,7 +414,7 @@ The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 | Folder | Contents |
 |---|---|
 | [kb](kb/) | The knowledge base: systems by area of physics ([INDEX.md](kb/INDEX.md)) and by L-function ([LFUNCTIONS.md](kb/LFUNCTIONS.md)), and the counting techniques ([COUNTING.md](kb/COUNTING.md)). |
-| [route](route/) | The code that takes a planar system through the method and writes the knowledge base. |
+| [route](route/) | The code that takes a planar system through the chain and writes the knowledge base. |
 | [mining](mining/) | One folder for each agent run, and the list of pieces found to date ([CARDS.md](mining/CARDS.md)). |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | Scripts ([index](experiments/mesh_lfunction/INDEX.md)), measured results ([NOTES.md](experiments/mesh_lfunction/NOTES.md)), and the approaches that failed ([TRIED.md](experiments/mesh_lfunction/TRIED.md)). |
 | [docs](docs/) | The plan of the search ([SEARCH.md](docs/SEARCH.md)), the detailed tables and the earlier sections of this page ([RESULTS.md](docs/RESULTS.md)), and the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) with an [interactive figure](docs/lfunction/waves.html). A separate note, [The Intelligence Net](docs/intelligence_net/README.md), treats a model written into matter as a code with costs. |
@@ -423,7 +423,7 @@ The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 ```sh
 pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary, numba, ase
 python3 -m route fetch                # download the RCSR files into data/rcsr (not kept in git)
-python3 -m route build                # run every system through the method and rewrite kb/ (about 3 minutes)
+python3 -m route build                # run every system through the chain and rewrite kb/ (about 3 minutes)
 python3 -m route check                # rebuild in a scratch folder and report every entry that differs
 ```
 
