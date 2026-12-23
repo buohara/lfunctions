@@ -26,17 +26,13 @@ The conjecture concerns one system at a time. It makes no claim that systems or 
 For a gauge field, D = ∇ + A. Here ∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is
 the gauge field, a vector of spacetime with values in the generators of the group. D therefore carries two
 groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group, from A. Its
-square holds the field strength F = ∇∧A + A∧A. The Fourier analysis of a circle is the special case that ∇
-generates alone.
+square is a geometric product, D² = D·D + D∧D. The scalar part D·D is the wave operator with the gauge field in
+it, and the bivector part is the field strength, F = D∧D, which written out is ∇∧A + A∧A.
 
-The system studied most closely is the gauge field of SU(3). The whole numbers of its rotations of spacetime lie
-in the extension Q(i), and those of its rotations of SU(3) lie in Q(ω).
-
-The work is numerical. Each identity is reported with its digits, and each rule with the cases tested.
+The system studied most closely is the gauge field of SU(3). The work is numerical: each identity is reported
+with its digits, and each rule with the cases tested.
 
 ## The Central Picture
-
-### The Chain
 
 The chain has the same steps for an electron on a crystal net and for a gauge field.
 
@@ -51,8 +47,8 @@ The chain has the same steps for an electron on a crystal net and for a gauge fi
 
 ### From D to a Whole Number
 
-For the gauge field of SU(3) the chain runs from D to a whole number in five steps, once for each of its two
-groups of rotations.
+For the gauge field of SU(3) the chain runs from D to a whole number and its wave in six steps, once for each of
+its two groups of rotations.
 
 | Step | What Happens | Rotations of Spacetime, From ∇ | Rotations of SU(3), From A |
 |---|---|---|---|
@@ -61,43 +57,10 @@ groups of rotations.
 | Field extension | The exponents count turns, and a relation among the turns makes them one number of an extension. | I² = −1, so the labels (m, n) are read as m + ni in Q(i) | 1 + ω + ω² = 0, so (m₁, m₂, m₃) is m₁ + m₂ω + m₃ω² in Q(ω) |
 | Frobenius | x → xᵖ permutes the roots, which decides how p factors in the extension. | i⁵ = i, and 5 = (2 + i)(2 − i); i³ = −i, and 3 stays prime | ω⁷ = ω, and 7 = (3 + ω)(3 + ω²); ω² replaces ω at 2, and 2 stays prime |
 | Whole number | A state is a whole number of the extension, a product of those prime factors, and its norm gives D². | Z[i]: the bivector is (1 + i)(2 − i), with D² = (5 − 1)/2 = 2 | Z[ω]: the gluon state is 2 times √−3, with D² = 4 − 1 = 3 |
+| Rotor wave | A whole number is an exponential, exp(stretch + I · turn), which is the form of a rotor. A wave has whole numbers as its frequencies, which count turns. | 2 − i = exp(0.8047 − 0.4636 I) | ω = exp(2πI/3) |
 
 For the gluon both sets of labels apply. The bivector with the gluon state has D² = 2 + 3 = 5, and the two
 extensions together are Q(i, ω).
-
-### The Four Pieces
-
-The account of a gauge field has four pieces: the characters, the bivectors of spacetime, the algebraic numbers,
-and the rotors that the numbers generate.
-
-| Piece | Content | For SU(3) in Four Dimensions |
-|---|---|---|
-| Characters | The solutions of D f = 0 on the group. They are the kinds of oscillation, and every wave is built from them. | The labels (a, b): the vacuum (1, 1), the quark state (2, 1), the gluon state (2, 2). |
-| Bivectors of spacetime | The generators of rotations and boosts. The volume element I turns a bivector into its dual and squares to −1, so it is the "i" of a wave. | The photon wave is F = f exp(I k·x). |
-| Algebraic numbers | Each character is a whole number of a field extension of Q. Frobenius, x → xᵖ, permutes the roots of the extension at each prime. The gauge choices are the numbers built from primes, which are the numbers of Q. The states are the numbers outside Q. | The rotations of four dimensions give Q(i), with i = I a root of x² + 1. The characters of SU(3) give Q(ω), with ω a root of x² + x + 1. |
-| Rotors | A number of the extension is an exponential, exp(stretch + I · turn), which is the form of a rotor. A wave is a rotor, and its frequencies are whole numbers that count turns. | The gluon wave lives in Q(i, ω) and has three frequencies: one for the turns of four dimensions, one for the turns of SU(3), and one for a stretch that appears only when the two are taken together. |
-
-```
-                      Q(i, ω)                         the gluon wave
-                    /    |    \
-                Q(i)   Q(√3)   Q(ω)
-           rotations   stretch   characters
-        of four dimensions       of SU(3)
-                    \    |    /
-                         Q                            the gauge choices
-```
-
-The extension Q(i, ω)/Q is the field of the 12th roots of 1. It has degree 4, and it holds a number that neither Q(i) nor Q(ω) has: √3 = −i · √−3,
-with √−3 = 2ω + 1. Its Galois group is {1, 5, 7, 11} under multiplication modulo 12, and Frobenius at a prime p
-is p modulo 12. Each of the three middle fields is the part that one element keeps: 5 keeps Q(i), 7 keeps Q(ω)
-and 11 keeps Q(√3). Each step of the chain has a case that can be checked by hand.
-
-| Statement | By Hand |
-|---|---|
-| A gauge choice is invisible. | The number 6 = 2 · 3 has the size 6 among the real numbers, 1/2 at the prime 2, 1/3 at the prime 3 and 1 at every other prime. The product is 1. |
-| Frobenius permutes the roots. | Modulo 5, 2² = −1, so I is a number and stays. Modulo 3 no number squares to −1, and I goes to −I. Modulo 7, 2³ = 1, so ω is a number and stays. Modulo 5 it is not, and ω goes to ω². |
-| A number is a rotor. | 2 − i = exp(0.8047 − 0.4636 I): the stretch is ½ log 5 and the turn is −0.4636. |
-| A state has a value of D². | A state the centre leaves alone is the vacuum times a number β, and its D² is norm(β) − 1. No number of Q(ω) has norm 2, because Frobenius at 2 swaps ω and ω². The first state above the vacuum is the gluon state, at D² = 3. |
 
 ### Langlands: The Numbers and the Waves
 
@@ -171,8 +134,8 @@ half a unit of flux per face at E = ±3.
 
 ## The Gauge Field of SU(3)
 
-The main entry is the gauge field of SU(3). Here the chain is read from D itself, with no mesh, and each of the
-four pieces has its own part below.
+The main entry is the gauge field of SU(3). Here the chain is read from D itself, with no mesh. The parts below
+follow it: the numbers and Frobenius first, then the waves, then the Fourier analysis as a whole.
 
 ### Characters as Algebraic Numbers
 
@@ -212,80 +175,15 @@ L-function is built from Frobenius on the roots alone. The states are counted by
 states of norm N is the number of ways to build N from the primes of Q(ω), less 1 at a square (3,000 of 3,000),
 and the partition function is ζ(s) L(s, χ₋₃) − ζ(2s): one particle for each prime of Q(ω), less the gauge states.
 
-The primes also generate the gauge choices, with the primes as the points of the field.
+The primes also generate the gauge choices.
 
 | | Field | Gauge Choice | Unchanged by It |
 |---|---|---|---|
 | Photon | a number at every prime | one rational number, 2^a 3^b 5^c ⋯, applied at all of them | the product of the sizes |
 | SU(3) | a group element at every prime | one group element with rational entries | the waves |
 
-### Bivectors and the Volume Element
-
-The field of the photon is one bivector F with the equation ∇F = 0. A wave is a constant bivector times an
-exponential in the volume element I:
-
-    F = f exp(I k·x),        ∇F = k f I exp(I k·x).
-
-The equation leaves one condition, k f = 0. Multiplying by k again gives k² f = 0, so k² = 0. The photon is
-massless because the condition forces it.
-
-| Role of I | Content |
-|---|---|
-| Duality | Multiplying by I turns the electric part of F into the magnetic part. I sends grade k to grade 4 − k, so a bivector stays a bivector in four dimensions only. |
-| The wave | exp(I k·x) is the oscillation. I commutes with bivectors and squares to −1. |
-| The arithmetic | I is a root of x² + 1, the i of Q(i). Frobenius moves it: I stays at p = 1 modulo 4 and goes to −I at p = 3 modulo 4. |
-
-The gluon wave has the same parts, and the group adds its characters to the exponent.
-
-| Part | Photon | Gluon |
-|---|---|---|
-| The constant piece | a bivector | a bivector with a colour state of SU(3) |
-| The exponent | I k·x | I k·x with a character of SU(3) |
-| The condition | k f = 0, from ∇ | the same line with D in place of ∇ |
-| What it gives | k² = 0 | an open target |
-
-The condition for the gluon, with D in place of ∇, is the next step of this part.
-
-### Rotors and the Frequencies of the Wave
-
-A rotor of spacetime is exp(b (stretch + I · turn)/2), with b a unit bivector. The stretch is the boost and the
-turn is the rotation. Every number of Q(i, ω) has this form.
-
-| Number | Extension | As exp(stretch + I · turn) |
-|---|---|---|
-| i | Q(i) | exp(Iπ/2): a quarter turn, the volume element |
-| ω | Q(ω) | exp(2πI/3): a third of a turn, from SU(3) |
-| ω/i | Q(i, ω) | exp(Iπ/6): a 12th of a turn, since 2π/3 − π/2 = π/6 |
-| the prime 2 − i | Q(i) | exp(0.8047 − 0.4636 I): the stretch is ½ log 5 |
-| the unit (1 + √3)/(1 + i) | Q(i, ω) | exp(0.6585 − Iπ/4): a stretch and a turn, with no prime in it |
-
-A number x of Q(i, ω) has a norm down to each middle field: γ in Q(i), β in Q(ω) and y in Q(√3). The turn of
-four dimensions θ₄ is the angle of γ, the turn of colour θ₃ is the angle of β, and the stretch t is
-½ log(y/y′), with y′ the mirror of y under √3 → −√3. A wave is an exponential in these three, with three whole
-numbers as its frequencies
-(`experiments/mesh_lfunction/pair_wave_labels.py`):
-
-    wave(x) = exp(I (2 j₄ θ₄ + 3 j₃ θ₃ + N π t / log(2 + √3))).
-
-| Frequency | Counts | Extension | Kept by Frobenius at |
-|---|---|---|---|
-| j₄ | turns of four dimensions | Q(i)/Q | p = 5 modulo 12 |
-| j₃ | turns of SU(3), its characters | Q(ω)/Q | p = 7 modulo 12 |
-| N | the stretch, which only the two together have | Q(√3)/Q | p = 11 modulo 12 |
-
-The factors 2 and 3 make the roots of 1 invisible. By hand, i has γ = −1, a half turn, and twice that is a full
-turn; ω has β = ω², and three times its angle is two full turns. Frobenius at p is p modulo 12, which is the
-pair (p modulo 4, p modulo 3): what it does to i and what it does to ω. It keeps one frequency and flips the
-other two (149 of 149 for each), and at p = 1 modulo 12 it keeps all three.
-
-The unit (1 + √3)/(1 + i) is a gauge choice that no prime generates. By hand its square is
-(2 + √3) · i · (−1): a stretch, a quarter turn in Q(i) and a half turn in Q(ω). A wave must not see it, so the
-frequencies of the waves of Q(i, ω) are the triples with
-
-    N + j₄ + j₃ even,
-
-which holds at 44 of 44 cases. The frequencies of four dimensions and of SU(3) are therefore tied: a wave that
-turns an odd number of times in one must turn or stretch in another.
+By hand, the number 6 = 2 · 3 has the size 6 among the real numbers, 1/2 at the prime 2, 1/3 at the prime 3 and
+1 at every other prime. The product is 1, so the choice is invisible.
 
 ### The Lowest States
 
@@ -335,8 +233,92 @@ at the primes are Frobenius numbers.
 | η(4z)⁶ | the square of the number of norm p in Q(i), plus its mirror | 180 of 180 primes |
 | η(3z)⁸ | the cube of the number of norm p in Q(ω), plus its mirror | 178 of 178 primes |
 
-The two sums join into one wave of Q(i, ω). With S(p) the entry of the wave (N, j₄, j₃) = (0, 1, 1)
-at p, times p^(5/2),
+### Bivectors and the Volume Element
+
+The field of the photon is one bivector F with the equation ∇F = 0. A wave is a constant bivector times an
+exponential in the volume element I:
+
+    F = f exp(I k·x),        ∇F = k f I exp(I k·x).
+
+The equation leaves one condition, k f = 0. Multiplying by k again gives k² f = 0, so k² = 0. The photon is
+massless because the condition forces it.
+
+| Role of I | Content |
+|---|---|
+| Duality | Multiplying by I turns the electric part of F into the magnetic part. I sends grade k to grade 4 − k, so a bivector stays a bivector in four dimensions only. |
+| The wave | exp(I k·x) is the oscillation. I commutes with bivectors and squares to −1. |
+| The arithmetic | I is a root of x² + 1, the i of Q(i). Frobenius moves it: I stays at p = 1 modulo 4 and goes to −I at p = 3 modulo 4. |
+
+The gluon wave has the same parts, and the group adds its characters to the exponent.
+
+| Part | Photon | Gluon |
+|---|---|---|
+| The constant piece | a bivector | a bivector with a colour state of SU(3) |
+| The exponent | I k·x | I k·x with a character of SU(3) |
+| The condition | k f = 0, from ∇ | the same line with D in place of ∇ |
+| What it gives | k² = 0 | an open target |
+
+The condition for the gluon, with D in place of ∇, is the next step of this part.
+
+### Rotors and the Frequencies of the Wave
+
+A rotor of spacetime is exp(b (stretch + I · turn)/2), with b a unit bivector. The stretch is the boost and the
+turn is the rotation. The two extensions of the gluon field together are Q(i, ω), the field of the 12th roots
+of 1, and every number of it has this form.
+
+```
+                      Q(i, ω)                         the gluon wave
+                    /    |    \
+                Q(i)   Q(√3)   Q(ω)
+           rotations   stretch   characters
+        of four dimensions       of SU(3)
+                    \    |    /
+                         Q                            the gauge choices
+```
+
+The extension Q(i, ω)/Q has degree 4, and it holds a number that neither Q(i) nor Q(ω) has: √3 = −i · √−3, with
+√−3 = 2ω + 1.
+
+| Number | Extension | As exp(stretch + I · turn) |
+|---|---|---|
+| i | Q(i) | exp(Iπ/2): a quarter turn, the volume element |
+| ω | Q(ω) | exp(2πI/3): a third of a turn, from SU(3) |
+| ω/i | Q(i, ω) | exp(Iπ/6): a 12th of a turn, since 2π/3 − π/2 = π/6 |
+| the prime 2 − i | Q(i) | exp(0.8047 − 0.4636 I): the stretch is ½ log 5 |
+| the unit (1 + √3)/(1 + i) | Q(i, ω) | exp(0.6585 − Iπ/4): a stretch and a turn, with no prime in it |
+
+A number x of Q(i, ω) has a norm down to each middle field: γ in Q(i), β in Q(ω) and y in Q(√3). The turn of
+four dimensions θ₄ is the angle of γ, the turn of colour θ₃ is the angle of β, and the stretch t is
+½ log(y/y′), with y′ the mirror of y under √3 → −√3. A wave is an exponential in these three, with three whole
+numbers as its frequencies
+(`experiments/mesh_lfunction/pair_wave_labels.py`):
+
+    wave(x) = exp(I (2 j₄ θ₄ + 3 j₃ θ₃ + N π t / log(2 + √3))).
+
+| Frequency | Counts | Extension | Kept by Frobenius at |
+|---|---|---|---|
+| j₄ | turns of four dimensions | Q(i)/Q | p = 5 modulo 12 |
+| j₃ | turns of SU(3), its characters | Q(ω)/Q | p = 7 modulo 12 |
+| N | the stretch, which only the two together have | Q(√3)/Q | p = 11 modulo 12 |
+
+The factors 2 and 3 make the roots of 1 invisible. By hand, i has γ = −1, a half turn, and twice that is a full
+turn; ω has β = ω², and three times its angle is two full turns. Frobenius at p is p modulo 12, which is the
+pair (p modulo 4, p modulo 3): what it does to i and what it does to ω. It keeps one frequency and flips the
+other two (149 of 149 for each), and at p = 1 modulo 12 it keeps all three.
+
+The unit (1 + √3)/(1 + i) is a gauge choice that no prime generates. By hand its square is
+(2 + √3) · i · (−1): a stretch, a quarter turn in Q(i) and a half turn in Q(ω). A wave must not see it, so the
+frequencies of the waves of Q(i, ω) are the triples with
+
+    N + j₄ + j₃ even,
+
+which holds at 44 of 44 cases. The frequencies of four dimensions and of SU(3) are therefore tied: a wave that
+turns an odd number of times in one must turn or stretch in another.
+
+### The Two Sides Agree
+
+The sums of the Galois side join into one wave of the harmonic side. With S(p) the entry of the wave
+(N, j₄, j₃) = (0, 1, 1) at p, times p^(5/2),
 
     S(p) = ½ × (entry of η(12z)²) × (entry of η(4z)⁶) × (entry of η(3z)⁸)
 
@@ -396,17 +378,17 @@ two holds one, a product of three holds two, and a product of four holds eight.
 
 ### The Chain
 
-| Link | Statement | Evidence for SU(3) |
-|---|---|---|
-| 1 | D induces a Fourier analysis, and its waves are its characters. | The rule for the product of two waves, at 625 of 625 pairs of labels. |
-| 2 | The characters produce algebraic numbers, in an extension of Q. | Exact algebra: x y z = 1 with 1 + ω + ω² = 0 gives Q(ω). |
-| 3 | Frobenius permutes those numbers at each prime, and the permutations generate an L-function. | 166 of 166 primes, with the product ζ(s) L(s, χ₋₃). |
-| 4 | The whole numbers of the extension produce rotor waves in the sense of Hestenes. | The three frequencies and their rule, at 44 of 44 cases. |
-| 5 | These waves are the spectrum of the harmonic side: their L-functions are the ones Frobenius generates. | The two sides agree at 365 of 365 primes. |
+The five links are stated at the head of this page. Their evidence for SU(3) is as follows.
 
-The conjecture concerns one system at a time, and it makes no claim that systems or forces are unified.
+| Link | Evidence for SU(3) |
+|---|---|
+| 1. Fourier analysis | The rule for the product of two waves, at 625 of 625 pairs of labels. |
+| 2. Algebraic numbers | Exact algebra: x y z = 1 with 1 + ω + ω² = 0 gives Q(ω). |
+| 3. Frobenius and the L-function | 166 of 166 primes, with the product ζ(s) L(s, χ₋₃). |
+| 4. Rotor waves | The three frequencies and their rule, at 44 of 44 cases. |
+| 5. The harmonic side | The two sides agree at 365 of 365 primes. |
 
-### The Extended Periodic Table
+### The Eight Parts of the Table
 
 The L-functions of physical systems form a table that classifies those systems, and the constants and
 transitions of each system are read from its L-functions. An entry is a family: an equation or a derivative with
