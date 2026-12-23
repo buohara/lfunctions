@@ -5,7 +5,9 @@
 This repository studies the L-functions of physical systems. It has two aims. The first is an extended periodic
 table, in which L-functions classify physical systems as the shells classify the elements. The second is an
 account of gauge fields built from four pieces: characters, the bivectors of spacetime, algebraic numbers, and
-the rotors that these generate. The gauge field of SU(3) is the main case.
+the rotors that these generate. The gauge field of SU(3) is the main case. The frequencies of its waves are
+built from the rotations of four dimensions and the characters of SU(3) taken together, and they live in the
+field extension Q(i, ω) of the rational numbers Q.
 
 The work is numerical. Each identity is reported with its digits, and each rule with the cases tested.
 
@@ -18,18 +20,33 @@ derivative of spacetime together with the connection of the group. Four pieces f
 |---|---|---|
 | Characters | The solutions of D f = 0 on the group. They are the kinds of oscillation, and every wave is built from them. | The labels (a, b): the vacuum (1, 1), the quark state (2, 1), the gluon state (2, 2). |
 | Bivectors of spacetime | The generators of rotations and boosts. The volume element I turns a bivector into its dual and squares to −1, so it is the "i" of a wave. | The photon wave is F = f exp(I k·x). |
-| Algebraic numbers | Each character is a whole number of a field. Frobenius, x → xᵖ, permutes the roots of the field at each prime. The gauge choices are the numbers built from primes, which are the rational numbers. The states are the numbers that are not rational. | I is a root of x² + 1, and ω, from SU(3), is a root of x² + x + 1. Frobenius sends I to ±I and ω to ω or ω². |
-| Rotors | A number of the field is an exponential, exp(stretch + I · turn), which is the form of a rotor. A wave is a rotor whose exponent holds a bivector and a character. | i = exp(Iπ/2) and ω = exp(2πI/3). The gluon wave holds both. |
+| Algebraic numbers | Each character is a whole number of a field extension of Q. Frobenius, x → xᵖ, permutes the roots of the extension at each prime. The gauge choices are the numbers built from primes, which are the numbers of Q. The states are the numbers outside Q. | The rotations of four dimensions give Q(i), with i = I a root of x² + 1. The characters of SU(3) give Q(ω), with ω a root of x² + x + 1. |
+| Rotors | A number of the extension is an exponential, exp(stretch + I · turn), which is the form of a rotor. A wave is a rotor, and its frequencies are whole numbers that count turns. | The gluon wave lives in Q(i, ω) and has three frequencies: one for the turns of four dimensions, one for the turns of SU(3), and one for a stretch that appears only when the two are taken together. |
 
 ```
-D ──► characters ──► whole numbers of a field ──► Frobenius at each prime ──► L-function
+                      Q(i, ω)                         the gluon wave
+                    /    |    \
+                Q(i)   Q(√3)   Q(ω)
+           rotations   stretch   characters
+        of four dimensions       of SU(3)
+                    \    |    /
+                         Q                            the gauge choices
+```
+
+The extension Q(i, ω)/Q has degree 4, and it holds a number that neither Q(i) nor Q(ω) has: √3 = −i · √−3,
+with √−3 = 2ω + 1. Its Galois group is {1, 5, 7, 11} under multiplication modulo 12, and Frobenius at a prime p
+is p modulo 12. Each of the three middle fields is the part that one element keeps: 5 keeps Q(i), 7 keeps Q(ω)
+and 11 keeps Q(√3).
+
+```
+D ──► characters ──► whole numbers of an extension ──► Frobenius at each prime ──► L-function
           │                     │
-          │                     └──► gauge choices: the numbers built from primes
+          │                     └──► gauge choices: the numbers of Q, built from primes
           └──► with the bivectors and I: exponentials, which are the rotors and the waves
 ```
 
-The L-function of a field is the record of Frobenius over all the primes, and the constants of the field are
-read from the numbers. Each piece has a case that can be checked by hand.
+The L-function of a gauge field is the record of Frobenius over all the primes, and the constants of the field
+are read from the numbers. Each piece has a case that can be checked by hand.
 
 | Statement | By Hand |
 |---|---|
@@ -114,38 +131,46 @@ The gluon wave has the same parts, and the group adds its characters to the expo
 
 The last entry is the conjecture for the mass.
 
-### Rotors
+### Rotors and the Frequencies of the Wave
 
 A rotor of spacetime is exp(b (stretch + I · turn)/2), with b a unit bivector. The stretch is the boost and the
-turn is the rotation. In the field of the 12th roots of 1, which holds both I and ω, every number
-has this form.
+turn is the rotation. Every number of Q(i, ω) has this form.
 
-| Number | As exp(stretch + I · turn) |
-|---|---|
-| i | exp(Iπ/2): a quarter turn, the volume element |
-| ω | exp(2πI/3): a third of a turn, from SU(3) |
-| the 12th root of 1 | exp(Iπ/6): by hand, 2π/3 − π/2 = π/6 |
-| the prime 2 − i | exp(0.8047 − 0.4636 I): the stretch is ½ log 5 |
-| the unit (1 + √3)/(1 + i) | exp(0.6585 − Iπ/4): a stretch and a turn, with no prime in it |
+| Number | Extension | As exp(stretch + I · turn) |
+|---|---|---|
+| i | Q(i) | exp(Iπ/2): a quarter turn, the volume element |
+| ω | Q(ω) | exp(2πI/3): a third of a turn, from SU(3) |
+| ω/i | Q(i, ω) | exp(Iπ/6): a 12th of a turn, since 2π/3 − π/2 = π/6 |
+| the prime 2 − i | Q(i) | exp(0.8047 − 0.4636 I): the stretch is ½ log 5 |
+| the unit (1 + √3)/(1 + i) | Q(i, ω) | exp(0.6585 − Iπ/4): a stretch and a turn, with no prime in it |
 
-A wave reads a number through its exponent, with one whole number for each of the three parts
-(`experiments/mesh_lfunction/pair_wave_labels.py`).
+A number x of Q(i, ω) has a norm down to each middle field: γ in Q(i), β in Q(ω) and y in Q(√3). The turn of
+four dimensions θ₄ is the angle of γ, the turn of colour θ₃ is the angle of β, and the stretch t is
+½ log(y/y′), with y′ the mirror of y under √3 → −√3. A wave is an exponential in these three, with three whole
+numbers as its frequencies
+(`experiments/mesh_lfunction/pair_wave_labels.py`):
 
-| Part of the Exponent | Subfield | Whole Number | Frobenius Keeps It Where |
+    wave(x) = exp(I (2 j₄ θ₄ + 3 j₃ θ₃ + N π t / log(2 + √3))).
+
+| Frequency | Counts | Extension | Kept by Frobenius at |
 |---|---|---|---|
-| The stretch | Q(√3) | N | p = 11 modulo 12 |
-| The turn of 4D | Q(i) | j₄ | p = 5 modulo 12 |
-| The turn of colour | Q(ω) | j₃ | p = 7 modulo 12 |
+| j₄ | turns of four dimensions | Q(i)/Q | p = 5 modulo 12 |
+| j₃ | turns of SU(3), its characters | Q(ω)/Q | p = 7 modulo 12 |
+| N | the stretch, which only the two together have | Q(√3)/Q | p = 11 modulo 12 |
 
-Frobenius at p is p modulo 12, which is the pair (p modulo 4, p modulo 3): what it does to I and what it does
-to ω. It keeps one part and flips the other two (149 of 149 for each), and at p = 1 modulo 12 it keeps all three.
-The unit of the table above is a gauge choice that no prime generates. By hand its square is
+The factors 2 and 3 make the roots of 1 invisible. By hand, i has γ = −1, a half turn, and twice that is a full
+turn; ω has β = ω², and three times its angle is two full turns. Frobenius at p is p modulo 12, which is the
+pair (p modulo 4, p modulo 3): what it does to i and what it does to ω. It keeps one frequency and flips the
+other two (149 of 149 for each), and at p = 1 modulo 12 it keeps all three.
+
+The unit (1 + √3)/(1 + i) is a gauge choice that no prime generates. By hand its square is
 (2 + √3) · i · (−1): a stretch, a quarter turn in Q(i) and a half turn in Q(ω). A wave must not see it, so the
-waves are the triples with
+frequencies of the waves of Q(i, ω) are the triples with
 
     N + j₄ + j₃ even,
 
-which holds at 44 of 44 cases.
+which holds at 44 of 44 cases. The frequencies of four dimensions and of SU(3) are therefore tied: a wave that
+turns an odd number of times in one must turn or stretch in another.
 
 ### The Mass Gap
 
@@ -197,20 +222,20 @@ at the primes are Frobenius numbers.
 | η(4z)⁶ | the square of the number of norm p in Q(i), plus its mirror | 180 of 180 primes |
 | η(3z)⁸ | the cube of the number of norm p in Q(ω), plus its mirror | 178 of 178 primes |
 
-The two sums join into one wave of the 12th roots of 1. With S(p) the entry of the wave (N, j₄, j₃) = (0, 1, 1)
+The two sums join into one wave of Q(i, ω). With S(p) the entry of the wave (N, j₄, j₃) = (0, 1, 1)
 at p, times p^(5/2),
 
     S(p) = ½ × (entry of η(12z)²) × (entry of η(4z)⁶) × (entry of η(3z)⁸)
 
 at 365 of 365 primes below 2,500. By hand, S(13) = ½ (−2)(10)(−70) = 700. The same construction for SU(2) stays
-in Q(i), so the 12th roots of 1 belong to SU(3) with four dimensions (`TRIED.md`).
+in Q(i), so the extension Q(i, ω) belongs to SU(3) with four dimensions (`TRIED.md`).
 
 ### Conjectures on the Gauge Field
 
 | Conjecture | Statement | Support |
 |---|---|---|
 | The points | The points of the field are the primes: a field is a number at every prime, and a gauge choice is one number built from primes, read at all of them. | The product of the sizes of a rational number is 1. |
-| The wave | Every gluon wave is a rotor, a constant piece times an exponential in I and ω, and one number of the field of the 12th roots of 1 stands behind it at every prime. | The rule for the three parts (44 of 44); the join of the two sums (365 of 365). |
+| The wave | Every gluon wave is a rotor, a constant piece times an exponential in I and ω, and one number of Q(i, ω) stands behind it at every prime. | The rule for the three parts (44 of 44); the join of the two sums (365 of 365). |
 | The mass | The square of the mass of a wave is D² of its state. | The gap at 3. The seven measured ratios are the test. |
 | Confinement | The centre leaves a state alone exactly where its number is divisible by the vacuum's number √−3. | 8,100 of 8,100 labels. |
 | Asymptotic freedom | The running and the gap come from one function. For SU(3), η(3z)⁸ has weight 4 and leading power 1/3, and 4 − 1/3 = 11/3, the coefficient of the running. | The equality holds at dimension 8 alone. |
@@ -303,7 +328,7 @@ it.
 | The electron on the 4D mesh | the photon with four more square roots |
 | A photon value on one plane | roots of 1 in the special values |
 | The electron with a free photon value | three layers: a square root, a cube root, a square root |
-| The gauge field of SU(3) in four dimensions | Q(i) from I and Q(ω) from the group: the 12th roots of 1 |
+| The gauge field of SU(3) in four dimensions | Q(i) from the rotations and Q(ω) from the characters, joined in Q(i, ω), the field of the 12th roots of 1 |
 
 An entry is read in Langlands' form. At each prime the system leaves a class in its group, and each character
 of the group applied to those classes gives one L-function.
@@ -373,11 +398,13 @@ The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 | Rotor | The exponential of a bivector. It rotates or boosts what it acts on. |
 | Frobenius | The map x → xᵖ, read modulo p. It permutes the roots of a polynomial, and the permutation gives the factor of the prime. |
 | L-function | The product over all primes of the factors that Frobenius gives. A label such as 15.a identifies its entry in the LMFDB. |
+| Field extension | A field made from Q by adding the roots of a polynomial: Q(i) adds a root of x² + 1, Q(ω) a root of x² + x + 1, and Q(i, ω) both. |
 | Label, norm | The whole numbers that name a state, read as one number of a field, and that number times its mirror. |
 | Vacuum | The state of dimension 1. Its number is the prime where the two roots coincide: √−3 in Q(ω), 1 + i in Q(i). |
 | Quark state, gluon state | The states of SU(3) of dimension 3 and 8, with the labels (2, 1) and (2, 2). |
 | D² | The square of the derivative on a state, a pure number. |
 | Stretch, turn | The two parts of the logarithm of a number: the logarithm of its size and its angle. |
+| Frequency | A whole number in the exponent of a wave, which counts turns or stretches. |
 | Step factor | The number X by which a wave is multiplied for one step along a direction of a mesh. |
 | Special value | A value of the parameter M at which the equation of a mesh degenerates. |
 | Conductor | The whole number formed from the primes at which the equation degenerates modulo p. |
