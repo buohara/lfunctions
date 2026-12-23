@@ -2,449 +2,63 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
-This repository attaches L-functions to physical systems and lists the systems in a table, by their field
-extensions and their L-functions. One chain runs through all of it.
+This repository attaches L-functions to physical systems. The method is constructive: it starts from the action
+of a system and proceeds along one chain.
 
 ```
-D ─► Fourier analysis ─► characters ─► algebraic numbers ─► Frobenius at each prime ─► L-function
-                                              │
-                                              └─► whole numbers ─► rotor waves, the spectrum of the harmonic side
+action ─► derivative D ─► characters ─► algebraic numbers ─► Frobenius at each prime ─► L-function
 ```
 
-The conjecture is this chain. A physical system is given by its derivative D, the geometric covariant
-derivative, which is an algebraic and geometric object.
+| Step | Content |
+|---|---|
+| 1. Action | A physical system is given by its action. |
+| 2. Derivative | The equation of the system follows from the action. It has the form D f = 0, and D is the derivative of the system, an algebraic and geometric object. |
+| 3. Characters | D induces a Fourier analysis, and its waves are its characters. |
+| 4. Algebraic numbers | The characters produce algebraic numbers, in a field extension of the rational numbers Q. |
+| 5. Frobenius | The map x → xᵖ permutes those numbers at each prime p. |
+| 6. L-function | The permutations generate an L-function, and its values are set against the known constants of the system. |
 
-1. D induces a Fourier analysis, and its waves are its characters.
-2. The characters produce algebraic numbers, in a field extension of the rational numbers Q.
-3. Frobenius, x → xᵖ, permutes those numbers at each prime p, and the permutations generate an L-function.
-4. The whole numbers of the extension produce rotor waves in the sense of Hestenes.
-5. These waves are the spectrum of the harmonic side of Langlands' correspondence: their L-functions are the
-   ones that Frobenius generates.
+The conjecture is that the chain can be carried out for a physical system given by its action, and that the
+whole numbers of the extension are the frequencies of its waves, written as rotors in the sense of Hestenes. In
+Langlands' correspondence Frobenius is the Galois side and these waves are the harmonic side. The conjecture
+concerns one system at a time, and it makes no claim that systems or forces are unified.
 
-The conjecture concerns one system at a time. It makes no claim that systems or forces are unified.
+The work is numerical. Each identity is reported with its digits, and each rule with the cases tested.
 
-For a gauge field, D = ∇ + A. Here ∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is
-the gauge field, a vector of spacetime with values in the generators of the group. D therefore carries two
-groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group, from A. Its
-square is a geometric product, D² = D·D + D∧D. The scalar part D·D is the wave operator with the gauge field in
-it, and the bivector part is the field strength, F = D∧D, which written out is ∇∧A + A∧A.
+## The Motivating Example
 
-The system studied most closely is the gauge field of SU(3). The work is numerical: each identity is reported
-with its digits, and each rule with the cases tested.
+The motivating example is a gauge field. Its derivative is the geometric covariant derivative, D = ∇ + A. Here
+∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is the gauge field, a vector of
+spacetime with values in the generators of the group. The square of D is a geometric product, D² = D·D + D∧D.
+The scalar part D·D is the wave operator with the gauge field in it, and the bivector part is the field
+strength, F = D∧D, which written out is ∇∧A + A∧A. The action is the scalar part of F² over spacetime, and the
+equation that follows from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
 
-## The Central Picture
-
-The chain has the same steps for an electron on a crystal net and for a gauge field.
+D carries two groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group,
+from A. Each has its characters, and the chain has the same steps for this field as for an electron on a crystal
+net.
 
 | Step | On a Mesh | For a Gauge Field |
 |---|---|---|
+| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F = D∧D. |
 | Derivative | The derivative of the mesh. | The geometric covariant derivative D = ∇ + A: the geometric derivative of spacetime with the gauge field. |
 | Characters | The step factors: a wave is multiplied by X for each step along a direction. They are the characters of the translations. | The characters of the group, with labels such as (a, b) for SU(3). |
 | Numbers | The solutions of one equation in the step factors, (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M, with M an energy or a mass. | The whole numbers of an extension: Q(i) for the rotations of four dimensions, Q(ω) for SU(3). |
 | Frobenius | The count of the solutions modulo p, which is the number of solutions that Frobenius leaves in place. | The permutation of the roots: i goes to ±i, and ω to ω or ω². |
 | L-function | Identified in the LMFDB, the public database, by a label such as 15.a. One that is absent is recorded as new. | Built from the factors that Frobenius gives, such as ζ(s) L(s, χ₋₃). |
-| Constants | Values of the L-function at whole numbers s, compared with direct sums on the mesh. | D² of each state, a pure number. |
-
-### From D to a Whole Number
-
-For the gauge field of SU(3) the chain runs from D to a whole number and its wave in six steps, once for each of
-its two groups of rotations.
-
-| Step | What Happens | Rotations of Spacetime, From ∇ | Rotations of SU(3), From A |
-|---|---|---|---|
-| D | D = ∇ + A carries two groups of rotations. | the rotors of four dimensions, generated by the bivectors | the elements of SU(3), which rotate colour |
-| Rotations | The eigenvalues of a rotation are turns. A character, a solution of D f = 0, is a sum of products of whole powers of the eigenvalues. | a quarter turn has the eigenvalues i and −i | terms x^m₁ y^m₂ z^m₃, with x y z = 1 |
-| Field extension | The exponents count turns, and a relation among the turns makes them one number of an extension. | I² = −1, so the labels (m, n) are read as m + ni in Q(i) | 1 + ω + ω² = 0, so (m₁, m₂, m₃) is m₁ + m₂ω + m₃ω² in Q(ω) |
-| Frobenius | x → xᵖ permutes the roots, which decides how p factors in the extension. | i⁵ = i, and 5 = (2 + i)(2 − i); i³ = −i, and 3 stays prime | ω⁷ = ω, and 7 = (3 + ω)(3 + ω²); ω² replaces ω at 2, and 2 stays prime |
-| Whole number | A state is a whole number of the extension, a product of those prime factors, and its norm gives D². | Z[i]: the bivector is (1 + i)(2 − i), with D² = (5 − 1)/2 = 2 | Z[ω]: the gluon state is 2 times √−3, with D² = 4 − 1 = 3 |
-| Rotor wave | A whole number is an exponential, exp(stretch + I · turn), which is the form of a rotor. A wave has whole numbers as its frequencies, which count turns. | 2 − i = exp(0.8047 − 0.4636 I) | ω = exp(2πI/3) |
-
-For the gluon both sets of labels apply. The bivector with the gluon state has D² = 2 + 3 = 5, and the two
-extensions together are Q(i, ω).
-
-### Langlands: The Numbers and the Waves
-
-| Side | Object | For SU(3) in Four Dimensions |
-|---|---|---|
-| Galois side | the factor of each prime, from Frobenius on the roots | (1 − T)² or 1 − T² with T = p⁻ˢ, and the entries of η(4z)⁶ and η(3z)⁸ |
-| Harmonic side | a wave on the numbers of the extension, with whole numbers as frequencies | wave(x) with the frequencies (j₄, j₃, N) in Q(i, ω) |
-
-Langlands' correspondence states that the two sides give one L-function: each record of Frobenius is the
-spectrum of a wave. This is measured here at 365 of 365 primes, and the rule for the frequencies at 44 of 44
-cases. The conjecture is that the wave of the harmonic side is the physical one: the Hestenes wave of the gluon
-field, F = f exp(I k·x) with a character of SU(3) in the exponent, has the frequencies (j₄, j₃, N).
-
-## The Extended Periodic Table
-
-An entry of the table is a system with its extension and its L-function. The periodic table orders the elements
-by the shells, which are representations of the rotation group, and the standard model orders the particles by
-the representations of its gauge groups. An L-function is likewise attached to a representation, so the same
-format continues into regimes the known tables do not cover: gluon fields, Feynman diagrams, and meshes of four
-and more dimensions. The table is ordered by the geometry of a system and by its group.
-
-| Entry | Extension | L-Function |
-|---|---|---|
-| SU(2) with no source | Q | ζ(s) |
-| SU(2) with a source held at a quarter turn | Q(i) | L(s, χ₋₄) |
-| SU(2) with a source held at a third of a turn | Q(ω) | L(s, χ₋₃) |
-| An electron on the square net at energy 5 | the points of a curve of genus one | 15.a |
-| A crystal net of three dimensions at a special value | one field Q(√D), among 65 possible, of which the nets counted occupy 10 | for the simple cubic net, 24.3.h.a |
-| The mesh of four dimensions at its top value | a field for each prime ℓ | 6.4.a.a |
-| The electron on the mesh of four dimensions | the photon's extension with four more square roots | the photon's, in the squares of the step factors |
-| The gauge field of SU(3) | Q(ω) | ζ(s) L(s, χ₋₃), and the form η(3z)⁸ |
-| The gauge field of SU(3) in four dimensions | Q(i, ω) | the waves with three frequencies |
-
-By hand, the solutions of D f = 0 on SU(2) have the dimensions 1, 2, 3, …, and with no source their series is
-1 + 1/2ˢ + 1/3ˢ + ⋯ = ζ(s). A source held at a quarter turn has the eigenvalues i and −i, and it puts the value
-of each character in front of its term: 1 − 1/3ˢ + 1/5ˢ − ⋯ = L(s, χ₋₄). Frobenius gives the signs: i³ = −i and
-i⁵ = i.
-
-The table has three columns so far, by the number of zeros of the L-function at its centre.
-
-| Zeros at the Centre | Constants of the System | Systems |
-|---|---|---|
-| 0 | Every constant is a value of the L-function. | The 4D mesh at its top value; the nets of two and three dimensions (29 of 29). |
-| 1 | One new constant, tied to the slope of the L-function at its centre. | 18 systems, among them the gluon surface and the four-loop Feynman diagram. |
-| 2 | Two new constants are expected. | One family, with the L-function 864.4.a.a. |
-
-The new constants occur only in four variables. This is the first measured structure that the regimes beyond
-ordinary matter have and ordinary crystals do not.
-
-## Example
-
-The simplest entry is an electron on the square net. It shows the chain on a mesh.
-
-An electron on the square net gains the factor X for each step in one direction and Y in the other, and its
-energy is E = X + 1/X + Y + 1/Y. At energy 5 the equation is
-
-```
-X + 1/X + Y + 1/Y = 5
-```
-
-| Stage | At Energy 5 |
-|---|---|
-| Count modulo a prime | Modulo 7 the values of X + 1/X for X = 1, …, 6 are 2, 6, 1, 6, 1, 5. Two of them sum to 5 only as 6 + 6, which occurs for 4 pairs (X, Y). These are the solutions that Frobenius leaves in place. |
-| Number at each prime | The equation is a curve of genus one, and its count modulo a good prime p is p − 3 − a_p. Hence a_7 = 0. The count is 12 modulo 11 and modulo 13, so a_11 = −4 and a_13 = −2. |
-| L-function | These numbers are those of the L-function 15.a in the LMFDB. |
-| Physical value | The average of 1/(5 − X − 1/X − Y − 1/Y) over all waves is 0.254049840024. It is the response of the net at the point where it is driven, and it equals a period of the curve divided by 2π. |
-| Conductor | The equation degenerates at E = −4, 0 and 4, the edges and the middle of the band. The distances from 5 are 9, 5 and 1, with prime factors 3 and 5, and the conductor is 15. |
-
-The same L-function occurs for a screened charge on the square net, and for the electron in a magnetic field of
-half a unit of flux per face at E = ±3.
-
-## The Gauge Field of SU(3)
-
-The main entry is the gauge field of SU(3). Here the chain is read from D itself, with no mesh. The parts below
-follow it: the numbers and Frobenius first, then the waves, then the Fourier analysis as a whole.
-
-### Characters as Algebraic Numbers
-
-A solution of D f = 0 on SU(3) is a sum of terms x^m₁ y^m₂ z^m₃ in the eigenvalues. Since x y z = 1, the
-exponents count only up to adding (1, 1, 1). The number m₁ + m₂ω + m₃ω² ignores exactly that, since
-1 + ω + ω² = 0. A term is therefore a whole number of Q(ω), and the field comes from the group.
-
-| Group | Condition | Relation | Numbers of the Solutions |
-|---|---|---|---|
-| photon | none | none | the whole numbers |
-| SU(2) | x y = 1 | 1 + (−1) = 0 | the whole numbers |
-| SU(3) | x y z = 1 | 1 + ω + ω² = 0 | the whole numbers of Q(ω) |
-
-| Piece | In Q(ω) | By Hand |
-|---|---|---|
-| A label (a, b) | the number a + b(1 + ω), with norm a² + ab + b² | the quark state (2, 1) is 3 + ω, norm 7 |
-| Gauge | the rational numbers times the units | 3,720 of 3,720 |
-| A state | a whole number that is not rational | |
-| The vacuum | the prime that ramifies, √−3 | (1, 1) is 2 + ω, norm 3 |
-| A state the centre leaves alone | the vacuum times a whole number β, with D² = norm(β) − 1 | the gluon state (2, 2) is 2 times the vacuum: D² = 4 − 1 = 3 |
-
-The centre leaves a label alone exactly where its number is divisible by √−3 (8,100 of 8,100), and
-D² = norm(β) − 1 holds at 2,700 of 2,700 of those.
-
-### Frobenius and the Primes
-
-Frobenius is z → zᵖ on these numbers, read modulo p. It leaves the plain whole numbers and moves ω.
-
-| Prime | ωᵖ | States of Norm p | Factor in T = p⁻ˢ |
-|---|---|---|---|
-| p = 1 modulo 3 | ω | two, a state and its mirror | (1 − T)² |
-| p = 2 modulo 3 | ω² | none | 1 − T² |
-| p = 3 | the two roots coincide | the vacuum | 1 − T |
-
-The columns agree at 166 of 166 primes from 5 to 997. The product of the inverse factors is ζ(s) L(s, χ₋₃): the
-L-function is built from Frobenius on the roots alone. The states are counted by the same primes. The number of
-states of norm N is the number of ways to build N from the primes of Q(ω), less 1 at a square (3,000 of 3,000),
-and the partition function is ζ(s) L(s, χ₋₃) − ζ(2s): one particle for each prime of Q(ω), less the gauge states.
-
-The primes also generate the gauge choices.
-
-| | Field | Gauge Choice | Unchanged by It |
-|---|---|---|---|
-| Photon | a number at every prime | one rational number, 2^a 3^b 5^c ⋯, applied at all of them | the product of the sizes |
-| SU(3) | a group element at every prime | one group element with rational entries | the waves |
-
-By hand, the number 6 = 2 · 3 has the size 6 among the real numbers, 1/2 at the prime 2, 1/3 at the prime 3 and
-1 at every other prime. The product is 1, so the choice is invisible.
-
-### The Lowest States
-
-The norms of β run 1, 3, 4, 7, 9, 12, 13.
-
-| Norm of β | State | D² | Reason |
-|---|---|---|---|
-| 1 | the vacuum | 0 | |
-| 2 | none | | Frobenius at 2 swaps ω and ω², so no number has norm 2 |
-| 3 | gauge | | √−3 squared is 3 times a unit, which is rational |
-| 4 | the gluon state, of dimension 8 | 3 | 2 times the vacuum |
-| 7 | two states of dimension 10 | 6 | a prime over 7 times the vacuum |
-
-The lowest D² above the vacuum, among the states the centre leaves alone, is 3. This is a statement about D on
-one copy of the group. For the photon the extension is Q itself: every number is rational, so every number is
-gauge, and no state lies above the vacuum. The gap of the field in four dimensions is a separate question,
-outside the conjecture.
-
-The rotors of four dimensions give the same structure in Q(i), the field of I.
-
-| | Rotors of 4D | SU(3) |
-|---|---|---|
-| Field | Q(i) | Q(ω) |
-| The vacuum | 1 + i, the prime over 2 | √−3, the prime over 3 |
-| Gauge | the rational numbers | the rational numbers |
-| D² of the vacuum times a number of norm n | (n − 1)/2 | n − 1 |
-| First states | the vector at 3/2, the bivector at 2 | the gluon state at 3 |
-
-With both sets of labels, the bivector with the gluon state has D² = 2 + 3 = 5.
-
-### The Sums of D Over Its States
-
-For each group, the sum over its states of dimension × character at one special class × q^norm is a modular
-form with a product formula (`experiments/mesh_lfunction/pair_eta_sides.py`).
-
-| Group | Special Class | Sum | First Terms | Level |
-|---|---|---|---|---|
-| Rotors of 4D | a quarter turn, the class of I | η(4z)⁶ | q − 6q⁵ + 9q⁹ | 16 |
-| SU(3) | a third of a turn, the class of ω | η(3z)⁸ | q − 8q⁴ + 20q⁷ | 9 |
-
-Both hold at 2,500 of 2,500 terms. The −6 is the bivector and the −8 is the gluon state. The exponents 6 and 8
-are the dimensions of the two groups, and the levels are powers of the primes under the two vacuums. The entries
-at the primes are Frobenius numbers.
-
-| Form | Entry at p | Test |
-|---|---|---|
-| η(4z)⁶ | the square of the number of norm p in Q(i), plus its mirror | 180 of 180 primes |
-| η(3z)⁸ | the cube of the number of norm p in Q(ω), plus its mirror | 178 of 178 primes |
-
-### Bivectors and the Volume Element
-
-The field of the photon is one bivector F with the equation ∇F = 0. A wave is a constant bivector times an
-exponential in the volume element I:
-
-    F = f exp(I k·x),        ∇F = k f I exp(I k·x).
-
-The equation leaves one condition, k f = 0. Multiplying by k again gives k² f = 0, so k² = 0. The photon is
-massless because the condition forces it.
-
-| Role of I | Content |
-|---|---|
-| Duality | Multiplying by I turns the electric part of F into the magnetic part. I sends grade k to grade 4 − k, so a bivector stays a bivector in four dimensions only. |
-| The wave | exp(I k·x) is the oscillation. I commutes with bivectors and squares to −1. |
-| The arithmetic | I is a root of x² + 1, the i of Q(i). Frobenius moves it: I stays at p = 1 modulo 4 and goes to −I at p = 3 modulo 4. |
-
-The gluon wave has the same parts, and the group adds its characters to the exponent.
-
-| Part | Photon | Gluon |
-|---|---|---|
-| The constant piece | a bivector | a bivector with a colour state of SU(3) |
-| The exponent | I k·x | I k·x with a character of SU(3) |
-| The condition | k f = 0, from ∇ | the same line with D in place of ∇ |
-| What it gives | k² = 0 | an open target |
-
-The condition for the gluon, with D in place of ∇, is the next step of this part.
-
-### Rotors and the Frequencies of the Wave
-
-A rotor of spacetime is exp(b (stretch + I · turn)/2), with b a unit bivector. The stretch is the boost and the
-turn is the rotation. The two extensions of the gluon field together are Q(i, ω), the field of the 12th roots
-of 1, and every number of it has this form.
-
-```
-                      Q(i, ω)                         the gluon wave
-                    /    |    \
-                Q(i)   Q(√3)   Q(ω)
-           rotations   stretch   characters
-        of four dimensions       of SU(3)
-                    \    |    /
-                         Q                            the gauge choices
-```
-
-The extension Q(i, ω)/Q has degree 4, and it holds a number that neither Q(i) nor Q(ω) has: √3 = −i · √−3, with
-√−3 = 2ω + 1.
-
-| Number | Extension | As exp(stretch + I · turn) |
-|---|---|---|
-| i | Q(i) | exp(Iπ/2): a quarter turn, the volume element |
-| ω | Q(ω) | exp(2πI/3): a third of a turn, from SU(3) |
-| ω/i | Q(i, ω) | exp(Iπ/6): a 12th of a turn, since 2π/3 − π/2 = π/6 |
-| the prime 2 − i | Q(i) | exp(0.8047 − 0.4636 I): the stretch is ½ log 5 |
-| the unit (1 + √3)/(1 + i) | Q(i, ω) | exp(0.6585 − Iπ/4): a stretch and a turn, with no prime in it |
-
-A number x of Q(i, ω) has a norm down to each middle field: γ in Q(i), β in Q(ω) and y in Q(√3). The turn of
-four dimensions θ₄ is the angle of γ, the turn of colour θ₃ is the angle of β, and the stretch t is
-½ log(y/y′), with y′ the mirror of y under √3 → −√3. A wave is an exponential in these three, with three whole
-numbers as its frequencies
-(`experiments/mesh_lfunction/pair_wave_labels.py`):
-
-    wave(x) = exp(I (2 j₄ θ₄ + 3 j₃ θ₃ + N π t / log(2 + √3))).
-
-| Frequency | Counts | Extension | Kept by Frobenius at |
-|---|---|---|---|
-| j₄ | turns of four dimensions | Q(i)/Q | p = 5 modulo 12 |
-| j₃ | turns of SU(3), its characters | Q(ω)/Q | p = 7 modulo 12 |
-| N | the stretch, which only the two together have | Q(√3)/Q | p = 11 modulo 12 |
-
-The factors 2 and 3 make the roots of 1 invisible. By hand, i has γ = −1, a half turn, and twice that is a full
-turn; ω has β = ω², and three times its angle is two full turns. Frobenius at p is p modulo 12, which is the
-pair (p modulo 4, p modulo 3): what it does to i and what it does to ω. It keeps one frequency and flips the
-other two (149 of 149 for each), and at p = 1 modulo 12 it keeps all three.
-
-The unit (1 + √3)/(1 + i) is a gauge choice that no prime generates. By hand its square is
-(2 + √3) · i · (−1): a stretch, a quarter turn in Q(i) and a half turn in Q(ω). A wave must not see it, so the
-frequencies of the waves of Q(i, ω) are the triples with
-
-    N + j₄ + j₃ even,
-
-which holds at 44 of 44 cases. The frequencies of four dimensions and of SU(3) are therefore tied: a wave that
-turns an odd number of times in one must turn or stretch in another.
-
-### The Two Sides Agree
-
-The sums of the Galois side join into one wave of the harmonic side. With S(p) the entry of the wave
-(N, j₄, j₃) = (0, 1, 1) at p, times p^(5/2),
-
-    S(p) = ½ × (entry of η(12z)²) × (entry of η(4z)⁶) × (entry of η(3z)⁸)
-
-at 365 of 365 primes below 2,500. By hand, S(13) = ½ (−2)(10)(−70) = 700. The same construction for SU(2) stays
-in Q(i), so the extension Q(i, ω) belongs to SU(3) with four dimensions (`TRIED.md`).
-
-### The Fourier Analysis That D Defines
-
-D is not transformed by a Fourier analysis from outside. It generates one, as ∇ generates the ordinary one.
-
-| Fourier Analysis | Generated by ∇ on a Circle | Generated by D on SU(3) |
-|---|---|---|
-| Waves | exp(I k x) | the characters (a, b) |
-| Frequencies | the whole numbers k | the whole numbers of Q(ω) |
-| D² on a wave | k² | norm/3 − 1 |
-| Lowest D² above 0, among the states the centre leaves alone | 1 | 3, the gluon state |
-| Sum over the waves with the weight norm⁻ˢ | ζ(2s) | ζ(s) L(s, χ₋₃) − ζ(2s) |
-| Sum over the waves at one point with the weight q^norm | the theta function, Σ q^(k²) | η(3z)⁸, at a third of a turn |
-| Poisson summation | the theta function at 1/t against t | the mirror symmetry of the L-function |
-| An equation with a source, D² F = J | k² F̂ = Ĵ, solved by division | (norm/3 − 1) F̂ = Ĵ, solved by division |
-| Product of two waves | the frequencies add | the frequency of one is shifted by each term of the other |
-
-In its own analysis the equation of D is algebraic, and solving it is division. By hand, the whole numbers of
-Q(ω) with the weight norm⁻ˢ sum to ζ(s) L(s, χ₋₃). The rational ones among them are the numbers n, of norm n²,
-and they sum to ζ(2s), which is the entry of the circle in the same row. The partition function of SU(3) is
-therefore the analysis of Q(ω) less the ordinary Fourier analysis: the gauge part is the Fourier analysis of the
-circle, and the states are what D adds to it. The first norms show it: 1 is rational, 3 is the vacuum, 4 is
-rational, 7 gives the quark state and its mirror, 9 is rational, and 12 is the gluon state.
-
-### The Product of Two Waves
-
-A wave of ∇ has one term, so a product adds the two frequencies. A character has several terms, and each term
-is a whole number of the extension (`experiments/mesh_lfunction/wave_product_rule.py`).
-
-| Wave | Its Terms |
-|---|---|
-| The quark state of SU(3) | 1, ω, ω²: the three cube roots of 1 |
-| Its mirror | −1, −ω, −ω² |
-| The gluon state of SU(3) | 0 twice, and the six numbers of norm 3: the vacuum's number √−3 times the six units |
-| The two spinors of four dimensions | 1, −1 and i, −i: the four units of Q(i) |
-| The vector of four dimensions | the four numbers of norm 2: the vacuum's number 1 + i times the four units |
-
-The rule: the product of the wave with the number L by a wave with the terms t is the sum of the waves with the
-numbers L + t. A number that is gauge drops out, and a number beyond a wall is reflected back and enters with a
-minus sign. The rule equals the product taken apart term by term at 625 of 625 pairs of labels of SU(3) and at
-1,296 of 1,296 pairs of labels of the rotors. Measured from the vacuum, the numbers add in the top term of every
-product (625 of 625), as the frequencies do for ∇. The terms below the top are what D adds.
-
-By hand, the quark state is 3 + ω, and its mirror shifts it by −1, −ω and −ω². The three results are 2 + ω,
-which is the vacuum; 3, which is rational and drops out; and 4 + 2ω, which is the gluon state. So the quark
-state times its mirror is the gluon state plus the vacuum, and the dimensions agree: 3 × 3 = 8 + 1.
-
-A state with no colour is a vacuum term in a product of gluon waves. One gluon wave holds none, a product of
-two holds one, a product of three holds two, and a product of four holds eight.
-
-## Conjectures
-
-### The Chain
-
-The five links are stated at the head of this page. Their evidence for SU(3) is as follows.
-
-| Link | Evidence for SU(3) |
-|---|---|
-| 1. Fourier analysis | The rule for the product of two waves, at 625 of 625 pairs of labels. |
-| 2. Algebraic numbers | Exact algebra: x y z = 1 with 1 + ω + ω² = 0 gives Q(ω). |
-| 3. Frobenius and the L-function | 166 of 166 primes, with the product ζ(s) L(s, χ₋₃). |
-| 4. Rotor waves | The three frequencies and their rule, at 44 of 44 cases. |
-| 5. The harmonic side | The two sides agree at 365 of 365 primes. |
-
-### The Eight Parts of the Table
-
-The L-functions of physical systems form a table that classifies those systems, and the constants and
-transitions of each system are read from its L-functions. An entry is a family: an equation or a derivative with
-its parameter. The conjecture has eight parts.
-
-| Part | Statement | State |
-|---|---|---|
-| Degree | The geometry sets the number of numbers per prime. | 144 of 144 cases for 2 to 5 directions, 87 of 87 for 7, 73 of 73 for 9. |
-| Transitions | A transition is a value of the parameter where the equation degenerates. | Band edges, saddle energies, touching bands, Ising critical temperatures. |
-| Conductor | The primes of the conductor are those where the parameter meets a transition. | 225 of 240 planar curves, 94 of 94 in 3D, 38 of 38 in 4D. |
-| Fingerprint | Two systems with the same L-function share their exact quantities. | 15 shared L-functions; 4 of 4 pairs of constants without a formula. |
-| Values | The values of the L-function at whole numbers s are constants of the system. | 29 of 29 special values and 14 of 14 families. |
-| Rank | The zeros of the L-function at its centre count the new constants of the system. | 18 of 18 systems with one zero. |
-| Group | The group of the L-function is the symmetry group of the system. | Holds for the geometry. Fails for the force: the group is the full symplectic group in 10 of 10 systems, whatever the force. The force appears in the field of the special values. |
-| Prediction | A row of the table predicts a property before it is computed. | Three confirmed: the rows of 7 and 9 directions, one named constant among 14 families, the slope for the gluon surface. |
-
-### Field Extensions
-
-A free field carries a small extension of Q, and an interaction stacks further extensions on it. The gauge
-choices are the numbers of Q, the states are the numbers outside Q, and the mass of a state is read from its
-norm. The entries above are the cases so far: Q for the photon, Q(√D) for a crystal net, Q(ω) for SU(3) and
-Q(i, ω) for SU(3) in four dimensions.
-
-## Results
-
-The results on the gauge field are in its section above. The table below holds further entries of the table and
-the constants read from them.
-
-| Result | Evidence |
-|---|---|
-| The three constants of first-order calculations on the 4D mesh are values of one L-function, 6.4.a.a, and its partner. One of them is F0 = γ + 4 ln 2 + 2 L(6.4.a.a, 2). | 70 digits. The formula for F0 was not found in the literature. |
-| A free field on a mesh of n directions gives n numbers per prime. The rows for 7 and 9 directions were written before they were counted. | 144 of 144 cases for n = 2 to 5, 87 of 87 for 7, 73 of 73 for 9. |
-| The running of the couplings at one loop comes out of the mesh exactly: 2/3 for the electron, 1/3 for a charged scalar, −11n/3 for the gluons of SU(n). The constants are built from L(6.4.a.a, 2). | The gluon's constant reproduces the published k1 = 2.135730074078457 of Lüscher and Weisz to 16 digits. |
-| A gauge field on a closed surface of the mesh is a free field on another mesh. | 540 of 540 values for SL(2, Z/p), 144 of 144 for SL(3, Z/p). |
-| The node rule states in advance whether a constant has a formula. | 29 of 29 special values, 14 of 14 families. |
-| The slope formula ties the slope of an L-function at its centre to four constants of the system. For the gluon surface the slope 2.3345731040 was predicted and then computed. | 18 of 18 systems, to 49 digits. |
-| The constants of the first nets all have formulas. The simple cubic net gives 3√6 L(24.3.h.a, 1)/π = 1.5163860591…, the constant of Watson. | 29 of 29 special values. |
-| Crystal nets of the RCSR database belong to 10 of the 65 possible fields Q(√D). Six constants have an L-function and no formula. | 21 of 25 nets gave an equation; constants to 50 digits. |
-| The special energies of the hopping models of graphene, silicon and copper are the energies that measured spectra quote. | 14 of 14 within 1.0 eV. |
-| The electron is the photon with four square roots. Its 16 zeros lie at the special values of the 4D mesh in groups of 1, 4, 6, 4, 1, the grades of the algebra. | Exact algebra. |
-| With the full mesh derivative, a half-turn photon value on one plane acts as a mass and brings √3 into the special values. | The constants to 45 digits. |
-| Interacting QED on a cell of two sites of the 4D mesh is solved: 344 solutions at a general mass. | 81 of 81 solutions of an independent search. |
-| The sums of the derivative of SU(3) modulo p carry the forms 14.2.a.a, 14.4.a.b, 6.4.a.a, 6.5.b.a, 6.6.a.a and 3.6.a.a. One further L-function, of degree 4 and conductor 3072, is not in the LMFDB. | 64 or more primes for each form; mirror symmetry of the new one to 61 bits. |
-| The knowledge base holds 114 planar systems with 128 L-functions of the LMFDB, 15 of them shared between areas of physics. 663 pieces are listed, 233 with a label. | [kb/INDEX.md](kb/INDEX.md), [mining/CARDS.md](mining/CARDS.md) |
-
-The full tables are in [docs/RESULTS.md](docs/RESULTS.md), every measurement is in
-[NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed are in
-[TRIED.md](experiments/mesh_lfunction/TRIED.md).
-
-## Exploration Directions
-
-### The Table of Systems
-
-The next step is a table of illustrative physical systems. For each one the operator D is written out, the chain
-is applied, and the outcome is set against a known computation. The systems run from textbook cases to lattice
-materials, quantum mechanics and field theory.
+| Constants | Values of the L-function at whole numbers s, compared with direct sums on the mesh. | D² on each character, a pure number. |
+
+By hand, for the gauge group SU(3): a character is a sum of terms x^m₁ y^m₂ z^m₃ in the eigenvalues, with
+x y z = 1. The number m₁ + m₂ω + m₃ω², with ω a root of x² + x + 1, ignores exactly the freedom that x y z = 1
+leaves, since 1 + ω + ω² = 0. A term is therefore a whole number of the extension Q(ω). Frobenius at 7 leaves ω
+in place, since ω⁷ = ω, and 7 = (3 + ω)(3 + ω²). Frobenius at 2 sends ω to ω², and 2 stays prime. The factors
+of the primes multiply to the L-function ζ(s) L(s, χ₋₃).
+
+## The Table of Systems
+
+The chain is applied to a list of illustrative physical systems. For each one the action is stated, the
+derivative D is written out, and the outcome is set against a known computation. The systems run from textbook
+cases to lattice materials, quantum mechanics and field theory.
 
 | # | Area | System | Operator D | Known Result to Match | State |
 |---|---|---|---|---|---|
@@ -470,16 +84,27 @@ materials, quantum mechanics and field theory.
 | 20 | Field theory | Photon | ∇ in four dimensions | k² = 0 | exact algebra |
 | 21 | Field theory | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | partly in the repository |
 | 22 | Field theory | Gluon field at one loop | D on the mesh of four dimensions | −11n/3, and the constant of Lüscher and Weisz | in the repository |
+| 23 | Field theory | Gauge field of SU(3) | D = ∇ + A | D² = 4/3 and 3 on its first characters, and the product 3 × 3 = 8 + 1 | in the repository |
 
-The triangular drum has the squared frequencies 3, 7, 12, 13, which are the norms of the vacuum, the quark state,
-the gluon state and the next state of SU(3): the two systems share the whole numbers of Q(ω). The oscillator
-brings SU(3) into quantum mechanics, with (N + 1)(N + 2)/2 states at level N.
+The entries marked as in the repository are recorded in [docs/RESULTS.md](docs/RESULTS.md) and in
+[NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed are in
+[TRIED.md](experiments/mesh_lfunction/TRIED.md). The worked case of the gauge field of SU(3) is in the last
+section of [docs/RESULTS.md](docs/RESULTS.md).
+
+Two rows share an extension. The squared frequencies 3, 7, 12, 13 of the triangular drum are the norms
+a² + ab + b² that label the characters of SU(3), so the two systems share the whole numbers of Q(ω). The
+oscillator in three dimensions has SU(3) as its group, with (N + 1)(N + 2)/2 states at level N.
+
+The extensions form a ladder. A free field carries a small extension of Q, and an interaction stacks further
+extensions on it: Q for the photon, one field Q(√D) for a crystal net at a special value of its parameter, Q(i)
+for the rotations of spacetime and Q(ω) for the rotations of SU(3).
 
 The columns are filled in this order.
 
 | Pass | Column | Content |
 |---|---|---|
-| First | Operator | D written out, with its source, its sign and one limit checked |
+| First | Action | the action of the system, with its source |
+| First | Derivative | D read from the action and written out, with its sign and one limit checked |
 | First | Fourier analysis | the group, and the characters that are its waves |
 | First | Algebraic numbers | the equation in the characters, and its extension of Q |
 | First | Energy from D² | how the energy of the system is read from D² on a character |
@@ -490,19 +115,15 @@ The columns are filled in this order.
 | Later | Rotor waves | the whole numbers as exponentials, and the harmonic side |
 | Later | Partition function | the partition function and the expectation values, built from the factors of the primes |
 
-### Further Directions
+## Exploration Directions
 
-1. The states with no colour. They are the vacuum terms in a product of gluon waves, and the rule for the
-   product gives the rotor labels of each. The test is the seven ratios measured in simulations of the gluon
-   field (Athenodorou and Teper, 2021): 1.437, 1.549, 1.720, 1.781, 1.856, 1.994 and 2.135 times the lowest.
-2. The Fourier analysis of D with the two rotations together: its theorems of inversion and of Poisson
-   summation in Q(i, ω), and the equation with a source solved by division.
-3. The connection of gravity. Its group is the rotor group, so the same chain applies to it.
-4. The fields of other groups. SU(3) and the rotors have a field, and SU(2) does not. The target is the rule.
-5. Interacting QED on a cell of four sites of the 4D mesh.
-6. Crystal nets: the 55 fields no net has reached, and the six constants without a formula.
-7. The slope formula for the family with two zeros.
-8. Real materials: whether materials with one label share a measured curve.
+1. The table of systems above, one pass of its columns at a time.
+2. The partition function and the expectation values of a system, built from the factors of the primes.
+3. The gauge field of SU(3): the rule for the product of two of its waves, and the comparison with the states
+   measured in simulations of the gluon field.
+4. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
+5. Interacting QED on a cell of four sites of the mesh of four dimensions.
+6. Real materials: whether materials with one L-function share a measured curve.
 
 The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 
@@ -519,23 +140,16 @@ L-functions to classify materials or their phases.
 
 | Term | Meaning |
 |---|---|
-| Character | The trace of a group element in one of its representations. Its value at 1 is the dimension. |
-| Bivector, volume element | A bivector is a directed plane, the generator of a rotation or a boost. The volume element I is the product of the four directions of spacetime. |
+| Action | The quantity whose variation gives the equation of a system. |
 | Geometric derivative | ∇, the derivative of spacetime in geometric algebra, in the sense of Hestenes. For a gauge field D = ∇ + A. |
-| Rotor | The exponential of a bivector. It rotates or boosts what it acts on. |
-| Frobenius | The map x → xᵖ, read modulo p. It permutes the roots of a polynomial, and the permutation gives the factor of the prime. |
-| L-function | The product over all primes of the factors that Frobenius gives. A label such as 15.a identifies its entry in the LMFDB. |
-| Field extension | A field made from Q by adding the roots of a polynomial: Q(i) adds a root of x² + 1, Q(ω) a root of x² + x + 1, and Q(i, ω) both. |
-| Whole number of an extension | A number a + bi in Q(i) or a + bω in Q(ω), with a and b ordinary whole numbers. The sets are written Z[i] and Z[ω]. |
-| Label, norm | The whole numbers that name a state, read as one number of a field, and that number times its mirror. |
-| Vacuum | The state of dimension 1. Its number is the prime where the two roots coincide: √−3 in Q(ω), 1 + i in Q(i). |
-| Quark state, gluon state | The states of SU(3) of dimension 3 and 8, with the labels (2, 1) and (2, 2). |
-| D² | The square of the derivative on a state, a pure number. |
-| Stretch, turn | The two parts of the logarithm of a number: the logarithm of its size and its angle. |
-| Frequency | A whole number in the exponent of a wave, which counts turns or stretches. |
+| Bivector, rotor | A bivector is a directed plane, the generator of a rotation or a boost. A rotor is the exponential of a bivector. |
+| Character | The trace of a group element in one of its representations. Its value at 1 is the dimension. On a mesh the characters of the translations are the step factors. |
 | Step factor | The number X by which a wave is multiplied for one step along a direction of a mesh. |
-| Special value | A value of the parameter M at which the equation of a mesh degenerates. |
-| Conductor | The whole number formed from the primes at which the equation degenerates modulo p. |
+| Field extension | A field made from Q by adding the roots of a polynomial: Q(i) adds a root of x² + 1, and Q(ω) a root of x² + x + 1. |
+| Whole number of an extension | A number a + bi in Q(i) or a + bω in Q(ω), with a and b ordinary whole numbers. The sets are written Z[i] and Z[ω]. |
+| Frobenius | The map x → xᵖ, read modulo p. It permutes the roots of a polynomial, and the permutation gives the factor of the prime. |
+| L-function | The product over all primes of the factors that Frobenius gives. A label such as 15.a identifies its entry in the LMFDB, the public database of L-functions. |
+| D² | The square of the derivative on a character, a pure number. |
 
 ## Repository Layout
 
