@@ -530,6 +530,68 @@ symmetry, which is a cube root of 1 and is 1 where 3 divides n, at 12 of 12 wave
 | The count | That the whole classes have one growing term, the vacuum's, is the gap restated. It is Selberg's kind of conjecture and is proved for almost all the waves with no source (Miller, 2001). |
 | The scale | In this framing a size is a logarithm: log p at a prime and log ε for a unit. The rational numbers have the units ±1 alone, so they carry no scale, as the equation carries none. The candidate for a measured pure number is frequency × mass, which does not depend on the field; it is 2π at n = 3, against 6.28(4)[21] for the gap over the pole in the simulations, and the field of ∛3 shows that the sign does not single out n = 3. The 11 of asymptotic freedom has no statement. |
 
+**The States as the Whole Numbers That Are Not Rational, and the Vacuum at the Prime That Ramifies
+(23 December 2026).** The user's angle is that D is the whole definition: its characters are the kinds of
+oscillation, its gauge choices are numbers built from primes, so D carries its own L-function, the sum over the
+oscillations factored over the primes, and the mass gap is read from that function directly. The user asked for
+a quantum field theory and a mass gap from this, "simple and elegant". The theory is built from the characters
+of D alone (`experiments/mesh_lfunction/vacuum_ramified_prime.py`).
+
+| Piece | In Q(ω) | By Hand |
+|---|---|---|
+| A label (a, b) | the whole number a + b(1 + ω), of norm a² + ab + b² | the three (2, 1) is 3 + ω, of norm 7 |
+| Gauge | the rational numbers times the units | the numbers with a = 0, b = 0 or a + b = 0, where the character vanishes: 3,720 of 3,720 |
+| A state | a whole number that is not rational | Frobenius has something to move |
+| The vacuum | the one prime that ramifies, √−3 up to a unit | (1, 1) is 2 + ω, of norm 3 |
+| A neutral state | the vacuum's number times a whole number β, with D² = norm(β) − 1 | the eight (2, 2) is 2 times the vacuum: D² = 4 − 1 = 3 |
+| The partition function | ζ(s) L(s, χ₋₃) − ζ(2s) | a free gas with one particle for each prime of Q(ω), less the gauge states |
+
+The centre does not act on a label exactly where its number is divisible by the vacuum's number (8,100 of 8,100
+labels), and D² = norm(β) − 1 holds at 2,700 of 2,700 of those. The number of states of norm N is the number
+of ways to build N from the primes of Q(ω), less 1 where N is a square, at 3,000 of 3,000 values of N.
+
+The mass gap is 3. The norms of β run 1, 3, 4, 7, 9, 12, 13.
+
+| Norm of β | State | D² | Reason |
+|---|---|---|---|
+| 1 | the vacuum | 0 | |
+| 2 | none | | Frobenius at 2 swaps ω and ω², so no number has norm 2 |
+| 3 | gauge | | the vacuum's number times itself is 3 times a unit, which is rational |
+| 4 | the eight | 3 | the prime 2 times the vacuum |
+| 7 | the ten and its mirror | 6 | a prime over 7 times the vacuum |
+
+The gluon is the prime 2 times the vacuum. The photon has no gap because its field is Q: every number is
+rational, so every number is gauge. Mass is what the rational numbers do not reach.
+
+The rotors of 4D give the same structure in Q(i). The group is SU(2) × SU(2), a label (m, n) is the whole number
+m + ni of norm m² + n², the walls are the rational numbers times the units (3,720 of 3,720), and the vacuum
+(1, 1) is 1 + i, the prime that ramifies. A label on which the centre does not act is the vacuum's number times
+γ (8,100 of 8,100), with D² = (norm(γ) − 1)/2 (4,050 of 4,050), and the count of states by norm is that of the
+gas of the primes of Q(i) less the gauge states (3,000 of 3,000).
+
+| Norm of γ | State | D² |
+|---|---|---|
+| 1 | the vacuum | 0 |
+| 2 | gauge: (1 + i)² = 2i | |
+| 4 | the vector, 2 (1 + i) | 3/2 |
+| 5 | the bivector, (1 + i)(2 − i), and its mirror | 2 |
+
+The bivector F has D² = 2, which is spin 1. The derivative D over 4D with SU(3) therefore lives in Q(i) and Q(ω)
+together, the field of the 12th roots of 1, with the vacuum at the two primes that ramify, 2 and 3. The gluon is
+the pair of the bivector and the eight.
+
+| | Rotors of 4D | SU(3) |
+|---|---|---|
+| Field | Q(i) | Q(ω) |
+| The vacuum | 1 + i, over 2 | √−3, over 3 |
+| Gauge | the rational numbers | the rational numbers |
+| D² of a neutral state | (norm − 1)/2 | norm − 1 |
+| First state | the vector, 3/2 | the eight, 3 |
+| The gluon | (1 + i)(2 − i), D² = 2 | 2 √−3, D² = 3 |
+
+The next target is the partition function of the pair and its values at whole s, which are the expectation
+values of the theory.
+
 The conjecture has eight parts, which are tested separately. The evidence for each part is given in full in
 [docs/RESULTS.md](docs/RESULTS.md).
 

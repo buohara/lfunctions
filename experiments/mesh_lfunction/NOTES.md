@@ -7548,3 +7548,41 @@ n = 3, so the value 2π of frequency × mass has no rule behind it.
 
 **Next targets.** (1) The count of the classes with whole entries by mass, the other side of the swap: the
 vacuum's growing term and what remains. (2) The 11 of asymptotic freedom in the terms of the field.
+
+## The States as the Whole Numbers That Are Not Rational, and the Vacuum at the Prime That Ramifies (2026-12-23, `vacuum_ramified_prime.py`)
+
+**The question (user).** A quantum field theory and a mass gap from D's characters alone, with the gauge
+choices as numbers built from primes, "simple and elegant".
+
+**The setup.** The label (a, b) of a character of SU(3) is the number a + b(1 + ω) of Q(ω)
+(`character_field.py`), and the vacuum (1, 1) is v = 2 + ω = −ω √−3, the prime over 3. For the rotors of 4D the
+group is SU(2) × SU(2), the label (m, n) of the two dimensions is the number m + ni of Q(i), and the vacuum
+(1, 1) is 1 + i, the prime over 2. D² is computed from the highest weight, apart from the numbers. Sign and
+limit: the three is 3 + ω, norm 7, D² = 4/3; the eight is 2v, D² = 3; the vector is 2(1 + i), D² = 3/2; the
+bivector is (1 + i)(2 − i), D² = 2.
+
+| Check | SU(3), Q(ω) | Rotors of 4D, Q(i) |
+|---|---|---|
+| The walls are the units times the rational numbers | 3,720 of 3,720 | 3,720 of 3,720 |
+| The centre does not act exactly where the vacuum's number divides | 8,100 of 8,100 | 8,100 of 8,100 |
+| D² of such a state, vacuum × β | norm(β) − 1: 2,700 of 2,700 | (norm(β) − 1)/2: 4,050 of 4,050 |
+| States of norm N = ways to build N from the primes, less 1 at a square, N to 3,000 | 3,000 of 3,000 | 3,000 of 3,000 |
+
+| Norm of β in Q(ω) | 1 | 3 | 4 | 7 | 9 | 12 | 13 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| State | (1, 1) | gauge | (2, 2) | (4, 1), (1, 4) | (3, 3) | gauge | (5, 2), (2, 5) | (4, 4) |
+| D² | 0 | | 3 | 6 | 8 | | 12 | 15 |
+
+| Norm of γ in Q(i) | 1 | 2 | 4 | 5 | 8 | 9 | 10 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| State | (1, 1) | gauge | (2, 2) | (3, 1), (1, 3) | gauge | (3, 3) | (4, 2), (2, 4) | (5, 1), (1, 5) |
+| D² | 0 | | 3/2 | 2 | | 4 | 9/2 | 6 |
+
+**Reading.** A state is a whole number that is not rational, the rational numbers are the gauge, and the vacuum
+is the prime that ramifies. The gap of SU(3) is 3: no number of Q(ω) has norm 2, since Frobenius at 2 swaps ω
+and ω², and the number of norm 3 times the vacuum is rational. The gluon is the prime 2 times the vacuum on the
+side of SU(3) and (1 + i)(2 − i) on the side of the rotors. The photon's field is Q, where every number is
+gauge. The partition function ζ(s) L(s, χ₋₃) − ζ(2s) is a free gas of the primes of Q(ω) less the gauge states.
+
+**Next targets.** (1) The partition function of the pair, in the field of the 12th roots of 1, and its values
+at whole s. (2) The running read from the pair.
