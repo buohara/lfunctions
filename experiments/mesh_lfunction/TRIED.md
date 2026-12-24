@@ -547,6 +547,14 @@ have a gap. The setup ruled out is any cause of the gap taken from the centre or
   no field. SU(2) gets no unit: 0 of 1. The setup ruled out is the unit as the reason every non-commuting
   group has a gap. The two joins are different operations (the sum of the lattices of labels and their
   product), and the unit needs the second where D's own sum for a product of groups is the first.
+- **A mass for the geometric D from one field A** (`zero_wave.py`, 24 December 2026). D·D has a least value m² > 0 when the parts of a
+  constant A share no eigenvector, but D² = D·D + F reaches 0 at a real wave for every constant A: 200 of 200 in the plane (proved
+  in lean/Stretch.lean), 100 of 100 in space, 60 of 60 in 4D, and 6 of 6 periodic fields that vary in space. The cause is the winding
+  of Σ eᵢkᵢ at large k. The setup ruled out is one field A acting on waves with all the grades; the vector part of D² and the sum over
+  A are open.
+- **A mass for the field's own waves around a fixed constant A** (`grade_zero.py`, 24 December 2026). The operator of small waves of the field holds
+  the commutator twice and is below 0 at some real wave for every constant A with a commutator: 26 of 26 for SU(2), 84 of 84 random, 10 of 10
+  for SU(3). Such an A is not at rest. The setup ruled out is A held fixed.
 
 ## Pattern so far
 

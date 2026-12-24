@@ -1934,3 +1934,57 @@ Along the field the number turns and stretches together. In the further directio
 
 **Next target.** The geometric square is D² = D·D + F, and F can cancel m²: the numbers a ± |k| of the previous section are the
 case. The question is for which A the least value stays above 0 when F is kept, and for an A that varies from point to point.
+
+## With the Curvature Kept (24 December 2026)
+
+The geometric square is D² = D·D + F. The previous section left the question of which A keep its least value above 0. For constant
+A the answer is none, in any number of directions and for any G.
+
+| Statement | Status |
+|---|---|
+| In the plane, every constant A has a real wave k with Dψ = 0 | proved in [lean/Stretch.lean](../lean/Stretch.lean) (`plane_zero_wave`); 200 of 200 random A |
+| The same in space | argument below; 100 of 100 random A, n = 2 to 6, and the forms of SU(2) of dimension 2 to 5 |
+| The same in 4D | argument below; 60 of 60 random A, n = 2 to 4 |
+| The same for a smooth periodic A that varies from point to point | argument below; 6 of 6 samples in space at the cutoff N = 2, 5 of 6 at N = 1 |
+
+**By hand, in the plane.** D joins its two halves by z + B, with z = k₁ + i k₂ and B = A₁ + i A₂. The matrix −B has an eigenvalue
+z, and its eigenvector is a wave with the number 0. The curvature is what makes the two directions into one complex number.
+
+**In space.** At large k, D is close to Σ eᵢkᵢ, and the n solutions with positive numbers turn with the direction of k. Around the
+sphere of directions they wind n times. If D were never 0, these solutions would continue to the inside of the ball, where
+the winding must be 0. As n is not 0, D is 0 at some real k. In other dimensions the winding is that of Σ eᵢkᵢ on its sphere (Bott).
+
+**For A that varies.** The family index of D over all k has the top term n, the number of components, whatever A is (Atiyah and Singer).
+A family with no zero has index 0. The method of an index that forbids a gap for every A is that of Vafa and Witten (1984).
+
+**What follows.** D·D alone has a least value above 0 at 100 of the same 100 fields in space, so F removes the m² each time. In a
+further direction where A is 0, w² = −λ², so the number w is a stretch only or 0, and 0 is reached. A mass for D cannot come from one field A,
+constant or periodic.
+
+## Which Commutators Move the Ramified Point (24 December 2026)
+
+D with the curvature kept is read on waves of one pure grade, where |Da|² = |D∧a|² + |D·a|². On scalars this is D·D.
+
+| Wave | Least value on real k is above 0 | Cases |
+|---|---|---|
+| Scalar | for every constant A whose parts share no eigenvector | proved; 26 of 26 fields of SU(2) with a commutator, 84 of 84 random |
+| Vector, SU(2) in space | never | 28 of 28, doublet and adjoint |
+| Vector, random A in space | n = 2: never; n = 3 and 4: always | 0 of 12; 24 of 24 |
+| Vector, SU(3) in its own eight, in space | always | 10 of 10 |
+| All grades together | never | previous section |
+| The field's own waves, with the commutator counted twice | below 0 for every field with a commutator | 26 of 26 for SU(2), 84 of 84 random, 10 of 10 for SU(3) |
+
+**By hand, the scalar of SU(2).** Rotations bring any constant A in space to Aᵢ = aᵢTᵢ with a₁ ≥ a₂ ≥ a₃ ≥ 0. For the doublet
+Σ(kᵢ + Aᵢ)² = k² + (a₁² + a₂² + a₃²)/4 + Σ kᵢaᵢσᵢ, whose lower number is least along the first direction:
+
+m² = (a₂² + a₃²)/4, at k = (a₁ ± √−(a₂² + a₃²))/2 when the number is 0.
+
+The largest part a₁ is a turn. The two parts that do not commute with it are the stretch. For whole aᵢ the field is that of
+√−(a₂² + a₃²), Frobenius flips the stretch and keeps the turn, and the odd primes of ramification divide a₂² + a₃².
+
+**What follows.** The commutator adds m² once in the scalar part, and the curvature takes it away in proportion to the spin of the wave: for
+A = T of spin j the aligned value is j(1 − 2s), which is j, 0 and −j for s = 0, 1/2 and 1. The own waves of the field have s = 1. A value
+below 0 is a wave that grows, so a constant A with a commutator is not at rest.
+
+**Next target.** The field A held fixed is ruled out as the source of the gap for the field's own waves. A has to move under its own D: the energy of a
+constant A(t) is |∂A|² + |[A, A]|², where each part of A gives the others the scalar m² above.

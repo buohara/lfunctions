@@ -1,4 +1,6 @@
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic
 
@@ -190,6 +192,28 @@ theorem stretch_only {A : ι → V →ₗ[ℂ] V} (hA : ∀ i, (A i).IsSymmetric
   rcases mul_eq_zero.1 him' with h' | h'
   · exact ⟨h', by rw [h'] at hle; linarith⟩
   · rw [h'] at hle; nlinarith [sq_nonneg w.re]
+
+/-! ### The geometric square in the plane, with the curvature kept -/
+
+/-- `D = e₁ (k₁ + A₁) + e₂ (k₂ + A₂)` in the plane, with `e₁ = (0, 1; 1, 0)` and `e₂ = (0, -i; i, 0)`. -/
+def plane (A₁ A₂ : V →ₗ[ℂ] V) (k₁ k₂ : ℝ) (u : V × V) : V × V :=
+  (((k₁ : ℂ) • u.2 + A₁ u.2) - Complex.I • ((k₂ : ℂ) • u.2 + A₂ u.2),
+   ((k₁ : ℂ) • u.1 + A₁ u.1) + Complex.I • ((k₂ : ℂ) • u.1 + A₂ u.1))
+
+/-- **With the curvature kept there is always a wave that only turns**, in the plane: for every constant `A`, some real
+wave has the number 0. -/
+theorem plane_zero_wave [Nontrivial V] (A₁ A₂ : V →ₗ[ℂ] V) :
+    ∃ (k₁ k₂ : ℝ) (u : V × V), u ≠ 0 ∧ plane A₁ A₂ k₁ k₂ u = 0 := by
+  obtain ⟨c, hc⟩ := Module.End.exists_eigenvalue (K := ℂ) (V := V) (A₁ + Complex.I • A₂)
+  obtain ⟨v, hv⟩ := hc.exists_hasEigenvector
+  have h : A₁ v + Complex.I • A₂ v = c • v := by simpa using hv.apply_eq_smul
+  refine ⟨-c.re, -c.im, (v, 0), fun h0 => hv.2 (congrArg Prod.fst h0), ?_⟩
+  have h2 : (((-c.re : ℝ) : ℂ) • v + A₁ v) + Complex.I • (((-c.im : ℝ) : ℂ) • v + A₂ v) = 0 := by
+    have e : (((-c.re : ℝ) : ℂ) • v + A₁ v) + Complex.I • (((-c.im : ℝ) : ℂ) • v + A₂ v) =
+        (A₁ v + Complex.I • A₂ v) - ((c.re : ℂ) + c.im * Complex.I) • v := by
+      push_cast; module
+    rw [e, Complex.re_add_im, h, sub_self]
+  simp only [plane, map_zero, smul_zero, add_zero, sub_zero, h2, Prod.mk_zero_zero]
 
 /-! ### The doublet of SU(2) -/
 
