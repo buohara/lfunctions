@@ -425,6 +425,24 @@ about 1, and a face is either spread over the group or flat. Where the two meet 
 force from a gapped one. The setup that is ruled out is SL(3, Z/N) with costs that do not follow the distance
 from 1; the idea of the ladder is not.
 
+## A Static Curvature That Turns From Place to Place (23 December 2026)
+
+`turning_curvature.py`. In a constant curvature B the lowest gluon wave of SU(2) has the energy squared B − 2B = −B. The
+guess was that a curvature that turns in space and colour averages the negative part away. It does not: the lowest
+number of −D·D − 2F is negative in 44 of 44 random static fields, from −0.12 B where the curvature turns quickly
+(√B/q = 0.22) to about −B where √B/q is 1. By hand the nine waves with k = 0 have the mean (2/3 − 16/9)⟨a²⟩ = −(10/9)⟨a²⟩
+in a weak field: D·D raises and D∧D lowers by more. The run gives −1.166 on 10 points a side and −1.121 on 14. The
+setup ruled out is a static field with curvature in space alone. With equal curvature in the two planes of 4D, F = IF,
+the constant field gives 2B − 2B = 0 by hand.
+
+## The Gap From Separate Solutions F = IF and Their Mirrors (23 December 2026)
+
+`self_dual_volume.py`, `two_solutions.py`, `mirror_pair.py`. The correlator of one solution falls as 1/x⁸, as for a
+massless field. The guess was that two solutions act on each other as charges, 1/d², and that the two kinds screen each
+other. The 1/d² term of the volume is a matter of labels (5 of 5 pairs), and the mirror pair acts as two dipoles, 1/d⁴
+with mean 0 over the relative rotor. The setup ruled out is a thin gas of solutions. Solutions that overlap, at
+sizes near L, are not covered.
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

@@ -7904,3 +7904,65 @@ L + t; a number on a wall drops out, and a number beyond a wall is reflected bac
 **Status.** The rule is the known rule for the product of two characters, written in the whole numbers of the
 extension. The next target is the mass of a state with no colour from the rotor labels of its product.
 
+
+## Two Rotors of SU(2): the Commutator Holds the Field (23 December 2026)
+
+`two_rotors.py`. One point of space with two directions carries a field (X, Y), and the step T acts on its gauge
+classes. A class has the coordinates x, y, z, the scalar parts of X, Y and XY. The sum over all fields is uniform in
+(x, y, z) on the region V² = 1 − x² − y² − z² + 2xyz ≥ 0, and the scalar part of the closed word is 1 − 2V².
+
+| States | −log(λ₁/λ₀) as g → 0 | Evidence |
+|---|---|---|
+| Neutral (even under X → −X and Y → −Y) | 1.2442 g^(2/3) | local power 0.541, 0.589, 0.618, 0.636, 0.647 from g = 0.25 down to 0.045 (grids of 64 and 96 angles) |
+| The same states with the weight of the closed word removed | g² | I₃(4/g²)/I₁(4/g²), exact |
+| One rotation of the circle (the photon) | g²/2 | I₁(1/g²)/I₀(1/g²), exact |
+| Odd under X → −X | faster than any power tested | local power 4, 6, 11, 18, 26; 8.6e-11 at g = 0.25 |
+
+By hand, X = exp(g^(2/3) x/2) turns T into exp(−g^(2/3) H) with H = p²/2 + |x × y|²/2 on six variables. The gap of H,
+computed in oscillator states, is 1.24415. The values of T extrapolate to 1.2446 with corrections in g^(4/3). The first
+neutral level is a pair in the limit, and the third gap is 1.4961. The odd states are the lowest of all: the field has
+four equal minima, X = ±1 and Y = ±1, and they are the differences between them. The law g^(2/3) at one point is known
+(Lüscher; Simon). The next target is two points of space with the wave number k.
+
+## Fields With F = IF and Their Volume (23 December 2026)
+
+`self_dual_volume.py`, SU(2), by hand and checked by quadrature. The simplest solution is fixed by eight numbers: its
+position x (4) and a scaled rotor y = s R (4), with s the size and R the turn of its frame. The squared length of a
+move is 8π²(dx² + 2 dy²)/g², so the space of solutions is flat and its volume element is d⁴x · 2π² s³ ds up to a
+constant. Its action is 8π²/g².
+
+| Statement | Value |
+|---|---|
+| Directions of the volume, SU(n) | 4n: 8 for SU(2), 12 for SU(3) |
+| The other waves | −n/3 |
+| Power of (s/L) in the weight | 4n − n/3 = 11n/3: 22/3 for SU(2), 12 − 1 = 11 for SU(3) |
+| Weight of the sizes, SU(2) | d⁴x ds s⁻⁵ (s/L)^(22/3) |
+
+The weight grows with s and has no end, so the one-solution sum holds only for s below L. The correlator of the action
+density in one solution falls as 1/x⁸, which is the power of a massless field: solutions taken one at a time give no
+gap. The results are known ('t Hooft; Callan, Dashen and Gross). The next target is the field of many solutions.
+
+**Two solutions** (`two_solutions.py`). With scaled rotors v, w, distance d = 2|τ| and relative turn φ, the two are tied
+by a quaternion q of size |v||w| sin φ/d. The volume over that of two separate solutions is
+J = N (|τ|² − |q|²)/(4|τ|⁴), N = |v|² + |w|² + 4|τ|² + 4|q|² (500 of 500 random pairs, to 7e-11), with the metric taken
+from Osborn. Far apart J = 1 + (|v|² + |w|²)/d² + …, with no dependence on the turn at that order: by hand the tie gives
++3 and the shared turn of the pair −1, and half of 2 is 1. J falls to 0 at d² = 2|v||w| sin φ. The action is 16π²/g² at every distance.
+The factor of the other waves is not included. The next target is that factor at order 1/d², then many solutions of
+both kinds, F = IF and F = −IF.
+
+**The other waves, by hand.** Where F = IF the gluon's operator has the levels of −D² four times over, apart from zero.
+The waves give det(−D²)^(−4/2) and the sum over gauges gives det(−D²)^(+1), so det(−D²)^(−1) is left. A slow scalar
+wave of the gluon's colour in one solution is r²/(r² + s²) → 1 − s²/r², so one solution scatters it with the strength
+4π²s². Two solutions then change log det(−D²) at the order |v|²|w|²/d⁴ (the s-wave part is −3|v|²|w|²/d⁴; the other
+parts of that order are not computed).
+
+**The 1/d² term is a matter of labels** (`mirror_pair.py`). The size and turn that the first solution shows near its
+own centre are y = v (1 + |w|²/(2d²)) − w (w·v)/d². For equal frames this is the size s²/(1 + s'²/d²) of 't Hooft's
+solutions. In y the volume has no term in 1/d²: (volume − 1) d² falls to 0.031, 0.002, 0.006, 0.021, 0.005 at d = 40 in
+5 of 5 random pairs, where the labels v, w leave 3.0 to 15.6. Two solutions of one kind therefore act on each other
+from the order 1/d⁴ on.
+
+**The mirror pair, F = IF with F = −IF.** The action of the sum differs from the two actions by
+(32π²/g²)(s²s'²/d⁴)(1 − 4(u·e)²), with u the relative rotor and e the direction of d (5 of 5 rotors, within 6 percent
+or 0.01 at d = 16; the rule is known). The same sum for one kind gives 0 at this order. The mean over the rotors is 0.
+This is the law of two dipoles in 4D, and dipoles do not screen: separate solutions of the two kinds give no gap.
