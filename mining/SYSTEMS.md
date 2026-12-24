@@ -188,6 +188,25 @@ and Teukolsky were taken as known. The system is under test.
 1, and the radii 3M, 4M and 6M. No source was found for the fields of the circular orbits, for complex multiplication at
 periastron 6M, for the discriminant of the Kerr quartic, or for light bending as an elliptic logarithm.
 
+## Two Open Steps Closed
+
+Recorded in [open-steps](open-steps/FINDINGS.md), 23 December 2026.
+
+- **The twist by χ₋₄ (rows 9 and 12).** In the response one character turns and the other decays. The turning one has
+  norm 1 in Q(i), and this gives the twist: 471 of 471 counts, and 36 of 36 energies outside the band. The derivation
+  predicted the untwisted curve for the density of states inside the band, 3 of 3.
+- **The orbit from D (row 26).** The action of a test body gives v·D v = 0, and the orbit curve follows exactly, without
+  waves of short wavelength. The precession from L(E, 1) agrees with Darwin's formula at 65 of 65 orbits of rank 0.
+
+Rows 9, 12 and 26 moved to the computed systems in the README on 23 December 2026, by decision of the user.
+
+## The Expanding Universe
+
+Row 27, recorded in [universe](universe/FINDINGS.md), 23 December 2026. The conformal time of a flat universe of matter
+and Λ is an integral on Y² = Ωₘu³ + Ω_Λ, which has complex multiplication by Z[ω] (known: gr-qc/0105022,
+arXiv:1411.2192). Its total is 4 L(36.a, 1) Ωₘ^(−1/3) Ω_Λ^(−1/6), 39 of 39. Against DESI DR2, 3 of 6 distances agree within 1σ
+at the densities of Planck, and the largest difference is 2.8σ.
+
 ## For the Next Round
 
 The user asked (23 December 2026) that agents try the conformal geometric algebra in five dimensions, Cl(4,1), on

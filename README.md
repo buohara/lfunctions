@@ -81,44 +81,36 @@ agree with the known ones. The numbers are those of the full record, [mining/SYS
 | 6 | Rock salt | the null vectors (1, x, x²) of the conformal algebra, and the characters k of the translations | Q(√−m) for the ions at squared distance m = k², one field for each m | for each k, L(s − 1, χ₋ₘ)/(ζ(s)ζ(2s − 2)), the Fourier coefficient of the Eisenstein series of the integer conformal rotors | the constant of Madelung, 1.7475645946331821906 | [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X), 1.74756459 |
 | 7 | Vortex lattice of a superconductor, square and triangular | the translations that commute with D = ∇ + A | Q(i), Q(ω) | ζ(s)L(s, χ₋₄), ζ(s)L(s, χ₋₃) | the constants of Abrikosov: √(2/π) exp(L′(0, χ₋₄)) = 1.1803405990 for the square and 1.1595952670 for the triangle | [published values](https://arxiv.org/abs/2206.01227) 1.1803 and 1.1596; a direct numerical state, 16 digits |
 | 8 | Slow flow past a cubic array of spheres | the same as for rock salt | the same | the same | the constant of Hasimoto, 2.8372974794806194767, and the drag coefficient 2.83729748 × (3/4π)^(1/3) = 1.7601 | Hasimoto, J. Fluid Mech. 5, 317 (1959); a direct sum over cubes, 9 digits |
+| 9 | Electron in a square crystal | the translations X, Y, with X + 1/X + Y + 1/Y = E; outside the band X turns and Y decays | Q(i), from the turning X of norm 1; the characters form an elliptic curve, 15.a at energy 5 | the L-function of the curve twisted by χ₋₄ for the response; of the curve itself for the density of states | response at energy 5: L(15.a ⊗ χ₋₄, 1)/2π = 0.2540498400, 36 of 36 energies through the period of the curve; density of states at energy 1: 4L(1)/π² = 0.1419107581, 3 of 3 energies | the classical elliptic integrals 2K(4/E)/πE and K(√(1 − E²/16))/2π²; direct integration |
 | 10 | Graphene, where the bands touch | (ω, ω²) and (ω², ω) | Q(ω) | ζ(s)L(s, χ₋₃) | the bands touch at energy 0; the mean of log\|E\| is 3√3 L(2, χ₋₃)/(4π) = 0.3230659472 | [Castro Neto et al.](https://arxiv.org/abs/0709.1163); [Wu](https://arxiv.org/abs/cond-mat/0303251) |
+| 12 | Square crystal in a magnetic field | the translations that commute with D = ∇ + A, over q atoms for a field of 1/q unit | the same, at the energy P(E) of the crystal without a field; P(E) = E² − 4 at half a unit | the same | response at half a unit of field and energy 3: 3 L(15.a ⊗ χ₋₄, 1)/2π = 0.7621495201, 4 of 4 cases through the period of the curve; the bands, 6 of 6 fields | direct solution of the q × q equation, 10 digits |
 | 14 | The three cubic crystals: simple, body-centred, face-centred | the translations X, Y, Z, on the surface where the energy is the band edge | Q(√−6), Q(i), Q(ω) | the forms 24.3.h.a, 16.3.c.a, 12.3.c.a of the LMFDB | the constants of Watson: 3√6 L(1)/π = 1.5163860592, 8 L(1)/π = 1.3932039297, 6√3 L(1)/π = 1.3446611832 | [Guttmann](https://arxiv.org/abs/1004.1435) |
 | 16 | Particle on a ring, with a constant A = 1/5 | exp(Ikθ) | Q(√5) | ζ(2s) and L(2s, χ₅) | response Σ 1/(k + 1/5)² = 12 ζ(2) + (25/2) L(2, χ₅) = 28.5668513429 | direct solution, 30 digits |
 | 17 | Molecule at a half, a third and a quarter of a turn | sin(mα/2)/sin(α/2), m = 2j + 1 | Q(i), Q(ω), Q(√−2) | L(2s, χ₋₄), L(2s, χ₋₃), L(2s, χ₋₈) | the characters are χ₋₄(m), χ₋₃(m), χ₋₈(m), 200 of 200 each; from the half turn, the share of para-hydrogen is 99.82%, 50.62% and 25.07% at 20, 77 and 300 K | [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06% |
 | 23 | SU(3), with D on the group | the labels (a, b) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | D² = 4/3 for the quark state and 3 for the gluon state, 13 of 13 characters; the quark state times its mirror is 8 + 1 | [Particle Data Group](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf) |
 | 24 | Rock salt in four dimensions | exp(2πI k·x), k a quaternion, with an alternating sign | the quaternions of Hamilton, an algebra in place of a field | ζ(s)ζ(s − 1), with a changed factor at 2 | the constant of Madelung: 4 ln 2 = 2.7725887222 for the potential 1/r², and 8(5 − 3√2)ζ(½)ζ(−½) = 1.8393990840 for 1/r | direct sum, 31 digits; the closed form of Borwein and Borwein ([Lattice Sum](https://mathworld.wolfram.com/LatticeSum.html)) |
 | 25 | Caesium chloride | the same as for rock salt, with the ions of one kind moved by ½(1, 1, 1) | the same | the same | the constant of Madelung, 1.7626747730709883979 | the published 1.762675 |
+| 26 | Gravity: orbits about a Schwarzschild mass | the energy E and the angular momentum L of a test body, which v·D v = 0 conserves, with D = h(∇) + Ω | the orbit equation is an elliptic curve over Q; circular orbits carry Q(√(r(6M − r))): Q(√2) at 4M, Q(i) at 8M, Q(ω) at 9M and 24M | that of the curve; 57.c for the orbit between 13M and 5M | precession 2√65 L(57.c, 1) − 2π = 11.2167880005 per orbit; the ratio to L(E, 1) is rational at 65 of 65 orbits of rank 0; Mercury, 42.98″ per century, through the period of the curve | the formula of Darwin, Proc. R. Soc. A 249, 180 (1959); Nobili and Will, Nature 320, 39 (1986) |
+| 27 | Expanding universe of matter and a constant Λ | exp(I k·x), with the phase of light k(x − η) and η = ∫du/Y the conformal time | Q(ω), from the symmetry u → ωu of Y² = Ωₘu³ + Ω_Λ, u = 1 + z | that of the curve 36.a | conformal time from the big bang to the infinite future: 4 L(36.a, 1) Ωₘ^(−1/3) Ω_Λ^(−1/6), 39 of 39 densities; the age, 13.80 billion years at the densities of Planck | the Γ-function formula of [Coquereaux](https://arxiv.org/abs/1411.2192); [Planck](https://arxiv.org/abs/1807.06209), 13.797 ± 0.023 |
 
-The triangular grid of resistors was a prediction. The chain gave Q(ω) in place of Q(i) before the resistances were
-computed, and 20 of 20 of them followed it. The share of para-hydrogen also uses the measured rotational constant and
-the nuclear weights 1 and 3. The mean of log|E| in graphene and the three cubic crystals are taken with hopping
-between nearest atoms, as part of the model. The vortex lattice is taken at one unit of field for each vortex.
+| Systems | Assumptions and Outside Inputs |
+|---|---|
+| 9, 10, 12, 14 | hopping between nearest atoms; for the simple and face-centred crystals, the pair of elliptic curves from known theory |
+| 7 | one unit of field for each vortex |
+| 17 | the measured rotational constant and the nuclear weights 1 and 3 |
+| 4, 6, 8, 25 | Poisson summation over the characters, the mirror of the Fourier analysis that D defines |
+| 27 | flat space, and the measured densities Ωₘ and Ω_Λ |
 
-The fields of the cubic crystals have one explanation. At a fixed energy the characters form a surface, which carries
-a pair of elliptic curves. At the band edge the two curves coincide, and the extra symmetry of that curve is the
-extension. For the body-centred crystal the pair follows from the characters and an identity of Clausen, and for the
-other two it is taken from known theory. The rule predicted the extension at three further energies, 3 of 3: Q(√−2)
-for the simple crystal at energy 2, Q(ω) for the face-centred at 0, and Q(√−7) for the body-centred at 64.
+| Prediction Made Before Its Check | Cases |
+|---|---|
+| Q(ω) for the triangular grid of resistors | 20 of 20 resistances |
+| the fields of the cubic crystals at three further energies: Q(√−2), Q(ω), Q(√−7) | 3 of 3 |
+| no twist in the density of states of the square crystal, where both characters turn | 3 of 3 energies |
 
-Rock salt, the flow past spheres and caesium chloride are taken through the conformal algebra of three dimensions.
-A point x is the null vector (1, x, x²), the integer conformal rotors act on these vectors, and their Eisenstein
-series has one Fourier coefficient for each character k, with the field Q(√−m) of its shell: 44 of 44 cases. In the
-plane the same construction gives the one field Q(i), and in four dimensions a trivial character. In three dimensions
-the field changes from shell to shell. The mirror s → 3/2 − s of these sums is Poisson summation over the characters,
-the mirror of the Fourier analysis that D defines. It is also the step that gives the transformation of θ in the heat
-in a ring, whose action needs a second field, the backward solution, to give the heat equation.
+The whole numbers of six of the fields are drawn below, with the primes coloured by Frobenius. The horizontal line
+holds the rational numbers, and the swap of the two roots is the reflection in it.
 
-The vortex lattice also carries larger extensions. A rectangle with sides 1 : √2 gives Q(√−2), and its constant is
-1.2458150115. The shapes of discriminant −23 give the roots of x³ − x − 1, which Frobenius permutes at 430 of 430
-primes, and the group of these permutations does not commute.
-
-The triangular drum and SU(3) share the whole numbers of Q(ω). The squared frequencies of the drum are the norms
-a² + ab + b² that label the characters of SU(3), and each mode of the drum divided by the lowest mode is the
-character with the same label, 64 of 64 labels.
-
-The extensions form a ladder. A free field carries a small extension of Q, and an interaction stacks further
-extensions on it: Q for the photon, one field Q(√D) for a crystal net at a special value of its parameter, Q(i)
-for the rotations of spacetime and Q(ω) for the rotations of SU(3).
+![Whole numbers of six extension fields, coloured by Frobenius](docs/figures/extension_fields.svg)
 
 ## Systems Under Test
 
@@ -126,9 +118,7 @@ In these systems one or more steps of the chain are open. Known values that were
 
 | # | System | Derivative D | Known Result to Match | Reached So Far | Open Step |
 |---|---|---|---|---|---|
-| 9 | Electron in a square crystal | ∇ with the wells of the atoms | the response at energy 5, 0.2540498400 | at each energy the characters form an elliptic curve, 15.a at energy 5, and its L-function twisted by χ₋₄ gives the value | the twist by χ₋₄, read from the value and not yet derived |
 | 11 | Kagome crystal | the same | the flat band | the band, with Q(ω); an elliptic curve at a general energy | a published constant at a general energy |
-| 12 | Square crystal in a magnetic field | ∇ + A with a constant field | the spectrum of Hofstadter | 6 of 6 fields, with Q(i) where the bands touch; at a general energy the curve of the square crystal | the same as for the square crystal |
 | 13 | Ising magnet | the characters of the group Z/2 at each atom | the critical temperature of Onsager, 2.2691853142 | T_c = √2/L(1, χ₈), 25 digits, with Q(√2) | that the transition is unique |
 | 15 | Silicon | ∇ with the wells of the atoms | the measured band energies | the numbers of states | the energies |
 | 18 | Hydrogen atom | ∇ + A on a spinor, in the form of Hestenes | levels −1/2n² with n² states; the fine structure | both; 21 of 21 [published energies](https://arxiv.org/abs/1506.01885) from Z = 1 to 110, which contain √((j + ½)² − α²) | an L-function for the energies |
@@ -136,7 +126,6 @@ In these systems one or more steps of the chain are open. Known values that were
 | 20 | Photon | ∇ in four dimensions | k² = 0 with two states | both, from the action | a constant to compare with its L-function |
 | 21 | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | ζ(2g − 2) for SU(2) with g handles, 20 digits | the surface, which comes from topology |
 | 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², 7 of 7 groups | the sum over all fields |
-| 26 | Gravity: orbits about a Schwarzschild mass | h(∇) + Ω, the derivative of gauge theory gravity in the Painlevé–Gullstrand gauge | the precession of Mercury, 42.98″ per century; the bending of light at the edge of the Sun, 1.75″; the orbits at 3M, 4M and 6M | the orbit equation is an elliptic curve with an L-function: for whole-number turning radii the precession is 2√(r₁r₂) L(E, 1)/q − 2π, q rational, 275 of 275 curves of rank 0; the circular orbits carry the fields Q(√(r(6M − r))), with Q(√2) at 4M, Q(i) at 8M and Q(ω) at 9M and 24M; an orbit with periastron at 6M has complex multiplication by Z[i] | the step from D to the orbits, through waves of short wavelength; measured orbits are matched through the period of the curve and not through an L-value |
 
 A system moves to the first table when its extension and L-function come from the characters and a known value is
 matched with no step open. Earlier results on some of these systems, obtained by counting on a mesh, are in
@@ -164,7 +153,7 @@ The steps for each system are taken in this order.
 1. The systems under test, one open step at a time.
 2. The partition function and the expectation values of a system, built from the factors of the primes.
 3. The gauge field of SU(3) and its extension ladder, described below.
-4. Gravity: the spinning (Kerr) mass, whose innermost stable orbit has a Galois group S₄ containing Q(ω), and the derivative of the Kerr field itself.
+4. Gravity: the orbits of the spinning (Kerr) mass, whose innermost stable orbit has a Galois group S₄ containing Q(ω), and the derivative of the Kerr field itself.
 5. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
 6. Interacting QED on a cell of four sites of the mesh of four dimensions.
 7. Real materials: whether materials with one L-function share a measured curve.
@@ -173,8 +162,7 @@ The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 
 ### The Gauge Field of SU(3) and Its Extension Ladder
 
-The gauge field of SU(3) was the first system explored, and the chain has been carried furthest on it. Its two
-groups of rotations give two extensions of Q, and the two together give a third.
+The rotations of spacetime and the rotations of SU(3) each give an extension of Q, and the two together give a third.
 
 ```
                       Q(i, ω)                 the 12th roots of 1: both rotations together
@@ -186,26 +174,29 @@ groups of rotations give two extensions of Q, and the two together give a third.
                          Q                    the gauge choices
 ```
 
-The results below are measured on one copy of the group.
+![The primes modulo 12, coloured by the field in which they split](docs/figures/clock12.svg)
 
-| Result | Evidence |
+The results are for one copy of the group. The full record is in the last section of [docs/RESULTS.md](docs/RESULTS.md).
+
+| Object | Rotations of SU(3), Q(ω) | Rotations of Spacetime, Q(i) | Cases, SU(3); Spacetime |
+|---|---|---|---|
+| Vacuum | √−3, the prime where the two roots coincide | 1 + i, the same | exact |
+| Gauge choices | rational numbers times the units | the same | 3,720 of 3,720 for each |
+| Energy D² | norm(β) − 1, for the character √−3 β | (norm − 1)/2 | 2,700 of 2,700; 4,050 of 4,050 |
+| First state above the vacuum | the gluon's character, D² = 3 | the bivector, D² = 2 | |
+| Sum of D over one class of characters | η(3z)⁸ | η(4z)⁶ | 2,500 of 2,500 terms each |
+
+| Further Result | Cases |
 |---|---|
-| Each character of SU(3) is a whole number of Q(ω). The label (a, b) is the number a + b(1 + ω), with norm a² + ab + b². The character of dimension 1, the vacuum, is √−3, the prime at which the two roots coincide. | exact algebra |
-| Frobenius at p leaves ω in place where p = 1 modulo 3 and sends it to ω² where p = 2 modulo 3. The factors of the primes multiply to ζ(s) L(s, χ₋₃). | 166 of 166 primes |
-| The gauge choices are the rational numbers times the units, where the character vanishes. The states are the whole numbers that are not rational. | 3,720 of 3,720 |
-| A possible mass gap. The characters that the centre of the group leaves alone are √−3 times a whole number β, and on them D² = norm(β) − 1. The norms run 1, 3, 4, 7. No number has norm 2, because 2 stays prime in Q(ω), and the number of norm 3 is rational and so gauge. The first state above the vacuum is the character of dimension 8, which is the gluon's, at D² = 3. | 8,100 of 8,100 labels for the centre; 2,700 of 2,700 for D² |
-| The rotations of spacetime give the same structure in Q(i). The vacuum is 1 + i, D² = (norm − 1)/2, and the bivector lies at D² = 2. | 4,050 of 4,050 |
-| The two extensions together are Q(i, ω), the field of the 12th roots of 1, which holds √3 = −i · √−3. A wave on its numbers has three whole numbers as frequencies: j₄ for the turns of spacetime, j₃ for the turns of SU(3), and N for a stretch. Frobenius at p is p modulo 12, and the waves are the triples with N + j₄ + j₃ even. | 149 of 149 numbers; 44 of 44 cases |
-| The sums of D over its characters at one class are the forms η(4z)⁶ for the rotations of spacetime and η(3z)⁸ for SU(3). Their entries at each prime multiply into one wave of Q(i, ω). | 2,500 of 2,500 terms for each; 365 of 365 primes |
-| The product of two characters shifts the whole number of one by each term of the other. The terms of the character of dimension 3 are 1, ω and ω². | 625 of 625 pairs of labels |
+| Frobenius at p keeps ω for p = 1 and swaps it for p = 2 modulo 3, which gives ζ(s)L(s, χ₋₃) | 166 of 166 primes |
+| A wave on Q(i, ω) has three frequencies: j₄ (spacetime), j₃ (SU(3)) and N (stretch), with N + j₄ + j₃ even | 44 of 44 |
+| The two sums of D multiply, prime by prime, into one wave of Q(i, ω) | 365 of 365 primes |
+| The product of two characters shifts the whole number of one by the terms of the other | 625 of 625 pairs |
 
-By hand, the gap: the vacuum is √−3 times 1, with D² = 1 − 1 = 0, and the gluon's character is √−3 times 2,
-with D² = 4 − 1 = 3. Between them no whole number of Q(ω) has norm 2, and the number of norm 3 gives √−3 times
-√−3 = −3, which is rational and so gauge.
-
-The gap of 3 is a statement about D on one copy of the group. Whether it is the gap of the field in four
-dimensions is open. The test is the seven ratios of states measured in simulations of the gluon field. The full
-record is in the last section of [docs/RESULTS.md](docs/RESULTS.md).
+**A possible mass gap, by hand.** The vacuum is √−3 times 1, with D² = 1 − 1 = 0, and the gluon's character is √−3
+times 2, with D² = 4 − 1 = 3. Nothing lies between: no number of Q(ω) has norm 2, and norm 3 gives √−3 · √−3 = −3,
+which is rational and so gauge. Whether this is the gap of the field in four dimensions is open. The test is the
+seven ratios of states measured in simulations of the gluon field.
 
 ## Repository Layout
 
