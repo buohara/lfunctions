@@ -63,7 +63,7 @@ leaves, since 1 + ω + ω² = 0. A term is therefore a whole number of the exten
 in place, since ω⁷ = ω, and 7 = (3 + ω)(3 + ω²). Frobenius at 2 sends ω to ω², and 2 stays prime. The factors
 of the primes multiply to the L-function ζ(s) L(s, χ₋₃).
 
-## Systems That Went Through
+## Computed Systems
 
 The chain is applied to illustrative physical systems, from textbook cases to materials, quantum mechanics and field
 theory. In the systems below the extension and the L-function came out of the characters, and the computed values
