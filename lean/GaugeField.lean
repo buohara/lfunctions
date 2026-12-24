@@ -99,7 +99,3 @@ noncomputable def pair (T : V →ₗ[𝕜] W) {μ : 𝕜} (hμ : μ ≠ 0) :
 
 end GaugeField
 
-#print axioms GaugeField.field_eq
-#print axioms GaugeField.level_gauge
-#print axioms GaugeField.index_gauge_field
-#print axioms GaugeField.pair

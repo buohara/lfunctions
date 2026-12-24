@@ -123,7 +123,3 @@ noncomputable def onWaves (d U : V →ₗ[𝕜] V) (hd : d ∘ₗ d = 0) (hU : d
 
 end OneOperator
 
-#print axioms OneOperator.norm_sq_D
-#print axioms OneOperator.halves_iff_field
-#print axioms OneOperator.toClass_bijective
-#print axioms OneOperator.onWaves

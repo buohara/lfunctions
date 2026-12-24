@@ -111,7 +111,3 @@ theorem hand_case :
 
 end Ring
 
-#print axioms Ring.pairing
-#print axioms Ring.characters_eq_cocharacters
-#print axioms Ring.residues_eq_waves
-#print axioms Ring.hand_case

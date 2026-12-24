@@ -10,8 +10,10 @@ The derivative is D = d + δ, the coboundary plus the boundary, and F = d∘d is
 | [Lattice.lean](Lattice.lean) | For any lattice in an inner product space of any finite dimension: the dual lattice exists, the pairing of a character and a cocharacter is a whole number, and the sum of f over the cocharacters equals the sum of its Fourier transform over the characters (Poisson). |
 | [LatticeHeat.lean](LatticeHeat.lean) | The same with energies: the characters m, each damped by (2π)²‖m‖², against Gaussians in the lengths ‖x + n‖ of the closed paths. |
 | [Harmonic.lean](Harmonic.lean) | The same with a function P riding on both lattices, P = Σ q ℓᵏ with each ℓ a linear form of square zero, so that ∇²P = 0. The Fourier transform hands P back times (−4πi t)ᵏ. Cases: the product of the three roots of SU(3), and (x + iy)ᵏ on the square. |
+| [Gaussian.lean](Gaussian.lean) | On Z[i], the whole numbers a + bi: with A(n) the sum of z⁴ over the numbers of norm n and a(n) = A(n)/4, a(mn) = a(m)a(n) for coprime m and n. Frobenius x → xᵖ sends i to −i at p = 3 modulo 4, where a(p) = 0, and keeps i at p = 1, where p = ππ̄ and a(p) = π⁴ + π̄⁴. |
+| [Square.lean](Square.lean) | **The two sides joined.** For f(t) = Σ z⁴ exp(−2πt\|z\|²) over Z[i]: f(1/(4t)) = (2t)⁵ f(t), and the coefficients of the same f are the A(n) above (`one_operator_two_sides`). |
 
-The theorems are Hodge's and Poisson's, the ring through Mathlib's own Poisson summation and cotangent series. Poisson summation in several dimensions is
+The theorems are those of Hodge, Poisson and Hecke, the ring through Mathlib's own Poisson summation and cotangent series. Poisson summation in several dimensions is
 proved here from Mathlib's Fourier series on the torus.
 
 ```sh
