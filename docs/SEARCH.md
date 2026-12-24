@@ -2085,7 +2085,24 @@ equivalent for a finite G:
 | A₅, the smallest finite group that satisfies it | 1, 3, 3, 4, 5 | holds: c ≥ 2 for the last four |
 | SU(2), SU(3), G₂ | the trivial one, then from 2, 3 and 7 | holds: every element is a commutator |
 
-For a continuous G, a and b generate a dense subgroup. An irreducible χ of G stays irreducible on it, and the theorem is applied there.
+**Continuous G.** Two elements never generate all of SU(2): the words in a, b and their inverses can be listed, and the elements of SU(2) cannot. On a circle,
+the multiples of a turn by an irrational fraction miss most angles and come as close as one likes to each of them. The words of a pair in SU(2) can do the same,
+and then they are dense. This is enough:
+
+1. A subspace kept by a and b is kept by every word in them.
+2. Every element of G is a limit of words. The character is continuous and a subspace of finite dimension is closed, so every element of G keeps the subspace.
+3. χ is irreducible, so the subspace is 0 or the whole, and the proof above applies.
+
+The pair has to be dense. When the residue has the eigenvalues x and 1/x, the character of SU(2) of dimension d has the eigenvalues x^(d−1), x^(d−3), …, x^(1−d), and c is
+the number of those that are not 1.
+
+| Pair in SU(2) | Its Words | Residue | c for d = 1 to 7 |
+|---|---|---|---|
+| i, j | the 8 quaternions | −1 | 0, 2, 0, 4, 0, 6, 0 |
+| random | dense for almost every pair | not 1 or −1 | 0, 2, 2, 4, 4, 6, 6 (200 of 200 pairs) |
+
+In the first row the character of dimension 3 is not irreducible on the quaternions: it splits into the three of dimension 1 besides the trivial one, each with c = 0
+([su2_conductor.py](../experiments/mesh_lfunction/su2_conductor.py)).
 
 **A₅.** For the dimensions 1, 3, 3, 4, 5 the conductors are 0, 2, 2, 2, 4 when the residue has order 3, and 0, 2, 2, 4, 4 when it has order 5: 2,280 of 2,280 generating
 pairs ([a5_conductor.py](../experiments/mesh_lfunction/a5_conductor.py)). Galois swaps the two characters of dimension 3 through √5.
@@ -2096,6 +2113,9 @@ pairs ([a5_conductor.py](../experiments/mesh_lfunction/a5_conductor.py)). Galois
 |---|---|
 | The theorem, for any group | proved, `gap` in [lean/Conductor.lean](../lean/Conductor.lean), with `rank_ne_one` for the rank |
 | Every character except the trivial one has c ≥ 2 when the commutators generate G | proved, `gap_of_commutators` |
+| The limit step, and the theorem for a continuous G with a and b whose words are dense | proved, `kept_in_the_limit` and `gap_of_dense` |
+| The same with the condition on G: the products of commutators are dense in G | proved, `gap_of_commutators_of_dense` |
+| Almost every pair in a compact connected group has dense words | classical (Auerbach 1934; Schreier and Ulam); not in Lean |
 | The equivalent forms of the condition | proved, `commutators_generate_iff` for finite G and `no_commuting_part` for a finite Galois extension |
 | Any number of cycles: c is never 1 for a residue of finite order | proved, `never_one` |
 | c = 2 for the doublet of the quaternions | proved, `quaternion_doublet` |

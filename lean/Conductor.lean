@@ -1,4 +1,5 @@
 import OneResidue
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.FieldTheory.Galois.Abelian
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.GroupTheory.Abelianization.Defs
@@ -143,19 +144,16 @@ theorem conductor_word (ρ : Representation k G V) (a b : G) :
   rw [conductor, e, range_comp_of_range_eq_top _ hs]
 
 omit [IsAlgClosed k] in
-/-- When `a` and `b` generate `G` and `ρ` is irreducible, `ρ a` and `ρ b` keep no subspace in common. -/
-theorem noCommon {ρ : Representation k G V} [ρ.IsIrreducible] {a b : G} (hab : Subgroup.closure {a, b} = ⊤) :
-    NoCommon (ρ a) (ρ b) := by
-  intro W ha hb
+/-- A subspace kept by `a` and `b` is kept by every word in `a`, `b` and their inverses. -/
+theorem kept_by_words {ρ : Representation k G V} {a b : G} {W : Submodule k V} (ha : ∀ v ∈ W, ρ a v ∈ W)
+    (hb : ∀ v ∈ W, ρ b v ∈ W) {g : G} (hg : g ∈ Subgroup.closure {a, b}) : ∀ v ∈ W, ρ g v ∈ W := by
   have hinj : ∀ g, Function.Injective (ρ g) := fun g => by
     refine Function.LeftInverse.injective (g := ρ g⁻¹) fun v => ?_
     rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
   have hmap : ∀ g, (∀ v ∈ W, ρ g v ∈ W) → W.map (ρ g) = W := fun g hg =>
     Submodule.eq_of_le_of_finrank_eq (Submodule.map_le_iff_le_comap.2 hg)
       (LinearEquiv.finrank_eq (Submodule.equivMapOfInjective _ (hinj g) W)).symm
-  have hall : ∀ g, W.map (ρ g) = W := by
-    intro g
-    have hg : g ∈ Subgroup.closure {a, b} := by rw [hab]; trivial
+  have h : W.map (ρ g) = W := by
     induction hg using Subgroup.closure_induction with
     | mem x hx =>
       rcases hx with rfl | hx
@@ -168,21 +166,34 @@ theorem noCommon {ρ : Representation k G V} [ρ.IsIrreducible] {a b : G} (hab :
       nth_rewrite 1 [← hx]
       rw [← Submodule.map_comp]; change W.map (ρ x⁻¹ * ρ x) = W
       rw [← map_mul, inv_mul_cancel, map_one]; exact Submodule.map_id W
-  let S : Subrepresentation ρ := ⟨W, fun g v hv => by rw [← hall g]; exact Submodule.mem_map_of_mem hv⟩
+  intro v hv
+  rw [← h]; exact Submodule.mem_map_of_mem hv
+
+omit [FiniteDimensional k V] [IsAlgClosed k] in
+/-- An irreducible `ρ` keeps no subspace besides 0 and the whole. -/
+theorem bot_or_top (ρ : Representation k G V) [ρ.IsIrreducible] {W : Submodule k V} (h : ∀ g, ∀ v ∈ W, ρ g v ∈ W) :
+    W = ⊥ ∨ W = ⊤ := by
+  let S : Subrepresentation ρ := ⟨W, fun g v hv => h g v hv⟩
   rcases eq_bot_or_eq_top S with h | h
   · left; exact congrArg Subrepresentation.toSubmodule h
   · right; exact congrArg Subrepresentation.toSubmodule h
 
-/-- **The gap.**  One ramified point on the surface with the cycles `a` and `b`, which generate `G`, and `ρ` irreducible of dimension `d`.
-Either `d = 1` and the conductor is 0, or `d ≥ 2` and the conductor is at least 2.  Any group, finite or not. -/
-theorem gap (ρ : Representation k G V) [ρ.IsIrreducible] {a b : G} (hab : Subgroup.closure {a, b} = ⊤) :
+omit [FiniteDimensional k V] [IsAlgClosed k] in
+theorem nontrivial (ρ : Representation k G V) [ρ.IsIrreducible] : Nontrivial V := by
+  by_contra h; rw [not_nontrivial_iff_subsingleton] at h
+  refine (bot_ne_top (α := Subrepresentation ρ)) (Subrepresentation.toSubmodule_injective ?_)
+  exact Subsingleton.elim _ _
+
+omit [IsAlgClosed k] in
+/-- When `a` and `b` generate `G` and `ρ` is irreducible, `ρ a` and `ρ b` keep no subspace in common. -/
+theorem noCommon {ρ : Representation k G V} [ρ.IsIrreducible] {a b : G} (hab : Subgroup.closure {a, b} = ⊤) :
+    NoCommon (ρ a) (ρ b) := fun _ ha hb =>
+  bot_or_top ρ fun _ => kept_by_words ha hb (by rw [hab]; trivial)
+
+/-- The gap, for any `a` and `b` that keep no subspace in common. -/
+theorem gap_of_noCommon [Nontrivial V] (ρ : Representation k G V) {a b : G} (hn : NoCommon (ρ a) (ρ b)) :
     (finrank k V = 1 ∧ conductor ρ ((OneResidue.onTorus a b).residue ()) = 0) ∨
       (2 ≤ finrank k V ∧ 2 ≤ conductor ρ ((OneResidue.onTorus a b).residue ())) := by
-  have hn := noCommon (ρ := ρ) hab
-  have hV : Nontrivial V := by
-    by_contra h; rw [not_nontrivial_iff_subsingleton] at h
-    refine (bot_ne_top (α := Subrepresentation ρ)) (Subrepresentation.toSubmodule_injective ?_)
-    exact Subsingleton.elim _ _
   have hpos : 0 < finrank k V := finrank_pos
   rw [OneResidue.residue_onTorus, conductor_word]
   by_cases h0 : ρ a * ρ b - ρ b * ρ a = 0
@@ -193,6 +204,14 @@ theorem gap (ρ : Representation k G V) [ρ.IsIrreducible] {a b : G} (hab : Subg
       rw [Ne, Submodule.finrank_eq_zero, range_eq_bot]; exact h0
     have h3 : finrank k V ≠ 1 := fun h => h0 (commute_of_one h _ _)
     omega
+
+/-- **The gap.**  One ramified point on the surface with the cycles `a` and `b`, which generate `G`, and `ρ` irreducible of dimension `d`.
+Either `d = 1` and the conductor is 0, or `d ≥ 2` and the conductor is at least 2.  Any group, finite or not. -/
+theorem gap (ρ : Representation k G V) [ρ.IsIrreducible] {a b : G} (hab : Subgroup.closure {a, b} = ⊤) :
+    (finrank k V = 1 ∧ conductor ρ ((OneResidue.onTorus a b).residue ()) = 0) ∨
+      (2 ≤ finrank k V ∧ 2 ≤ conductor ρ ((OneResidue.onTorus a b).residue ())) :=
+  have := nontrivial ρ
+  gap_of_noCommon ρ (noCommon hab)
 
 omit [IsAlgClosed k] in
 /-- When the commutators generate `G`, a character of dimension 1 is trivial. -/
@@ -215,6 +234,68 @@ theorem gap_of_commutators (hG : commutator G = ⊤) (ρ : Representation k G V)
   rcases gap ρ hab with ⟨h, -⟩ | ⟨-, h⟩
   · obtain ⟨g, hg⟩ := hρ; exact absurd (trivial_of_one hG ρ h g) hg
   · exact h
+
+/-! ### A continuous group
+
+Two elements never generate all of a continuous group, since their words can be listed.  The words can still come as close as one likes to every
+element, and that is enough. -/
+
+section Continuous
+
+variable {k V G : Type*} [NontriviallyNormedField k] [CompleteSpace k] [NormedAddCommGroup V] [NormedSpace k V] [FiniteDimensional k V]
+  [Group G] [TopologicalSpace G] {ρ : Representation k G V} (hρ : ∀ v, Continuous fun g => ρ g v)
+include hρ
+
+/-- **The limit step.**  A subspace kept by the elements of a dense set is kept by every element. -/
+theorem kept_in_the_limit {S : Set G} (hS : Dense S) {W : Submodule k V} (h : ∀ g ∈ S, ∀ v ∈ W, ρ g v ∈ W) (g : G) :
+    ∀ v ∈ W, ρ g v ∈ W := by
+  intro v hv
+  have hc : IsClosed { g | ρ g v ∈ W } := (Submodule.isClosed_of_finiteDimensional W).preimage (hρ v)
+  have hsub : closure S ⊆ { g | ρ g v ∈ W } := closure_minimal (fun g hg => h g hg v hv) hc
+  exact hsub (hS g)
+
+/-- When the words in `a` and `b` are dense in `G` and `ρ` is irreducible, `ρ a` and `ρ b` keep no subspace in common. -/
+theorem noCommon_of_dense [ρ.IsIrreducible] {a b : G} (hab : Dense (Subgroup.closure {a, b} : Set G)) :
+    NoCommon (ρ a) (ρ b) := fun _ ha hb =>
+  bot_or_top ρ (kept_in_the_limit hρ hab fun _ hg => kept_by_words ha hb hg)
+
+/-- **The gap for a continuous group**, with `a` and `b` whose words are dense in `G`. -/
+theorem gap_of_dense [IsAlgClosed k] [ρ.IsIrreducible] {a b : G} (hab : Dense (Subgroup.closure {a, b} : Set G)) :
+    (finrank k V = 1 ∧ conductor ρ ((OneResidue.onTorus a b).residue ()) = 0) ∨
+      (2 ≤ finrank k V ∧ 2 ≤ conductor ρ ((OneResidue.onTorus a b).residue ())) :=
+  have := nontrivial ρ
+  gap_of_noCommon ρ (noCommon_of_dense hρ hab)
+
+omit [CompleteSpace k] in
+/-- When the products of commutators are dense in `G`, a continuous character of dimension 1 is trivial. -/
+theorem trivial_of_one_of_dense (hG : Dense (commutator G : Set G)) (h1 : finrank k V = 1) (g : G) : ρ g = 1 := by
+  have hcomm : ∀ g ∈ commutator G, ρ g = 1 := by
+    intro g hg
+    rw [commutator_eq_closure] at hg
+    induction hg using Subgroup.closure_induction with
+    | mem x hx =>
+      obtain ⟨a, b, rfl⟩ := hx
+      rw [commutatorElement_def, ← conductor_eq_zero_iff, conductor_word, commute_of_one h1, range_zero, finrank_bot]
+    | one => exact map_one ρ
+    | mul x y _ _ hx hy => rw [map_mul, hx, hy, mul_one]
+    | inv x _ hx =>
+      have : ρ x⁻¹ * ρ x = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
+      rwa [hx, mul_one] at this
+  ext v
+  have hc : IsClosed { g | ρ g v = v } := isClosed_eq (hρ v) continuous_const
+  have hsub : closure (commutator G : Set G) ⊆ { g | ρ g v = v } :=
+    closure_minimal (fun g hg => by change ρ g v = v; rw [hcomm g hg, one_apply_eq_self]) hc
+  rw [one_apply_eq_self]; exact hsub (hG g)
+
+/-- **Every irreducible character of a continuous group except the trivial one has conductor at least 2**, when the products of commutators
+are dense in `G` and so are the words in `a` and `b`. -/
+theorem gap_of_commutators_of_dense [IsAlgClosed k] [ρ.IsIrreducible] (hG : Dense (commutator G : Set G)) (h : ∃ g, ρ g ≠ 1) {a b : G}
+    (hab : Dense (Subgroup.closure {a, b} : Set G)) : 2 ≤ conductor ρ ((OneResidue.onTorus a b).residue ()) := by
+  rcases gap_of_dense hρ hab with ⟨h1, -⟩ | ⟨-, h2⟩
+  · obtain ⟨g, hg⟩ := h; exact absurd (trivial_of_one_of_dense hρ hG h1 g) hg
+  · exact h2
+
+end Continuous
 
 /-! ### The condition on `G` -/
 
