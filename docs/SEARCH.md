@@ -1907,3 +1907,30 @@ k² + m². This is proved in [lean/Ramification.lean](../lean/Ramification.lean)
 
 **Next target.** The field A was chosen here, and the first factor, a ± |k|, is still ramified at k² = 0 and reaches the number 0 at
 k² = a². The gluon makes its own A. The question is why the first extension drops out when it does.
+
+## Stretch Only (24 December 2026)
+
+Let D = d + A in any number of directions, with A constant and in a compact group G, and D·D = −Σ (kᵢ + Aᵢ)² on the wave
+exp(i k·x) v. A real k is a turn and an imaginary k is a stretch.
+
+| Statement | Status |
+|---|---|
+| Every solution of D·D = 0 has a stretch exactly when the parts Aᵢ share no eigenvector | proved |
+| The stretch is then at least one m > 0, the same for all waves | proved |
+| In a further direction where A is 0, the number is a stretch only, for every real wave along the field | proved |
+
+The proofs are in [lean/Stretch.lean](../lean/Stretch.lean). The condition is stronger than G being non-abelian: the parts Aᵢ
+themselves must share no direction, which takes at least two of them. For A in U(1) the direction is always shared, and there is a
+wave that only turns.
+
+**The worked case.** SU(2) with a = 1, all three parts of A present:
+
+| | Along the field | In a further direction, at k = 0 |
+|---|---|---|
+| Doublet, Aᵢ = σᵢ | ±1 ± √−2 | ±√−3 |
+| Adjoint, Aᵢ = Tᵢ | ±√−2 and ±1 ± √−1 | ±√−2 |
+
+Along the field the number turns and stretches together. In the further direction the turn is gone.
+
+**Next target.** The geometric square is D² = D·D + F, and F can cancel m²: the numbers a ± |k| of the previous section are the
+case. The question is for which A the least value stays above 0 when F is kept, and for an A that varies from point to point.

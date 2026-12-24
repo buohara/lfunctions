@@ -1,5 +1,5 @@
 name = "one-operator"
-defaultTargets = ["WaveNumber", "Ramification", "OneOperator", "Ring", "GaugeField", "Lattice", "LatticeHeat", "Harmonic", "Gaussian", "Square", "Labels", "AnyDimension"]
+defaultTargets = ["Stretch", "WaveNumber", "Ramification", "OneOperator", "Ring", "GaugeField", "Lattice", "LatticeHeat", "Harmonic", "Gaussian", "Square", "Labels", "AnyDimension"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
@@ -28,3 +28,5 @@ name = "AnyDimension"
 name = "WaveNumber"
 [[lean_lib]]
 name = "Ramification"
+[[lean_lib]]
+name = "Stretch"
