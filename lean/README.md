@@ -7,8 +7,11 @@ The derivative is D = d + δ, the coboundary plus the boundary, and F = d∘d is
 | [OneOperator.lean](OneOperator.lean) | In finite dimensions, \|Dψ\|² = \|dψ\|² + \|δψ\|² + 2 Re⟨Fψ, ψ⟩. With F = 0, the solutions of Dψ = 0 and the algebraic classes (closed up to coboundaries) are the same space, and a map that commutes with d acts on both. |
 | [Ring.lean](Ring.lean) | On a ring: a wave is unchanged by one turn exactly when its frequency is a whole number; its energy is (2πk)²; the integral of dX/X for the character k over the path that winds n times is 2πI k n; the sum over characters with their energies equals the sum over cocharacters (Poisson); the poles of 1/(1 − X) at the characters sum to its expansion in waves, with the case 3.15335. |
 | [GaugeField.lean](GaugeField.lean) | For any d₀ and any gauge field a, in finite dimensions: F = (d₀a + ad₀) + aa; the levels of D do not depend on the gauge; levels away from zero come in pairs; the number of solutions minus that of its mirror is the same whole number for every a, with F zero or not. |
+| [Lattice.lean](Lattice.lean) | For any lattice in an inner product space of any finite dimension: the dual lattice exists, the pairing of a character and a cocharacter is a whole number, and the sum of f over the cocharacters equals the sum of its Fourier transform over the characters (Poisson). |
+| [LatticeHeat.lean](LatticeHeat.lean) | The same with energies: the characters m, each damped by (2π)²‖m‖², against Gaussians in the lengths ‖x + n‖ of the closed paths. |
 
-The theorems are Hodge's and Poisson's, the second through Mathlib's own Poisson summation and cotangent series.
+The theorems are Hodge's and Poisson's, the ring through Mathlib's own Poisson summation and cotangent series. Poisson summation in several dimensions is
+proved here from Mathlib's Fourier series on the torus.
 
 ```sh
 lake exe cache get && lake build     # needs elan; Mathlib takes about 8 GB
