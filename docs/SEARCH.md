@@ -2260,3 +2260,104 @@ on characters with real ν are those of Harish-Chandra. The reading of the small
 **Next targets.** The 5D conformal case in Lean, with the roots ±d/2. Then the table of the simple W with one stretch direction, which are three infinite families and one exceptional case: G, the
 roots and the smallest root for each. By hand SU(4,1) has G = U(3) and smallest root 2, for the stretch
 x → tx of its six directions, under which the seventh goes as t².
+
+## W from Words and Boundaries (24 December 2026)
+
+W is built from G by words alone. No metric, no derivative and no choice of A enters.
+
+**Boundary and coboundary.** There is one letter (g) for each element of G. The boundary of a pair is the word ∂(g, h) = (g)(h)(gh)⁻¹, which multiplies out to 1 in G. A word that
+multiplies out to 1 is called closed, and the boundaries generate all the closed words. For A with a group element on each letter, d is A read on the boundary:
+
+(dA)(g, h) = A(∂(g, h)) = A(g)A(h)A(gh)⁻¹.
+
+It is 1 everywhere exactly when A is a representation. The product contains both dA and A∧A, so there is no sum d + A to split.
+
+**W** is the group of all words with one rule: closed words commute with everything. A gauge change rescales each letter, (g) → c(g)(g), with c(g) commuting with everything. It changes the
+boundaries and leaves every commutator as it was. What survives every gauge change is the closed words made of commutators, which is H₂(G), the closed words that are not boundaries.
+
+| G | What survives in W |
+|---|---|
+| The powers of one element | nothing |
+| Two commuting swaps | z² = 1, and (a)(b) = −(b)(a): the e's of geometric algebra |
+| Two commuting elements of order 3 | z³ = 1 |
+| Two commuting steps x, y | z of infinite order |
+| The six permutations of 3 things | nothing |
+| The 60 rotations of the icosahedron | z² = 1 |
+
+By hand for the two swaps: z = (a)(b)(a)⁻¹(b)⁻¹ is closed, so (a)(b) = z(b)(a). The word (a)² is closed as well and commutes with (b), and moving (b) past (a) twice gives z² = 1.
+
+**Two ways of not commuting.** One is visible in G: two swaps of three things have a commutator that moves the things. The other is hidden from G: the half-turns about x and y commute as
+rotations, and their letters are the quaternions i and j with i j i⁻¹ j⁻¹ = −1. What survives is what W remembers and G forgets.
+
+**Space is the part G sees, and W adds area.** For the steps x and y the word x y x⁻¹ y⁻¹ goes around a unit square. G returns 1, since the walk is back at its start, and W returns z. A closed path
+is z to the power of the area it encloses, with sign.
+
+| In the picture | In W |
+|---|---|
+| Points of flat space | the elements of G, whose steps commute |
+| dx, dy | the letters x and y |
+| dx dy | the hidden element z, one for each pair of directions |
+| Curvature | the value A(x)A(y)A(x)⁻¹A(y)⁻¹ that A gives to z |
+
+**Algebraic numbers and the characters of D.** In an irreducible character of finite dimension z is one number ζ, and x y x⁻¹ = ζy. If λ is a number of y, so is ζλ. The list is finite, so ζⁿ = 1,
+and the numbers of y are the n roots of Tⁿ = c, which x permutes. With D = s x + t y, xⁿ = b and yⁿ = c,
+
+Dⁿ = b sⁿ + c tⁿ.
+
+The cross terms cancel because ζ ≠ 1. The numbers of D are the n roots of this value, and conjugation by x y⁻¹ multiplies D by ζ, so it permutes them. For n = 2 this is conjugation by dx dy, which
+sends D to −D. By hand, b = c = s = t = 1 gives D² = 2, and dx dy swaps √2 and −√2. A gauge change alters b and c, which say what field is started from, and never ζ, which says how the roots extend
+it. In this sense gauge is Galois: conjugation by an element of W permutes the roots of D.
+
+**Mass comes from G.** Let D have a letter for each direction of G as well as for each direction of space. For SU(2), with e₁, e₂, e₃ anticommuting with x and y and x² = y² = 1,
+
+D = s x + t y + Σ eₐXₐ − (i/2)e₁e₂e₃, D² = s² + t² + (d/2)².
+
+Space gives s² + t², which is 0 for the constant function. The part of G has two pieces, the sum of the squares of its X's and a constant from its commutators. The mass is what D² keeps when the space part
+is 0, and the least mass is read on the trivial character, where every X is 0 and only the constant is left.
+
+| G | Sum of squares | Constant | Total | Least mass |
+|---|---|---|---|---|
+| Circle, charge q | q² | 0 | q² | 0 |
+| SU(2), dimension d | (d² − 1)/4 | 1/4 | (d/2)² | 1/2 |
+
+The two ways of not commuting have different work. The hidden one makes the cross terms cancel, so that D² is a number with the roots ±√(s² + t² + m²). The visible one, [X₁, X₂] = iX₃, gives the term
+in which three directions meet. That term adds 1/4 to (d² − 1)/4 and completes the square, and it keeps the two roots apart. For every compact G the constant is Σf²/24 in terms of the commutators
+f, and it is 0 only when G commutes.
+
+| Part | Status |
+|---|---|
+| What survives for the powers of one element, two and three commuting swaps, two commuting elements of order 3, and the permutations of 3 things | computed from the integer boundary maps, 6 of 6 groups as stated ([words_w.py](../experiments/mesh_lfunction/words_w.py)) |
+| A closed path is z to the power of its area | 1,000 of 1,000 random closed paths |
+| Dⁿ = b sⁿ + c tⁿ, n different roots, permuted by x y⁻¹ | 70 of 70 random cases, n = 2 to 8 |
+| D² = s² + t² + (d/2)² for SU(2), and s² + t² + q² for the circle | 35 of 35 for d = 1 to 7, and 5 of 5 |
+| The part of G is never 0 for a compact G that does not commute | proved, `square`, `constant_zero_iff` and `gap` in [lean/EveryW.lean](../lean/EveryW.lean) |
+
+**Literature.** The closed words that are not boundaries are Schur's multiplier (1904), and their description by words is Hopf's formula (1942). The value for the icosahedron is Schur's. The algebra
+xⁿ = b, yⁿ = c, x y = ζ y x is the cyclic algebra of class field theory. The square of the part of G is Kostant's formula.
+
+## The Mass Is There for Every A (24 December 2026)
+
+**Theorem.** Let D have a letter for each direction of space and of a compact G, and let A be any function of any number of variables that acts on everything G turns, the vector and the letters of G. Then
+
+‖Dψ‖² = ‖(space part) ψ‖² + Σ‖X_a ψ‖² + m²‖ψ‖², m² = Σf²/24,
+
+where f are the commutators of G. So D² ≥ m² for every A, and m is 0 exactly when G commutes.
+
+**Proof.** D = S + M, where S = Σ dxᵢ(−i∂ᵢ + Aᵢ) is the space part and M is the part of G. The letters of space anticommute with those of G, and M does not change when G turns everything, so S M + M S = 0.
+Then D² = S² + M², with S² ≥ 0 and M² = ΣX² + m². The curvature of A is inside S² and nothing is asked of it.
+
+**A acts on the letters of G.** A gauge change turns the directions of G among themselves, so A acts on their letters as well as on the vector. When A acts on the vector alone, S and M no longer anticommute and
+D² can reach 0. This is the exact form in which space and G are one object.
+
+| Part | Status |
+|---|---|
+| S M + M S = 0, D² = S² + M², the length of Dψ, D² ≥ m², and m = 0 exactly when G commutes | proved for any compact G, any number of variables and any A, `anti`, `square`, `norm_D`, `mass_le` and `mass_zero_iff` in [lean/AnyField.lean](../lean/AnyField.lean) |
+| A a random function of x, y, z, SU(2) | D² ≥ d²/4 in 8 of 8, d = 1 and 2 ([words_w.py](../experiments/mesh_lfunction/words_w.py)) |
+| Least D² found over constant A, SU(2), d = 1, 2, 3 | 1/4, 1, 9/4 with A on everything; 1/4, 0, 0 with A on the vector alone |
+
+In Lean −i∂ᵢ and Aᵢ enter as symmetric operators that commute with the letters and with the X's. Smooth functions that vanish outside a bounded set are a space on which they have these properties.
+
+**Given and unknown.** In this theorem A is given and ψ is the unknown. The prize problem on Yang–Mills has A as the unknown: the solutions are functions Ψ(A) on the space of all A, the operator differentiates in A, and
+the question is the distance between its two lowest numbers.
+
+**Next target.** A as the unknown, in the smallest case, A constant. The operator is −∂²/∂A² + Σ|[Aᵢ, Aⱼ]|² on functions of the matrices Aᵢ.
