@@ -29,3 +29,7 @@ archive/docs/sampling/fonts
 
 # Downloaded datasets: fetched by `python3 -m route fetch`
 data/
+
+# Compiled from the .cpp files beside them
+mining/w-moire/sums
+mining/w-moire/sums2

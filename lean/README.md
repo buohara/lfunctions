@@ -28,6 +28,8 @@ The derivative is D = d + δ, the coboundary plus the boundary, and F = d∘d is
 The theorems are those of Hodge, Poisson and Hecke, the ring through Mathlib's own Poisson summation and cotangent series. Poisson summation in several dimensions is
 proved here from Mathlib's Fourier series on the torus.
 
+[FiveD.lean](FiveD.lean) and [FiveDTable.lean](FiveDTable.lean), on the 5D conformal algebra, are unfinished and are not part of the build. The kernel check of `square` in FiveD.lean runs out of memory.
+
 ```sh
 lake exe cache get && lake build     # needs elan; Mathlib takes about 8 GB
 ```

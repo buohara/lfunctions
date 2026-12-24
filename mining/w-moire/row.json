@@ -1,0 +1,57 @@
+{
+ "system": "chiral twisted bilayer graphene (moire), D = 2dbar + alpha A, A 2x2 non-commuting",
+ "agent": "w-moire",
+ "family": {
+  "equation": "(s - tB) psi = 0 on Z[w], layers = cosets 0, -1 of (sqrt-3); t^2 = -alpha^2",
+  "parameter": "alpha (and lam for the second harmonic)"
+ },
+ "field": "Q(w)",
+ "group": "C3 rotation on Z[w]; half turn -1 excluded (swaps layer coset with hollow)",
+ "values": {
+  "q_l": "(sqrt3/pi) sum alpha^-2l, exact to l=140",
+  "q_2..q_8": [
+   "4",
+   "96/7",
+   "40",
+   "28680/247",
+   "2206080/6517",
+   "1957475168/1983163",
+   "39948260880/13882141"
+  ],
+  "alpha1": "0.585663558389558605914250614690832010633095527420110514358935363316226564607825701497094709862312"
+ },
+ "primes": {
+  "split": "enter at honeycomb distance of the site of norm p, first power: 718/718",
+  "inert_window": "p | q_l for (p+1)/2<l<(4p+1)/3: 1240/1240",
+  "inert_entry": "(7p+1)/3: 9/9",
+  "three": "never (l<=140)",
+  "denominator_growth": "log den / l^2 -> 0.69"
+ },
+ "second_harmonic": {
+  "q_1": "2+2lam^2",
+  "q_2": "(2+4lam)^2+lam^4"
+ },
+ "square_moire": {
+  "potential": "U+ = sum_v e^{i<v,z>}, U- = sum_v v^2 e^{-i<v,z>}",
+  "alpha2": [
+   0.140399,
+   2.189892
+  ],
+  "sums_over_pi": [
+   "16",
+   "576/5",
+   "4096/5",
+   "6447616/1105"
+  ]
+ },
+ "predictions": {
+  "64_1a": "held 718/718",
+  "64_1b": "failed (inert 5 at l=12)",
+  "64_2": "held 1240/1240",
+  "64_3": "held (growth)",
+  "65": "held 50 digits; square no-go held",
+  "3": "held 3/3",
+  "4": "held 7/7",
+  "5": "rational held 4/4; zero-mode series failed"
+ }
+}

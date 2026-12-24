@@ -1,0 +1,20 @@
+{
+ "system": "triangular antiferromagnet, 120 deg order, LSWT",
+ "family": "w^2=P(t-P), t=9 Heisenberg; XXZ: w^2=(9-P)(3-3Delta+Delta P)",
+ "degree": 2,
+ "weight": 3,
+ "group": "CM by Q(sqrt-2)",
+ "lfunction": "8.3.d.a twisted by (3/.), level 288",
+ "counts": "S(p)=(3/p)a_p - (-1/p)p + 2(2/p)p + 6(-1/p), 27/27 primes",
+ "constants": {
+  "b": "sqrt3 A/48",
+  "a": "0.96606746690278044318798568559 (no closed form, 300 digits)",
+  "m": "0.261303266613165108215",
+  "m_XY": "19sqrt6 W/144+3sqrt6/(8pi^2W)-1/2=0.05146659097822",
+  "m_bcc": "(16L(8.4.a.a,2)/pi^2-1)/2=0.05931819358209"
+ },
+ "predictions": {
+  "made": 4,
+  "held": 3
+ }
+}
