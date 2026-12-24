@@ -2,66 +2,58 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
-This repository attaches L-functions to physical systems. The method is constructive: it starts from the action
-of a system and proceeds along one chain.
+This repository attaches L-functions to physical systems. The method is constructive: it starts from the group of a
+system and the number of directions the group acts on, and proceeds along one chain.
 
 ```
-action ─► derivative D ─► characters ─► algebraic numbers ─► Frobenius at each prime ─► L-function
+(G, d) ─► metric ─► W, its Cauchy formula ─► Frobenius ─► L-function ─► constant
 ```
 
 | Step | Content |
 |---|---|
-| 1. Action | A physical system is given by its action. |
-| 2. Derivative | The equation of the system follows from the action. It has the form D f = 0, and D is the derivative of the system, an algebraic and geometric object. |
-| 3. Characters | D induces a Fourier analysis, and its waves are its characters. |
-| 4. Algebraic numbers | The characters produce algebraic numbers, in a field extension of the rational numbers Q. |
-| 5. Frobenius | The map x → xᵖ permutes those numbers at each prime p. |
-| 6. L-function | The permutations generate an L-function, and its values are set against the known constants of the system. |
+| 1. (G, d) | G is the group of the system, and d is the number of directions it acts on. |
+| 2. Metric | The squared length of d directions that G leaves unchanged. When G does not split the directions there is exactly one, up to scale. |
+| 3. W | The Cauchy formula of that metric, in the geometric product of Hestenes. The metric is its denominator. Its boundary gives the waves of the system, and its residues give algebraic numbers. |
+| 4. Frobenius | The map x → xᵖ permutes those numbers at each prime p. |
+| 5. L-function | The permutations generate an L-function. |
+| 6. Constant | The values of W and of the L-function are set against the known constants of the system. |
 
-The conjecture is that the chain can be carried out for a physical system given by its action, and that the
-whole numbers of the extension are the frequencies of its waves, written as rotors in the sense of Hestenes. In
-Langlands' correspondence Frobenius is the Galois side and these waves are the harmonic side. The conjecture
-concerns one system at a time, and it makes no claim that systems or forces are unified.
+The conjecture is that the chain can be carried out for a physical system given by its group and its dimension. In
+Langlands' correspondence Frobenius is the Galois side and the waves are the harmonic side. The conjecture concerns
+one system at a time, and it makes no claim that systems or forces are unified.
 
-The work is numerical. Each identity is reported with its digits, and each rule with the cases tested.
+The work is numerical. Each identity is reported with its digits, and each rule with the cases tested. The chain is
+described in full, with the way a standard equation is translated into it, in [docs/CHAIN.md](docs/CHAIN.md).
 
-## The Motivating Example
+## Example
 
-The motivating example is a gauge field. Its derivative is the geometric covariant derivative, D = ∇ + A. Here
-∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is the gauge field, a vector of
-spacetime with values in the generators of the group. The square of the derivative, acting on A, is
+The group G is the three turns of the plane by 0, 120 and 240 degrees, and d = 2.
 
-    D² = ∇A + A².
+1. On whole coordinates one turn is (s, t) → (−t, s − t), and the next gives (t − s, −s).
+2. The square of the first coordinate, summed over the three turns, is s² + t² + (t − s)² = 2(s² − st + t²). The
+   metric is s² − st + t².
+3. The Cauchy formula of a vector v is v⁻¹ = v/v². Its denominator is s² − st + t² = (s + tω)(s + tω²), with ω a root
+   of x² + x + 1, so the numbers lie in the extension Q(ω).
+4. Frobenius at 7 leaves ω in place, since ω⁷ = ω, and the denominator splits modulo 7. Frobenius at 5 swaps ω and
+   ω², and it does not split.
+5. The factors of the primes multiply to the L-function ζ(s)L(s, χ₋₃).
 
-The product is geometric, so this holds a scalar part, ∇·A + A·A, and a bivector part. The field F is the bivector
-part:
+## The Table by Group and Dimension
 
-    F = ∇∧A + A∧A.
+The square of the volume element I of the metric gives the extension. For even d it is Q(√I²), and G alone fixes it. For
+d = 3 it changes with the squared length m.
 
-The scalar part depends on the gauge choice, and F is the part that transforms as a field. For the photon with
-∇·A = 0, the linear part ∇A is the F = ∇A of Hestenes. On a wave f the square of D is
-D² f = (∇² + 2A·∇) f + (∇·A + A·A) f + F f. The action is the scalar part of F² over spacetime, and the equation that
-follows from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
+| G | d | Metric | I² | Extension | L-Function | Systems |
+|---|---|---|---|---|---|---|
+| quarter turn | 2 | s² + t² | −1 | Q(i) | ζ(s)L(s, χ₋₄) | square drum, checkerboard of charges, square vortex lattice |
+| three turns | 2 | s² − st + t² | −3/4 | Q(ω) | ζ(s)L(s, χ₋₃) | triangular drum, triangular vortex lattice, graphene, SU(3) |
+| turns of the cube | 3 | s² + t² + u² | −1 | Q(√−m) | one for each m | rock salt, caesium chloride, slow flow past spheres |
+| quaternions | 4 | s² + t² + u² + w² | 1 | Q | ζ(s)ζ(s − 1), with a changed factor at 2 | rock salt in four dimensions |
 
-D carries two groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group,
-from A. Each has its characters, and the chain has the same steps for this field as for an electron on a crystal
-net.
-
-| Step | On a Mesh | For a Gauge Field |
-|---|---|---|
-| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F the bivector part of D². |
-| Derivative | The derivative of the mesh. | The geometric covariant derivative D = ∇ + A: the geometric derivative of spacetime with the gauge field. |
-| Characters | The step factors: a wave is multiplied by X for each step along a direction. They are the characters of the translations. | The characters of the group, with labels such as (a, b) for SU(3). |
-| Numbers | The solutions of one equation in the step factors, (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M, with M an energy or a mass. | The whole numbers of an extension: Q(i) for the rotations of four dimensions, Q(ω) for SU(3). |
-| Frobenius | The count of the solutions modulo p, which is the number of solutions that Frobenius leaves in place. | The permutation of the roots: i goes to ±i, and ω to ω or ω². |
-| L-function | Identified in the LMFDB, the public database, by a label such as 15.a. One that is absent is recorded as new. | Built from the factors that Frobenius gives, such as ζ(s) L(s, χ₋₃). |
-| Constants | Values of the L-function at whole numbers s, compared with direct sums on the mesh. | D² on each character, a pure number. |
-
-By hand, for the gauge group SU(3): a character is a sum of terms x^m₁ y^m₂ z^m₃ in the eigenvalues, with
-x y z = 1. The number m₁ + m₂ω + m₃ω², with ω a root of x² + x + 1, ignores exactly the freedom that x y z = 1
-leaves, since 1 + ω + ω² = 0. A term is therefore a whole number of the extension Q(ω). Frobenius at 7 leaves ω
-in place, since ω⁷ = ω, and 7 = (3 + ω)(3 + ω²). Frobenius at 2 sends ω to ω², and 2 stays prime. The factors
-of the primes multiply to the L-function ζ(s) L(s, χ₋₃).
+The L-functions are those of the number of whole vectors of each squared length. The rule at the primes holds in 302
+of 302, 301 of 301, 91 of 91 and 24 of 24 cases
+([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). In a crystal G also contains the steps, the energy
+enters the denominator of W, and the denominator becomes a curve or a surface with an L-function of its own.
 
 ## Computed Systems
 
@@ -132,21 +124,10 @@ matched with no step open. Earlier results on some of these systems, obtained by
 [docs/RESULTS.md](docs/RESULTS.md) and [NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed
 are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
-The steps for each system are taken in this order.
-
-| Pass | Column | Content |
-|---|---|---|
-| First | Action | the action of the system, with its source |
-| First | Derivative | D read from the action and written out, with its sign and one limit checked |
-| First | Fourier analysis | the group, and the characters that are its waves |
-| First | Algebraic numbers | the equation in the characters, and its extension of Q |
-| First | Energy from D² | how the energy of the system is read from D² on a character |
-| First | First match | the spectrum from the characters alone, against the known levels and numbers of states |
-| Second | Frobenius | the factor at one small prime by hand, then at the primes below 100 |
-| Second | L-function | its label, or a record that it is new |
-| Second | Second match | a known constant as a value of the L-function, with its digits |
-| Later | Rotor waves | the whole numbers as exponentials, and the harmonic side |
-| Later | Partition function | the partition function and the expectation values, built from the factors of the primes |
+The steps for each system are those of [docs/CHAIN.md](docs/CHAIN.md). The predicted extension is recorded before
+anything is counted. The two tables were computed through an earlier form of the chain, which started from the action
+and its derivative D, and their columns keep its terms. That form is kept in the last section of
+[docs/RESULTS.md](docs/RESULTS.md).
 
 ## Exploration Directions
 
@@ -157,6 +138,8 @@ The steps for each system are taken in this order.
 5. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
 6. Interacting QED on a cell of four sites of the mesh of four dimensions.
 7. Real materials: whether materials with one L-function share a measured curve.
+
+8. The systems of the first table and the materials of the round of 24 December 2026, taken again through (G, d).
 
 The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 
@@ -206,7 +189,7 @@ seven ratios of states measured in simulations of the gluon field.
 | [route](route/) | The code that takes a planar system through the chain and writes the knowledge base. |
 | [mining](mining/) | One folder for each agent run, and the list of pieces found to date ([CARDS.md](mining/CARDS.md)). |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | Scripts ([index](experiments/mesh_lfunction/INDEX.md)), measured results ([NOTES.md](experiments/mesh_lfunction/NOTES.md)), and the approaches that failed ([TRIED.md](experiments/mesh_lfunction/TRIED.md)). |
-| [docs](docs/) | The plan of the search ([SEARCH.md](docs/SEARCH.md)), the detailed tables and the earlier sections of this page ([RESULTS.md](docs/RESULTS.md)), and the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) with an [interactive figure](docs/lfunction/waves.html). A separate note, [The Intelligence Net](docs/intelligence_net/README.md), treats a model written into matter as a code with costs. |
+| [docs](docs/) | The chain and the translation of a standard equation into it ([CHAIN.md](docs/CHAIN.md)), the plan of the search ([SEARCH.md](docs/SEARCH.md)), the detailed tables and the earlier sections of this page ([RESULTS.md](docs/RESULTS.md)), and the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) with an [interactive figure](docs/lfunction/waves.html). A separate note, [The Intelligence Net](docs/intelligence_net/README.md), treats a model written into matter as a code with costs. |
 | [archive](archive/) | Earlier work: hardware from algebras, integer rotors, a learning-cell chip, and two [earlier threads](archive/docs/lfunction_threads.md) of the L-function work. |
 
 ```sh

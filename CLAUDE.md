@@ -90,7 +90,23 @@ explained away. A regularity counts as measured only with the number of cases th
   each other, then narrow.
 - Report only measured numbers as results. Label estimates as estimates.
 
-## The route for one system
+## The Chain for One System
+
+```
+(G, d) ─► metric ─► W, its Cauchy formula ─► Frobenius ─► L-function ─► constant
+```
+
+Every system is taken through this chain (user, 2026-12-24). [docs/CHAIN.md](docs/CHAIN.md) states it, with a case by hand, the way a standard formulation is translated into it, the rules with their
+evidence, and what is recorded. An agent reads it before it starts.
+
+- The only inputs are the group G, which holds the steps as well as the turns, and the number d of directions it acts on. G fixes the metric, and the metric defines W.
+- W is the Cauchy formula of G in dimension d. There is no separate derivative D beside it.
+- Boundary and coboundary are one thing, joined by the geometric product of Hestenes. The field is not split into dA + A∧A.
+- A standard equation is used to find G and d and to check the denominator of W. Its vocabulary is not carried along the chain.
+
+## The Route Code
+
+The code in `route/` was written for an earlier form of the chain, on plane nets, and it still builds the knowledge base.
 
 | Stage | What happens |
 |---|---|
@@ -101,7 +117,7 @@ explained away. A regularity counts as measured only with the number of cases th
 | 5. Identify | The numbers are looked up in the LMFDB. An unknown L-function is recorded as new. |
 | 6. Read | Values at each s are compared with direct sums on the mesh: phases, free energies, exact solutions. |
 
-The route is one way to attach an L-function to a system, by its equation. It is not required. An agent that
+The route code is one way to attach an L-function to a system, by its equation. It is not required. An agent that
 attaches one another way, for example from the energy levels and the number of states on each, reports its own
 stages.
 
@@ -128,6 +144,7 @@ in a new direction, check the literature and report one-line verdicts.
 | [mining/CARDS.md](mining/CARDS.md), `mining/cards.py` | the cards: every piece of an L-function found so far, one row each, written by the script |
 | [kb](kb/) | the knowledge base: `INDEX.md` by physics area, `LFUNCTIONS.md` by L-function, one JSON entry per system and per family; `README.md` describes an entry |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | earlier scripts (`INDEX.md`), measured results (`NOTES.md`), what was tried and failed (`TRIED.md`) |
+| [docs/CHAIN.md](docs/CHAIN.md) | the chain that every system is taken through, and the translation of a standard formulation into it; agents read it first |
 | [docs/SEARCH.md](docs/SEARCH.md), [docs/RESULTS.md](docs/RESULTS.md) | the plan of the search (the axes of the table, the cards, the directions, the mass gap) and the detailed tables of results; the README holds the short version of both |
 | [docs/lfunction](docs/lfunction/) | the article and working notes; its own `CLAUDE.md` holds the article's rules |
 | [docs/intelligence_net](docs/intelligence_net/) | a note apart from the search (user, 2026-12-22): a model written into matter as a code with costs, the language of node, wire and rewrite, the matched-medium conjecture, and `cost_code.py` |

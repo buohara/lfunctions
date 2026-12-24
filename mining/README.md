@@ -8,6 +8,11 @@ The objective of every agent (user, 18 December 2026): the symmetries of the sys
 used to find its L-functions and to sort the pieces into a generalized periodic table. A piece with no counterpart
 among the pieces already found is a candidate new element.
 
+## The Chain
+
+Every system is taken through the chain of [docs/CHAIN.md](../docs/CHAIN.md), from the group G and the dimension d to the metric, W, Frobenius, the L-function and the constant. An agent reads that document first. It
+says how a standard formulation is translated, and what is recorded.
+
 ## The cards
 
 [CARDS.md](CARDS.md) lists every piece found so far, one card each, from the knowledge base and from the rows of
@@ -50,7 +55,8 @@ names the file.
 
 ## Layout of FINDINGS.md
 
-1. **The model.** The system and its symmetry group. For an L-function attached by equation: the cells and what
+1. **The model.** The group G with its letters and closed words, the dimension d, the metric with I², the predicted
+   field, and the denominator of W with the identity that translates it back into the standard equation. For an L-function attached by equation: the cells and what
    sits on each, the equation, where it comes from, and a check of its sign and one simple limit, before any
    count. For one attached another way: the data it is built from, with one case checked by hand.
 2. **The row.** The family comes first: its equation with the parameter, the degree (numbers per prime), their
@@ -72,7 +78,7 @@ names the file.
 
 - Work only inside your own folder, apart from posts to the board through `board.py`. Do not edit `route/`, `kb/`, `README.md`, `CLAUDE.md`, the notes, or another
   agent's folder. Do not commit or push. Import `route.count`, `route.identify` and the earlier scripts freely.
-- Read [CLAUDE.md](../CLAUDE.md) and [kb/COUNTING.md](../kb/COUNTING.md) before starting.
+- Read [docs/CHAIN.md](../docs/CHAIN.md), [CLAUDE.md](../CLAUDE.md) and [kb/COUNTING.md](../kb/COUNTING.md) before starting.
 - QED, electroweak and strong models are set up on the 4D mesh with the real field (the multivector field or
   the electron in Hestenes form, with turns on edges). Plane versions and scalar stand-ins are not accepted as
   results for these areas. A simplification that is used as a check is named as such.

@@ -1391,3 +1391,85 @@ the constants read from them.
 The full tables are in [docs/RESULTS.md](RESULTS.md), every measurement is in
 [NOTES.md](../experiments/mesh_lfunction/NOTES.md), and the approaches that failed are in
 [TRIED.md](../experiments/mesh_lfunction/TRIED.md).
+
+## The Chain From the Action, as the README Carried It Until 24 December 2026
+
+The README stated the chain in this form until the evening of 24 December 2026, when it was replaced by the chain from (G, d) of [CHAIN.md](CHAIN.md).
+The tables of computed systems were made with it. It is kept here as it stood.
+
+This repository attaches L-functions to physical systems. The method is constructive: it starts from the action
+of a system and proceeds along one chain.
+
+```
+action ─► derivative D ─► characters ─► algebraic numbers ─► Frobenius at each prime ─► L-function
+```
+
+| Step | Content |
+|---|---|
+| 1. Action | A physical system is given by its action. |
+| 2. Derivative | The equation of the system follows from the action. It has the form D f = 0, and D is the derivative of the system, an algebraic and geometric object. |
+| 3. Characters | D induces a Fourier analysis, and its waves are its characters. |
+| 4. Algebraic numbers | The characters produce algebraic numbers, in a field extension of the rational numbers Q. |
+| 5. Frobenius | The map x → xᵖ permutes those numbers at each prime p. |
+| 6. L-function | The permutations generate an L-function, and its values are set against the known constants of the system. |
+
+The conjecture is that the chain can be carried out for a physical system given by its action, and that the
+whole numbers of the extension are the frequencies of its waves, written as rotors in the sense of Hestenes. In
+Langlands' correspondence Frobenius is the Galois side and these waves are the harmonic side. The conjecture
+concerns one system at a time, and it makes no claim that systems or forces are unified.
+
+The work is numerical. Each identity is reported with its digits, and each rule with the cases tested.
+
+### The Motivating Example
+
+The motivating example is a gauge field. Its derivative is the geometric covariant derivative, D = ∇ + A. Here
+∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is the gauge field, a vector of
+spacetime with values in the generators of the group. The square of the derivative, acting on A, is
+
+    D² = ∇A + A².
+
+The product is geometric, so this holds a scalar part, ∇·A + A·A, and a bivector part. The field F is the bivector
+part:
+
+    F = ∇∧A + A∧A.
+
+The scalar part depends on the gauge choice, and F is the part that transforms as a field. For the photon with
+∇·A = 0, the linear part ∇A is the F = ∇A of Hestenes. On a wave f the square of D is
+D² f = (∇² + 2A·∇) f + (∇·A + A·A) f + F f. The action is the scalar part of F² over spacetime, and the equation that
+follows from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
+
+D carries two groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group,
+from A. Each has its characters, and the chain has the same steps for this field as for an electron on a crystal
+net.
+
+| Step | On a Mesh | For a Gauge Field |
+|---|---|---|
+| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F the bivector part of D². |
+| Derivative | The derivative of the mesh. | The geometric covariant derivative D = ∇ + A: the geometric derivative of spacetime with the gauge field. |
+| Characters | The step factors: a wave is multiplied by X for each step along a direction. They are the characters of the translations. | The characters of the group, with labels such as (a, b) for SU(3). |
+| Numbers | The solutions of one equation in the step factors, (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M, with M an energy or a mass. | The whole numbers of an extension: Q(i) for the rotations of four dimensions, Q(ω) for SU(3). |
+| Frobenius | The count of the solutions modulo p, which is the number of solutions that Frobenius leaves in place. | The permutation of the roots: i goes to ±i, and ω to ω or ω². |
+| L-function | Identified in the LMFDB, the public database, by a label such as 15.a. One that is absent is recorded as new. | Built from the factors that Frobenius gives, such as ζ(s) L(s, χ₋₃). |
+| Constants | Values of the L-function at whole numbers s, compared with direct sums on the mesh. | D² on each character, a pure number. |
+
+By hand, for the gauge group SU(3): a character is a sum of terms x^m₁ y^m₂ z^m₃ in the eigenvalues, with
+x y z = 1. The number m₁ + m₂ω + m₃ω², with ω a root of x² + x + 1, ignores exactly the freedom that x y z = 1
+leaves, since 1 + ω + ω² = 0. A term is therefore a whole number of the extension Q(ω). Frobenius at 7 leaves ω
+in place, since ω⁷ = ω, and 7 = (3 + ω)(3 + ω²). Frobenius at 2 sends ω to ω², and 2 stays prime. The factors
+of the primes multiply to the L-function ζ(s) L(s, χ₋₃).
+
+The steps for each system are taken in this order.
+
+| Pass | Column | Content |
+|---|---|---|
+| First | Action | the action of the system, with its source |
+| First | Derivative | D read from the action and written out, with its sign and one limit checked |
+| First | Fourier analysis | the group, and the characters that are its waves |
+| First | Algebraic numbers | the equation in the characters, and its extension of Q |
+| First | Energy from D² | how the energy of the system is read from D² on a character |
+| First | First match | the spectrum from the characters alone, against the known levels and numbers of states |
+| Second | Frobenius | the factor at one small prime by hand, then at the primes below 100 |
+| Second | L-function | its label, or a record that it is new |
+| Second | Second match | a known constant as a value of the L-function, with its digits |
+| Later | Rotor waves | the whole numbers as exponentials, and the harmonic side |
+| Later | Partition function | the partition function and the expectation values, built from the factors of the primes |
