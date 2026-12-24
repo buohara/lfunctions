@@ -98,6 +98,7 @@ explained away. A regularity counts as measured only with the number of cases th
 
 Every system is taken through this chain (user, 2026-12-24). [docs/CHAIN.md](docs/CHAIN.md) states it, with a case by hand, the way a standard formulation is translated into it, the rules with their
 evidence, and what is recorded. An agent reads it before it starts.
+The worked case of the rotations in three dimensions and the spherical harmonics is the model for every system: one heading for each step, and each step derived from the one before (user, 2026-12-24). The README carries the short form.
 
 - The only inputs are the group G, which holds the steps as well as the turns, and the number d of directions it acts on. G fixes the metric, and the metric defines W.
 - W is the Cauchy formula of G in dimension d. There is no separate derivative D beside it.

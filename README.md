@@ -25,7 +25,51 @@ one system at a time, and it makes no claim that systems or forces are unified.
 The work is numerical. Each identity is reported with its digits, and each rule with the cases tested. The chain is
 described in full, with the way a standard equation is translated into it, in [docs/CHAIN.md](docs/CHAIN.md).
 
-## Example
+## Example: Rotations in Three Dimensions and the Spherical Harmonics
+
+This case runs through every step by hand. The inputs are three directions and their rotations. The full derivation is
+in [docs/CHAIN.md](docs/CHAIN.md), and it is the model for the write-up of every system.
+
+**1. (G, d).** G is all the rotations about one centre, and d = 3, with coordinates (s, t, u). Two of its motions are a
+quarter turn, (s, t, u) → (−t, s, u), and a third of a turn, (s, t, u) → (u, s, t).
+
+**2. Metric.** A squared length is a sum of the products s², t², u², st, tu and su. The quarter turn done twice changes
+the sign of tu and su, so they are absent. The third of a turn carries tu to st, so st is absent, and it moves s², t² and
+u² in a cycle, so they have equal weight. The metric is s² + t² + u².
+
+**3. W.** The letters e₁, e₂, e₃ of the three directions are defined by v² = s² + t² + u² for v = se₁ + te₂ + ue₃. This
+gives e₁e₂ = −e₂e₁, and I = e₁e₂e₃ has I² = −1. The Cauchy formula is v⁻¹ = v/v², which in space is W = x/|x|³. Its
+residues sit where the metric is 0, and there (s + It)(s − It) = −u². Replacing each such pair by −u² leaves 2l + 1
+products in degree l. They are the spherical harmonics.
+
+| l | Products Left on the Residues | How Many |
+|---|---|---|
+| 0 | 1 | 1 |
+| 1 | s + It, u, s − It | 3 |
+| 2 | (s + It)², (s + It)u, u², (s − It)u, (s − It)² | 5 |
+
+**4. Frobenius.** A turn by the angle θ about u multiplies the harmonics of degree l by powers of a root of 1. With
+y = cos(θ/2) + I sin(θ/2) and m = 2l + 1, they add to (yᵐ − y⁻ᵐ)/(y − y⁻¹). When m is a prime p, the numerator is the
+denominator after y → yᵖ. The harmonics of dimension p therefore record what Frobenius at p does to y − y⁻¹. For a half
+turn this is 2I: the three harmonics of degree 1 add to −1, and I³ = −I; the five of degree 2 add to 1, and I⁵ = I.
+
+**5. L-function.** On the unit sphere W multiplies the harmonics of dimension m by 2π/m. Applied s times under a half
+turn, it gives (2π)ˢ (1 − 1/3ˢ + 1/5ˢ − 1/7ˢ + …) = (2π)ˢ L(s, χ₋₄). The variable s is the number of times W is applied.
+
+**6. Constant.** For s = 1 the same number is the sum over the sphere of 1/(2|x − x′|), with x′ the image of x under the
+turn. For a half turn a point at the angle a from the axis moves by 2 sin a, and the sum is π²/2. So L(1, χ₋₄) = π/4.
+
+| Turn | y − y⁻¹ | Extension | Sum Over the Sphere | L-Value |
+|---|---|---|---|---|
+| half | 2I | Q(i) | π²/2 = 4.9348022005 | L(1, χ₋₄) = π/4 |
+| third | I√3 | Q(ω) | π²/√3 = 5.6982187578, with the prime 2 left out | L(1, χ₋₃) = π/(3√3) |
+| quarter | I√2 | Q(√−2) | π²/√2 = 6.9788641996 | L(1, χ₋₈) = π/(2√2) |
+
+The three sums agree with the L-values to 20 digits, and the sums over the harmonics with the characters in 200 of 200
+cases for each turn ([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are
+classical. The same signs separate the two kinds of hydrogen molecule, row 17 below.
+
+## A Shorter Example: Three Turns of the Plane
 
 The group G is the three turns of the plane by 0, 120 and 240 degrees, and d = 2.
 

@@ -11,7 +11,8 @@ among the pieces already found is a candidate new element.
 ## The Chain
 
 Every system is taken through the chain of [docs/CHAIN.md](../docs/CHAIN.md), from the group G and the dimension d to the metric, W, Frobenius, the L-function and the constant. An agent reads that document first. It
-says how a standard formulation is translated, and what is recorded.
+says how a standard formulation is translated, and what is recorded. Its case of the rotations in three dimensions is the model for `FINDINGS.md`: one heading for each step of the chain, each step derived from the
+one before, and everything quoted listed as an outside input.
 
 ## The cards
 

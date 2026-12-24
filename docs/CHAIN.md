@@ -19,7 +19,10 @@ user's (24 December 2026).
 W is one object. There is no separate derivative to choose and no separate space to supply: the derivative is the denominator of W, and space is the directions that G moves. The product is the
 geometric product of Hestenes throughout.
 
-Every identity and count below marked "checked" is reproduced by [metric_of_g.py](../experiments/mesh_lfunction/metric_of_g.py) in about one second.
+**The standard of detail.** The case of the rotations in three dimensions, worked below, is the model for every system. Each step of the chain has its own heading and is derived from the step before it, with a line that can be
+checked by hand. A formula, a group or a constant that is quoted and not derived is an import. It is left out, or it is listed at the end under outside inputs. Standard names and sources come after the derivation, for comparison.
+
+Every identity and count below marked "checked" is reproduced by [metric_of_g.py](../experiments/mesh_lfunction/metric_of_g.py) in a few seconds.
 
 ## A Case by Hand: Three Turns
 
@@ -44,6 +47,141 @@ The metric is s² − st + t², up to scale. In terms of the two directions, e�
 1/(x + yX + wX²) = [(x² − yw) + (w² − xy)X + (y² − xw)X²] / (x³ + y³ + w³ − 3xyw),
 
 and the denominator is (x + y + w)(s² − st + t²) with s = x − w and t = y − w (checked). The first factor is G acting on d = 1 direction, and the second is G acting on d = 2.
+
+## The Whole Chain by Hand: Rotations in Three Dimensions
+
+Every step is derived from the one before it. Nothing is taken from a textbook until the last paragraph, which compares.
+
+### Step 1. The Group and the Dimension
+
+There are three directions, with coordinates (s, t, u), so d = 3. G is all the rotations about one centre, and no metric is assumed yet. Two of its motions are enough to begin:
+
+q: (s, t, u) → (−t, s, u), a quarter turn that keeps u, and r: (s, t, u) → (u, s, t), a third of a turn that moves the three directions in a cycle.
+
+The words in q and r are 24 motions, the turns of the cube.
+
+### Step 2. The Metric
+
+A squared length is a sum of the six products s², t², u², st, tu, su with six numbers in front. G keeps it, so q and r keep it.
+
+1. q done twice is (s, t, u) → (−s, −t, u). It changes the sign of tu and su, so their numbers are 0.
+2. r carries tu to st, so the number of st is 0 as well.
+3. r carries s² to u², u² to t² and t² to s², so the other three numbers are equal.
+
+The metric is s² + t² + u², up to scale. The rotations are now all the motions that keep this metric and can be reached from the motion that does nothing.
+
+### Step 3. W, the Cauchy Formula
+
+**The letters.** Each direction has a letter, and a vector is v = s e₁ + t e₂ + u e₃. The one rule is that v v is the metric. Multiplying out v v and comparing with s² + t² + u² gives
+
+- e₁² = e₂² = e₃² = 1, from s², t², u²;
+- e₁e₂ = −e₂e₁, and the same for the other pairs, because st, tu and su are absent.
+
+**The number I.** Let I = e₁e₂e₃. Moving e₁ past two other letters changes the sign twice, so I commutes with every letter. Then I² = e₁e₂e₃e₁e₂e₃ = e₁e₁ · e₂e₃e₂e₃ = −1. The metric has supplied a number whose square is −1, and it is the only
+one used below.
+
+**The turns.** The word e₃ v e₃ is −s e₁ − t e₂ + u e₃, the half turn about e₃. In the same way every vector n of length 1 gives the half turn v → n v n. Two half turns in a row, about m and then n, give v → (nm) v (nm)⁻¹, a turn by twice the
+angle from m to n. For m = e₁ and n = (e₁ + e₂)/√2 this is q. So every rotation is a product of two letters.
+
+**What W knows and G does not.** The half turns about e₁ and e₂ commute as motions, since both only change signs. Their letters do not: e₁e₂e₁⁻¹e₂⁻¹ = −1. The closed word is −1.
+
+**The formula.** For a vector v the inverse is v⁻¹ = v/v². This is W on the waves. In space W is the function K that G keeps, with D K = 0 away from the centre, where D = e₁∂ₛ + e₂∂ₜ + e₃∂ᵤ is v with each coordinate replaced by the rate of
+change along it. G keeps K = x f(|x|), and D(x f) = 3f + |x|f′. This is 0 for f = 1/|x|³, so W = x/|x|³. In d dimensions the 3 is d.
+
+**The residue side.** The residues of W sit where its denominator is 0, on s² + t² + u² = 0. Polynomials in s, t, u are read there, which means that s² + t² + u² may be replaced by 0.
+
+1. Let z₊ = s + It and z₋ = s − It. Then z₊z₋ = s² + t² = −u².
+2. In a product of z₊, z₋ and u, each pair z₊z₋ is replaced by −u². What is left has only one of the two, z₊ᵃu^(l−a) or z₋ᵃu^(l−a).
+3. For degree l there are l of the first kind, l of the second, and u^l. That is 2l + 1.
+
+For l = 1 they are z₊, u, z₋. For l = 2 they are z₊², z₊u, u², z₋u, z₋². These are the spherical harmonics, read on the residues.
+
+**The spinor.** The equation z₊ · (−z₋) = u² says that a product is a square, so each factor is taken as a square: z₊ = α², −z₋ = β², u = αβ. The 2l + 1 harmonics become α^(2l), α^(2l−1)β, …, β^(2l), all the products of degree 2l. The pairs
+(α, β) and (−α, −β) give the same (s, t, u), and this is the closed word −1 again.
+
+**The boundary side.** Each class of polynomials that agree on the residues holds exactly one with D² = 0. For u² it is u² − (s² + t² + u²)/3 = (2u² − s² − t²)/3. The expansion of 1/|y − x| about the centre, for y = e₃, is
+
+1 + u + (2u² − s² − t²)/2 + …,
+
+and its term of degree 2 is the same harmonic. So the boundary and the residues of W give the same list.
+
+**No smaller pieces.** The turns that keep u multiply each of the products by a different number, so a part that G keeps is made of whole products. The replacement α → cα + kβ, β → −kα + cβ with c² + k² = 1 is a rotation: it turns s and u into each other by twice the angle and keeps t. It takes any one of the products of degree 2l to a sum that contains α^(2l), and
+α^(2l) to a sum that contains all of them. So G does not split the 2l + 1 harmonics of degree l.
+
+### Step 4. Frobenius
+
+**The numbers.** The turn by an angle θ that keeps u multiplies z₊ by cos θ + I sin θ and z₋ by the inverse. It therefore multiplies α by y and β by 1/y, with y = cos(θ/2) + I sin(θ/2). The harmonics are multiplied by y^(2l), y^(2l−2), …, y^(−2l). With
+m = 2l + 1 their sum is
+
+y^(m−1) + y^(m−3) + … + y^(−(m−1)) = (yᵐ − y⁻ᵐ)/(y − y⁻¹),
+
+since multiplying the left side by y − y⁻¹ cancels every term but two.
+
+**The map.** For a fraction of a full turn y is a root of 1, and Frobenius at p sends y to yᵖ. For m = p the numerator is the denominator after Frobenius. **The sum over the harmonics of dimension p is what Frobenius at p does to y − y⁻¹.**
+
+| Turn | y − y⁻¹ | Its Square | Field | Value at m = 3, 5, 7, 11 |
+|---|---|---|---|---|
+| half | 2I | −4 | Q(√−1) | −1, 1, −1, −1 |
+| third | I√3 | −3 | Q(√−3) | 0, −1, 1, −1 |
+| quarter | I√2 | −2 | Q(√−2) | 1, −1, −1, 1 |
+
+By hand for the half turn, y = I. The three harmonics of degree 1 give −1 + 1 − 1 = −1, and I³ = −I. The five of degree 2 give 1 − 1 + 1 − 1 + 1 = 1, and I⁵ = I. The value is 0 where p divides the square, as for the third of a turn at 3.
+
+### Step 5. The L-Function
+
+**The signs multiply.** Let χ(m) be the value at m. Since yᵐⁿ is (yⁿ)ᵐ, and yⁿ is y or y⁻¹ up to a sign that cancels, χ(mn) = χ(m)χ(n). When χ(n) is 0, both sides are 0. By hand for the half turn, χ(3)χ(5) = −1 · 1 = −1, and
+χ(15) = −1.
+
+**The weight 1/m comes from W.** On the unit sphere the scalar part of W(y − x) y is (1 − x·y)/|y − x|³ = 1/(2|y − x|), because |y − x|² = 2(1 − x·y). Summed over the sphere against a harmonic of degree l, it returns the same harmonic times 2π/(2l + 1). By hand
+for l = 0 and 1, with w = |y − x| running from 0 to 2 and x·y = 1 − w²/2:
+
+- l = 0: π · 2 = 2π;
+- l = 1: π · (2 − 8/6) = 2π/3.
+
+So W multiplies the harmonics of dimension m by 2π/m, and W applied s times multiplies them by (2π/m)ˢ.
+
+**The series.** The sum over all the harmonics of the turn with W applied s times is
+
+(2π)ˢ Σ χ(m)/mˢ = (2π)ˢ ∏ 1/(1 − χ(p)/pˢ).
+
+For the half turn this is (2π)ˢ L(s, χ₋₄). The variable s is the number of times W is applied. The third of a turn gives L(s, χ₋₃) with the prime 2 left out, and the quarter gives L(s, χ₋₈).
+
+**The prime 2.** G has only odd m, since 2l + 1 is odd. W also has the products of α and β of odd degree, which have even m. For the third of a turn the letter whose cube is 1 gives χ₋₃(m) for every m, even and odd, and the prime 2 is back.
+
+### Step 6. The Constant
+
+With s = 1 the same number is found directly, without harmonics. It is the sum over the sphere of 1/(2|x − x′|), with x′ the image of x under the turn. For the half turn a point at the angle a from the axis is moved by 2 sin a, and the circle at that angle has the length 2π sin a. So
+the sum is
+
+∫ 2π sin a · 1/(4 sin a) da = π/2 · π = π²/2, for a from 0 to π.
+
+Therefore 2π L(1, χ₋₄) = π²/2, and L(1, χ₋₄) = 1 − 1/3 + 1/5 − 1/7 + … = π/4.
+
+| Turn | Sum Over the Sphere | L(1, χ) |
+|---|---|---|
+| half | π²/2 = 4.9348022005 | π/4 = 0.7853981634 |
+| third | π²/√3 = 5.6982187578, with the prime 2 left out | π/(3√3) = 0.6045997881 |
+| quarter | π²/√2 = 6.9788641996 | π/(2√2) = 1.1107207345 |
+
+The inputs were three directions, the rotations, and nothing else.
+
+### What Is Compared Afterwards
+
+| Item | Standard Name or Source |
+|---|---|
+| G; the letters nm of the turns | SO(3); its double cover SU(2), or Spin(3) |
+| the harmonics, the spinor, the numbers 2π/m, the values π/4, π/(3√3), π/(2√2) | classical |
+| the signs χ₋₄(2l + 1) in hydrogen molecules | row 17 of the README. It uses the measured rotational constant and the nuclear weights 1 and 3, which are outside inputs |
+| the 24 turns of the cube in place of G | the harmonics of degree 2 split into 2 + 3, the splitting of the d levels of an atom in a cubic crystal |
+
+| Part | Checked |
+|---|---|
+| the metric from q and r; the letters; I; the half turn and the quarter turn as words; D K = 0 | exact |
+| 2l + 1 products on the residues, and one polynomial with D² = 0 in each class | l = 0 to 6 |
+| the sum over the harmonics as (yᵐ − y⁻ᵐ)/(y − y⁻¹) and as χ(2l + 1) | 200 of 200 for each turn |
+| χ₋₃(m) for every m, with the letter whose cube is 1 | 400 of 400 |
+| W multiplies degree l by 2π/(2l + 1) | l = 0 to 10, exact |
+| the three constants | 20 digits |
 
 ## Why There Is One Formula
 
@@ -152,6 +290,7 @@ The systems below are placed by their turns and their recorded fields. Their con
 |---|---|---|---|
 | quarter turn | 2 | square drum; checkerboard of charges; square vortex lattice | −1.6155426267; 1.1803405990 |
 | three turns | 2 | triangular drum; triangular vortex lattice; graphene where its bands touch; SU(3) | 1.1595952670; 0.3230659472; 4/3 and 3 |
+| all rotations, SO(3) | 3 | W on the sphere; molecule at a half, a third and a quarter of a turn | π²/2, π²/√3, π²/√2; para-hydrogen 99.82%, 50.62%, 25.07% |
 | turns of the cube | 3 | rock salt; caesium chloride; slow flow past spheres | 1.7475645946; 1.7626747731; 2.8372974795 |
 | quaternions | 4 | rock salt in four dimensions | 4 ln 2 |
 | even permutations of 5 things | 4 | none yet | |
