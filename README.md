@@ -74,16 +74,20 @@ agree with the known ones. The numbers are those of the full record, [mining/SYS
 | 1 | Ring of N masses | X with X^N = 1 | Q(ζ_N), ζ_N a root of 1 of order N | the zeta functions of Q(ζ_m), m dividing N | squared frequencies (1 − X)(1 − 1/X) = 2 − 2cos(2πk/N), 59 of 59 rings; their product N², 199 of 199 rings | direct solution; [Miezaki and Tamura](https://arxiv.org/abs/2605.09229) |
 | 2 | Square drum | exp(I k·x), k = m + ni | Q(i) | ζ(s)L(s, χ₋₄) − ζ(2s) | squared frequencies m² + n², 16 of 16 levels with their numbers of modes | direct solution with Bessel functions |
 | 3 | Triangular drum | exp(I k·x), k = a + b(1 + ω) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | squared frequencies 3, 7, 12, 13, 19, 21, …, 16 of 16 levels | [Bérard and Helffer](https://arxiv.org/abs/1503.00117) |
+| 4 | Heat in a ring, the problem of Fourier | exp(Ikx), k whole | Q | 2ζ(2s) | the transformation θ(t) = √(π/t) θ(π²/t) of the temperature at a point source, 40 of 40 times to 35 digits; θ(π) = π^(1/4)/Γ(3/4) = 1.0864348112 | [DLMF 20.7.32](https://dlmf.nist.gov/20.7) |
 | 5 | Grid of resistors, square | the translations, x = χ(1) and y = χ(i) | Q(i) | L(s, χ₋₄) | 1/2 between neighbours; 1/(2L(1, χ₋₄)) = 2/π = 0.6366197724 across a diagonal | [Cserti](https://arxiv.org/abs/cond-mat/9909120) |
 | 5 | Grid of resistors, triangular | the translations, x = χ(1) and y = χ(ω) | Q(ω) | L(s, χ₋₃) | 1/3 between neighbours; 8/3 − 4√3/π = 0.4613510850 at two steps | [Cserti](https://arxiv.org/abs/cond-mat/9909120) |
 | 6 | Checkerboard of charges | exp(2πI k·x), with the sign (−1)^(m+n) | Q(i) | ζ(s)L(s, χ₋₄) | energy 4(√2 − 1)ζ(½)L(½, χ₋₄) = −1.6155426267 | direct sum over the charges, 9 digits |
+| 6 | Rock salt | the null vectors (1, x, x²) of the conformal algebra, and the characters k of the translations | Q(√−m) for the ions at squared distance m = k², one field for each m | for each k, L(s − 1, χ₋ₘ)/(ζ(s)ζ(2s − 2)), the Fourier coefficient of the Eisenstein series of the integer conformal rotors | the constant of Madelung, 1.7475645946331821906 | [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X), 1.74756459 |
 | 7 | Vortex lattice of a superconductor, square and triangular | the translations that commute with D = ∇ + A | Q(i), Q(ω) | ζ(s)L(s, χ₋₄), ζ(s)L(s, χ₋₃) | the constants of Abrikosov: √(2/π) exp(L′(0, χ₋₄)) = 1.1803405990 for the square and 1.1595952670 for the triangle | [published values](https://arxiv.org/abs/2206.01227) 1.1803 and 1.1596; a direct numerical state, 16 digits |
+| 8 | Slow flow past a cubic array of spheres | the same as for rock salt | the same | the same | the constant of Hasimoto, 2.8372974794806194767, and the drag coefficient 2.83729748 × (3/4π)^(1/3) = 1.7601 | Hasimoto, J. Fluid Mech. 5, 317 (1959); a direct sum over cubes, 9 digits |
 | 10 | Graphene, where the bands touch | (ω, ω²) and (ω², ω) | Q(ω) | ζ(s)L(s, χ₋₃) | the bands touch at energy 0; the mean of log\|E\| is 3√3 L(2, χ₋₃)/(4π) = 0.3230659472 | [Castro Neto et al.](https://arxiv.org/abs/0709.1163); [Wu](https://arxiv.org/abs/cond-mat/0303251) |
 | 14 | The three cubic crystals: simple, body-centred, face-centred | the translations X, Y, Z, on the surface where the energy is the band edge | Q(√−6), Q(i), Q(ω) | the forms 24.3.h.a, 16.3.c.a, 12.3.c.a of the LMFDB | the constants of Watson: 3√6 L(1)/π = 1.5163860592, 8 L(1)/π = 1.3932039297, 6√3 L(1)/π = 1.3446611832 | [Guttmann](https://arxiv.org/abs/1004.1435) |
 | 16 | Particle on a ring, with a constant A = 1/5 | exp(Ikθ) | Q(√5) | ζ(2s) and L(2s, χ₅) | response Σ 1/(k + 1/5)² = 12 ζ(2) + (25/2) L(2, χ₅) = 28.5668513429 | direct solution, 30 digits |
 | 17 | Molecule at a half, a third and a quarter of a turn | sin(mα/2)/sin(α/2), m = 2j + 1 | Q(i), Q(ω), Q(√−2) | L(2s, χ₋₄), L(2s, χ₋₃), L(2s, χ₋₈) | the characters are χ₋₄(m), χ₋₃(m), χ₋₈(m), 200 of 200 each; from the half turn, the share of para-hydrogen is 99.82%, 50.62% and 25.07% at 20, 77 and 300 K | [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06% |
 | 23 | SU(3), with D on the group | the labels (a, b) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | D² = 4/3 for the quark state and 3 for the gluon state, 13 of 13 characters; the quark state times its mirror is 8 + 1 | [Particle Data Group](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf) |
 | 24 | Rock salt in four dimensions | exp(2πI k·x), k a quaternion, with an alternating sign | the quaternions of Hamilton, an algebra in place of a field | ζ(s)ζ(s − 1), with a changed factor at 2 | the constant of Madelung: 4 ln 2 = 2.7725887222 for the potential 1/r², and 8(5 − 3√2)ζ(½)ζ(−½) = 1.8393990840 for 1/r | direct sum, 31 digits; the closed form of Borwein and Borwein ([Lattice Sum](https://mathworld.wolfram.com/LatticeSum.html)) |
+| 25 | Caesium chloride | the same as for rock salt, with the ions of one kind moved by ½(1, 1, 1) | the same | the same | the constant of Madelung, 1.7626747730709883979 | the published 1.762675 |
 
 The triangular grid of resistors was a prediction. The chain gave Q(ω) in place of Q(i) before the resistances were
 computed, and 20 of 20 of them followed it. The share of para-hydrogen also uses the measured rotational constant and
@@ -95,6 +99,14 @@ a pair of elliptic curves. At the band edge the two curves coincide, and the ext
 extension. For the body-centred crystal the pair follows from the characters and an identity of Clausen, and for the
 other two it is taken from known theory. The rule predicted the extension at three further energies, 3 of 3: Q(√−2)
 for the simple crystal at energy 2, Q(ω) for the face-centred at 0, and Q(√−7) for the body-centred at 64.
+
+Rock salt, the flow past spheres and caesium chloride are taken through the conformal algebra of three dimensions.
+A point x is the null vector (1, x, x²), the integer conformal rotors act on these vectors, and their Eisenstein
+series has one Fourier coefficient for each character k, with the field Q(√−m) of its shell: 44 of 44 cases. In the
+plane the same construction gives the one field Q(i), and in four dimensions a trivial character. In three dimensions
+the field changes from shell to shell. The mirror s → 3/2 − s of these sums is Poisson summation over the characters,
+the mirror of the Fourier analysis that D defines. It is also the step that gives the transformation of θ in the heat
+in a ring, whose action needs a second field, the backward solution, to give the heat equation.
 
 The vortex lattice also carries larger extensions. A rectangle with sides 1 : √2 gives Q(√−2), and its constant is
 1.2458150115. The shapes of discriminant −23 give the roots of x³ − x − 1, which Frobenius permutes at 430 of 430
@@ -114,9 +126,6 @@ In these systems one or more steps of the chain are open. Known values that were
 
 | # | System | Derivative D | Known Result to Match | Reached So Far | Open Step |
 |---|---|---|---|---|---|
-| 4 | Heat in a ring | ∇ on a circle, with time | the theta function and its transformation | both, with 2ζ(2s), to 35 digits | the action needs a second field, and the transformation comes from Poisson summation |
-| 6 | Rock salt | ∇ in three dimensions | the constant of Madelung, 1.7475645946 | the value, as a sum over the characters; for the ions at squared distance m the vectors k are quaternions, Frobenius acts on √−m, and each m has its own L-function | the sum over all m, computed from these L-functions |
-| 8 | Slow flow past a cubic array of spheres | ∇ in three dimensions | the constant of Hasimoto, 2.837297 | the value, as a sum over the characters | the same as for rock salt |
 | 9 | Electron in a square crystal | ∇ with the wells of the atoms | the response at energy 5, 0.2540498400 | at each energy the characters form an elliptic curve, 15.a at energy 5, and its L-function twisted by χ₋₄ gives the value | the twist by χ₋₄, read from the value and not yet derived |
 | 11 | Kagome crystal | the same | the flat band | the band, with Q(ω); an elliptic curve at a general energy | a published constant at a general energy |
 | 12 | Square crystal in a magnetic field | ∇ + A with a constant field | the spectrum of Hofstadter | 6 of 6 fields, with Q(i) where the bands touch; at a general energy the curve of the square crystal | the same as for the square crystal |

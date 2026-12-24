@@ -129,6 +129,28 @@ of Boyd and Rodriguez Villegas. No L-value was found for the simple crystal at e
 **Recomputed separately.** The constant of the rectangle 1 : √2, the ratios of the vortex constants at discriminants −20
 and −23, and the body-centred value at energy 64 were recomputed outside the agents' scripts and agree.
 
+## Third Round: The Conformal Algebra
+
+The agent [round3-cga](round3-cga/FINDINGS.md) took rock salt and the flow past spheres through the conformal algebra
+of three dimensions, at the user's suggestion. It ran as Opus 5.5.
+
+| Result | Cases |
+|---|---|
+| The Eisenstein series of the integer conformal rotors has, at the character k, a Fourier coefficient with the field Q(√−m), m = k², local factor (1 − X)(1 + χ₋ₘ(p) p X) | 44 of 44 |
+| The same construction gives Q(i) in the plane and a trivial character in four dimensions | 40 of 40; 56 of 56 |
+| Madelung's constant of rock salt, Hasimoto's constant, caesium chloride, from the shell L-functions without counting vectors | 32 digits each |
+| The open number of round 2, D_e(½) = 2M/ln 2 = 5.042405548620847085, now computed | |
+
+**Decision.** The mirror of these sums comes from Poisson summation over the characters, not from a conformal rotor.
+The user decided on 23 December 2026 that Poisson summation over the characters is part of the chain, as the mirror of
+the Fourier analysis that D defines. Rock salt, the flow past spheres and heat in a ring therefore moved to the
+computed systems, and caesium chloride was added there.
+
+**Open.** The prediction that the coefficient at k has the stated factors for every k fails when the components of k
+share a factor d > 1, where an extra factor at the primes of d appears. The constant term, at k = 0, is not in closed
+form. Eisenstein series of the Vahlen group with explicit Fourier coefficients are known (Constales, Krausshar and
+Ryan, math/0602500); the quadratic character of the coefficient at k was not found stated there.
+
 ## Corrections Made to the README
 
 1. The field is the bivector part of D² = ∇A + A², which is ∇∧A + A∧A. The scalar part ∇·A + A·A depends on the gauge

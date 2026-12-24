@@ -1,0 +1,18 @@
+{
+  "agent": "round3-cga",
+  "date": "2026-12-23",
+  "rows": [
+    {"row": 6, "system": "rock salt", "group": "integer conformal rotors O(Q,Z), Q = x^2 - uv on Z^5 (Vahlen group over the quaternions on H^4)",
+     "extension": "Q(sqrt(-m)) for each shell m = k.k, as the Fourier coefficient at the character k",
+     "lfunction": "D_k(s) = L(s-1, chi_-m) / (zeta(s) zeta(2s-2)) away from p | 2m; local factor (1-X)(1 + chi_-m(p) p X), 44 of 44",
+     "value": "M = -S(1/2) = 1.7475645946331821906362120355444", "target": "1.747565 (published); round 2 group sum, 25 digits",
+     "match_digits": 32, "verdict": "partly: the mirror of the lattice sum is Poisson summation over the characters, not a conformal rotor"},
+    {"row": 8, "system": "slow flow past a cubic array of spheres", "extension": "as row 6", "lfunction": "as row 6",
+     "value": "xi = -Z(1/2) = 2.8372974794806194766659171046077; xi (3/4pi)^(1/3) = 1.76012", "target": "2.837297; Hasimoto 1959 coefficient 1.7601",
+     "match_digits": 32, "verdict": "partly: the same link"},
+    {"row": "test", "system": "caesium chloride", "value": "1.7626747730709883979356733206386", "target": "1.762675", "verdict": "partly"},
+    {"row": "test", "system": "plane checkerboard", "extension": "Q(i), the character of the rank-4 form (40 of 40)",
+     "lfunction": "zeta(s) L(s, chi_-4)", "value": "-1.6155426267128247238679233327586", "target": "4(sqrt2-1) zeta(1/2) L(1/2, chi_-4)", "match_digits": 32, "verdict": "reproduced"}
+  ],
+  "other": {"four_dim_local_factor": "(1-X)(1-pX), 56 of 56", "lift_at_s2": "D_k(2)|k| pi^3 / r3(k^2) = 2 or 6 (m = 3 mod 8), 22 of 22 primitive k"}
+}
