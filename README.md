@@ -136,6 +136,7 @@ In these systems one or more steps of the chain are open. Known values that were
 | 20 | Photon | ∇ in four dimensions | k² = 0 with two states | both, from the action | a constant to compare with its L-function |
 | 21 | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | ζ(2g − 2) for SU(2) with g handles, 20 digits | the surface, which comes from topology |
 | 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², 7 of 7 groups | the sum over all fields |
+| 26 | Gravity: orbits about a Schwarzschild mass | h(∇) + Ω, the derivative of gauge theory gravity in the Painlevé–Gullstrand gauge | the precession of Mercury, 42.98″ per century; the bending of light at the edge of the Sun, 1.75″; the orbits at 3M, 4M and 6M | the orbit equation is an elliptic curve with an L-function: for whole-number turning radii the precession is 2√(r₁r₂) L(E, 1)/q − 2π, q rational, 275 of 275 curves of rank 0; the circular orbits carry the fields Q(√(r(6M − r))), with Q(√2) at 4M, Q(i) at 8M and Q(ω) at 9M and 24M; an orbit with periastron at 6M has complex multiplication by Z[i] | the step from D to the orbits, through waves of short wavelength; measured orbits are matched through the period of the curve and not through an L-value |
 
 A system moves to the first table when its extension and L-function come from the characters and a known value is
 matched with no step open. Earlier results on some of these systems, obtained by counting on a mesh, are in
@@ -163,9 +164,10 @@ The steps for each system are taken in this order.
 1. The systems under test, one open step at a time.
 2. The partition function and the expectation values of a system, built from the factors of the primes.
 3. The gauge field of SU(3) and its extension ladder, described below.
-4. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
-5. Interacting QED on a cell of four sites of the mesh of four dimensions.
-6. Real materials: whether materials with one L-function share a measured curve.
+4. Gravity: the spinning (Kerr) mass, whose innermost stable orbit has a Galois group S₄ containing Q(ω), and the derivative of the Kerr field itself.
+5. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
+6. Interacting QED on a cell of four sites of the mesh of four dimensions.
+7. Real materials: whether materials with one L-function share a measured curve.
 
 The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 

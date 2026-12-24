@@ -1,0 +1,19 @@
+{
+ "system": "Schwarzschild (and equatorial Kerr), gauge theory gravity",
+ "action": "scalar part of the curvature, R = bivector part of D^2, D = h(grad) + Omega (Lasenby, Doran, Gull)",
+ "derivative": "Painleve-Gullstrand h(g0) = d_t - v d_r, v = sqrt(2M/r); Omega(e_r) = -(v/2r) g0^e_r, Omega(e_th) = (v/r) g0^e_th + flat; vacuum equation and d2r/dtau2 = -M/r^2 checked exactly",
+ "group": "time translations x SU(2); characters exp(-iEt) and sin((2j+1)a/2)/sin(a/2)",
+ "connection_values": "gravity part of Omega in Q(sqrt(2Mr)) at rational r; Dirac connection term (3/4) v/r",
+ "curvature_eigenvalues": "-2M/r^3 (2 bivectors), M/r^3 (4), field Q; Kerr Psi2 = -M/(r - I a cos th)^3 recognised, not derived",
+ "family": "orbit curve (du/dph)^2 = 2M u^3 - u^2 + 2M u/L^2 + (E^2-1)/L^2 from h(k)^2 = m^2 and the group velocity (gap: ray limit)",
+ "degree": 2,
+ "L_function": "L(E, s) of Y^2 = (X - 2r2)(X - 2r1)(X - (r1 r2 - 2r1 - 2r2)); e.g. 57.c (r1, r2) = (13, 5), 32.a (14, 6), 64.a (10, 6)",
+ "values": "precession = 2 sqrt(r1 r2) omega - 2 pi, 624/624 at 35 digits; L(E,1)/omega rational 275/275; L'(E,1)/(omega Reg) rational 291/291",
+ "cm": "j = 1728 exactly at periastron 6M, 294/294; precession = 2 pi G sqrt(3 r1/(r1 - 6)) - 2 pi",
+ "degenerations": "node at circular radius r has the character of Q(sqrt(r(6-r))), 11/11 radii: Q at the photon sphere, Q(sqrt2) at 4M, cusp at 6M, Q(i) at 8M, Q(w) at 9M and 24M",
+ "kerr": "photon cubic x^3 - 3x + 2a cyclic iff 1 - a^2 = 3t^2 (10/10); ISCO quartic S4 (9/10, D4 at 13/14), discriminant -3 x square for every a, so sign of Frobenius = chi_-3 (12/12 spins)",
+ "light": "deflection = 2 omega - 4 z(P) - pi, P = (0, 1/b) of infinite order, 5/5 at 16 digits",
+ "qnm": "eikonal in Q(zeta_12)/M; exact l=2 Mw = 0.373671684418042 - 0.088962315688936 i; no algebraic relation of degree <= 4",
+ "measured": {"mercury_arcsec_per_century": [42.9805222, "published 42.98"], "B1913+16_deg_per_yr": [4.2266648, "first order 4.2265976, published 4.226598(5), M from the advance itself"], "light_arcsec": [1.7511976, "gamma = 0.9998(3)"]},
+ "verdict": "partly: chain runs from D to L(E,s) for rational orbits; measured orbits matched through the period, not an L-value; one gap (ray limit)"
+}

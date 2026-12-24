@@ -1,0 +1,477 @@
+{
+ "isco": "[{E2: 8/9, L2: 12, u: 1/6}]",
+ "marginal": "[{L2: 16, u: 1/4}]",
+ "nodes": {
+  "3": {
+   "slope2": "1",
+   "field_disc": 1,
+   "kind": "split node (unstable)",
+   "passed": 44,
+   "tried": 44
+  },
+  "4": {
+   "slope2": "1/2",
+   "field_disc": 8,
+   "kind": "split node (unstable)",
+   "passed": 44,
+   "tried": 44
+  },
+  "5": {
+   "slope2": "1/5",
+   "field_disc": 5,
+   "kind": "split node (unstable)",
+   "passed": 43,
+   "tried": 43
+  },
+  "6": {
+   "slope2": "0",
+   "field_disc": 0,
+   "kind": "cusp",
+   "passed": 44,
+   "tried": 44
+  },
+  "7": {
+   "slope2": "-1/7",
+   "field_disc": -7,
+   "kind": "acnode (stable)",
+   "passed": 43,
+   "tried": 43
+  },
+  "8": {
+   "slope2": "-1/4",
+   "field_disc": -4,
+   "kind": "acnode (stable)",
+   "passed": 44,
+   "tried": 44
+  },
+  "9": {
+   "slope2": "-1/3",
+   "field_disc": -3,
+   "kind": "acnode (stable)",
+   "passed": 44,
+   "tried": 44
+  },
+  "10": {
+   "slope2": "-2/5",
+   "field_disc": -40,
+   "kind": "acnode (stable)",
+   "passed": 43,
+   "tried": 43
+  },
+  "12": {
+   "slope2": "-1/2",
+   "field_disc": -8,
+   "kind": "acnode (stable)",
+   "passed": 44,
+   "tried": 44
+  },
+  "24": {
+   "slope2": "-3/4",
+   "field_disc": -3,
+   "kind": "acnode (stable)",
+   "passed": 44,
+   "tried": 44
+  },
+  "50": {
+   "slope2": "-22/25",
+   "field_disc": -88,
+   "kind": "acnode (stable)",
+   "passed": 42,
+   "tried": 42
+  }
+ },
+ "kerr": [
+  {
+   "a": "1/2",
+   "orbit": "photon",
+   "poly": [
+    4,
+    0,
+    -12,
+    4
+   ],
+   "galois": "[3, 1, 1, \"A3\"]",
+   "split_share": 0.3309703145768719,
+   "one_minus_a2_over_3": "1/4"
+  },
+  {
+   "a": "1/2",
+   "orbit": "ISCO",
+   "poly": [
+    4,
+    0,
+    -24,
+    16,
+    -3
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.03943287549844927,
+   "one_minus_a2_over_3": "1/4"
+  },
+  {
+   "a": "1/3",
+   "orbit": "photon",
+   "poly": [
+    9,
+    0,
+    -27,
+    6
+   ],
+   "galois": "[6, -1, 2, \"S3\"]",
+   "split_share": 0.16570669029685423,
+   "one_minus_a2_over_3": "8/27"
+  },
+  {
+   "a": "1/3",
+   "orbit": "ISCO",
+   "poly": [
+    9,
+    0,
+    -54,
+    24,
+    -3
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.0358883473637572,
+   "one_minus_a2_over_3": "8/27"
+  },
+  {
+   "a": "1/7",
+   "orbit": "photon",
+   "poly": [
+    49,
+    0,
+    -147,
+    14
+   ],
+   "galois": "[3, 1, 1, \"A3\"]",
+   "split_share": 0.33495790872840053,
+   "one_minus_a2_over_3": "16/49"
+  },
+  {
+   "a": "1/7",
+   "orbit": "ISCO",
+   "poly": [
+    49,
+    0,
+    -294,
+    56,
+    -3
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.03987594151528578,
+   "one_minus_a2_over_3": "16/49"
+  },
+  {
+   "a": "11/14",
+   "orbit": "photon",
+   "poly": [
+    196,
+    0,
+    -588,
+    308
+   ],
+   "galois": "[3, 1, 1, \"A3\"]",
+   "split_share": 0.3331856446610545,
+   "one_minus_a2_over_3": "25/196"
+  },
+  {
+   "a": "11/14",
+   "orbit": "ISCO",
+   "poly": [
+    196,
+    0,
+    -1176,
+    1232,
+    -363
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.03145768719539211,
+   "one_minus_a2_over_3": "25/196"
+  },
+  {
+   "a": "2/3",
+   "orbit": "photon",
+   "poly": [
+    9,
+    0,
+    -27,
+    12
+   ],
+   "galois": "[6, -1, 2, \"S3\"]",
+   "split_share": 0.16526362428001773,
+   "one_minus_a2_over_3": "5/27"
+  },
+  {
+   "a": "2/3",
+   "orbit": "ISCO",
+   "poly": [
+    9,
+    0,
+    -54,
+    48,
+    -12
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.03898980948161276,
+   "one_minus_a2_over_3": "5/27"
+  },
+  {
+   "a": "3/4",
+   "orbit": "photon",
+   "poly": [
+    16,
+    0,
+    -48,
+    24
+   ],
+   "galois": "[6, -1, 2, \"S3\"]",
+   "split_share": 0.16216216216216217,
+   "one_minus_a2_over_3": "7/48"
+  },
+  {
+   "a": "3/4",
+   "orbit": "ISCO",
+   "poly": [
+    16,
+    0,
+    -96,
+    96,
+    -27
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.042977403633141335,
+   "one_minus_a2_over_3": "7/48"
+  },
+  {
+   "a": "1/5",
+   "orbit": "photon",
+   "poly": [
+    25,
+    0,
+    -75,
+    10
+   ],
+   "galois": "[6, -1, 2, \"S3\"]",
+   "split_share": 0.16792202038103676,
+   "one_minus_a2_over_3": "8/25"
+  },
+  {
+   "a": "1/5",
+   "orbit": "ISCO",
+   "poly": [
+    25,
+    0,
+    -150,
+    40,
+    -3
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.0407620735489588,
+   "one_minus_a2_over_3": "8/25"
+  },
+  {
+   "a": "4/5",
+   "orbit": "photon",
+   "poly": [
+    25,
+    0,
+    -75,
+    40
+   ],
+   "galois": "[6, -1, 2, \"S3\"]",
+   "split_share": 0.1599468320779796,
+   "one_minus_a2_over_3": "3/25"
+  },
+  {
+   "a": "4/5",
+   "orbit": "ISCO",
+   "poly": [
+    25,
+    0,
+    -150,
+    160,
+    -48
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.03810367744793974,
+   "one_minus_a2_over_3": "3/25"
+  },
+  {
+   "a": "13/14",
+   "orbit": "photon",
+   "poly": [
+    196,
+    0,
+    -588,
+    364
+   ],
+   "galois": "[3, 1, 1, \"A3\"]",
+   "split_share": 0.334514842711564,
+   "one_minus_a2_over_3": "9/196"
+  },
+  {
+   "a": "13/14",
+   "orbit": "ISCO",
+   "poly": [
+    196,
+    0,
+    -1176,
+    1456,
+    -507
+   ],
+   "galois": "[8, -1, 3, \"D(4)\"]",
+   "split_share": 0.11962782454585734,
+   "one_minus_a2_over_3": "9/196"
+  },
+  {
+   "a": "9/10",
+   "orbit": "photon",
+   "poly": [
+    100,
+    0,
+    -300,
+    180
+   ],
+   "galois": "[6, -1, 2, \"S3\"]",
+   "split_share": 0.16127603012848915,
+   "one_minus_a2_over_3": "19/300"
+  },
+  {
+   "a": "9/10",
+   "orbit": "ISCO",
+   "poly": [
+    100,
+    0,
+    -600,
+    720,
+    -243
+   ],
+   "galois": "[24, -1, 5, \"S4\"]",
+   "split_share": 0.038546743464776254,
+   "one_minus_a2_over_3": "19/300"
+  }
+ ],
+ "frobenius_sign": {
+  "1/2 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "1/2 photon": [
+   1,
+   300,
+   300
+  ],
+  "1/3 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "1/3 photon": [
+   24,
+   300,
+   300
+  ],
+  "1/7 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "1/7 photon": [
+   1,
+   300,
+   300
+  ],
+  "2/3 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "2/3 photon": [
+   60,
+   300,
+   300
+  ],
+  "3/4 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "3/4 photon": [
+   21,
+   300,
+   300
+  ],
+  "1/5 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "1/5 photon": [
+   8,
+   300,
+   300
+  ],
+  "4/5 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "4/5 photon": [
+   12,
+   300,
+   300
+  ],
+  "13/14 ISCO": [
+   -3,
+   299,
+   299
+  ],
+  "13/14 photon": [
+   1,
+   300,
+   300
+  ],
+  "9/10 ISCO": [
+   -3,
+   299,
+   299
+  ],
+  "9/10 photon": [
+   57,
+   299,
+   299
+  ],
+  "5/13 ISCO": [
+   -3,
+   299,
+   299
+  ],
+  "5/13 photon": [
+   12,
+   299,
+   299
+  ],
+  "7/9 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "7/9 photon": [
+   24,
+   300,
+   300
+  ],
+  "1/11 ISCO": [
+   -3,
+   300,
+   300
+  ],
+  "1/11 photon": [
+   40,
+   300,
+   300
+  ]
+ }
+}

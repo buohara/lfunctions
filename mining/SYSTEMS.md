@@ -151,6 +151,43 @@ share a factor d > 1, where an extra factor at the primes of d appears. The cons
 form. Eisenstein series of the Vahlen group with explicit Fourier coefficients are known (Constales, Krausshar and
 Ryan, math/0602500); the quadratic character of the coefficient at k was not found stated there.
 
+## Gravity: The Schwarzschild Mass
+
+The agent [gravity-schwarzschild](gravity-schwarzschild/FINDINGS.md) took the derivative of gauge theory gravity,
+D = h(∇) + Ω in the Painlevé–Gullstrand gauge, and the orbits about a Schwarzschild mass. It ran as Opus 5.5. The
+earlier attempt in [gravity](gravity/FINDINGS.md) used a mesh and Regge's angles; its method was not reused.
+
+**The characters of the connection.** D commutes with time translations and rotations, so a wave is exp(−iEt) times
+a character of SU(2), and Ω leaves E and j unchanged. The commutators of D have the eigenvalues −2M/r³ on two
+bivectors and M/r³ on four, in Q; the vacuum equation and the Newtonian limit were checked symbolically. The
+interesting characters come from the orbit curve that D gives.
+
+| Result | Field | Cases |
+|---|---|---|
+| (du/dφ)² = 2M(u − u₁)(u − u₂)(u − u₃) is the curve Y² = (X − 2r₂)(X − 2r₁)(X − (r₁r₂ − 2r₁ − 2r₂)), torsion Z/2 × Z/2 | Q | 624 of 624 |
+| Precession per orbit = 2√(r₁r₂) ω − 2π, ω the real period, against direct integration | | 624 of 624, 35 digits |
+| L(E, 1)/ω rational (rank 0); L′(E, 1)/(ω · height) rational (rank 1) | | 275 of 275; 291 of 291 |
+| The circular orbits are nodes of the curve, with the character of Q(√(r(6M − r))): Q at 3M, Q(√2) at 4M, a cusp at 6M, Q(i) at 8M, Q(ω) at 9M and 24M | as stated | 11 of 11 radii |
+| Periastron at 6M: complex multiplication by Z[i], and precession 2πG√(3r₁/(r₁ − 6)) − 2π, G the constant of Gauss | Q(i) | 294 of 294 |
+| Spinning mass, equator: the photon cubic is cyclic exactly when 1 − a² = 3t², else S₃; the innermost stable orbit has a quartic with group S₄ and discriminant −6912a²(1 − a²)², so Q(ω) is in its splitting field | Q(ω) | 10 of 10; 9 of 10 (D₄ at a = 13/14) |
+| Light bending = 2ω − 4z(P) − π, with P = (0, 1/b) a rational point of infinite order | | 5 of 5, 16 digits; 1.7511976″ at the Sun's edge |
+| Quasinormal mode l = 2, Mω = 0.37367 − 0.08896i: no algebraic relation of degree up to 4 | | stops at step 4 |
+
+By hand: the orbit between 13M and 5M has the curve of conductor 57 with a₅ = −2, and its precession is
+2√65 L(E, 1) − 2π = 11.21678800049. This value and the closed form at 6M were recomputed outside the agent's scripts.
+
+**Measured orbits.** Mercury, 42.9805″ per century (Nobili and Will 1986), and the bending of light, 1.75″, are matched
+through the period of the curve; for Mercury the exact correction is 1.2 × 10⁻⁷ of the effect. The pulsar B1913+16,
+4.226598° per year (Weisberg, Nice and Taylor 2010), is circular, since its mass is fitted from the advance.
+
+**Open.** The step from D to the orbit curve uses waves of short wavelength (the mass shell and the group velocity),
+which is not derived. The Kerr derivative was not derived: Ψ₂ = −M/(r − I a cos θ)³ and the equations of Bardeen, Press
+and Teukolsky were taken as known. The system is under test.
+
+**Already known.** The solutions of Hagihara and Darwin, the rationality of L(E, 1)/Ω at rank 0, Gross–Zagier at rank
+1, and the radii 3M, 4M and 6M. No source was found for the fields of the circular orbits, for complex multiplication at
+periastron 6M, for the discriminant of the Kerr quartic, or for light bending as an elliptic logarithm.
+
 ## Corrections Made to the README
 
 1. The field is the bivector part of D² = ∇A + A², which is ∇∧A + A∧A. The scalar part ∇·A + A·A depends on the gauge
