@@ -1988,3 +1988,55 @@ below 0 is a wave that grows, so a constant A with a commutator is not at rest.
 
 **Next target.** The field A held fixed is ruled out as the source of the gap for the field's own waves. A has to move under its own D: the energy of a
 constant A(t) is |∂A|² + |[A, A]|², where each part of A gives the others the scalar m² above.
+
+## Gauge Is Galois, and the Residue Is the Commutator (24 December 2026)
+
+The user's statement: D = d + A is one object read twice, gauge symmetries are the permutations of the roots on the algebraic side, and when
+the group does not commute something is always left behind that looks like a residue. The roots are the solutions of Dψ = 0.
+
+| | Boundary Side | Number Side |
+|---|---|---|
+| the solutions of Dψ = 0 | waves | roots of an algebraic equation over the smaller field K |
+| a constant change of frame | gauge | a permutation in the Galois group |
+| no curvature | the boundary sum of a face is 1 | no ramification at the point |
+| the residue | the element g of G returned by the boundary | the generator of the ramification at the point |
+
+**Statement.** X is a closed complex curve, G a finite group, and A a field in G defined away from one point p.
+
+1. The solutions of Dψ = 0 are algebraic functions on X. When A reaches all of G they generate a Galois extension with the group G.
+2. The boundary sum round p is an element g of G, and the extension is ramified at p exactly when g ≠ 1.
+3. When X has two independent cycles, carrying a and b, g = a b a⁻¹ b⁻¹ up to orientation. The residue is 1 exactly when a and b commute.
+
+| Part | Status |
+|---|---|
+| Galois acts on a full set of solutions by constant changes of frame, one for each permutation; any number of directions, any size of A | proved, `gauge_is_galois` in [lean/GaugeIsGalois.lean](../lean/GaugeIsGalois.lean) |
+| Every finite Galois extension L of K comes from a D over K whose solutions are (1, θ, θ², …), one for each root θ, and Galois permutes them | proved, `roots_are_solutions` |
+| A full set of solutions leaves dA + A∧A = 0 | proved, `flat` |
+| When G commutes, the residues on a closed surface cancel, and a single one is 1 | proved, `cauchy` and `single_residue` in [lean/OneResidue.lean](../lean/OneResidue.lean) |
+| G commutes exactly when no closed surface carries a single residue different from 1 | proved, `commutes_iff` |
+| Over all pairs (a, b), the character χ of dimension d reads the mean 1/d in the residue | proved, `mean_residue`; the pairs with the residue 1 number \|G\| times the classes, `card_without_residue` |
+| The step from the surface cut into faces to the ramification of the curve (parts 1 and 2 above) | classical, Riemann's existence theorem; not in Lean |
+
+**By hand, the quaternions.** Let q = u⁴ + 2λu²v² + v⁴ with λ² ≠ 1, and take the curve q(u, v) = 1. The quaternions act on the doublet (u, v) by
+i: (u, v) → (iu, −iv) and j: (u, v) → (v, −u), and q does not change.
+
+| Object | Formula |
+|---|---|
+| what the quaternions leave fixed | s = u²v² and w = uv(u⁴ − v⁴) |
+| the lower curve | w² = s (1 − 2(λ + 1)s)(1 − 2(λ − 1)s), a cubic, so it has two cycles |
+| the derivative | u′ = ∂q/∂v and v′ = −∂q/∂u, which commutes with the group; u v′ − v u′ = −4 and s′ = −8w |
+| D² on the doublet | ψ″ + (16λ + 48(1 − λ²)s) ψ = 0 for ψ = u and ψ = v |
+
+The solutions of this one equation over the lower curve are the doublet, and its gauge group is the quaternions inside SU(2). The four points of the
+upper curve at infinity, where q = 0, lie over the one point s = ∞, and −1 fixes each of them. The residue there is i j i⁻¹ j⁻¹ = −1. The formulas are
+checked by [quaternion_curve.py](../experiments/mesh_lfunction/quaternion_curve.py), 16 of 16 identities, and are not yet in Lean.
+
+**A related formula for the numbers of D.** For steps that generate a finite group Γ, the mean of 1/(z − hDh⁻¹) over the frames h in Γ is
+Σ_χ e_χ (1/d) Σᵢ 1/(z − λᵢ), with λ₁ … λ_d the numbers of D in χ. Each number has the residue m/d, with m its multiplicity. A change of frame leaves
+these λ in place; the roots that gauge permutes are the solutions, not the λ.
+
+**Literature.** The covers of a curve with two cycles that are ramified over at most one point are known as origamis. The quaternion case is that of
+Herrlich and Schmithüsen, y⁴ = x³ + Ax + B, studied over the rationals by Davis and Goins (arXiv 1805.04046). The equation for ψ has the form of
+Lamé's with n = 1/2, whose finite groups are the subject of Brioschi and Halphen and of Beukers and van der Waall. The reading of these as one statement on D = d + A is the user's.
+
+**Next target.** The quaternion case in Lean: the group, the lower curve, the one ramified point, and the doublet as the solutions of D.
