@@ -89,8 +89,8 @@ product over the primes, ζ(s)ζ(s − 1)/L(s, χ₋ₘ) apart from the factors 
 classical theorem on sums of three squares. The Madelung constant is still a sum over all m, and it is not yet tied to
 one L-function.
 
-## Points for the README
+## Corrections Made to the README
 
-The product of the quark state and its mirror, 8 + 1, is corrected there. One point is open: the README names the
-whole of D² = ∇A + A² as the field. Its scalar part ∇·A + A·A depends on the gauge choice, and the part that transforms
-as a field is the bivector part, D∧D = ∇∧A + A∧A ([field_square.py](systems-fields/field_square.py)).
+1. The field is the bivector part of D² = ∇A + A², which is ∇∧A + A∧A. The scalar part ∇·A + A·A depends on the gauge
+   choice ([field_square.py](systems-fields/field_square.py)).
+2. The product of the quark state and its mirror is 8 + 1. The product 3 × 3 is 6 + mirror 3.

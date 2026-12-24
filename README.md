@@ -29,15 +29,19 @@ The work is numerical. Each identity is reported with its digits, and each rule 
 
 The motivating example is a gauge field. Its derivative is the geometric covariant derivative, D = ∇ + A. Here
 ∇ is the geometric derivative of spacetime in the sense of Hestenes, and A is the gauge field, a vector of
-spacetime with values in the generators of the group. The field is the square of the derivative, F = D², with
-the derivative acting on A:
+spacetime with values in the generators of the group. The square of the derivative, acting on A, is
 
-    F = D² = ∇A + A².
+    D² = ∇A + A².
 
-For the photon this is the F = ∇A of Hestenes. The product is geometric, so F holds a scalar part, ∇·A + A·A,
-and a bivector part, ∇∧A + A∧A. On a wave f the square of D is D² f = (∇² + 2A·∇) f + F f, so F is the part of
-D² that multiplies the wave. The action is the scalar part of F² over spacetime, and the equation that follows
-from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
+The product is geometric, so this holds a scalar part, ∇·A + A·A, and a bivector part. The field F is the bivector
+part:
+
+    F = ∇∧A + A∧A.
+
+The scalar part depends on the gauge choice, and F is the part that transforms as a field. For the photon with
+∇·A = 0, the linear part ∇A is the F = ∇A of Hestenes. On a wave f the square of D is
+D² f = (∇² + 2A·∇) f + (∇·A + A·A) f + F f. The action is the scalar part of F² over spacetime, and the equation that
+follows from it is D F = J, which is the equation of the photon, ∇F = J, with D in place of ∇.
 
 D carries two groups of rotations: the rotations of spacetime, from ∇, and the rotations of the gauge group,
 from A. Each has its characters, and the chain has the same steps for this field as for an electron on a crystal
@@ -45,7 +49,7 @@ net.
 
 | Step | On a Mesh | For a Gauge Field |
 |---|---|---|
-| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F = D². |
+| Action | A sum over the cells of the mesh of the field against its derivative, with a parameter M that is an energy, a mass or a temperature. | The scalar part of F² over spacetime, with F the bivector part of D². |
 | Derivative | The derivative of the mesh. | The geometric covariant derivative D = ∇ + A: the geometric derivative of spacetime with the gauge field. |
 | Characters | The step factors: a wave is multiplied by X for each step along a direction. They are the characters of the translations. | The characters of the group, with labels such as (a, b) for SU(3). |
 | Numbers | The solutions of one equation in the step factors, (X₁ + 1/X₁) + … + (Xₙ + 1/Xₙ) = M, with M an energy or a mass. | The whole numbers of an extension: Q(i) for the rotations of four dimensions, Q(ω) for SU(3). |
@@ -59,47 +63,11 @@ leaves, since 1 + ω + ω² = 0. A term is therefore a whole number of the exten
 in place, since ω⁷ = ω, and 7 = (3 + ω)(3 + ω²). Frobenius at 2 sends ω to ω², and 2 stays prime. The factors
 of the primes multiply to the L-function ζ(s) L(s, χ₋₃).
 
-## The Table of Systems
+## Systems That Went Through
 
-The chain is applied to a list of illustrative physical systems. For each one the action is stated, the
-derivative D is written out, and the outcome is set against a known computation. The systems run from textbook
-cases to lattice materials, quantum mechanics and field theory.
-
-| # | Area | System | Operator D | Known Result to Match | State |
-|---|---|---|---|---|---|
-| 1 | Mechanics | Ring of N masses and springs | the step along the ring | squared frequencies 2 − 2cos(2πk/N), whose product over the moving modes is N² | reproduced, below |
-| 2 | Mechanics | Square drum | ∇ on a square | squared frequencies m² + n², and the number of modes at each | reproduced, below |
-| 3 | Mechanics | Triangular drum, after Lamé | ∇ on an equilateral triangle | squared frequencies a² + ab + b²: 3, 7, 12, 13, 19, 21 | reproduced, below |
-| 4 | Heat | Heat in a ring, the problem of Fourier | ∇ on a circle | the theta function and its transformation | to run |
-| 5 | Electromagnetism | Grid of equal resistors | the derivative of the square net | resistance 1/2 between neighbours and 2/π across a diagonal | reproduced, below |
-| 6 | Electromagnetism | Checkerboard of charges, and rock salt | the same, with alternating sign | the closed form of the plane in ζ and L(χ₋₄); the constant of Madelung, 1.7475645946 | the plane reproduced, below |
-| 7 | Fluids | Vortex lattice of a superfluid or a superconductor | ∇ + A with constant flux | the constants of Abrikosov, 1.1803 for the square lattice and 1.1596 for the triangular | to run |
-| 8 | Fluids | Slow flow past a cubic array of spheres | ∇ on the cubic net | the constant of Hasimoto, 2.837297 | to run |
-| 9 | Materials | Electron on the square net | the derivative of the mesh | the band from −4 to 4, and the response at the driven point | in the repository |
-| 10 | Materials | Graphene, the honeycomb net | the same, with two sites in the cell | touching bands at 0 and saddle energies at ±1 | the touching bands reproduced, below |
-| 11 | Materials | Kagome net | the same, with three sites in the cell | the flat band | in the repository |
-| 12 | Materials | Square net in a magnetic field | ∇ + A with constant flux per face | the spectrum of Hofstadter at simple fluxes | half a unit of flux in the repository |
-| 13 | Materials | Ising magnet on the square net | the transfer step | the critical temperature of Onsager | in the repository |
-| 14 | Materials | The three cubic nets | the derivative of the mesh | the constants of Watson: 1.5163860592, 1.3932039297, 1.3446611832 | in the repository, 3 of 3 to 49 digits |
-| 15 | Materials | Silicon, the diamond net | the same | the measured band energies | in the repository |
-| 16 | Quantum mechanics | Particle on a ring | ∇ on a circle | levels k², and the sum ζ(2s) | reproduced, below |
-| 17 | Quantum mechanics | Rotating molecule | D on SU(2) | levels j(j + 1) with 2j + 1 states | reproduced, below |
-| 18 | Quantum mechanics | Hydrogen atom | D on the rotors of four dimensions, after Fock | levels −1/2n² with n² states | to run |
-| 19 | Quantum mechanics | Oscillator in three dimensions | D on SU(3) | 1, 3, 6, 10 states per level, and the rotational bands of light nuclei after Elliott | to run |
-| 20 | Field theory | Photon | ∇ in four dimensions | k² = 0 | exact algebra |
-| 21 | Field theory | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | partly in the repository |
-| 22 | Field theory | Gluon field at one loop | D on the mesh of four dimensions | −11n/3, and the constant of Lüscher and Weisz | in the repository |
-| 23 | Field theory | Gauge field of SU(3) | D = ∇ + A | D² = 4/3 and 3 on its first characters, and the product of the quark state with its mirror, 8 + 1 | reproduced on the group, below |
-
-The entries marked as in the repository are recorded in [docs/RESULTS.md](docs/RESULTS.md) and in
-[NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed are in
-[TRIED.md](experiments/mesh_lfunction/TRIED.md). The worked case of the gauge field of SU(3) is in the last
-section of [docs/RESULTS.md](docs/RESULTS.md).
-
-### Systems Carried Through the Chain
-
-In the following systems the extension and the L-function came out of the characters, and the computed values agree
-with the known ones.
+The chain is applied to illustrative physical systems, from textbook cases to materials, quantum mechanics and field
+theory. In the systems below the extension and the L-function came out of the characters, and the computed values
+agree with the known ones. The numbers are those of the full record, [mining/SYSTEMS.md](mining/SYSTEMS.md).
 
 | # | System | Characters | Extension | L-Function | Computed Values | Compared With |
 |---|---|---|---|---|---|---|
@@ -116,19 +84,44 @@ with the known ones.
 
 The triangular grid of resistors was a prediction. The chain gave Q(ω) in place of Q(i) before the resistances were
 computed, and 20 of 20 of them followed it. The share of para-hydrogen also uses the measured rotational constant and
-the nuclear weights 1 and 3. The mean of log|E| in graphene is taken with hopping between nearest atoms. The full
-record of the 23 systems, with the cases that have a gap or stopped, is in [mining/SYSTEMS.md](mining/SYSTEMS.md).
+the nuclear weights 1 and 3. The mean of log|E| in graphene is taken with hopping between nearest atoms.
 
-Two rows share an extension. The squared frequencies 3, 7, 12, 13 of the triangular drum are the norms
-a² + ab + b² that label the characters of SU(3), so the two systems share the whole numbers of Q(ω). Each mode of
-the drum divided by the lowest mode is the character of SU(3) with the same label, 64 of 64 labels. The
-oscillator in three dimensions has SU(3) as its group, with (N + 1)(N + 2)/2 states at level N.
+The triangular drum and SU(3) share the whole numbers of Q(ω). The squared frequencies of the drum are the norms
+a² + ab + b² that label the characters of SU(3), and each mode of the drum divided by the lowest mode is the
+character with the same label, 64 of 64 labels.
 
 The extensions form a ladder. A free field carries a small extension of Q, and an interaction stacks further
 extensions on it: Q for the photon, one field Q(√D) for a crystal net at a special value of its parameter, Q(i)
 for the rotations of spacetime and Q(ω) for the rotations of SU(3).
 
-The columns are filled in this order.
+## Systems Under Test
+
+In these systems one or more steps of the chain are open. Known values that were already reproduced are stated.
+
+| # | System | Derivative D | Known Result to Match | Reached So Far | Open Step |
+|---|---|---|---|---|---|
+| 4 | Heat in a ring | ∇ on a circle, with time | the theta function and its transformation | both, with 2ζ(2s), to 35 digits | the action needs a second field, and the transformation comes from Poisson summation |
+| 6 | Rock salt | ∇ in three dimensions | the constant of Madelung, 1.7475645946 | the value, as a sum over the characters; Frobenius acts on the vectors k as quaternions, 1,315 of 1,315 cases | one L-function for the constant |
+| 7 | Vortex lattice of a superconductor | ∇ + A with a constant field | the constants of Abrikosov, 1.1803405990 and 1.1595952670 | both to 40 digits, with Q(i) and Q(ω) | the Fourier coefficients of the density, measured and not yet derived |
+| 8 | Slow flow past a cubic array of spheres | ∇ in three dimensions | the constant of Hasimoto, 2.837297 | the value, as a sum over the characters | the same as for rock salt |
+| 9 | Electron in a square crystal | ∇ with the wells of the atoms | the response at energy 5, 0.2540498400 | the value, as an average over the characters | an extension at a general energy |
+| 11 | Kagome crystal | the same | the flat band | the band, with Q(ω) | hopping between nearest atoms, derived from the action |
+| 12 | Square crystal in a magnetic field | ∇ + A with a constant field | the spectrum of Hofstadter | 6 of 6 fields, with Q(i) where the bands touch | the same as for kagome, and a general energy |
+| 13 | Ising magnet | the characters of the group Z/2 at each atom | the critical temperature of Onsager, 2.2691853142 | T_c = √2/L(1, χ₈), 25 digits, with Q(√2) | that the transition is unique |
+| 14 | The three cubic crystals | ∇ with the wells of the atoms | the constants of Watson, 1.5163860592, 1.3932039297 and 1.3446611832 | the values, as averages over the characters | the extension from the characters |
+| 15 | Silicon | the same | the measured band energies | the numbers of states | the energies |
+| 18 | Hydrogen atom | the rotors of four dimensions, after Fock | levels −1/2n² with n² states | both, with ζ(2s − 2) | a part for Frobenius, since the labels are ordinary whole numbers |
+| 19 | Oscillator in three dimensions, and bands of light nuclei | D on SU(3) | 1, 3, 6, 10 states per level; the band of ²⁰Ne | the levels, 7 of 7; the spins of the band, 5 of 5 | the spacing of the band, 0 of 3 |
+| 20 | Photon | ∇ in four dimensions | k² = 0 with two states | both, from the action | a constant to compare with its L-function |
+| 21 | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | ζ(2g − 2) for SU(2) with g handles, 20 digits | the surface, which comes from topology |
+| 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², 7 of 7 groups | the sum over all fields |
+
+A system moves to the first table when its extension and L-function come from the characters and a known value is
+matched with no step open. Earlier results on some of these systems, obtained by counting on a mesh, are in
+[docs/RESULTS.md](docs/RESULTS.md) and [NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed
+are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
+
+The steps for each system are taken in this order.
 
 | Pass | Column | Content |
 |---|---|---|
@@ -146,7 +139,7 @@ The columns are filled in this order.
 
 ## Exploration Directions
 
-1. The table of systems above, one pass of its columns at a time.
+1. The systems under test, one open step at a time.
 2. The partition function and the expectation values of a system, built from the factors of the primes.
 3. The gauge field of SU(3) and its extension ladder, described below.
 4. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
