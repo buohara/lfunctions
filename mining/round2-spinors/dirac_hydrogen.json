@@ -1,0 +1,251 @@
+{
+ "x grad f = (r d/dr + K + 1) f": [
+  6,
+  6
+ ],
+ "K(x f) = -x K f": [
+  6,
+  6
+ ],
+ "K commutes with S on the right": [
+  6,
+  6
+ ],
+ "(x f S applied twice) = -r^2 f": [
+  6,
+  6
+ ],
+ "l: real dimension of grad f = 0 (4(l+1) means 2|kappa| states), K = -(l+1)": [
+  [
+   0,
+   4,
+   true
+  ],
+  [
+   1,
+   8,
+   true
+  ],
+  [
+   2,
+   12,
+   true
+  ],
+  [
+   3,
+   16,
+   true
+  ]
+ ],
+ "M^2, W^2, MW+WM (M = K - alpha A)": [
+  "Matrix([[-alpha**2 + kappa**2, 0], [0, -alpha**2 + kappa**2]])",
+  "Matrix([[-E**2 + m**2, 0], [0, -E**2 + m**2]])",
+  "Matrix([[2*E*alpha, 0], [0, 2*E*alpha]])"
+ ],
+ "n' = 0 exists for kappa = -1,1,-2,2,-3,3 (alpha = 1/2)": [
+  true,
+  false,
+  true,
+  false,
+  true,
+  false
+ ],
+ "states at n = 1..6": [
+  2,
+  8,
+  18,
+  32,
+  50,
+  72
+ ],
+ "separate radial solution: cases with |dE| < 1e-8": [
+  24,
+  24,
+  []
+ ],
+ "E = cos arg z": true,
+ "group of E over Q": {
+  "1/137 n=2kappa": {
+   "degree 4: E(4) = 2[x]2": 6
+  },
+  "1/137 other": {
+   "degree 4: D(4)": 30
+  },
+  "1/3 n=2kappa": {
+   "degree 4: E(4) = 2[x]2": 6
+  },
+  "1/3 other": {
+   "degree 4: D(4)": 30
+  },
+  "2/7 n=2kappa": {
+   "degree 4: E(4) = 2[x]2": 6
+  },
+  "2/7 other": {
+   "degree 4: D(4)": 28,
+   "degree 4: E(4) = 2[x]2": 2
+  },
+  "3/5 n=2kappa": {
+   "smaller": 1,
+   "degree 4: E(4) = 2[x]2": 5
+  },
+  "3/5 other": {
+   "degree 4: D(4)": 22,
+   "smaller": 5,
+   "degree 4: E(4) = 2[x]2": 3
+  },
+  "82/137 n=2kappa": {
+   "degree 4: E(4) = 2[x]2": 6
+  },
+  "82/137 other": {
+   "degree 4: D(4)": 30
+  }
+ },
+ "over Q(alpha): factors for n'=1,kappa=1 | 1,2 | 2,1": [
+  "alpha**2*(alpha**2 + 4*x**4 - 4*x**2)",
+  "alpha**4 + 4*alpha**2*x**4 + 2*alpha**2*x**2 - 6*alpha**2 + 9*x**4 - 18*x**2 + 9",
+  "alpha**4 + 16*alpha**2*x**4 - 22*alpha**2*x**2 + 6*alpha**2 + 9*x**4 - 18*x**2 + 9"
+ ],
+ "discriminants in gamma^2 and norm of |z|^2": "kappa^2-alpha^2 ; (n^2-kappa^2)^2+4 n^2 alpha^2",
+ "series of E in alpha converges up to alpha =": [
+  [
+   0,
+   1,
+   "1.0"
+  ],
+  [
+   1,
+   1,
+   "1.0"
+  ],
+  [
+   1,
+   2,
+   "2.0"
+  ],
+  [
+   3,
+   2,
+   "2.0"
+  ],
+  [
+   2,
+   3,
+   "3.0"
+  ],
+  [
+   5,
+   1,
+   "0.999996"
+  ]
+ ],
+ "2p3/2 - 2p1/2, cm^-1, and MHz": [
+  "0.3650421412",
+  "10943.68808"
+ ],
+ "Z=1: 1s, 2s, 2p3/2 binding, eV": [
+  "-13.6058742581",
+  "-3.40147988556",
+  "-3.40143460145"
+ ],
+ "Z=54: 1s, 2s, 2p3/2 binding, eV": [
+  "-41346.9760367",
+  "-10443.4623355",
+  "-10016.7254278"
+ ],
+ "Z=82: 1s, 2s, 2p3/2 binding, eV": [
+  "-101581.344734",
+  "-26059.8335608",
+  "-23407.2775438"
+ ],
+ "Z=92: 1s, 2s, 2p3/2 binding, eV": [
+  "-132279.933762",
+  "-34215.4841861",
+  "-29649.8371035"
+ ],
+ "Z=1, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-1.0000133131931",
+  "0.75000915281472",
+  "3.3283204317161e-6"
+ ],
+ "Z=2, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-4.0002130281068",
+  "3.0001464564689",
+  "5.3258444795664e-5"
+ ],
+ "Z=5, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-25.008326067247",
+  "18.755724084589",
+  "0.0020818633422669"
+ ],
+ "Z=54, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-3038.9466869448",
+  "2271.3663628824",
+  "31.364584262498"
+ ],
+ "Z=82, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-7466.0911307361",
+  "5550.7286915387",
+  "194.95927169917"
+ ],
+ "Z=92, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-9722.3958089872",
+  "7207.6041046493",
+  "335.56887187647"
+ ],
+ "Z=110, Rydbergs, alpha of 2010: 1s; 2s-1s; 2p3/2-2p1/2": [
+  "-15159.381461114",
+  "11156.190719568",
+  "845.44353624047"
+ ],
+ "gamma = 1/2 at Z": "118.677",
+ "n: D^2 = n^2, states with D = n, with D = -n, D = turning + axis part, the two parts anticommute": [
+  [
+   1,
+   true,
+   2,
+   0,
+   true,
+   true
+  ],
+  [
+   2,
+   true,
+   6,
+   2,
+   true,
+   true
+  ],
+  [
+   3,
+   true,
+   12,
+   6,
+   true,
+   true
+  ],
+  [
+   4,
+   true,
+   20,
+   12,
+   true,
+   true
+  ],
+  [
+   5,
+   true,
+   30,
+   20,
+   true,
+   true
+  ],
+  [
+   6,
+   true,
+   42,
+   30,
+   true,
+   true
+  ]
+ ]
+}

@@ -1,4 +1,7 @@
-# The Table of Systems: First Round, 23 December 2026
+# The Table of Systems, 23 December 2026
+
+The first round is recorded below as it stood. The [second round](#second-round) closed or changed several rows, and
+where the two differ the second round holds.
 
 Five agents applied the chain of the [README](../README.md) to its 23 systems: action, derivative D, characters,
 algebraic numbers, Frobenius, L-function, comparison. Their full records are in
@@ -88,6 +91,43 @@ r₃(25) = 6 · 5 = 30, with χ₋₄(3) = −1 and χ₋₄(5) = 1. Frobenius t
 product over the primes, ζ(s)ζ(s − 1)/L(s, χ₋ₘ) apart from the factors at the primes dividing 2m. The rule is a
 classical theorem on sums of three squares. The Madelung constant is still a sum over all m, and it is not yet tied to
 one L-function.
+
+## Second Round
+
+Three agents took up systems under test: [round2-spinors](round2-spinors/FINDINGS.md) (rows 7, 18, 19),
+[round2-crystals](round2-crystals/FINDINGS.md) (9, 11, 12, 14) and
+[round2-quaternions](round2-quaternions/FINDINGS.md) (6, 8). Two rules changed. Frobenius permuting the solutions of an
+equation in the characters is part of the chain, and the first round was wrongly told otherwise. The extensions may be
+of any kind that the properties of the characters suggest.
+
+**Moved to the computed systems.**
+
+| Row | System | What Closed It | Taken From Outside |
+|---|---|---|---|
+| 7 | Vortex lattice | D commutes with its partner translations, and exp(I k·x) splits into a part in each. The Gaussian coefficients follow, 338 of 338 on eight shapes. | one unit of field per vortex; the shape; the formula of Kronecker, to read the constant |
+| 14 | Three cubic crystals | At the band edge the two elliptic curves carried by the surface of characters coincide. The rule predicted 3 of 3 further energies: 8.3.d.a, 12.3.c.a and 7.3.b.a. At energy 64 the body-centred value is 16 L(7.3.b.a, 1)/π = 1.0019661173. | hopping between nearest atoms; Clausen's identity (body-centred); the pairs of curves for the other two, from the record of 18 December; modularity |
+| 24, new | Rock salt in four dimensions | The norm of the quaternions is a² + b² + c² + d². The L-function ζ(s)ζ(s − 1), with a changed factor at 2, was predicted and agrees to 31 digits at 5 of 5 values of s. The closed form is that of Borwein and Borwein. | unique factorisation of Hurwitz quaternions |
+
+**Still under test.**
+
+| Row | System | Reached | Open |
+|---|---|---|---|
+| 6, 8 | Rock salt; flow past spheres | The rule r₃(p²m) = (p + 1 − χ(p)) r₃(m) is derived from k → q k q̃. Each squarefree m has its own field Q(√−m) and L-function. | the sum over m as a computed value; so far it is read from the constants |
+| 9, 12 | Square crystal, without and with a field | The characters at a fixed energy form an elliptic curve, 22 of 22 primes at energy 5. The response is a rational multiple of L(1)/2π of the curve twisted by χ₋₄, at 6 of 6 energies outside the band. | the twist, which is read from the values |
+| 11 | Kagome | an elliptic curve at a general energy | a published constant |
+| 18 | Hydrogen | The spinor equation of Hestenes gives 21 of 21 published energies, Z = 1 to 110. The energies have degree 4 over Q(α), and the +2 of the first round disappears. | an L-function for the energies; the extension is formal for ordinary Z |
+| 19 | Oscillator at a turn | Q(√2), Q(√5), Q(√3) | a published value |
+
+**Further results.** The waves of hydrogen at a class of finite order give the vacuum energy of a scalar field on the
+3-sphere divided by a finite group: −3761/8640, −11321/17280 and −43553/43200, 3 of 3 against Dowker, hep-th/0404093.
+The agent knew these values beforehand. A first-order derivative with half-angle rotors as characters has the
+nearest-atom operator, shifted, as its square; it does not derive that operator from the action.
+
+**What failed.** The first rule for the mean of log|E| with Q(√−2) failed, and the revised rule is a case of the theorem
+of Boyd and Rodriguez Villegas. No L-value was found for the simple crystal at energy 2.
+
+**Recomputed separately.** The constant of the rectangle 1 : √2, the ratios of the vortex constants at discriminants −20
+and −23, and the body-centred value at energy 64 were recomputed outside the agents' scripts and agree.
 
 ## Corrections Made to the README
 

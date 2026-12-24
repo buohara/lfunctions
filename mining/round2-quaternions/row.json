@@ -1,0 +1,15 @@
+{
+ "agent": "round2-quaternions",
+ "rows": {
+  "6 rock salt": {"extension": "Q(sqrt(-m)) = Q(I k) for each shell m; conic a^2+b^2+c^2=0 (eigenvalues 1, p)",
+    "L_function_per_shell": "zeta(s) zeta(s-1) (1 - 2^(1-s)) / L2(s, chi_-m)", "cases": "8767 of 8767 coefficients",
+    "assembled": "zeta(2s) zeta(2s-1) (1-2^(1-2s)) sum_m r3(m) m^-s / L2(2s, chi_-m); weight 3/2 Eisenstein series theta^3",
+    "value": "1.747564594633182190636212 = (ln2/2) D_e(1/2)", "verdict": "partly: stops at D(1/2) of the continued double series"},
+  "8 Hasimoto": {"value": "2.837297479480619 = (ln2/2) D(1/2)", "verdict": "partly: same step"},
+  "4D rock salt": {"L_function": "-8 (1-2^(1-s)) (1-2^(2-s)) zeta(s) zeta(s-1)", "value_s_half": "1.839399084045047066247305",
+    "value_s_1": "4 ln 2", "match": "31 digits at s = 1/2, 1, 3/2, 5/2, 3, predicted first", "verdict": "reproduced"},
+  "CsCl": {"value": "1.762674773070988397935673", "published": "1.762675", "verdict": "partly"},
+  "zinc blende": {"value": "1.638055053388789423750035", "published": "1.638055", "relation": "(sqrt3/4) M_NaCl + M_CsCl/2, 25 digits", "verdict": "partly"},
+  "fluorite": {"value": "2.519392439924283622717871", "published": "2.51939", "verdict": "partly"}
+ }
+}

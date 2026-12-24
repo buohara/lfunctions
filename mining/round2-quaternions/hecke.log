@@ -1,0 +1,13 @@
+(A) classes of norm p = p + 1 = points of the conic, and 8(p+1) quaternions : 16 of 16 primes 3..59
+(B) images mod p of each class lie on one isotropic point : 16 of 16 primes
+(C) classes killing k mod p = 1 + (-m/p) : 19712 of 19712 vectors k (m squarefree < 100, p < 24)
+(D) each primitive k' of norm p^2 m is q k q~ for exactly 8 pairs (q, k) : 432 of 432 pairs (m, p)
+(E) r3(p^2 m) = (p + 1 - chi) r3(m) : 432 of 432 pairs (m, p)
+by hand p = 3: class representatives : [(-1, -1, -1, 0), (-1, -1, 0, -1), (-1, -1, 0, 1), (-1, -1, 1, 0)]
+by hand p = 3: images of e1 : [(1, 2, -2), (1, 2, 2), (1, -2, -2), (1, -2, 2)]
+(F) sum_n r3(m n^2) n^-s = r3(m)/(1-2^-s) prod_p (1-chi p^-s)/((1-p^-s)(1-p^(1-s))) : 8767 of 8767 coefficients (m squarefree < 400, m n^2 <= 200000)
+(G) r3(m) = c2(m mod 8) sqrt(m) L2(1, chi_m)/pi : 1824 of 1824 squarefree m < 3000
+
+real	0m57.248s
+user	0m57.292s
+sys	0m0.506s

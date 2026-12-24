@@ -44,6 +44,12 @@
 "label": "96.a3",
 "torsion": 4
 },
+"0,-1,0,-20,42": {
+"L-function": "960.f",
+"cm": 0,
+"label": "960.f3",
+"torsion": 2
+},
 "0,-1,0,-224,1368": {
 "L-function": "672.b",
 "cm": 0,
@@ -71,6 +77,12 @@
 "L-function": null,
 "label": null,
 "lookup": "conductor above 500000, outside the LMFDB"
+},
+"0,-1,0,-39,108": {
+"L-function": "312.a",
+"cm": 0,
+"label": "312.a3",
+"torsion": 4
 },
 "0,-1,0,-433,-3263": {
 "L-function": "2400.q",
@@ -106,6 +118,12 @@
 "cm": 0,
 "label": "4560.n1",
 "torsion": 4
+},
+"0,-1,0,-7,10": {
+"L-function": "336.c",
+"cm": 0,
+"label": "336.c3",
+"torsion": 2
 },
 "0,-1,0,-77440,8320480": {
 "L-function": "2640.g",
@@ -203,6 +221,12 @@
 "label": null,
 "lookup": "conductor above 500000, outside the LMFDB"
 },
+"0,0,0,-2,1": {
+"L-function": "40.a",
+"cm": 0,
+"label": "40.a3",
+"torsion": 4
+},
 "0,0,0,-24067575,45446042250": {
 "L-function": null,
 "label": null,
@@ -212,6 +236,12 @@
 "L-function": "54720.ec",
 "cm": 0,
 "label": "54720.ec1",
+"torsion": 2
+},
+"0,0,0,-26,51": {
+"L-function": "1232.f",
+"cm": 0,
+"label": "1232.f3",
 "torsion": 2
 },
 "0,0,0,-26067,1619714": {
@@ -435,6 +465,12 @@
 "cm": 0,
 "label": "48.a1",
 "torsion": 4
+},
+"0,1,0,-4,2": {
+"L-function": "192.c",
+"cm": 0,
+"label": "192.c3",
+"torsion": 2
 },
 "0,1,0,-4060195620,99577765500768": {
 "L-function": null,

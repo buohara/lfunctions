@@ -1,0 +1,11 @@
+rock salt NaCl : {'madelung': '1.747564594633182190636212', 'change_R6_to_R7': '0.0', 'published': '1.747565'}
+caesium chloride CsCl : {'madelung': '1.762674773070988397935673', 'change_R6_to_R7': '0.0', 'published': '1.762675'}
+zinc blende ZnS : {'madelung': '1.638055053388789423750035', 'change_R6_to_R7': '0.0', 'published': '1.638055'}
+fluorite CaF2 : {'minus_U_dnn': '5.038784879848567245435743', 'minus_U_dnn_over_2': '2.519392439924283622717871', 'published': '2.51939 (per formula unit, divided by z+ z- = 2)'}
+four dimensions, S_4(s) : {'0.5': {'rock_salt_4d': '-1.839399084045047066247305', 'hurwitz_cscl_4d': '-1.839399084045047066247305', 'prediction': '-1.839399084045047066247305', 'diffs': ['6.16e-33', '6.16e-33']}, '1.5': {'rock_salt_4d': '-3.702691177712048582083869', 'hurwitz_cscl_4d': '-3.702691177712048582083869', 'prediction': '-3.702691177712048582083869', 'diffs': ['3.08e-33', '0.0']}, '2.5': {'rock_salt_4d': '-5.308283318665253551095581', 'hurwitz_cscl_4d': '-5.308283318665253551095581', 'prediction': '-5.308283318665253551095581', 'diffs': ['-2.47e-32', '-1.85e-32']}, '3': {'rock_salt_4d': '-5.931913050891888354591256', 'hurwitz_cscl_4d': '-5.931913050891888354591256', 'prediction': '-5.931913050891888354591256', 'diffs': ['1.23e-32', '-6.16e-33']}, '1': {'rock_salt_4d': '-2.772588722239781237668928', 'hurwitz_cscl_4d': '-2.772588722239781237668928', 'prediction': '-2.772588722239781237668928', 'diffs': ['-2.47e-32', '3.08e-33']}, 'closed form at s = 1/2: 8 (3 sqrt2 - 5) zeta(1/2) zeta(-1/2)': '-1.839399084045047066247305'}
+r4(N) = 8 sigma(N), N odd <= 3000 : 1500 of 1500
+CsCl: c(ab) = c(a) r3(b)/6 for a = 3, b = 1 mod 8 coprime : 48 of 146
+
+real	0m7.666s
+user	0m12.983s
+sys	0m30.044s

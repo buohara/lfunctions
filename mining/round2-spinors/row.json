@@ -1,0 +1,41 @@
+{
+ "agent": "round2-spinors",
+ "rows": [
+  {
+   "row": 7,
+   "system": "vortex lattice",
+   "D": "nabla + A, [D1,D2] = B I",
+   "extension": "Q(i), Q(w); new shapes Q(sqrt-2), Q(i,sqrt5), splitting field of x^3-x-1",
+   "L": "zeta L(chi_-4), zeta L(chi_-3); 2 zeta L(chi_-8); 23.1.b.a",
+   "comparisons": {
+    "density coefficients": "338 of 338, derived",
+    "sqrt2 shape": "110 digits"
+   },
+   "verdict": "gap closed"
+  },
+  {
+   "row": 18,
+   "system": "hydrogen",
+   "D": "nabla on an even multivector, Hestenes form",
+   "extension": "degree 4 over Q(alpha), D4; Q(i), Q(w), Q(sqrt-2), Q(sqrt5) at classes",
+   "L": "L(s,chi_-4), L(s,chi_-3), L(s,chi_-8) at a turn in one factor",
+   "comparisons": {
+    "fine structure": "21 of 21 published values",
+    "vacuum energy on divided spheres": "3 of 3 published"
+   },
+   "verdict": "fine structure reproduced; no L-function for the energies"
+  },
+  {
+   "row": 19,
+   "system": "oscillator at a class",
+   "D": "SU(3) from a+_i a_j",
+   "extension": "Q(i) half, Q(sqrt2) quarter, Q(sqrt5) fifth, Q(sqrt3) sixth",
+   "L": "(1-2^-s) zeta(s) - L(s,chi_8) at a quarter",
+   "comparisons": {
+    "levels": "60 of 60 each",
+    "integrals": "38 digits"
+   },
+   "verdict": "extension found; no published value read"
+  }
+ ]
+}

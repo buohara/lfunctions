@@ -1,0 +1,265 @@
+{
+ "space turn a: sum over l < n of the characters of 2l+1 states = chi_n(a)^2": [
+  120,
+  120
+ ],
+ "space turn, values of chi_n^2 at n = 1..8": {
+  "half": [
+   "1.0",
+   "1.70905e-85",
+   "1.0",
+   "6.83619e-85",
+   "1.0",
+   "1.99608e-81",
+   "1.0",
+   "2.73448e-84"
+  ],
+  "third": [
+   "1.0",
+   "1.0",
+   "2.76086e-81",
+   "1.0",
+   "1.0",
+   "1.10434e-80",
+   "1.0",
+   "1.0"
+  ],
+  "quarter": [
+   "1.0",
+   "2.0",
+   "1.0",
+   "3.4181e-85",
+   "1.0",
+   "2.0",
+   "1.0",
+   "1.36724e-84"
+  ],
+  "fifth": [
+   "1.0",
+   "2.61803",
+   "2.61803",
+   "1.0",
+   "4.94672e-85",
+   "1.0",
+   "2.61803",
+   "2.61803"
+  ]
+ },
+ "fifth of a turn: chi_n^2 = (1+phi^2)/2 [5 does not divide n] + (1-phi^2)/2 chi_5(n)": [
+  200,
+  200
+ ],
+ "turns (a, b) in the two factors": {
+  "(half, 0): n chi_-4(n)": 200,
+  "(2 thirds, 0): n chi_-3(n)": 200,
+  "(half, 2 thirds): chi_12(n)": 200,
+  "(half, quarter): chi_8(n)": 200,
+  "(third2, quarter + 3 quarters)/2: chi_24(n)": 200
+ },
+ "trace of H with a half turn in one factor": [
+  "-0.3926990816987241548078304",
+  "and -pi/8 =",
+  "-0.3926990816987241548078304"
+ ],
+ "trace of H with (half, 2 thirds): -L(2,chi_12)/2 and -pi^2/(12 sqrt3)": [
+  "-0.4748515631470046976317492",
+  "-0.4748515631470046976317492"
+ ],
+ "groups generated from rotors: size, classes as listed": {
+  "2T": [
+   24,
+   true
+  ],
+  "2O": [
+   48,
+   true
+  ],
+  "2I": [
+   120,
+   true
+  ]
+ },
+ "vacuum energies": {
+  "2T": "-3761/8640",
+  "2O": "-11321/17280",
+  "2I": "-43553/43200",
+  "Z2": "-7/240",
+  "Z3": "-157/2160",
+  "Z4": "-67/480",
+  "Z5": "-287/1200",
+  "Z6": "-821/2160",
+  "Z8": "-787/960"
+ },
+ "L-values at -2: chi_-4, chi_-3, chi_-8": [
+  "-1/2",
+  "-2/9",
+  "-3"
+ ],
+ "fifth turns, one value each (in Q(sqrt5)) and their sum over 4 classes": [
+  [
+   "-13.7082039324994",
+   "-1.04721359549996",
+   "-0.291796067500631",
+   "-0.152786404500042"
+  ],
+  "-76/5"
+ ],
+ "turn 4pi/5: chi_n(4pi/5) + chi_n(8pi/5) from the two characters of order 4 modulo 5, n = 1..200": [
+  "(1, 0.5)"
+ ],
+ "Frobenius: chi_n at turn a, n -> p n, is the turn p a times chi_p(a): cases": [
+  200,
+  200
+ ],
+ "cube: (m + 9 chi_-4 + 8 chi_-3 + 6 chi_-8)/24 = invariants, j = 0..99": [
+  100,
+  100
+ ],
+ "against (1+x^9)/((1-x^4)(1-x^6)), (1+x^15)/((1-x^6)(1-x^10)), tetrahedron (1+x^6)/((1-x^3)(1-x^4))": [
+  100,
+  100,
+  100
+ ],
+ "cube, explicit polynomials left alone, j = 0..10": [
+  [
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1
+  ]
+ ],
+ "hydrogen levels n = 1..10, states left alone by the rotations of a cube": [
+  [
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   5
+  ],
+  [
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   5
+  ]
+ ],
+ "oscillator: character at M = 2N+3 = 2E": {
+  "half": [
+   60,
+   60
+  ],
+  "quarter": [
+   60,
+   60
+  ],
+  "sixth": [
+   60,
+   60
+  ],
+  "third": [
+   60,
+   60
+  ]
+ },
+ "oscillator, fifth of a turn, N = 0..9": [
+  "1.0",
+  "1.618034",
+  "1.0",
+  "1.1479437e-41",
+  "2.8698593e-41",
+  "1.0",
+  "1.618034",
+  "1.0",
+  "-1.0331493e-40",
+  "-1.3201353e-40"
+ ],
+ "oscillator, fifth: u + v chi_5(M) + w [5 | M]": [
+  [
+   "0.5",
+   "-0.5",
+   "1.11803398875"
+  ],
+  60,
+  60,
+  "1/sqrt5 =",
+  "0.4472135955"
+ ],
+ "oscillator half: integral of t^(s-1) Z(turn, t) over Gamma(s) L-form, minus 1, s = 2, 3, 4": [
+  "4.59e-41",
+  "1.15e-40",
+  "-2.98e-40"
+ ],
+ "oscillator quarter: integral of t^(s-1) Z(turn, t) over Gamma(s) L-form, minus 1, s = 2, 3, 4": [
+  "2.3e-41",
+  "2.3e-41",
+  "-8.72e-40"
+ ],
+ "oscillator sixth: integral of t^(s-1) Z(turn, t) over Gamma(s) L-form, minus 1, s = 2, 3, 4": [
+  "-5.74e-41",
+  "4.59e-41",
+  "-1.73e-39"
+ ],
+ "oscillator under the cube group: numbers of invariant states N = 0..12 and (1+x^9)/((1-x^2)(1-x^4)(1-x^6))": [
+  [
+   1,
+   0,
+   1,
+   0,
+   2,
+   0,
+   3,
+   0,
+   4,
+   1,
+   5,
+   1,
+   7
+  ],
+  [
+   1,
+   0,
+   1,
+   0,
+   2,
+   0,
+   3,
+   0,
+   4,
+   1,
+   5,
+   1,
+   7
+  ]
+ ]
+}

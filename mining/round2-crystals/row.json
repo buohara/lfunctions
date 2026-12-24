@@ -1,0 +1,16 @@
+{
+ "agent": "round2-crystals", "date": "2026-12-23",
+ "rows": {
+  "9": {"model": "nearest-atom hopping (stated)", "L-function": "elliptic curve C_E: X+1/X+Y+1/Y=E (15.a at 5, 21.a at 3, 120.b at 6, 231.a at 7)",
+        "frobenius": "22 of 22 primes, three routes", "value": "R(E) = r L(C_E x chi_-4,1)/(2 pi), 6 of 6 energies outside the band",
+        "special": "degenerate E=0,+-4; CM E^2=8,32 by Q(i), 35 of 35 primes each; R(4 sqrt2) = Gamma(1/4)^2/(8 sqrt2 pi^1.5), 25 digits",
+        "verdict": "reproduced; twist chi_-4 read from the value"},
+  "12": {"L-function": "C at P_q(E0)", "value": "(P_q'/q) R9(P_q(E0)), 4 of 4 against Harper, 10 digits", "verdict": "reproduced through row 9"},
+  "11": {"L-function": "hexagonal curve at c=(E0-1)^2", "cm": "E0 = 1 +- sqrt3, Q(w), 23 of 23", "verdict": "partly: no constant at a general energy"},
+  "14": {"fields": "CM fields of the pair at branch points of t(h)", "predictions": "3 of 3: sc t=2 -> 8.3.d.a Q(sqrt-2); fcc t=0 -> 12.3.c.a; bcc t=64 -> 7.3.b.a",
+         "values": "W = 3 sqrt6 L/pi, 8 L/pi, (6 sqrt3 L/pi round 1); W_bcc(64) = 16 L(7.3.b.a,1)/pi, 19 digits",
+         "verdict": "reproduced; j(h) and t(h) of sc, fcc taken from the 18 December record; Clausen for bcc"}
+ },
+ "aim4": {"crystal": "f = (1+X) + (X^3-1) Y", "mean log|E|": "(d8 - d4)/3, 40 digits", "known theorem": "Boyd-Rodriguez Villegas 2002"},
+ "aim2": {"D": "sum e_i (S_i - 1/S_i), S_i^2 = T_i", "D^2": "Delta - 2n", "extra L-factors": "E_plus, E_minus (120.b, 40.a at E=5)"}
+}

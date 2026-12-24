@@ -1,0 +1,62 @@
+{
+ "sc t=6": {
+  "form": "level 24, character -24, eigenform 0",
+  "sign": "chi_8",
+  "primes": "44 of 44",
+  "L(1)": "0.9168066900078295974",
+  "W": "1.516386059151978018155921",
+  "(W pi/L(1))^2": "26.999999999999999998",
+  "fraction": "((54-sqrt(0))/2)"
+ },
+ "bcc t=8": {
+  "form": "level 16, character -4, eigenform 0",
+  "sign": "1",
+  "primes": "44 of 44",
+  "L(1)": "0.5471099038066191597",
+  "W": "1.393203929685676859184246",
+  "(W pi/L(1))^2": "64.000000000000000002",
+  "fraction": "((16-sqrt(0))/2)**2"
+ },
+ "fcc t=12": {
+  "form": "level 12, character -3, eigenform 0",
+  "sign": "1",
+  "primes": "44 of 44",
+  "L(1)": "0.406490933189228314"
+ },
+ "sc t=2": {
+  "form": "level 8, character -8, eigenform 0",
+  "sign": "1",
+  "primes": "44 of 44",
+  "L(1)": "0.23802088101602806487"
+ },
+ "bcc t=64": {
+  "form": "level 7, character -7, eigenform 0",
+  "sign": "chi_-4",
+  "primes": "44 of 44",
+  "L(1)": "0.19673558706889585506",
+  "W": "1.001966117251223670868575",
+  "(W pi/L(1))^2": "255.99999999999999997",
+  "fraction": "((32-sqrt(0))/2)**2"
+ },
+ "bcc t=16": {
+  "form": "level 12, character -3, eigenform 0",
+  "sign": "chi_-4",
+  "primes": "44 of 44",
+  "L(1)": "0.406490933189228314",
+  "W": "1.035120661425648981045958",
+  "(W pi/L(1))^2": "63.999999999999999989",
+  "fraction": "((16-sqrt(0))/2)**2"
+ },
+ "fcc t=0": {
+  "form": "level 12, character -3, eigenform 0",
+  "sign": "1",
+  "primes": "44 of 44",
+  "L(1)": "0.406490933189228314"
+ },
+ "sc t=0": {
+  "form": "level 12, character -3, eigenform 0",
+  "sign": "chi_-4",
+  "primes": "44 of 44",
+  "L(1)": "0.406490933189228314"
+ }
+}
