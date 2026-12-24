@@ -2040,3 +2040,68 @@ Herrlich and Schmithüsen, y⁴ = x³ + Ax + B, studied over the rationals by Da
 Lamé's with n = 1/2, whose finite groups are the subject of Brioschi and Halphen and of Beukers and van der Waall. The reading of these as one statement on D = d + A is the user's.
 
 **Next target.** The quaternion case in Lean: the group, the lower curve, the one ramified point, and the doublet as the solutions of D.
+
+## The Conductor Is 0 or at Least 2 (24 December 2026)
+
+This section gives the condition for a gap with G, its characters and the extension alone. The setting is that of the previous section: L is the Galois
+extension of K made by the solutions of Dψ = 0, with the group G, ramified at one point p, and the residue is g = a b a⁻¹ b⁻¹, where a and b generate G.
+
+**The conductor.** In a character χ of dimension d, Dψ = 0 has d independent solutions. The boundary sum round p sends each of them to g times itself.
+The conductor c(χ) is the number of independent solutions that do not come back the same.
+
+| Solutions Near p, in a Local Variable x | After the Boundary Sum | c |
+|---|---|---|
+| x | x | 0 |
+| √x | −√x | 1 |
+| the doublet (u, v) of the quaternions | (−u, −v) | 2 |
+
+It is the conductor of L-functions: 15 = 3 · 5 for the square net has c = 1 at the primes 3 and 5, and c = 0 at the others. The point p has the part of a prime.
+
+**Theorem.** Let χ be irreducible. If d = 1 then c(χ) = 0, and if d ≥ 2 then c(χ) ≥ 2. The value 1 does not occur.
+
+**Proof.** Let A and B be the matrices of a and b. As g − 1 = (ab − ba) a⁻¹b⁻¹, c is the rank of C = AB − BA. For d = 1 it is 0. If C = 0, A and B commute and keep no
+subspace in common, so d = 1. Suppose that the rank is 1. Subtracting a number from A does not change C, so A may be taken with a kernel that is not 0.
+
+- If C is 0 on the kernel of A, then ABx = BAx = 0 for x in the kernel, so A and B both keep the kernel.
+- If Cx ≠ 0 for some x in the kernel, then Cx = ABx lies in the range of A. The range of C is the line of Cx, so BAy = ABy − Cy lies in the range of A for
+  every y, and A and B both keep the range.
+
+Either subspace is neither 0 nor the whole, which contradicts that χ is irreducible. The proof uses no finite group, no length and no average.
+
+**Why it is a gap.** The element g has no smallest distance from 1 in a continuous group. The conductor is a whole number, and it goes from 0 to 2 with nothing between.
+√x has c = 1 because it is ramified at two points, 0 and ∞.
+
+**The condition on G.** The theorem holds for any G. The trivial character is separated from all the others when G satisfies any one of these, which are
+equivalent for a finite G:
+
+- the commutators generate G;
+- the trivial character is the only one of dimension 1;
+- L contains no extension of K with a commuting Galois group, other than K.
+
+| G | Dimensions | Condition |
+|---|---|---|
+| commuting | all 1 | fails: every c is 0 |
+| the quaternions | 1, 1, 1, 1, 2 | fails: three characters besides the trivial one have c = 0; they live on the unramified map P → 2P |
+| A₅, the smallest finite group that satisfies it | 1, 3, 3, 4, 5 | holds: c ≥ 2 for the last four |
+| SU(2), SU(3), G₂ | the trivial one, then from 2, 3 and 7 | holds: every element is a commutator |
+
+For a continuous G, a and b generate a dense subgroup. An irreducible χ of G stays irreducible on it, and the theorem is applied there.
+
+**A₅.** For the dimensions 1, 3, 3, 4, 5 the conductors are 0, 2, 2, 2, 4 when the residue has order 3, and 0, 2, 2, 4, 4 when it has order 5: 2,280 of 2,280 generating
+pairs ([a5_conductor.py](../experiments/mesh_lfunction/a5_conductor.py)). Galois swaps the two characters of dimension 3 through √5.
+
+**Check by hand.** Σ d c(χ) equals 2 · genus − 2 for the upper curve. For the quaternions it is 2 · 2 = 4, and the genus of the curve u⁴ + 2λu²v² + v⁴ = 1 is 3.
+
+| Part | Status |
+|---|---|
+| The theorem, for any group | proved, `gap` in [lean/Conductor.lean](../lean/Conductor.lean), with `rank_ne_one` for the rank |
+| Every character except the trivial one has c ≥ 2 when the commutators generate G | proved, `gap_of_commutators` |
+| The equivalent forms of the condition | proved, `commutators_generate_iff` for finite G and `no_commuting_part` for a finite Galois extension |
+| Any number of cycles: c is never 1 for a residue of finite order | proved, `never_one` |
+| c = 2 for the doublet of the quaternions | proved, `quaternion_doublet` |
+| c is the power of p in the conductor of the L-function of χ, and the formula for the genus | classical (Artin, Hurwitz); not in Lean |
+
+With four cycles or more, the residue is a product of commutators and can be 1 although G does not commute. The value c = 0 is then possible for d ≥ 2, and 1 is still excluded.
+
+**Literature.** The statement on the rank of AB − BA is that of Guralnick (Linear and Multilinear Algebra 8, 1979) and Laffey (6, 1978). Its reading as a gap in the
+conductor at a single ramified point is from this search.

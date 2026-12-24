@@ -1,5 +1,5 @@
 name = "one-operator"
-defaultTargets = ["GaugeIsGalois", "OneResidue", "Stretch", "WaveNumber", "Ramification", "OneOperator", "Ring", "GaugeField", "Lattice", "LatticeHeat", "Harmonic", "Gaussian", "Square", "Labels", "AnyDimension"]
+defaultTargets = ["Conductor", "GaugeIsGalois", "OneResidue", "Stretch", "WaveNumber", "Ramification", "OneOperator", "Ring", "GaugeField", "Lattice", "LatticeHeat", "Harmonic", "Gaussian", "Square", "Labels", "AnyDimension"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
@@ -34,3 +34,5 @@ name = "Stretch"
 name = "GaugeIsGalois"
 [[lean_lib]]
 name = "OneResidue"
+[[lean_lib]]
+name = "Conductor"
