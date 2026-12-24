@@ -188,6 +188,16 @@ and Teukolsky were taken as known. The system is under test.
 1, and the radii 3M, 4M and 6M. No source was found for the fields of the circular orbits, for complex multiplication at
 periastron 6M, for the discriminant of the Kerr quartic, or for light bending as an elliptic logarithm.
 
+## For the Next Round
+
+The user asked (23 December 2026) that agents try the conformal geometric algebra in five dimensions, Cl(4,1), on
+their systems. The third round used it for rock salt: a point x is the null vector (1, x, x²), and the integer
+conformal rotors and their Eisenstein series carried the field of each shell. Each agent states what the conformal
+algebra predicts for its system before computing, and reports whether it changes the characters, the extension or the
+L-function. The earlier folders `cga-5d` and `cga-5d-2` used a mesh in five dimensions; their method is not reused.
+Candidates: the square crystal and its twist by χ₋₄, hydrogen (whose symmetry of four-dimensional rotations sits inside
+the conformal group), the Schwarzschild orbits and the spinning mass, and the systems still under test.
+
 ## Corrections Made to the README
 
 1. The field is the bivector part of D² = ∇A + A², which is ∇∧A + A∧A. The scalar part ∇·A + A·A depends on the gauge
