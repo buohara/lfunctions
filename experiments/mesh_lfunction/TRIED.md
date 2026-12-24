@@ -443,6 +443,27 @@ other. The 1/d² term of the volume is a matter of labels (5 of 5 pairs), and th
 with mean 0 over the relative rotor. The setup ruled out is a thin gas of solutions. Solutions that overlap, at
 sizes near L, are not covered.
 
+## The Gap as the Minimum of k [1 + (12/11)/ln(kL)] (23 December 2026)
+
+By hand. The curvature summed over all b gives nΛ/π², the bending of the vacuum's weight gives 2k/g², and the waves above k are put
+into g. The formula has the minimum 5.13/L and does not depend on n. It fails relativity: √(E² − k²) L is 4.8, 10.8, 72.8, 584 at
+kL = 1.88, 10, 100, 1000, where a mass gives one number. The curvature bound needs the bending at every field and was used at
+A = 0 alone. The setup ruled out is any expansion of the gap in powers of g.
+
+## The Size as a Function on a Closed Surface in f = L E₁ (23 December 2026)
+
+By hand. The guess was that d log L is a rational form in f, so that its residues sum to 0. With a gap the corrections at large
+size are exponentials, of the order exp(−(√3/2) mL) for one particle in a box (Lüscher, known). Every power of 1/f after df/f is
+then absent, and a rational form with that property is df/f everywhere, without the pole at f = 0. The far end is an essential
+singularity. The count −153/121 − 1 = −274/121 therefore says nothing about other poles. The setup ruled out is a finite list
+of poles; in `step_times_size.py` the singular points are infinite in number, one for each wave.
+
+## 1 − ζ of the Centre as the Reason for the Gap (24 December 2026)
+
+By hand. The pair ab = ζ ba gives ab − ba = (ζ − 1) ba, with 2 for SU(2) and √−3 times a unit for SU(3). The gluon does not see the
+centre, so for the gluon the pair commutes. The number measures the centre and not the curvature. G₂ has no centre and is expected to
+have a gap. The setup ruled out is any cause of the gap taken from the centre or from Q(ω).
+
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).

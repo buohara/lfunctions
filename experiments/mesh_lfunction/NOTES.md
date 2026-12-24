@@ -7966,3 +7966,54 @@ from the order 1/d⁴ on.
 (32π²/g²)(s²s'²/d⁴)(1 − 4(u·e)²), with u the relative rotor and e the direction of d (5 of 5 rotors, within 6 percent
 or 0.01 at d = 16; the rule is known). The same sum for one kind gives 0 at this order. The mean over the rotors is 0.
 This is the law of two dipoles in 4D, and dipoles do not screen: separate solutions of the two kinds give no gap.
+
+## T on Every Point of Space, From Strong Coupling (23 December 2026)
+
+`many_points.py`. T = exp(−H) on the whole mesh of 3 space directions, first level above the vacuum at wave number
+k = 0, by hand to second order, in units of g²/2:
+
+| | Level | Pieces |
+|---|---|---|
+| SU(2), even state of one face, x = 4/g⁴ | 3 − (71/105) x² | own 7/15; 12 neighbours and 12 hops, −1/21 each |
+| Photon, odd state of one face, y = 1/g⁴ | 4 − (35/12) y² | own 2/3; turn-over −1/4; 12 neighbours −1/6 each; 4 hops −1/3 each |
+
+The pieces are checked on two faces with a common step solved exactly: 2 of 2 levels of SU(2) and 4 of 4 of the photon.
+The two terms reach 0 at 1/g² = 0.726 for SU(2) and 1.082 for the photon. The slope of the logarithm of the top of
+SU(2) passes the value of the ladder, −12π²/11 = −10.77, between 1/g² = 0.60 and 0.65. The method is that of Kogut and
+Susskind. The next target is more orders: the level of the photon has to reach 0 and that of SU(2) has to join
+exp(−(12π²/11)/g²).
+
+## The Step Times the Size, From One End to the Other (23 December 2026)
+
+`step_times_size.py`. f = L E₁ is a pure number and does not use g. A gap means d log L = df/f at large f, and no zero of
+df/d log L on the way. The case tried is n rotors on a line, n → ∞, which has a double pole in the running and a gap m.
+Its equation is known. The two sides of Poisson summation are
+
+| Side | log(mL) |
+|---|---|
+| Windings | log f − 2 Σ K₀(nf), n ≥ 1 |
+| Waves | −π/f + log 4π − γ − Σ [2π/√((2πj)² + f²) − 1/j], j ≥ 1 |
+
+They agree at 6 of 6 values of f to 12 digits, and with the condition solved directly under a cut-off to 1 part in 10⁸.
+The pole at f = 0 is π/f², with residue 0. The slope is d log L/df = 1/f + 2 Σ n K₁(nf), a sum of positive terms, so a second
+zero is excluded for every f > 0. The other singular points are f = ±2πi j, where f² + (2πj)² = 0: they lie on the
+imaginary line. For the gluon neither the weights of the windings nor their sign at every f is known.
+
+## Mass as Ramification: The Numbers of the Geometric D (24 December 2026)
+
+`mass_ramification.py`, `lean/Ramification.lean`. D = Σ eᵢ(∂ᵢ + Aᵢ) in space with Aᵢ = a times the group direction i of SU(2).
+On a wave k, D gives i times
+
+| Colour | d and A add | d and A mix |
+|---|---|---|
+| Doublet | a ± k | −a ± √(k² + (2a)²) |
+| Gluon | a ± k | (−a ± √((2k ± a)² + 8a²))/2 |
+
+The mixed numbers are never 0 for real k and a ≠ 0: this would need k² + 3a² = 0 or k² ± ak + 2a² = 0. The numbers a ± k are 0 at
+k = a in size. With a = 1 the doublet at k = 1 has √5, and the gluon at k = 1, 2, 3 has √17, √33, √57. The doublet is proved in Lean
+for a wave in any direction; the gluon is by computer algebra along one axis, with k = (1, 2, 2) as a check of the direction.
+
+`nth_root_place.py`. For D = d + A(x) with A the shift of n rows and x in the corner, the derivative drops out of Dᵖ modulo p. The
+characteristic equation is λⁿ = xᵖ in 21 of 25 cases (n = 2 to 6, p = 3 to 13), λⁿ = xᵖ + 1 in the 3 with p = n + 1, and has an
+extra −λ for n = 5, p = 3. Where the roots meet, the matrix is not 0 and its n-th power is 0 in 21 of 21 cases with p ≥ n. In the 18
+of these that meet at x = 0, Aᵖ alone is 0 there, so the matrix comes from the mixing of d and A.

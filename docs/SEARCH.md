@@ -1859,3 +1859,51 @@ below stood in the README until then. They are kept here as a dated record and a
 | Asymptotic freedom | The running and the gap come from one function. For SU(3), η(3z)⁸ has weight 4 and leading power 1/3, and 4 − 1/3 = 11/3, the coefficient of the running. | The equality holds at dimension 8 alone. |
 | Gravity | The connection of gravity is a field of bivectors, so its group is the rotor group, with labels in Q(i). A boost that keeps whole numbers is a unit of a real field: (x, y) → (2x + 3y, x + 2y) keeps x² − 3y². | The sum η(4z)⁶. The graviton has no gap, which the boosts must explain. |
 
+
+## The Double Root, the Double Pole and the Vacuum (23 December 2026)
+
+This section records a discussion. Statements marked "by hand" were derived; the others are conjectures.
+
+| Statement | Status |
+|---|---|
+| D²ψ = −λψ over a region gives −λ = (boundary sum of Dψ)/(volume sum of ψ). For ψ = 2 cos θ on SU(2) the ratio is −3 at every θ | by hand |
+| The sum of the characters of SU(2) over n² − ν² is (π/2) sin ν(π − θ)/(sin θ sin πν): the poles are the numbers, the residues the waves | by hand |
+| The class volume of SU(2) is 4π sin²θ = π(4 − t²), the discriminant of x² − t x + 1 up to sign: it vanishes at the double root | by hand |
+| For one copy of SU(3) the vacuum is √−3, the label of Δ = (x − y)(y − z)(z − x). A state is β/√−3, and it has no colour when √−3 divides β. At 1, ω, ω² the square of Δ is −27 | by hand |
+| The sum of 1/N(β)ˢ over Q(ω) has the residue 2π/√3 on both sides, area over cell and 6 L(1, χ₋₃) | by hand |
+| With z = c g², d log(top) = (1/z² − (51/121)/z) dz. The double pole and the residue do not change when g is redefined; L is multiplied by a constant | by hand, from the known running |
+| Curvature of the space of fields modulo gauge: K(a, b) = 3⟨[a, b], (−D²)⁻¹[a, b]⟩ for unit a, b with D·a = D·b = 0; 0 for the photon | known (Singer; Babelon and Viallet); checked by hand on a cone |
+| gap ≥ h²/4, with h the smallest boundary over volume | theorem of Cheeger; h is not known for the field |
+| D alone holds no g and no mass; g enters through [E, A] = g² | by hand |
+
+**The picture.** The curl of a wave made with D is a number ±k that depends on A. Its zeros are double roots, k² = 0. Near
+one the energy ½|b| of the other wave is a V, which holds the field with a step of g^(2/3)/ℓ, for waves of size ℓ below L. For slower
+waves the jitter g²/ℓ passes the height 1/ℓ of the V. The closed group then gives steps of the order g²/ℓ. These are estimates of size.
+
+**Open.** Whether the energy step stays above 0 as ℓ grows. It is to be asked of the energy itself, since g beyond L depends on
+its definition. The pole and the residue do not fix the number m L.
+
+## Mass as Ramification (24 December 2026)
+
+The gap is expected for every compact simple group and not for U(1). Its cause uses nothing special to SU(3): ω, √−3 and the two
+eights sort the states of SU(3) and belong to the table. What the groups share is that the commutator is not 0.
+
+**The conjecture.** The numbers of D form an extension of the field of k². Mass is where that extension ramifies.
+
+| | Equation of the number λ | Extension | Ramified at |
+|---|---|---|---|
+| Light | λ² = k² | adjoin √(k²) | k² = 0 |
+| A with a commutator | λ² = k² + m² | adjoin √(k² + m²) | k² = −m² |
+
+The gap reads: the extension made by the gluon's D is not ramified at k² = 0.
+
+**The worked case.** D = Σ eᵢ(∂ᵢ + Aᵢ) in space, with Aᵢ = a σᵢ in SU(2). On a wave k the characteristic equation is
+
+((λ − a)² − k²) ((λ + a)² − (k² + (2a)²)) = 0,
+
+so m = 2a, and m = 0 exactly when the parts of A commute. At k² = −m² the mixed block is not 0 and its square is 0: d and A mix and
+no rotation is left. Frobenius at p multiplies the root by the sign of k² + m² at p, and the double root is at the primes that divide
+k² + m². This is proved in [lean/Ramification.lean](../lean/Ramification.lean).
+
+**Next target.** The field A was chosen here, and the first factor, a ± |k|, is still ramified at k² = 0 and reaches the number 0 at
+k² = a². The gluon makes its own A. The question is why the first extension drops out when it does.
