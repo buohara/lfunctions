@@ -107,5 +107,3 @@ theorem heat {c b : Basis ι ℝ V} (h : IsDual c b) {t : ℝ} (ht : 0 < t) (x :
 
 end Lattice
 
-#print axioms Lattice.summable_gauss
-#print axioms Lattice.heat

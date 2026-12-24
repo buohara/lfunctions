@@ -9,6 +9,7 @@ The derivative is D = d + δ, the coboundary plus the boundary, and F = d∘d is
 | [GaugeField.lean](GaugeField.lean) | For any d₀ and any gauge field a, in finite dimensions: F = (d₀a + ad₀) + aa; the levels of D do not depend on the gauge; levels away from zero come in pairs; the number of solutions minus that of its mirror is the same whole number for every a, with F zero or not. |
 | [Lattice.lean](Lattice.lean) | For any lattice in an inner product space of any finite dimension: the dual lattice exists, the pairing of a character and a cocharacter is a whole number, and the sum of f over the cocharacters equals the sum of its Fourier transform over the characters (Poisson). |
 | [LatticeHeat.lean](LatticeHeat.lean) | The same with energies: the characters m, each damped by (2π)²‖m‖², against Gaussians in the lengths ‖x + n‖ of the closed paths. |
+| [Harmonic.lean](Harmonic.lean) | The same with a function P riding on both lattices, P = Σ q ℓᵏ with each ℓ a linear form of square zero, so that ∇²P = 0. The Fourier transform hands P back times (−4πi t)ᵏ. Cases: the product of the three roots of SU(3), and (x + iy)ᵏ on the square. |
 
 The theorems are Hodge's and Poisson's, the ring through Mathlib's own Poisson summation and cotangent series. Poisson summation in several dimensions is
 proved here from Mathlib's Fourier series on the torus.

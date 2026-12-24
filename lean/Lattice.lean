@@ -265,7 +265,3 @@ theorem exists_dual (b : Basis ι ℝ V) : ∃ c : Basis ι ℝ V, IsDual c b :=
 
 end Lattice
 
-#print axioms Lattice.poisson
-#print axioms Lattice.pairing
-#print axioms Lattice.exists_dual
-#print axioms Lattice.poisson_lattice
