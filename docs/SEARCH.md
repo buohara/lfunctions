@@ -2189,3 +2189,74 @@ is from this search.
 
 **Next target.** The rule is put in by hand here. It is linear in A on one side and quadratic on the other, as is the curvature dA + A∧A of D. The question is when D itself makes the two
 sides balance. With the curvature kept, D² reaches 0 for a constant A, so the balance has to come with an A that varies.
+
+## One D for One Group (24 December 2026)
+
+Space and gauge are not two things here. There is one group W, and D is one element built from it: one e for each direction of W, and one term in which three directions meet.
+The metric is the one W makes from its own double commutators [X,[Y, · ]]. For a compact simple W it is definite.
+
+**The curvature appears with the split.** In SU(2) there is only [A₁, A₂] = iA₃. When 1 and 2 are called space and 3 is called gauge, the commutator of two space directions falls
+outside space. Read on space it is the curvature of a sphere, and read on the gauge side it is the field strength on that sphere. It is one number. Another choice of G in the same W
+gives another space: SU(3) leaves 4 directions outside U(2), 5 outside SO(3) and 6 outside U(1) × U(1).
+
+**SU(2) by hand.** The three-direction term is the pseudoscalar, with the value 1/2:
+
+D = e₁A₁ + e₂A₂ + e₃A₃ + 1/2, D² = A₁² + A₂² + A₃² + 1/4 = d²/4.
+
+**Roots, residues and the gap are algebra.** Whenever D² = r² with r ≠ 0:
+
+| Idea | In the algebra |
+|---|---|
+| Roots | r and −r, the solutions of z² = D² |
+| Residues | e₊ = ½(1 + D/r) and e₋ = ½(1 − D/r). Each squares to itself, their sum is 1, their product is 0, and r → −r swaps them |
+| Kernel | 1/(z − D) = e₊/(z − r) + e₋/(z + r) |
+| Gap | D has an inverse, D/r² |
+
+For SU(2) r = d/2, and the residues have dimension d + 1 and d − 1. Their difference is 2 for every d. For every solution of the rule, ‖Dψ‖² = Σ‖Aᵢψ‖² + ¼‖ψ‖², so ‖Dψ‖ ≥ ½‖ψ‖. For
+three commuting directions D² = k·k, and D has an inverse only when k ≠ 0.
+
+**Other groups.** On every character D² is one number, ΣX² + (dimension of W)/24 in W's own metric. In this metric SU(2) has d²/8. With only the directions of W outside a subgroup G, the
+solutions of Dψ = 0 form a fixed number of characters of G. For SU(N) and G = U(N − 1) there are N, one for each root of the equation of degree N of a general element of W.
+
+| W | D² for d = 1 | G | Characters of G in the solutions |
+|---|---|---|---|
+| SU(2) | 1/8 | U(1) | 2 |
+| SU(3) | 1/3 | U(2) | 3 |
+| SU(4) | 5/8 | U(3) | 4 |
+| G₂ | 7/12 | SU(3) | 2 |
+
+**Mixed signature.** Directions of space that commute with each other have length 0 in the metric of a simple W, so they need both signs. W = SO(n + 1, 1) contains n such directions, the
+turns G = SO(n), and the stretch x → tx. The number ν of the stretch says how ψ answers to it. On the characters with real ν
+
+D² = (number of G) − ν²,
+
+and D has no inverse exactly when ν² is the number of G.
+
+| W | G | Roots ν | Smallest |
+|---|---|---|---|
+| SO(2,1) | none | 0 | 0 |
+| SO(3,1) | U(1), charge m | ±m | 0 |
+| SO(4,1), the 5D conformal algebra | SU(2), dimension d | ±d/2 | 1/2 |
+| SO(5,1) | SU(2) × SU(2), dimensions d₁ and d₂ | ν² = (d₁² + d₂²)/2 | 1 |
+
+The smallest root is 0 when G commutes and is not 0 when it does not. The gap is then a statement about the roots of Dψ = 0.
+
+**What kind of number.** ν is an exponent: under x → 2x the solution x^(iν) is multiplied by 2^(iν), whatever unit x is measured in. The algebra contains only its own commutators, and every number
+read from it is of this kind.
+
+| Part | Status |
+|---|---|
+| Roots, residues, kernel and inverse in any algebra | proved, `root`, `residue_square`, `residues_mul`, `kernel`, `invertible_iff` in [lean/OneD.lean](../lean/OneD.lean) |
+| D² = ΣAᵢ² + 1/4, and d²/4 on the irreducible character of dimension d | proved, `D_square`, `D_number` |
+| ‖Dψ‖ ≥ ½‖ψ‖ for every solution of the rule, in any dimension | proved, `D_norm`, `gap` |
+| Residues of dimension d + 1 and d − 1 | proved, `residues` |
+| Commuting directions: an inverse only for k ≠ 0 | proved, `flat_invertible_iff` |
+| D² and the solutions for SU(2), SU(3), SU(4), G₂ | 12 of 12 characters, by [one_d.py](../experiments/mesh_lfunction/one_d.py) |
+| D² = (number of G) − ν² | 10 of 10 cases for SO(n + 1, 1), n = 1 to 4, with explicit generators; ΣX² + (ρ, ρ) is computed and Kostant's formula gives D² |
+
+**Literature.** The square of D is Kostant's formula for the cubic Dirac operator, and the fixed number of characters is the theorem of Gross, Kostant, Ramond and Sternberg. The numbers
+on characters with real ν are those of Harish-Chandra. The reading of the smallest root as the gap is from this search.
+
+**Next targets.** The 5D conformal case in Lean, with the roots ±d/2. Then the table of the simple W with one stretch direction, which are three infinite families and one exceptional case: G, the
+roots and the smallest root for each. By hand SU(4,1) has G = U(3) and smallest root 2, for the stretch
+x → tx of its six directions, under which the seventh goes as t².
