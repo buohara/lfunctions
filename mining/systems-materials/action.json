@@ -1,0 +1,131 @@
+{
+ "square v=0": {
+  "t_1": -2.10606,
+  "equal on the units to": 0.0,
+  "t_2/t_1": -0.0,
+  "t_4/t_1": -0.293,
+  "t_5/t_1": 2.91e-17
+ },
+ "square v=50": {
+  "t_1": -1.22831,
+  "equal on the units to": 3e-13,
+  "t_2/t_1": 0.0461,
+  "t_4/t_1": -0.121,
+  "t_5/t_1": -0.0131
+ },
+ "square v=100": {
+  "t_1": -0.430292,
+  "equal on the units to": 1.4e-14,
+  "t_2/t_1": 0.056,
+  "t_4/t_1": -0.0318,
+  "t_5/t_1": -0.00399
+ },
+ "square v=200": {
+  "t_1": -0.0441682,
+  "equal on the units to": 1.7e-13,
+  "t_2/t_1": 0.019,
+  "t_4/t_1": -0.00224,
+  "t_5/t_1": -9.18e-05
+ },
+ "square v=300": {
+  "t_1": -0.00594247,
+  "equal on the units to": 1.4e-12,
+  "t_2/t_1": 0.00576,
+  "t_4/t_1": -0.000243,
+  "t_5/t_1": -2.98e-06
+ },
+ "square v=400": {
+  "t_1": -0.00100866,
+  "equal on the units to": 1e-12,
+  "t_2/t_1": 0.00197,
+  "t_4/t_1": -3.18e-05,
+  "t_5/t_1": -1.49e-07
+ },
+ "hexagonal v=0": {
+  "t_1": -1.69483,
+  "equal on the units to": 6.7e-16,
+  "t_3/t_1": -0.293,
+  "t_4/t_1": -0.121,
+  "t_7/t_1": 0.121
+ },
+ "hexagonal v=50": {
+  "t_1": -1.08767,
+  "equal on the units to": 1.9e-12,
+  "t_3/t_1": -0.146,
+  "t_4/t_1": -0.0826,
+  "t_7/t_1": 0.0301
+ },
+ "hexagonal v=100": {
+  "t_1": -0.413846,
+  "equal on the units to": 1e-12,
+  "t_3/t_1": -0.0423,
+  "t_4/t_1": -0.0285,
+  "t_7/t_1": 0.00271
+ },
+ "hexagonal v=200": {
+  "t_1": -0.0441071,
+  "equal on the units to": 1.4e-11,
+  "t_3/t_1": -0.00291,
+  "t_4/t_1": -0.00223,
+  "t_7/t_1": 1.37e-05
+ },
+ "hexagonal v=300": {
+  "t_1": -0.00594397,
+  "equal on the units to": 2.3e-10,
+  "t_3/t_1": -0.000301,
+  "t_4/t_1": -0.000243,
+  "t_7/t_1": 1.51e-07
+ },
+ "hexagonal v=400": {
+  "t_1": -0.00100883,
+  "equal on the units to": 1.5e-09,
+  "t_3/t_1": -4.27e-05,
+  "t_4/t_1": -3.31e-05,
+  "t_7/t_1": 2.22e-09
+ },
+ "honeycomb v=100": {
+  "gap at K / width": 1.1e-13,
+  "saddle/edge below": 0.3328,
+  "saddle/edge above": 0.2078,
+  "edge above/below": 1.5599
+ },
+ "honeycomb v=300": {
+  "gap at K / width": 2.6e-12,
+  "saddle/edge below": 0.3433,
+  "saddle/edge above": 0.319,
+  "edge above/below": 1.1151
+ },
+ "honeycomb v=600": {
+  "gap at K / width": 1.2e-11,
+  "saddle/edge below": 0.335,
+  "saddle/edge above": 0.3316,
+  "edge above/below": 1.015
+ },
+ "honeycomb v=1000": {
+  "gap at K / width": 3.9e-10,
+  "saddle/edge below": 0.3335,
+  "saddle/edge above": 0.3331,
+  "edge above/below": 1.0017
+ },
+ "honeycomb v=1500": {
+  "gap at K / width": 5e-08,
+  "saddle/edge below": 0.3333,
+  "saddle/edge above": 0.3333,
+  "edge above/below": 1.0001
+ },
+ "kagome v=300": {
+  "third band width / total": 0.0326,
+  "gap 2-3 at chi=1 / total": 1.1e-13,
+  "gap 1-2 at K / total": 5.8e-12
+ },
+ "kagome v=600": {
+  "third band width / total": 0.00306,
+  "gap 2-3 at chi=1 / total": 1.1e-10,
+  "gap 1-2 at K / total": 1.5e-10
+ },
+ "kagome v=1000": {
+  "third band width / total": 0.000288,
+  "gap 2-3 at chi=1 / total": 4e-08,
+  "gap 1-2 at K / total": 5.1e-08
+ }
+}

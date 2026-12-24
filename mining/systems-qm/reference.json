@@ -1,0 +1,124 @@
+{
+ "table": {
+  "ring Mellin s=1": {
+   "direct": "3.28986813369645287294483",
+   "chain": "3.28986813369645287294483033",
+   "relative": "1.1e-26"
+  },
+  "ring Mellin s=2": {
+   "direct": "2.164646467422276383032007",
+   "chain": "2.16464646742227638303200739",
+   "relative": "6.6e-27"
+  },
+  "ring Mellin s=3": {
+   "direct": "4.069372247937796558858072",
+   "chain": "4.06937224793779655885807171",
+   "relative": "1.1e-26"
+  },
+  "molecule Mellin s=2": {
+   "direct": "16.82879664423431878027049",
+   "chain": "16.8287966442343199955963342",
+   "relative": "7.2e-17"
+  },
+  "quarter turn Mellin s=2": {
+   "direct": "16.16814304918320909235921",
+   "chain": "16.1681430491830840478063713",
+   "relative": "7.7e-15"
+  },
+  "molecule Mellin s=3": {
+   "direct": "128.5790416377778708650872",
+   "chain": "128.579041637777870865089320",
+   "relative": "1.6e-23"
+  },
+  "quarter turn Mellin s=3": {
+   "direct": "128.1665846341675612175151",
+   "chain": "128.166584634167561211264813",
+   "relative": "4.9e-20"
+  },
+  "molecule Mellin s=4": {
+   "direct": "1536.724298730050388103342",
+   "chain": "1536.72429873005038810385146",
+   "relative": "3.3e-22"
+  },
+  "quarter turn Mellin s=4": {
+   "direct": "1536.229952677007064776402",
+   "chain": "1536.22995267700706477691052",
+   "relative": "3.3e-22"
+  },
+  "ring A=1/5, sum 1/(k+a)^2": {
+   "direct": "28.56685134292547936180652",
+   "chain": "28.5668513429254793618065216",
+   "relative": "5.5e-31"
+  },
+  "ring A=2/5, sum 1/(k+a)^2": {
+   "direct": "10.91156626143195511353144",
+   "chain": "10.9115662614319551135314423",
+   "relative": "1.9e-30"
+  },
+  "ring zeta(2)": {
+   "direct": "1.644934066848226436472415",
+   "chain": "1.64493406684822643647241516",
+   "relative": "2.4e-30"
+  },
+  "Z molecule t=1/50": {
+   "direct": "50.33467177161510706315776",
+   "chain": "50.3346717716151067421467421",
+   "relative": "6.4e-18"
+  },
+  "expectation of a quarter turn t=1/50": {
+   "direct": "0.0202816335934882093591247",
+   "chain": "0.02028163261666578567965568",
+   "relative": "4.8e-8"
+  },
+  "Z molecule t=1/20": {
+   "direct": "20.33669881692105795573491",
+   "chain": "20.3366988169208569208569208",
+   "relative": "9.9e-15"
+  },
+  "expectation of a quarter turn t=1/20": {
+   "direct": "0.05194674935878305531131634",
+   "chain": "0.05194372787911001406861610",
+   "relative": "5.8e-5"
+  },
+  "H2 even minus odd, 20 K": {
+   "direct": "0.9994076351287179930677841",
+   "chain": "0.99940763512871799306778413",
+   "relative": "2.3e-31"
+  },
+  "H2 even minus odd, 77 K": {
+   "direct": "0.6792101302426704509142995",
+   "chain": "0.67921013024267045091429949",
+   "relative": "1.2e-31"
+  },
+  "H2 even minus odd, 300 K": {
+   "direct": "0.006716039994368542851459722",
+   "chain": "0.00671603999436854285145972",
+   "relative": "4.1e-31"
+  }
+ },
+ "extra": {
+  "expectation of a quarter turn t=1/2": "0.555051614419357",
+  "expectation of a quarter turn t=1": "0.798657878757902",
+  "expectation of a quarter turn t=2": "0.965242729292932",
+  "H2 share of para at 20 K, percent, rigid, 85.3 K": "99.8226",
+  "H2 share of para at 77 K, percent, rigid, 85.3 K": "50.6198",
+  "H2 share of para at 300 K, percent, rigid, 85.3 K": "25.0651",
+  "CO: (line n / n) / (line 2 / 2), 1 for the rigid action": {
+   "2": 1.0,
+   "3": 0.999968,
+   "4": 0.999924,
+   "6": 0.999796,
+   "7": 0.999713
+  },
+  "CO, B and D fitted on lines 2, 3: lines 4, 6, 7 predicted minus measured, MHz": [
+   -0.018,
+   -0.006,
+   -0.015,
+   "B=57635.9655, D=0.183500"
+  ],
+  "sum over states of K^4 by integration, zeta(2)": [
+   "1.64493406684823",
+   "1.64493406684823"
+  ]
+ }
+}

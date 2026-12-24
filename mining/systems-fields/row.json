@@ -1,0 +1,64 @@
+{
+ "folder": "mining/systems-fields",
+ "field": "F = D^D = nabla^A + A^A; D.F = J; D^F = 0; the scalar part nabla.A + A.A is not covariant",
+ "rows": [
+  {
+   "row": 20,
+   "system": "photon",
+   "action": "scalar part of F^2, F = nabla^a",
+   "D": "nabla",
+   "group": "translations of spacetime",
+   "extension": "Q; Q(i) for null directions",
+   "D2": "-k^2",
+   "lfunction": "zeta(s) zeta(s-1) L(s-1,chi_-4) zeta(s-2) (null directions)",
+   "match": "k^2=0 with 2 states, 5 of 5; none off it, 20 of 20; Frobenius 24 of 24",
+   "comparison": "a",
+   "verdict": "reproduced"
+  },
+  {
+   "row": 21,
+   "system": "gauge field on a closed surface",
+   "action": "scalar part of F^2, F = I E",
+   "D": "nabla + A",
+   "group": "SU(2), SU(3)",
+   "extension": "Q; Q(i), Q(w) at a source; Q(w) for SU(3)",
+   "lfunction": "SU(2): zeta(2g-2), L(2g-1,chi_-4), L(2g-1,chi_-3); SU(3) pure power: no Euler product, zeta(3s) x remainder; SU(3) g=0: (zeta(s-3)L(s-3,chi_-3) - L(3.7.b.a,s))/54",
+   "match": "20 digits SU(2), 18 digits SU(3)",
+   "comparison": "b, c, d",
+   "gaps": [
+    "g commutators = surface with g handles",
+    "E acts as the derivative on the group"
+   ],
+   "verdict": "partly"
+  },
+  {
+   "row": 22,
+   "system": "gluon field",
+   "action": "scalar part of F^2",
+   "D": "nabla + A, constant [D_1,D_2]",
+   "group": "SU(n)",
+   "extension": "Q",
+   "lfunction": "(1-2^-s) zeta(s) for the levels of D^2",
+   "match": "11n/3 for n = 2..8, 7 of 7, as the second-order term of the sum of exp(-t D^2); Luscher-Weisz not reached",
+   "gaps": [
+    "weight over all fields",
+    "unit of length",
+    "removal of two parts of a in a field"
+   ],
+   "verdict": "partly: stops at the sum over fields"
+  },
+  {
+   "row": 23,
+   "system": "gauge field of SU(3)",
+   "action": "not used",
+   "D": "e_a E_a - T/2 on the group",
+   "group": "SU(3)",
+   "extension": "Q(w)",
+   "D2": "-(a^2+ab+b^2)/3; minus the vacuum's 1 gives 4/3 and 3",
+   "lfunction": "zeta(s) L(s,chi_-3) - zeta(2s)",
+   "match": "13 of 13 characters",
+   "comparison": "a",
+   "verdict": "reproduced, from the group alone"
+  }
+ ]
+}

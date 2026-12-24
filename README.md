@@ -67,37 +67,61 @@ cases to lattice materials, quantum mechanics and field theory.
 
 | # | Area | System | Operator D | Known Result to Match | State |
 |---|---|---|---|---|---|
-| 1 | Mechanics | Ring of N masses and springs | the step along the ring | squared frequencies 2 − 2cos(2πk/N), whose product over the moving modes is N² | to run |
-| 2 | Mechanics | Square drum | ∇ on a square | squared frequencies m² + n², and the number of modes at each | to run |
-| 3 | Mechanics | Triangular drum, after Lamé | ∇ on an equilateral triangle | squared frequencies a² + ab + b²: 3, 7, 12, 13, 19, 21 | to run |
+| 1 | Mechanics | Ring of N masses and springs | the step along the ring | squared frequencies 2 − 2cos(2πk/N), whose product over the moving modes is N² | reproduced, below |
+| 2 | Mechanics | Square drum | ∇ on a square | squared frequencies m² + n², and the number of modes at each | reproduced, below |
+| 3 | Mechanics | Triangular drum, after Lamé | ∇ on an equilateral triangle | squared frequencies a² + ab + b²: 3, 7, 12, 13, 19, 21 | reproduced, below |
 | 4 | Heat | Heat in a ring, the problem of Fourier | ∇ on a circle | the theta function and its transformation | to run |
-| 5 | Electromagnetism | Grid of equal resistors | the derivative of the square net | resistance 1/2 between neighbours and 2/π across a diagonal | to run |
-| 6 | Electromagnetism | Checkerboard of charges, and rock salt | the same, with alternating sign | the closed form of the plane in ζ and L(χ₋₄); the constant of Madelung, 1.7475645946 | to run |
+| 5 | Electromagnetism | Grid of equal resistors | the derivative of the square net | resistance 1/2 between neighbours and 2/π across a diagonal | reproduced, below |
+| 6 | Electromagnetism | Checkerboard of charges, and rock salt | the same, with alternating sign | the closed form of the plane in ζ and L(χ₋₄); the constant of Madelung, 1.7475645946 | the plane reproduced, below |
 | 7 | Fluids | Vortex lattice of a superfluid or a superconductor | ∇ + A with constant flux | the constants of Abrikosov, 1.1803 for the square lattice and 1.1596 for the triangular | to run |
 | 8 | Fluids | Slow flow past a cubic array of spheres | ∇ on the cubic net | the constant of Hasimoto, 2.837297 | to run |
 | 9 | Materials | Electron on the square net | the derivative of the mesh | the band from −4 to 4, and the response at the driven point | in the repository |
-| 10 | Materials | Graphene, the honeycomb net | the same, with two sites in the cell | touching bands at 0 and saddle energies at ±1 | in the repository |
+| 10 | Materials | Graphene, the honeycomb net | the same, with two sites in the cell | touching bands at 0 and saddle energies at ±1 | the touching bands reproduced, below |
 | 11 | Materials | Kagome net | the same, with three sites in the cell | the flat band | in the repository |
 | 12 | Materials | Square net in a magnetic field | ∇ + A with constant flux per face | the spectrum of Hofstadter at simple fluxes | half a unit of flux in the repository |
 | 13 | Materials | Ising magnet on the square net | the transfer step | the critical temperature of Onsager | in the repository |
 | 14 | Materials | The three cubic nets | the derivative of the mesh | the constants of Watson: 1.5163860592, 1.3932039297, 1.3446611832 | in the repository, 3 of 3 to 49 digits |
 | 15 | Materials | Silicon, the diamond net | the same | the measured band energies | in the repository |
-| 16 | Quantum mechanics | Particle on a ring | ∇ on a circle | levels k², and the sum ζ(2s) | to run |
-| 17 | Quantum mechanics | Rotating molecule | D on SU(2) | levels j(j + 1) with 2j + 1 states | partly in the repository |
+| 16 | Quantum mechanics | Particle on a ring | ∇ on a circle | levels k², and the sum ζ(2s) | reproduced, below |
+| 17 | Quantum mechanics | Rotating molecule | D on SU(2) | levels j(j + 1) with 2j + 1 states | reproduced, below |
 | 18 | Quantum mechanics | Hydrogen atom | D on the rotors of four dimensions, after Fock | levels −1/2n² with n² states | to run |
 | 19 | Quantum mechanics | Oscillator in three dimensions | D on SU(3) | 1, 3, 6, 10 states per level, and the rotational bands of light nuclei after Elliott | to run |
 | 20 | Field theory | Photon | ∇ in four dimensions | k² = 0 | exact algebra |
 | 21 | Field theory | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | partly in the repository |
 | 22 | Field theory | Gluon field at one loop | D on the mesh of four dimensions | −11n/3, and the constant of Lüscher and Weisz | in the repository |
-| 23 | Field theory | Gauge field of SU(3) | D = ∇ + A | D² = 4/3 and 3 on its first characters, and the product 3 × 3 = 8 + 1 | in the repository |
+| 23 | Field theory | Gauge field of SU(3) | D = ∇ + A | D² = 4/3 and 3 on its first characters, and the product of the quark state with its mirror, 8 + 1 | reproduced on the group, below |
 
 The entries marked as in the repository are recorded in [docs/RESULTS.md](docs/RESULTS.md) and in
 [NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed are in
 [TRIED.md](experiments/mesh_lfunction/TRIED.md). The worked case of the gauge field of SU(3) is in the last
 section of [docs/RESULTS.md](docs/RESULTS.md).
 
+### Systems Carried Through the Chain
+
+In the following systems the extension and the L-function came out of the characters, and the computed values agree
+with the known ones.
+
+| # | System | Characters | Extension | L-Function | Computed Values | Compared With |
+|---|---|---|---|---|---|---|
+| 1 | Ring of N masses | X with X^N = 1 | Q(ζ_N), ζ_N a root of 1 of order N | the zeta functions of Q(ζ_m), m dividing N | squared frequencies (1 − X)(1 − 1/X) = 2 − 2cos(2πk/N), 59 of 59 rings; their product N², 199 of 199 rings | direct solution; [Miezaki and Tamura](https://arxiv.org/abs/2605.09229) |
+| 2 | Square drum | exp(I k·x), k = m + ni | Q(i) | ζ(s)L(s, χ₋₄) − ζ(2s) | squared frequencies m² + n², 16 of 16 levels with their numbers of modes | direct solution with Bessel functions |
+| 3 | Triangular drum | exp(I k·x), k = a + b(1 + ω) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | squared frequencies 3, 7, 12, 13, 19, 21, …, 16 of 16 levels | [Bérard and Helffer](https://arxiv.org/abs/1503.00117) |
+| 5 | Grid of resistors, square | the translations, x = χ(1) and y = χ(i) | Q(i) | L(s, χ₋₄) | 1/2 between neighbours; 1/(2L(1, χ₋₄)) = 2/π = 0.6366197724 across a diagonal | [Cserti](https://arxiv.org/abs/cond-mat/9909120) |
+| 5 | Grid of resistors, triangular | the translations, x = χ(1) and y = χ(ω) | Q(ω) | L(s, χ₋₃) | 1/3 between neighbours; 8/3 − 4√3/π = 0.4613510850 at two steps | [Cserti](https://arxiv.org/abs/cond-mat/9909120) |
+| 6 | Checkerboard of charges | exp(2πI k·x), with the sign (−1)^(m+n) | Q(i) | ζ(s)L(s, χ₋₄) | energy 4(√2 − 1)ζ(½)L(½, χ₋₄) = −1.6155426267 | direct sum over the charges, 9 digits |
+| 10 | Graphene, where the bands touch | (ω, ω²) and (ω², ω) | Q(ω) | ζ(s)L(s, χ₋₃) | the bands touch at energy 0; the mean of log\|E\| is 3√3 L(2, χ₋₃)/(4π) = 0.3230659472 | [Castro Neto et al.](https://arxiv.org/abs/0709.1163); [Wu](https://arxiv.org/abs/cond-mat/0303251) |
+| 16 | Particle on a ring, with a constant A = 1/5 | exp(Ikθ) | Q(√5) | ζ(2s) and L(2s, χ₅) | response Σ 1/(k + 1/5)² = 12 ζ(2) + (25/2) L(2, χ₅) = 28.5668513429 | direct solution, 30 digits |
+| 17 | Molecule at a half, a third and a quarter of a turn | sin(mα/2)/sin(α/2), m = 2j + 1 | Q(i), Q(ω), Q(√−2) | L(2s, χ₋₄), L(2s, χ₋₃), L(2s, χ₋₈) | the characters are χ₋₄(m), χ₋₃(m), χ₋₈(m), 200 of 200 each; from the half turn, the share of para-hydrogen is 99.82%, 50.62% and 25.07% at 20, 77 and 300 K | [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06% |
+| 23 | SU(3), with D on the group | the labels (a, b) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | D² = 4/3 for the quark state and 3 for the gluon state, 13 of 13 characters; the quark state times its mirror is 8 + 1 | [Particle Data Group](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf) |
+
+The triangular grid of resistors was a prediction. The chain gave Q(ω) in place of Q(i) before the resistances were
+computed, and 20 of 20 of them followed it. The share of para-hydrogen also uses the measured rotational constant and
+the nuclear weights 1 and 3. The mean of log|E| in graphene is taken with hopping between nearest atoms. The full
+record of the 23 systems, with the cases that have a gap or stopped, is in [mining/SYSTEMS.md](mining/SYSTEMS.md).
+
 Two rows share an extension. The squared frequencies 3, 7, 12, 13 of the triangular drum are the norms
-a² + ab + b² that label the characters of SU(3), so the two systems share the whole numbers of Q(ω). The
+a² + ab + b² that label the characters of SU(3), so the two systems share the whole numbers of Q(ω). Each mode of
+the drum divided by the lowest mode is the character of SU(3) with the same label, 64 of 64 labels. The
 oscillator in three dimensions has SU(3) as its group, with (N + 1)(N + 2)/2 states at level N.
 
 The extensions form a ladder. A free field carries a small extension of Q, and an interaction stacks further

@@ -1,0 +1,52 @@
+{
+ "k^2 = 0: (dimension of a, independent F)": [
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   2
+  ]
+ ],
+ "k^2 not 0: cases with one a and F = 0": [
+  20,
+  20
+ ],
+ "null directions modulo p": {
+  "2": 7,
+  "3": 10,
+  "5": 36,
+  "7": 50,
+  "11": 122,
+  "13": 196,
+  "17": 324,
+  "19": 362
+ },
+ "= p^2 + p(1 + chi_-4(p)) + 1, odd p < 100": [
+  24,
+  24
+ ],
+ "null k at energy n = coefficient of 6(1-2^(1-s)) zeta(s) zeta(s-1)/L(s,chi_-4), n <= 200": [
+  200,
+  200
+ ],
+ "null k at energies 1, 2, 3, 5": [
+  6,
+  6,
+  30,
+  30
+ ]
+}

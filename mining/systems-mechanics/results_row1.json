@@ -1,0 +1,1481 @@
+{
+ "equation": {
+  "matches_action": true,
+  "force_on_displaced_mass": -2,
+  "force_rigid_turn": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "first_match": {
+  "rings": [
+   2,
+   60
+  ],
+  "passed": 59,
+  "tried": 59
+ },
+ "product": {
+  "rings": [
+   2,
+   200
+  ],
+  "passed": 199,
+  "tried": 199
+ },
+ "product_by_order": {
+  "orders": [
+   2,
+   400
+  ],
+  "passed": 399,
+  "tried": 399,
+  "orders_with_product_1": 302
+ },
+ "product_with_mass": {
+  "passed": 195,
+  "tried": 195,
+  "M": [
+   3,
+   7
+  ],
+  "rings": [
+   2,
+   40
+  ]
+ },
+ "frobenius_on_characters": {
+  "passed": 682,
+  "tried": 682,
+  "rings": [
+   2,
+   30
+  ],
+  "primes": "below 100, not dividing N"
+ },
+ "frobenius_on_frequencies": {
+  "passed": 587,
+  "tried": 587,
+  "orders": [
+   5,
+   30
+  ]
+ },
+ "frobenius_table": {
+  "5": [
+   {
+    "p": 2,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 3,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 5,
+    "cycles": "not a permutation: k -> 5k merges modes"
+   },
+   {
+    "p": 7,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 11,
+    "cycles": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 13,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 17,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 19,
+    "cycles": [
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 23,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 29,
+    "cycles": [
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 31,
+    "cycles": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 37,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 41,
+    "cycles": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 43,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 47,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 53,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 59,
+    "cycles": [
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 61,
+    "cycles": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 67,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 71,
+    "cycles": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 73,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 79,
+    "cycles": [
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 83,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   },
+   {
+    "p": 89,
+    "cycles": [
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1
+    ]
+   },
+   {
+    "p": 97,
+    "cycles": [
+     4
+    ],
+    "cycles_on_frequencies": [
+     2
+    ]
+   }
+  ],
+  "7": [
+   {
+    "p": 2,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 3,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 5,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 7,
+    "cycles": "not a permutation: k -> 7k merges modes"
+   },
+   {
+    "p": 11,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 13,
+    "cycles": [
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 17,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 19,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 23,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 29,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 31,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 37,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 41,
+    "cycles": [
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 43,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 47,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 53,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 59,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 61,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 67,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 71,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 73,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 79,
+    "cycles": [
+     3,
+     3
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 83,
+    "cycles": [
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 89,
+    "cycles": [
+     6
+    ],
+    "cycles_on_frequencies": [
+     3
+    ]
+   },
+   {
+    "p": 97,
+    "cycles": [
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "8": [
+   {
+    "p": 2,
+    "cycles": "not a permutation: k -> 2k merges modes"
+   },
+   {
+    "p": 3,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 5,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 7,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 11,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 13,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 17,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 19,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 23,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 29,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 31,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 37,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 41,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 43,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 47,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 53,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 59,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 61,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 67,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 71,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 73,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 79,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 83,
+    "cycles": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 89,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 97,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "12": [
+   {
+    "p": 2,
+    "cycles": "not a permutation: k -> 2k merges modes"
+   },
+   {
+    "p": 3,
+    "cycles": "not a permutation: k -> 3k merges modes"
+   },
+   {
+    "p": 5,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 7,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 11,
+    "cycles": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 13,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 17,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 19,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 23,
+    "cycles": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 29,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 31,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 37,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 41,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 43,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 47,
+    "cycles": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 53,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 59,
+    "cycles": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 61,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 67,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 71,
+    "cycles": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 73,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 79,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 83,
+    "cycles": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "p": 89,
+    "cycles": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "p": 97,
+    "cycles": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cycles_on_frequencies": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ "l_function": {
+  "passed": 1636,
+  "tried": 1636,
+  "rings": [
+   5,
+   7,
+   8,
+   9,
+   12,
+   15,
+   20
+  ],
+  "terms_to": 400,
+  "name": "product over m dividing N of the zeta function of Q(zeta_m) = product of the Dirichlet L-functions of the characters modulo m"
+ },
+ "second_match": {
+  "passed": 160,
+  "tried": 160,
+  "least_digits": 38.27283328104241,
+  "statement": "L(1, chi) = -(tau(chi)/N) sum over the moving modes a of conj(chi)(a) log(frequency of mode a)",
+  "named": {
+   "5": {
+    "ratio_of_frequencies": "1.618033988749894848204587",
+    "unit": "(1 + sqrt 5)/2",
+    "L1_from_frequencies": "0.4304089409640040388894332",
+    "L1": "0.4304089409640040388894332"
+   },
+   "8": {
+    "ratio_of_frequencies": "2.414213562373095048801689",
+    "unit": "1 + sqrt 2",
+    "L1_from_frequencies": "0.6232252401402305133940201",
+    "L1": "0.6232252401402305133940201"
+   },
+   "12": {
+    "ratio_of_frequencies": "3.732050807568877293527446",
+    "unit": "2 + sqrt 3",
+    "L1_from_frequencies": "0.7603459963009463475310943",
+    "L1": "0.7603459963009463475310943"
+   }
+  }
+ }
+}

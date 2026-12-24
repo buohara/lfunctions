@@ -1,0 +1,15 @@
+{
+ "mean_square": [
+  59.0,
+  59
+ ],
+ "correlations_L2": [
+  37,
+  37,
+  14.30232386499127
+ ],
+ "modes_carried_to_rigid_turn": [
+  199,
+  199
+ ]
+}

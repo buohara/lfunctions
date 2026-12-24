@@ -1,0 +1,52 @@
+{
+ "folder": "mining/systems-em-fluids",
+ "agent": "systems-em-fluids",
+ "date": "2026-12-23",
+ "rows": [
+  {
+   "row": 5,
+   "system": "grid of equal resistors",
+   "group": "Z[i]; test on Z[w]",
+   "extension": "Q(i); Q(w)",
+   "L": "L(s, chi_-4); L(s, chi_-3)",
+   "frobenius": "N_p = p - 3 - chi_-4(p), 24 of 24; N_p = p - 5 - chi_-3(p), 23 of 23",
+   "known": "R(1) = 1/2, R(1+i) = 2/pi",
+   "chain": "R(1+i) = 1/(2 L(1, chi_-4)); all R in Q + Q/L(1,chi_d): 27 of 27, 20 of 20",
+   "kind": "(c) and (d) with weight exp(-P/2)",
+   "verdict": "reproduced"
+  },
+  {
+   "row": 6,
+   "system": "checkerboard (plane), rock salt",
+   "group": "Z[i]; Z^3",
+   "extension": "Q(i); none",
+   "L": "zeta(s) L(s, chi_-4), factor at 2 changed by the sign; none in 3D",
+   "known": "4(sqrt2-1) zeta(1/2) beta(1/2) = 1.6155426267; 1.7475645946",
+   "chain": "plane 40 digits; rock salt 1.74756459463318219063621203554 as a group sum, 0 of 3003 L-value candidates",
+   "kind": "(c) at s = 1/2",
+   "verdict": "plane reproduced; rock salt stops at step 4"
+  },
+  {
+   "row": 7,
+   "system": "Abrikosov vortex lattice",
+   "group": "translations with T1 T2 = z T2 T1, at z = 1: Z[i], Z[w]",
+   "extension": "Q(i); Q(w)",
+   "L": "zeta(s) L(s, chi_-4); zeta(s) L(s, chi_-3)",
+   "known": "1.180340599; 1.159595267",
+   "chain": "beta = sqrt(2/pi) exp L'(0,chi_-4); 2^(-5/6) 3^(3/4) pi^(-1/2) exp(1.5 L'(0,chi_-3)); 40 digits",
+   "kind": "(b): beta = Z(t=1), Mellin of Z(t) - 1 = Gamma zeta L, 6 of 6",
+   "verdict": "reproduced; Gaussian Fourier coefficients measured, not derived"
+  },
+  {
+   "row": 8,
+   "system": "Stokes flow past simple cubic spheres (Hasimoto)",
+   "group": "Z^3",
+   "extension": "none",
+   "L": "none found, 18528 candidates",
+   "known": "2.837297; 1.7601",
+   "chain": "xi = -Z(1/2) = 2.83729747948061947666591710461",
+   "kind": "(c) at s = 1/2",
+   "verdict": "reproduced as a group sum; stops at step 4"
+  }
+ ]
+}

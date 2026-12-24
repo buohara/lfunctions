@@ -1,0 +1,12 @@
+{
+ "D^2 f = (nabla^2 + 2A.nabla) f + (S + F) f": true,
+ "D^2 f - D.D f = F f": true,
+ "F' = g F g^-1 (components of 6)": 6,
+ "S' = g S g^-1": false,
+ "S' = g (D.D g^-1)": true,
+ "variation of <F^2> = 2 D.F (of 12)": 12,
+ "variation of <S^2> = 2(-nabla S + AS + SA) (of 12)": 12,
+ "variation of <S^2> = 2(nabla S + [A,S]) as D(S+F) = J would need (of 12)": 0,
+ "D^F = 0 (of 4)": 4,
+ "change of D.F = D.D a - D(D.a) + 2[F,a] (of 4)": 4
+}

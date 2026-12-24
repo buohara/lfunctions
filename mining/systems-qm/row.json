@@ -1,0 +1,9 @@
+{"agent": "systems-qm", "rows": [
+ {"row": 16, "system": "particle on a ring", "D": "u d", "energy": "-D^2 = k^2, derived", "extension": "Q; Q(sqrt5) with A = 1/5",
+  "L": "2 zeta(2s); with A = 1/5: zeta(2s) and L(2s, chi_5)", "comparisons": {"a": "exact", "b": "26 digits at s = 1, 2, 3", "c": "zeta(2) and L(2, chi_5), 30 digits"}, "verdict": "reproduced"},
+ {"row": 17, "system": "rotating molecule", "D": "sum B d_B on SU(2)", "energy": "scalar part of D^2 = j(j+1), derived; (2D-1)^2 = m^2", "extension": "Q; Q(i), Q(w), Q(sqrt-2) at a half, third, quarter turn",
+  "L": "(1-2^(1-2s)) zeta(2s-1); quarter turn L(2s, chi_-8); exchange L(2s-1, chi_-4)", "comparisons": {"a": "70 of 70; CO lines to 3e-4", "b": "16 to 23 digits; 5 of 5 published coefficients", "d": "quarter turn, weight exp(-tE), 5e-8 at t = 1/50"}, "verdict": "reproduced"},
+ {"row": 18, "system": "hydrogen", "D": "two copies of row 17, tied by L ^ A = 0", "energy": "-1/(4D^2+2), derived; the +2 from operator order, 35 of 35", "extension": "Q; Q(i) idle",
+  "L": "2^-s zeta(2s-2)", "comparisons": {"a": "n^2 for n = 1..5", "c": "sum of K^4 = zeta(2), 15 digits"}, "verdict": "reproduced"},
+ {"row": 19, "system": "oscillator in 3D, bands of nuclei", "D": "SU(3) from a+_i a_j", "energy": "U(1) generator N + 3/2; H^2 = 3D^2 + 9/4", "extension": "Q; Q(w) idle in the energies",
+  "L": "2^(s-3)[(1-2^(2-s)) zeta(s-2) - (1-2^-s) zeta(s)], two zeta functions, no Euler product", "comparisons": {"a": "7 of 7 levels", "b": "22 digits", "bands": "20Ne: L values 5 of 5, ratios 0 of 3"}, "verdict": "oscillator reproduced, bands partly"}]}

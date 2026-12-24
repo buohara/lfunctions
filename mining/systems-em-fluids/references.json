@@ -1,0 +1,26 @@
+{
+ "square: R(1), R(1+i), extrapolated": [
+  0.49999997571532895,
+  0.6366197237871959
+ ],
+ "square targets 1/2, 2/pi": [
+  0.5,
+  0.6366197723675814
+ ],
+ "triangular: R(1), R(2), extrapolated": [
+  0.33333331628902185,
+  0.46135101688167224
+ ],
+ "triangular targets 1/3, 8/3 - 4 sqrt3/pi": [
+  0.3333333333333333,
+  0.46135108497949817
+ ],
+ "plane: -Evjen sum, extrapolated": 1.615542626896962,
+ "rock salt: -Evjen sum, extrapolated": 1.7475645946331597,
+ "integral of 1/|x| over [0,1]^3, and (3/2) ln(2 + sqrt3) - pi/4": [
+  1.1900386819897766,
+  1.1900386819897766
+ ],
+ "row 8: cube sum, extrapolated": -2.313698704646554,
+ "row 8: xi = -(cube sum - pi/6)": 2.8372974802448527
+}

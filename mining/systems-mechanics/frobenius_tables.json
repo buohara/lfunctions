@@ -1,0 +1,540 @@
+{
+ "Q(i)": [
+  {
+   "p": 2,
+   "image": "i and its mirror agree modulo 2",
+   "frobenius": "the two roots coincide modulo p",
+   "factor": "1/(1 - p^-s)",
+   "norm_p": [
+    [
+     1,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 1
+  },
+  {
+   "p": 3,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 5,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     2,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 7,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 11,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 13,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     3,
+     2
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 17,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     4,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 19,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 23,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 29,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     5,
+     2
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 31,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 37,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     6,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 41,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     5,
+     4
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 43,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 47,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 53,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     7,
+     2
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 59,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 61,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     6,
+     5
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 67,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 71,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 73,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     8,
+     3
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 79,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 83,
+   "image": "mirror of i",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 89,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     8,
+     5
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 97,
+   "image": "i",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     9,
+     4
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  }
+ ],
+ "Q(w)": [
+  {
+   "p": 2,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 3,
+   "image": "w and its mirror agree modulo 3",
+   "frobenius": "the two roots coincide modulo p",
+   "factor": "1/(1 - p^-s)",
+   "norm_p": [
+    [
+     1,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 1
+  },
+  {
+   "p": 5,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 7,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     2,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 11,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 13,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     3,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 17,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 19,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     3,
+     2
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 23,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 29,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 31,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     5,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 37,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     4,
+     3
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 41,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 43,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     6,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 47,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 53,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 59,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 61,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     5,
+     4
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 67,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     7,
+     2
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 71,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 73,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     8,
+     1
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 79,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     7,
+     3
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  },
+  {
+   "p": 83,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 89,
+   "image": "mirror of w",
+   "frobenius": "sent to its mirror",
+   "factor": "1/(1 - p^-2s)",
+   "norm_p": [],
+   "numbers_of_norm_p_up_to_units": 0
+  },
+  {
+   "p": 97,
+   "image": "w",
+   "frobenius": "left in place",
+   "factor": "1/(1 - p^-s)^2",
+   "norm_p": [
+    [
+     8,
+     3
+    ]
+   ],
+   "numbers_of_norm_p_up_to_units": 2
+  }
+ ],
+ "checks": {
+  "Q(i)": [
+   25,
+   25
+  ],
+  "Q(w)": [
+   25,
+   25
+  ]
+ },
+ "L-functions": {
+  "Q(i)": "zeta(s) L(s, chi_-4): the zeta function of the field 2.0.4.1",
+  "Q(w)": "zeta(s) L(s, chi_-3): the zeta function of the field 2.0.3.1"
+ }
+}

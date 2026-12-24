@@ -1,0 +1,63 @@
+{
+ "agent": "systems-materials",
+ "date": "2026-12-23",
+ "gap_common": "the operator, a sum of T_u over the units only, is the deep-well limit of the electron's action and is not derived exactly",
+ "rows": [
+  {
+   "row": 9,
+   "system": "square crystal",
+   "extension": "none on size-1 characters at E=5",
+   "l_function": "none from the chain; 15.a by the mesh method (22 of 22 primes)",
+   "match": "band -4..4; response 0.254049840024264558 = L(240.2.a.d,1)/(2 pi)",
+   "verdict": "partly: spectrum and response follow, L-function stops at step 4"
+  },
+  {
+   "row": 10,
+   "system": "graphene",
+   "extension": "Q(w)",
+   "l_function": "zeta(s) L(s,chi_-3), from the chain (24 of 24 primes)",
+   "match": "touching at 0, saddles at +-1; mean log|E| = 3 sqrt3 L(2,chi_-3)/(4 pi), 25 digits",
+   "verdict": "reproduced; the saddles need the truncation to the units"
+  },
+  {
+   "row": 11,
+   "system": "kagome crystal",
+   "extension": "Q(w)",
+   "l_function": "zeta(s) L(s,chi_-3) at E=1, from the chain",
+   "match": "flat band at -2, N^2+1 states, 4 of 4 closed crystals",
+   "verdict": "reproduced, given the truncation"
+  },
+  {
+   "row": 12,
+   "system": "square crystal in a constant field",
+   "extension": "Q(sqrt2), Q(sqrt3), Q(sqrt5) at the edges; Q(i) at the touching",
+   "l_function": "zeta(s) L(s,chi_-4) at the q=2 touching, from the chain; 15.a at fixed energy by the mesh method",
+   "match": "Hofstadter's bands, q=1..6, 6 of 6; mean log|E| = 4 L(2,chi_-4)/(pi q), 3 of 3",
+   "verdict": "reproduced; fixed generic energy stops at step 4"
+  },
+  {
+   "row": 13,
+   "system": "Ising magnet",
+   "extension": "Q(sqrt2)",
+   "l_function": "zeta(s) L(s,chi_8), from the chain (24 of 24 primes)",
+   "match": "T_c = sqrt2/L(1,chi_8) = 2.269185314213, 25 digits",
+   "verdict": "reproduced, with one outside ingredient: there is one transition"
+  },
+  {
+   "row": 14,
+   "system": "three cubic crystals",
+   "extension": "none from the characters; Q(i), Q(w), Q(sqrt-6) read from counts",
+   "l_function": "24.3.h.a, 16.3.c.a, 12.3.c.a by the mesh method (15 of 15 primes each)",
+   "match": "Watson's constants, 3 of 3, 28 digits, as L(1) multiples",
+   "verdict": "partly: constants follow, L-function stops at step 4"
+  },
+  {
+   "row": 15,
+   "system": "silicon",
+   "extension": "none",
+   "l_function": "none",
+   "match": "numbers of states at the symmetric characters; energies need fitted wells",
+   "verdict": "stops at step 4"
+  }
+ ]
+}

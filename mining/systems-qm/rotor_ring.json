@@ -1,0 +1,111 @@
+{
+ "out": {
+  "ring, A = 1/5: Frobenius sends sqrt5 to chi5(p) sqrt5": [
+   24,
+   24
+  ],
+  "scalar part of D^2 = [n(n+2) - |R|^2 lap]/4, j = n/2, monomials of degree <= 4": [
+   70,
+   70
+  ],
+  "bivector part of D^2 = +D, = -D (cases)": [
+   70,
+   1,
+   70
+  ],
+  "j, all waves on the rotors, waves that turns about the axis leave alone": [
+   [
+    "0",
+    1,
+    1
+   ],
+   [
+    "1/2",
+    4,
+    0
+   ],
+   [
+    "1",
+    9,
+    3
+   ],
+   [
+    "3/2",
+    16,
+    0
+   ],
+   [
+    "2",
+    25,
+    5
+   ],
+   [
+    "5/2",
+    36,
+    0
+   ],
+   [
+    "3",
+    49,
+    7
+   ]
+  ],
+  "character of odd label m at a half turn = chi_-4(m)": [
+   200,
+   200
+  ],
+  "character of odd label m at a third turn = chi_-3(m)": [
+   200,
+   200
+  ],
+  "character of odd label m at a quarter turn = chi_-8(m)": [
+   200,
+   200
+  ],
+  "quarter turn: R^p + R^3p = chi_-8(p) (R + R^3), odd primes": [
+   24,
+   24
+  ],
+  "Z of the molecule at small t, from zeta(-1), zeta(-3), ...": "232*t**6/675675 + 382*t**5/675675 + 4*t**4/3465 + t**3/315 + 4*t**2/315 + t/15 + 1/3 + 1/t",
+  "L(-2k, chi_-8), k = 0..4": [
+   "1",
+   "-3",
+   "57",
+   "-2763",
+   "250737"
+  ],
+  "odd-m sums at s = 0: half, third, quarter": [
+   "0.5",
+   "0.6666666667",
+   "1.0"
+  ],
+  "sum of characters at a quarter turn, small t": "122854*t**6/45 + 4622*t**5/15 + 128*t**4/3 + 23*t**3/3 + 2*t**2 + t + 1",
+  "L(1-2k, chi_-4), k = 1..4": [
+   "0.0",
+   "0.0",
+   "0.0",
+   "0.0"
+  ]
+ },
+ "l_side": {
+  "ring Mellin s=1": "3.28986813369645287294483033329",
+  "ring Mellin s=2": "2.16464646742227638303200739308",
+  "ring Mellin s=3": "4.06937224793779655885807171916",
+  "ring A=1/5, sum 1/(k+a)^2": "28.5668513429254793618065216968",
+  "ring A=2/5, sum 1/(k+a)^2": "10.9115662614319551135314423027",
+  "ring zeta(2)": "1.64493406684822643647241516665",
+  "molecule Mellin s=2": "16.8287966442343199955963342612",
+  "quarter turn Mellin s=2": "16.1681430491830840478063713168",
+  "molecule Mellin s=3": "128.579041637777870865089320321",
+  "quarter turn Mellin s=3": "128.166584634167561211264813506",
+  "molecule Mellin s=4": "1536.72429873005038810385146597",
+  "quarter turn Mellin s=4": "1536.22995267700706477691052574",
+  "Z molecule t=1/50": "50.3346717716151067421467421467",
+  "expectation of a quarter turn t=1/50": "0.0202816326166657856796556870293",
+  "Z molecule t=1/20": "20.3366988169208569208569208569",
+  "expectation of a quarter turn t=1/20": "0.0519437278791100140686161063051",
+  "H2 even minus odd, 20 K": "0.999407635128717993067784135397",
+  "H2 even minus odd, 77 K": "0.679210130242670450914299491056",
+  "H2 even minus odd, 300 K": "0.0067160399943685428514597222428"
+ }
+}
