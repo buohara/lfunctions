@@ -2125,3 +2125,67 @@ With four cycles or more, the residue is a product of commutators and can be 1 a
 
 **Literature.** The statement on the rank of AB − BA is that of Guralnick (Linear and Multilinear Algebra 8, 1979) and Laffey (6, 1978). Its reading as a gap in the
 conductor at a single ramified point is from this search.
+
+## The Rule That Fixes the Size (24 December 2026)
+
+The conductor counts the solutions that change and does not say how much they change. This section gives a rule under which A has a smallest size. A₁, A₂, A₃ are symmetric
+matrices of dimension d, and D·D is Σ(kᵢ + Aᵢ)² on real waves k, without the curvature.
+
+**The count does not notice the scale.** With A₁ = aT₁, A₂ = aT₂ and A₃ = 0 in the doublet of SU(2):
+
+| a | Rank of [A₁, A₂] | m, with m² the Least Value of D·D |
+|---|---|---|
+| 1 | 2 | 0.5 |
+| 0.1 | 2 | 0.05 |
+| 0.01 | 2 | 0.005 |
+| 0 | 0 | 0 |
+
+Each A that does not commute has its own m > 0, and there is no smallest one.
+
+**The rule.** [A₁, A₂] = iA₃, in cyclic order. When A is scaled by t, the left side grows as t² and the right side as t. For A ≠ 0 the rule holds for tA only when t² = t, so t
+is 0 or 1.
+
+**Theorem.** Let A satisfy the rule and keep no subspace besides 0 and the whole. Then the least value of D·D over all real waves is
+
+m² = (d − 1)/2.
+
+For every d there is one such A, up to a change of frame.
+
+| d | Rank of [A₁, A₂] | m² |
+|---|---|---|
+| 1 | 0 | 0 |
+| 2 | 2 | 1/2 |
+| 3 | 2 | 1 |
+| 4 | 4 | 3/2 |
+| 5 | 4 | 2 |
+
+Count and size are 0 together at d = 1. From d = 2 the count is at least 2 and m² at least 1/2.
+
+**Proof.**
+
+1. A₁ + iA₂ raises the number of A₃ by 1, and A₁ − iA₂ lowers it by 1. The numbers are finitely many, so there is a highest one, μ, and the string below it stops after a whole
+   number n of steps, with n = 2μ. The string spans the space, so d = n + 1 and μ = (d − 1)/2. The matrices are fixed by n. This is where the whole numbers come from.
+2. ΣAᵢ² commutes with every Aᵢ and is the number μ(μ + 1).
+3. T = σ·A, the constant part of the geometric D, satisfies T² + T = ΣAᵢ² by the rule. So T is at most μ, and therefore u·A is at most μ for every unit direction u.
+4. The value of D·D on a unit vector is at least |k|² − 2μ|k| + μ² + μ = (|k| − μ)² + μ. The least is μ, reached at |k| = μ on the highest vector.
+
+**By hand for d = 2.** With Aᵢ = σᵢ/2 the sum of the squares is 3/4. The best k removes 1/4, the square of the part of A along one direction, and 1/2 is left.
+
+**Every solution.** An A that satisfies the rule and keeps some subspace is a sum of the pieces above. If no vector is sent to 0 by all three Aᵢ, then D·D ≥ 1/2 on every real wave.
+The vectors sent to 0 are the pieces with d = 1.
+
+| Part | Status |
+|---|---|
+| The rank does not change with the scale, D·D scales as t², and the rule holds for t = 0 and 1 alone | proved, `rank_scale`, `DD_scale` and `rule_scale` in [lean/Size.lean](../lean/Size.lean) |
+| m² = (d − 1)/2, and it is reached | proved, `size` |
+| Either d = 1 and A = 0, or the rank is at least 2 and D·D ≥ 1/2 | proved, `count_and_size` |
+| Every solution, with or without a kept subspace | proved, `gap_of_rule` |
+| One A for each d | proved, `exists_solution` and `unique` |
+| Direct minimisation | (d − 1)/2 to 9 decimals for d = 1 to 8, and 100 of 100 sums of pieces in a random frame ([size_of_rule.py](../experiments/mesh_lfunction/size_of_rule.py)) |
+
+**Literature.** The least value is the theorem of Delbourgo and Fox (1970) that the highest vectors have the smallest total variance. For any compact group it is the pairing of the
+highest weight with the sum of the positive roots, which is (d − 1)/2 for SU(2). The list of solutions is the classical one of the representations of SU(2). The joint reading of count and size as one gap
+is from this search.
+
+**Next target.** The rule is put in by hand here. It is linear in A on one side and quadratic on the other, as is the curvature dA + A∧A of D. The question is when D itself makes the two
+sides balance. With the curvature kept, D² reaches 0 for a constant A, so the balance has to come with an A that varies.
