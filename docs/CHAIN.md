@@ -7,7 +7,8 @@ user's (24 December 2026).
 chain says why it does.
 
 ```
-(G, d) ─► metric ─► geometric algebra, I ─► D ─► D⁻¹ ─► Frobenius ─► L-function ─► constant
+(G, d) ─► metric ─► geometric algebra, I ─► D ─► D² ─┬─► D⁻¹ ─► constant
+                                                     └─► characters ─► Frobenius ─► L-function ─► constant
 ```
 
 | Step | Content |
@@ -15,11 +16,14 @@ chain says why it does.
 | 1. (G, d) | G is the symmetry group of the system, given by its generators and their commutators, and d is the number of directions it acts on. They are the only inputs. |
 | 2. Metric | The squared length of the d directions that G leaves unchanged. |
 | 3. Group geometric algebra | One letter eᵢ for each direction, with the square of a vector equal to its squared length. The pseudoscalar I is the outer product of the letters. I² is computed from the metric and is not set to −1. |
-| 4. Group geometric derivative | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with one letter eᵢ for each translation xᵢ, and f a sum of group elements. The products eᵢeⱼ + eⱼeᵢ are fixed by the condition that G leaves D² unchanged. |
+| 4. Group geometric derivative, D and D² | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with one letter eᵢ for each translation xᵢ, and f a sum of group elements. The products eᵢeⱼ + eⱼeᵢ are fixed by the condition that G leaves D² unchanged. D² holds the neighbours of each element and the commutators of G. |
 | 5. Cauchy formula | D⁻¹ = D/D². Its boundary gives the waves, and its residues sit where D² is 0. |
-| 6. Frobenius | At each prime p it permutes the roots of D². |
-| 7. L-function | The record of those permutations over all the primes. |
-| 8. Constant | A coefficient or a value of D⁻¹, set against a known or measured number. |
+| 6. Characters and Frobenius | A character of G replaces its elements by numbers, with c(gh) = c(g)c(h), and D² takes a value on it. Matrices take the place of the numbers where the elements do not commute. At each prime p Frobenius, x → xᵖ, permutes the characters with a given value of D², or the numbers that factor D². |
+| 7. L-function | The record of those permutations over all the primes, for one value of D², or for all values as the sum of (−D²)⁻ˢ over the characters. |
+| 8. Constant | A coefficient or a value of D⁻¹, or a value of the L-function, set against a known or measured number. |
+
+**The two branches.** Steps 1 to 4 lead to D². Step 5 goes on to a constant and needs neither characters nor Frobenius. Steps 6 and 7 go from D² to the L-function, and a constant of the first branch can be one of its values.
+The README works out steps 6 and 7 by hand for x³ = 1 ([From Characters to the L-Function](../README.md#from-characters-to-the-l-function)). The sign χ(p) in an L-function describes the permutation at p. It is not a character of G.
 
 **The two differences.** The exterior part uses xᵢ − 1 and the interior part uses 1 − xᵢ⁻¹. For commuting translations this gives D² = −Σ (eᵢ · eⱼ)(xᵢ − 1)(xⱼ⁻¹ − 1), the metric read on the differences, with the
 sign that makes D the geometric derivative for small translations and perpendicular letters. With xᵢ − 1 in both parts, D² for two perpendicular letters is (x − 1)² + (y − 1)², which is also 0 at x = i, y = −i. When the translations do not commute, the exterior part applied twice to a scalar f gives e₁ ∧ e₂ (xy − yx)f.
@@ -140,14 +144,14 @@ and its term of degree 2 is the same harmonic. So the boundary and the residues 
 **No smaller pieces.** The turns that keep u multiply each of the products by a different number, so a part that G keeps is made of whole products. The replacement α → cα + kβ, β → −kα + cβ with c² + k² = 1 is a rotation: it turns s and u into each other by twice the angle and keeps t. It takes any one of the products of degree 2l to a sum that contains α^(2l), and
 α^(2l) to a sum that contains all of them. So G does not split the 2l + 1 harmonics of degree l.
 
-### Step 6. Frobenius
+### Step 6. Characters and Frobenius
 
 **The numbers.** The turn by an angle θ that keeps u multiplies z₊ by cos θ + I sin θ and z₋ by the inverse. It therefore multiplies α by y and β by 1/y, with y = cos(θ/2) + I sin(θ/2). The harmonics are multiplied by y^(2l), y^(2l−2), …, y^(−2l). With
 m = 2l + 1 their sum is
 
 y^(m−1) + y^(m−3) + … + y^(−(m−1)) = (yᵐ − y⁻ᵐ)/(y − y⁻¹),
 
-since multiplying the left side by y − y⁻¹ cancels every term but two.
+since multiplying the left side by y − y⁻¹ cancels every term but two. This sum is the trace of the turn on the 2l + 1 harmonics, which is the character of G for the degree l.
 
 **The map.** For a fraction of a full turn y is a root of 1, and Frobenius at p sends y to yᵖ. For m = p the numerator is the denominator after Frobenius. **The sum over the harmonics of dimension p is what Frobenius at p does to y − y⁻¹.**
 
@@ -386,6 +390,7 @@ standard spin-wave calculation. Their derivation from (G, d), with the spin turn
 | Metric | the squared length and I² |
 | Prediction | the field, with the number of its board message, posted before the count |
 | W | the denominator, and the identity that translates it back into the standard equation |
+| Characters | the numbers that the relations of G allow, and the value of D² on them |
 | Frobenius | one small prime by hand, then the primes below 100 |
 | L-function | its label, or a record that it is new |
 | Constant | its digits, its closed form if one is known, and the number it is compared with |

@@ -93,7 +93,8 @@ explained away. A regularity counts as measured only with the number of cases th
 ## The Chain for One System
 
 ```
-(G, d) ─► metric ─► geometric algebra, I ─► D ─► D⁻¹ ─► Frobenius ─► L-function ─► constant
+(G, d) ─► metric ─► geometric algebra, I ─► D ─► D² ─┬─► D⁻¹ ─► constant
+                                                     └─► characters ─► Frobenius ─► L-function ─► constant
 ```
 
 The goal of the work on a system, in the user's words (2026-12-24): "I want them working from group theory reasoning - forget meshes, lattices, standard methods. The goal is to port standard results into the group/number
@@ -108,6 +109,8 @@ The worked case of the rotations in three dimensions and the spherical harmonics
 - The metric gives the group geometric algebra: one letter eᵢ for each direction, and the pseudoscalar I. I² is computed from the metric and is not set to −1 (user, 2026-12-25).
 - The group geometric derivative acts on sums of group elements: D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with one letter eᵢ for each translation xᵢ. The condition that G leaves D² unchanged fixes the products eᵢeⱼ + eⱼeᵢ. There are no reciprocal letters (user, 2026-12-25). Movements are differences of group elements, and not partial derivatives on a space.
 - The Cauchy formula is D⁻¹ = D/D². The name W is kept for the group of words in the letters of G, as on the cards of the README. Text of 24 December 2026 and earlier also uses W for the Cauchy formula.
+- The chain has two branches after D² (user, 2026-12-25). D⁻¹ gives constants, and it needs neither characters nor Frobenius. The other branch goes through the characters of G to the L-function.
+- A character of G replaces its elements by numbers, with c(gh) = c(g)c(h), and D² then takes a value. Matrices take the place of the numbers where the elements do not commute. The equation D² = v selects characters, Frobenius at p permutes them by x → xᵖ, and the L-function records the permutations over all the primes. The sign χ(p) in an L-function describes the permutation at p and is not a character of G.
 - Boundary and coboundary are one thing, joined by the geometric product of Hestenes. The field is not split into dA + A∧A.
 - A standard result is what the chain has to reproduce. It is used to find G and d and to check D². Its method and its vocabulary are not carried along the chain: no meshes, no lattices, no
   perturbation theory, no diagonalisation of a Hamiltonian as a step.
