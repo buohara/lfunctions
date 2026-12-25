@@ -10,6 +10,9 @@ among the pieces already found is a candidate new element.
 
 ## The Chain
 
+The goal of the work on a system, in the user's words (2026-12-24): "I want them working from group theory reasoning - forget meshes, lattices, standard methods. The goal is to port standard results into the group/number
+theory language."
+
 Every system is taken through the chain of [docs/CHAIN.md](../docs/CHAIN.md), from the group G and the dimension d to the metric, W, Frobenius, the L-function and the constant. An agent reads that document first. It
 says how a standard formulation is translated, and what is recorded. Its case of the rotations in three dimensions is the model for `FINDINGS.md`: one heading for each step of the chain, each step derived from the
 one before, and everything quoted listed as an outside input.
@@ -56,42 +59,44 @@ names the file.
 
 ## Layout of FINDINGS.md
 
-1. **The model.** The group G with its letters and closed words, the dimension d, the metric with I², the predicted
-   field, and the denominator of W with the identity that translates it back into the standard equation. For an L-function attached by equation: the cells and what
-   sits on each, the equation, where it comes from, and a check of its sign and one simple limit, before any
-   count. For one attached another way: the data it is built from, with one case checked by hand.
-2. **The row.** The family comes first: its equation with the parameter, the degree (numbers per prime), their
-   size, the group, and the transitions. The conductor or bad primes and the rank follow, at the values of the
-   parameter that were counted. About ten values identify a family, and that number is an estimate. A longer scan
-   along the parameter is run only to test a stated rule on many cases or to look for zeros at the centre, and the
-   findings say which. Each piece is listed with its label under
-   the symmetry group of the system, how many times it appears, and whether it has a counterpart among the pieces
-   already found.
-3. **The parts of the conjecture.** For each part that applies to the system, out of degree, transitions,
-   conductor, fingerprint, values, rank, group and prediction: supports or contradicts, with the number of cases
-   that pass and the number tried.
-4. **What failed.** Every route that was tried and did not work, in one line each.
-5. **Open.** What the next agent should do first.
-6. **Tricks.** Any counting technique that was new, or that failed for this model, with one checked example and
-   the measured saving. These go into [kb/COUNTING.md](../kb/COUNTING.md) after review.
+The write-up follows the steps of the chain, as the case of the rotations in three dimensions does in [docs/CHAIN.md](../docs/CHAIN.md). Each step is derived from the one before it, with a line that can be checked by hand.
+
+1. **The group and the dimension.** The letters of G, the closed words with their values, and the number d of directions. The standard equation is stated here once, with its source, its sign and one simple limit.
+2. **The metric.** The squared length that G leaves unchanged, and I². The predicted field, with the number of its board message.
+3. **W.** The denominator, and the identity that translates it back into the standard equation. The residues and the boundary.
+4. **Frobenius.** One small prime by hand, then the counts. For a family with a parameter, about ten values identify it, and that number is an estimate. A longer scan is run only to test a stated rule or to look for
+   zeros at the centre, and the findings say which.
+5. **The L-function.** Its label or a record that it is new, the degree, the conductor or bad primes, and the rank. Each piece is listed with its label under G, how many times it appears, and whether it has a counterpart
+   among the pieces already found.
+6. **The constant.** Its digits, its closed form if there is one, and what it is compared with.
+
+These sections come after the chain.
+
+- **Outside inputs.** Everything quoted and not derived.
+- **Compared afterwards.** Standard names, sources and measured values. The parts of the conjecture that the system supports or contradicts, with the number of cases that pass and the number tried.
+- **What failed.** Every route that was tried and did not work, in one line each.
+- **Open.** What the next agent should do first.
+- **Tricks.** Any counting technique that was new, or that failed for this system, with one checked example and the measured saving. These go into [kb/COUNTING.md](../kb/COUNTING.md) after review.
+
+A system attached to its L-function in another way keeps the headings that apply and says which do not.
 
 ## Rules
 
 - Work only inside your own folder, apart from posts to the board through `board.py`. Do not edit `route/`, `kb/`, `README.md`, `CLAUDE.md`, the notes, or another
   agent's folder. Do not commit or push. Import `route.count`, `route.identify` and the earlier scripts freely.
 - Read [docs/CHAIN.md](../docs/CHAIN.md), [CLAUDE.md](../CLAUDE.md) and [kb/COUNTING.md](../kb/COUNTING.md) before starting.
-- QED, electroweak and strong models are set up on the 4D mesh with the real field (the multivector field or
-  the electron in Hestenes form, with turns on edges). Plane versions and scalar stand-ins are not accepted as
-  results for these areas. A simplification that is used as a check is named as such.
+- The reasoning is group theory and number theory. Meshes, lattices, perturbation theory and the diagonalisation of a Hamiltonian are not steps of the chain. A standard result is quoted once, as what has to be
+  reproduced, and again at the end, for comparison. A numerical check by a standard method is allowed there and is named as a check.
+- QED, electroweak and strong systems are taken in d = 4 with the signs of spacetime, with no lower-dimensional or scalar stand-ins. A simplification that is used as a check is named as such.
 - Report only measured numbers, each with the number of cases. A guess is marked once as a guess.
 - Write in plain declarative sentences. Explain with a worked case that can be checked by hand.
 - A part of the conjecture that fails is a result. Record it and do not explain it away.
 - The entry of the table is the family, and a new family is worth more than more values of a known one. Counting
-  goes first to new models, meshes, fields and fluxes.
-- The L-function toolbox is Langlands, Galois groups, Frobenius, characteristic equations, and the stencils of
-  geometric algebra and geometric calculus. Any of it is used, and a method from outside it is welcome when it
+  goes first to new groups, dimensions and closed words.
+- The L-function toolbox is Langlands, Galois groups, Frobenius, characteristic equations, and
+  geometric algebra and calculus. Any of it is used, and a method from outside it is welcome when it
   gives a result.
-- The six-stage route, the layout, the parts of the conjecture and the picture in [docs/SEARCH.md](../docs/SEARCH.md)
+- The layout, the parts of the conjecture and the picture in [docs/SEARCH.md](../docs/SEARCH.md)
   are a starting point. A good idea that does not fit them is welcome. Say what it is, try it, and report it under its
   own heading.
 - If a tool in `route/count.py` is missing or wrong, write your own in your folder and say so under Open.

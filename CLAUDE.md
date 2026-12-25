@@ -14,7 +14,7 @@ systems form such a table, and that the phase diagram of each system is read fro
 The purpose, in the user's words (2026-12-18): "We have a known periodic table of elements and standard model
 that's used for materials. If we expand into more exotic matter/energy regimes, can we discover new structures
 useful for a general chemistry?" The exotic regimes here are plasmas, nuclear matter, the electroweak and strong
-fields, and made-up theories on the 5D mesh. A row from one of them is compared with the rows of ordinary matter,
+fields, and made-up theories in d = 5, the conformal algebra. A row from one of them is compared with the rows of ordinary matter,
 and anything without a counterpart there is recorded as a candidate new structure.
 
 The search (user, 2026-12-18): "let's find L-functions for physical systems (I'm especially thinking nuclear in
@@ -26,14 +26,14 @@ as candidate elements, three ways to attach an L-function to a model (by states,
 energy scales as the places to look, the card for each piece, and the method.
 
 The axes of the table are the geometry of a system and its group (agreed with the user, 2026-12-19). Every
-regularity measured so far is geometric: the dimension of the mesh, odd or even, the special values, the group.
+regularity measured so far is geometric: the dimension d, odd or even, the special values, the group.
 The energy ladder is the list of places to look for systems. A rung is a label of how a system is read, and one
 equation can be read on several rungs.
 
 The task (user, 2026-12-18): "find L function and s patterns with the toolbox of Frobenius, Galois, characteristic
 equations, differential operator stencils from GA/GC, etc. along the energy ladder. Take a crack at gravity, 5D
 CGA if they want." A pattern in s is a regularity along s as the rung changes: values at whole numbers, zeros at
-the centre, the sign of the mirror symmetry, where the strip lies. Gravity and the 5D mesh are open to any agent
+the centre, the sign of the mirror symmetry, where the strip lies. Gravity and d = 5 are open to any agent
 that wants them, and no setup is prescribed for either.
 
 The objective (user, 2026-12-18): "the idea is to use system symmetries and the Langlands/Galois/Frobenius etc
@@ -42,7 +42,7 @@ of an L-function is labelled by how it transforms under that group. A piece with
 already found is a candidate new element.
 
 The L-function toolbox (user, 2026-12-18) is the name for these tools taken together: Langlands, Galois groups,
-Frobenius, characteristic equations, and the stencils of geometric algebra and geometric calculus. Agents use any
+Frobenius, characteristic equations, and geometric algebra and calculus. Agents use any
 of it, and they are free to go outside it (user: "feel free to get creative if they find something good").
 
 That picture is a starting point and not a set of rules (user, 2026-12-18: "don't get too strict. If agents come
@@ -61,7 +61,7 @@ The entry of the table is the family, which is the equation with its parameter (
 2026-12-18). The L-function at one value of the parameter depends on the arithmetic of that value. The square net
 has conductor 15 at energy 5 and conductor 450,590,150,010 at energy 5.001, and the physics is the same at both.
 An agent therefore counts at about ten values of the parameter, which is an estimate of what identifies a family,
-and spends the rest of its counting on new models, meshes, fields and fluxes. A longer scan along the parameter
+and spends the rest of its counting on new groups, dimensions and closed words. A longer scan along the parameter
 is run for one of two stated purposes: to test a rule on many cases, or to look for zeros at the centre.
 
 A part that fails for a system is a result. It is recorded with the system and in `TRIED.md`, and it is not
@@ -96,18 +96,23 @@ explained away. A regularity counts as measured only with the number of cases th
 (G, d) ─► metric ─► W, its Cauchy formula ─► Frobenius ─► L-function ─► constant
 ```
 
-Every system is taken through this chain (user, 2026-12-24). [docs/CHAIN.md](docs/CHAIN.md) states it, with a case by hand, the way a standard formulation is translated into it, the rules with their
+The goal of the work on a system, in the user's words (2026-12-24): "I want them working from group theory reasoning - forget meshes, lattices, standard methods. The goal is to port standard results into the group/number
+theory language."
+
+Every system is taken through this chain. [docs/CHAIN.md](docs/CHAIN.md) states it, with a case by hand, the way a standard formulation is translated into it, the rules with their
 evidence, and what is recorded. An agent reads it before it starts.
 The worked case of the rotations in three dimensions and the spherical harmonics is the model for every system: one heading for each step, and each step derived from the one before (user, 2026-12-24). The README carries the short form.
 
 - The only inputs are the group G, which holds the steps as well as the turns, and the number d of directions it acts on. G fixes the metric, and the metric defines W.
 - W is the Cauchy formula of G in dimension d. There is no separate derivative D beside it.
 - Boundary and coboundary are one thing, joined by the geometric product of Hestenes. The field is not split into dA + A∧A.
-- A standard equation is used to find G and d and to check the denominator of W. Its vocabulary is not carried along the chain.
+- A standard result is what the chain has to reproduce. It is used to find G and d and to check the denominator of W. Its method and its vocabulary are not carried along the chain: no meshes, no lattices, no
+  perturbation theory, no diagonalisation of a Hamiltonian as a step.
 
 ## The Route Code
 
-The code in `route/` was written for an earlier form of the chain, on plane nets, and it still builds the knowledge base.
+The code in `route/` was written for an earlier form of the chain, on plane nets, and it still builds the knowledge base. It is a record and not a method for new work. An agent uses only its counting and
+identifying modules, `count.py`, `frobenius.py` and `identify.py`.
 
 | Stage | What happens |
 |---|---|
@@ -118,21 +123,16 @@ The code in `route/` was written for an earlier form of the chain, on plane nets
 | 5. Identify | The numbers are looked up in the LMFDB. An unknown L-function is recorded as new. |
 | 6. Read | Values at each s are compared with direct sums on the mesh: phases, free energies, exact solutions. |
 
-The route code is one way to attach an L-function to a system, by its equation. It is not required. An agent that
-attaches one another way, for example from the energy levels and the number of states on each, reports its own
-stages.
+## Working Rules
 
-Roles (user, 2026-12-18). Geometric algebra is for stages 1 and 2: reasoning about vertices, edges, faces and
-volumes, and where the parts of differential operators and fields attach, to deduce the equation. The Langlands
-tools work on that equation: Galois groups, Frobenius, characteristic equations. Materials datasets are used
-wherever they help. The results collect into a knowledge base, one entry per system.
+Roles. Geometric algebra gives the metric, the letters and W from the group. The Langlands tools work on the denominator of W: Galois groups, Frobenius, characteristic equations. Materials datasets supply the
+standard results to reproduce.
 
 Themes to name when proposing or reporting a step: GA, GC, primal/dual, Langlands, Fourier, Galois.
 
-Three principles carry over from the article (the user's, 2026-12-05): all mesh cells are treated equally; time
-is not special; steps of prime size go with solutions modulo p.
+Time is not special: it is one of the d directions, and the metric carries its sign.
 
-Before counting, state where each equation comes from and check its sign and one simple limit. Before building
+Before counting, state how the denominator of W follows from the group, and check its sign and one simple limit against the standard result. Before building
 in a new direction, check the literature and report one-line verdicts.
 
 ## Where things are
@@ -152,11 +152,9 @@ in a new direction, check the literature and report one-line verdicts.
 | [archive](archive/) | earlier hardware, rotor and chip work, with its own `CLAUDE.md` |
 
 Systems are classified by physics area (user, 2026-12-18): QED, electroweak, strong, nuclear, Ising models,
-semiconductor, plasmas. QED, electroweak and strong are taken on the 4D mesh only: no plane stand-ins. Made-up
-theories on the 5D mesh of the conformal algebra are also in scope, and so is gravity. The route handles two step factors so far;
-on a mesh of n dimensions the equation is not a curve, and for the free field each prime gives n numbers
-(`free_ladder.py`). A cell with more vertices raises that number: a plane curve of genus g gives 2g.
-A new system is added in `route/systems.py` and the knowledge base is rebuilt. Entries are never edited by hand.
+semiconductor, plasmas. QED, electroweak and strong are taken in d = 4 with the signs of
+spacetime, with no lower-dimensional or scalar stand-ins (restated without the mesh on 2026-12-24). Made-up theories in d = 5, the conformal algebra, are also in scope, and so is gravity.
+For the knowledge base, a plane system is added in `route/systems.py` and the knowledge base is rebuilt. Entries are never edited by hand.
 There are no unit tests. `python3 -m route check` recomputes every entry and reports what changed.
 
 ## Commands

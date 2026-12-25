@@ -3,6 +3,9 @@
 This document is for an agent that classifies a physical system. It states the chain that every system is taken through, and how a standard formulation is translated into it. The framing is the
 user's (24 December 2026).
 
+**The goal** is to port standard results into the language of groups and numbers. The reasoning is group theory. Meshes, lattices and the standard methods are left behind: a standard result says what has to come out, and the
+chain says why it does.
+
 ```
 (G, d) ─► metric ─► W, its Cauchy formula ─► Frobenius ─► L-function ─► constant
 ```
@@ -58,7 +61,7 @@ There are three directions, with coordinates (s, t, u), so d = 3. G is all the r
 
 q: (s, t, u) → (−t, s, u), a quarter turn that keeps u, and r: (s, t, u) → (u, s, t), a third of a turn that moves the three directions in a cycle.
 
-The words in q and r are 24 motions, the turns of the cube.
+The words in q and r are 24 motions, the turns of the cube. They are a small part of G, and they are enough for step 2, because whatever G keeps, these 24 keep as well.
 
 ### Step 2. The Metric
 
@@ -216,7 +219,7 @@ The dictionary:
 | In a Standard Formulation | In the Chain |
 |---|---|
 | space | the d directions that G moves |
-| translations of a crystal | commuting letters x, y, … of G, called steps |
+| lattice, translations of a crystal | commuting letters x, y, … of G, called steps |
 | rotations of a crystal | the turns in G, which fix the metric |
 | gauge potential | nothing: a gauge change leaves W as it is |
 | field strength, magnetic flux | the value z of the closed word x y x⁻¹ y⁻¹ |
@@ -228,7 +231,7 @@ The dictionary:
 | gap | a range of E in which the denominator is never 0 |
 | average over all momenta | the coefficient of the letter 1 |
 
-G holds the steps as well as the turns. The words "hopping", "wave function", "covariant derivative" and "all choices of A" have no place in a translated system. The field is never written as
+G holds the steps as well as the turns. The words "hopping", "wave function", "covariant derivative", "lattice", "momentum" and "all choices of A" have no place in a translated system. The field is never written as
 dA + A∧A: the geometric square is kept whole.
 
 ### Steps by Hand: the Square and the Triangular Crystal
