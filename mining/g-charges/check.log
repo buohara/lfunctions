@@ -1,0 +1,45 @@
+groups
+  D4 (square, with reflections)      order    8  kept [Matrix([
+[1, 0],
+[0, 1]])]  eps a character: True
+  O (turns of the cube)              order   24  kept [Matrix([
+[1, 0, 0],
+[0, 1, 0],
+[0, 0, 1]])]  eps a character: True
+  O_h (with -1)                      order   48  kept [Matrix([
+[1, 0, 0],
+[0, 1, 0],
+[0, 0, 1]])]  eps a character: True
+  W(B4) (signed permutations of 4)   order  384  kept [Matrix([
+[1, 0, 0, 0],
+[0, 1, 0, 0],
+[0, 0, 1, 0],
+[0, 0, 0, 1]])]  eps a character: True
+  Q8 (left multiplication)           order    8  kept [Matrix([
+[1, 0, 0, 0],
+[0, 1, 0, 0],
+[0, 0, 1, 0],
+[0, 0, 0, 1]])]  eps a character: True
+  Q8 lies in W(B4): True; index 48
+  closed word of Q8: Li Lj Li^-1 Lj^-1 = -1
+  O_h keeps the coset h + Z^3 of caesium chloride: True
+h2
+PARI stack size set to 200000000 bytes, maximum size set to 200003584
+  H2(D4) orders of what survives: [2]
+  H2(Q8) orders of what survives: nothing
+two
+  d = 2: signed count = (-1)^n count, True; coefficients of -4(1 - 2^(1-s)) zeta L(chi_-4): 3000 of 3000
+  d = 4: coefficients of theta_4^4 against -8(1 - 2^(1-s))(1 - 2^(2-s)) zeta(s) zeta(s-1): 2000 of 2000
+tri
+  H orthogonal True; H keeps D4 True; H e1 = [1/2, 1/2, 1/2, 1/2] in h + D4 True
+shell
+  (Ik)^2 = -k^2: 100 of 100; r3(p^2 m) = (p + 1 - chi_D(p)) r3(m): 130 of 130; series along squares: 1270 of 1270 coefficients
+flow
+  O_h average of 1 - k^k^ for k = (1, 2, 5): [[2/3, 0, 0], [0, 2/3, 0], [0, 0, 2/3]]
+values
+  checkerboard S2(1/2)         -1.615542626712824709751  against   -1.615542626712824723868  digits 17
+  rock salt M                   1.747564594633182176519  against    1.747564594633182190636  digits 17
+  Hasimoto xi                   2.837297479480619476666  against    2.837297479480619476666  digits 30
+  caesium chloride              1.762674773070988397936  against    1.762674773070988397936  digits 30
+  four dimensions, 1/r^2        2.772588722239781237669  against    2.772588722239781237669  digits 30
+  four dimensions, 1/r           1.83939908404504705213  against    1.839399084045047066247  digits 17

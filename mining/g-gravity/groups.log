@@ -1,0 +1,25 @@
+row 26: Killing equations of K_t, J_x, J_y, J_z hold with A(r), B(r), C(r) free: True
+row 26: [J_x, J_y] = [0, 0, 0, -1] (= -J_z: so(3));  [K_t, J_x] = [0, 0, 0, 0]
+row 26: T (t -> -t) and the reflection phi -> -phi keep g: g has no dt dr, dt dphi or dr dphi terms, and no t or phi
+row 26: symmetric forms at a point kept by the stabiliser O(2) x {T}: [[s0, 0, 0, 0], [0, s4, 0, 0], [0, 0, s9, 0], [0, 0, 0, s9]] free numbers: 3
+row 26: kept by the turn by any angle about e_r: True
+row 26: d = 3, A = 1 - c/r^1: Ricci = 0: True
+row 26: d = 3, A = 1 - c/r^2: Ricci = 0: False
+row 26: d = 3, A = 1 - c/r^3: Ricci = 0: False
+row 26: d = 4, A = 1 - c/r^1: Ricci = 0: False
+row 26: d = 4, A = 1 - c/r^2: Ricci = 0: True
+row 26: d = 4, A = 1 - c/r^3: Ricci = 0: False
+row 26: d = 3: orbit polynomial degree 3: E**2/L**2 + mu*u**3 - u**2 + mu*u/L**2 - 1/L**2
+row 26: d = 4: orbit polynomial degree 4: E**2/L**2 + mu*u**4 - u**2 + mu*u**2/L**2 - 1/L**2
+row 26: d = 5: orbit polynomial degree 5: E**2/L**2 + mu*u**5 - u**2 + mu*u**3/L**2 - 1/L**2
+row 26: general A, B: (du/dphi)^2 = (E**2 - (L**2*u**2 + 1)*A(u))/(L**2*A(u)*B(u))
+row 26: L^2 of the circular orbit at u0: [-M/(u0*(3*M*u0 - 1))]
+row 26: slope^2 at the node = F''(u0)/2 = 6*M*u0 - 1 ; with u0 = 1/r: -(-6*M + r)/r
+row 26: phi -> -phi sends du/dphi to -du/dphi: Y -> -Y, the involution that swaps the two slopes +-sqrt(6M/r - 1)
+row 27: Killing equations of P_x, P_y, P_z, J_x, J_y, J_z hold with a(t), N(t) free: True
+row 27: [P_x, P_y] = [0, 0, 0, 0] (steps commute: closed word 1);  [P_x, J_z] = [0, 0, 1, 0]
+row 27: d = 3: G_tt - d(d-1)/2 H^2 = 0
+row 27: d = 3: dust conservation gives Eq(rho(t), C1/a(t)**3)
+row 27: d = 4: G_tt - d(d-1)/2 H^2 = 0
+row 27: d = 4: dust conservation gives Eq(rho(t), C1/a(t)**4)
+row 27: I^2 of the three spatial letters with e_i^2 = -a^2: (-a^2)^3 * (-1) = a(t)**6 ; with e_i^2 = +1 it is -1: field Q, or Q(i); never Q(omega)

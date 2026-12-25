@@ -1,0 +1,95 @@
+{
+ "groups": {
+  "D4 (square, with reflections)": {
+   "order": 8,
+   "kept": [
+    "Matrix([[1, 0], [0, 1]])"
+   ],
+   "eps (-1)^(sum n) kept": true
+  },
+  "O (turns of the cube)": {
+   "order": 24,
+   "kept": [
+    "Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])"
+   ],
+   "eps (-1)^(sum n) kept": true
+  },
+  "O_h (with -1)": {
+   "order": 48,
+   "kept": [
+    "Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])"
+   ],
+   "eps (-1)^(sum n) kept": true
+  },
+  "W(B4) (signed permutations of 4)": {
+   "order": 384,
+   "kept": [
+    "Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])"
+   ],
+   "eps (-1)^(sum n) kept": true
+  },
+  "Q8 (left multiplication)": {
+   "order": 8,
+   "kept": [
+    "Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])"
+   ],
+   "eps (-1)^(sum n) kept": true
+  },
+  "Q8 in W(B4)": true,
+  "O_h keeps h + Z^3": true
+ },
+ "h2": {
+  "D4": [
+   2
+  ],
+  "Q8": "nothing"
+ },
+ "two": {
+  "d2 parity": true,
+  "d2 coefficients": "3000 of 3000",
+  "d4 coefficients": "2000 of 2000"
+ },
+ "tri": {
+  "orthogonal": true,
+  "keeps D4": true,
+  "H e1": "[1/2, 1/2, 1/2, 1/2]"
+ },
+ "shell": {
+  "(Ik)^2 = -m": "100 of 100",
+  "rule along squares": "130 of 130",
+  "shell series coefficients": "1270 of 1270"
+ },
+ "flow": "[[2/3, 0, 0], [0, 2/3, 0], [0, 0, 2/3]]",
+ "values": {
+  "checkerboard S2(1/2)": {
+   "computed": "-1.615542626712824709750839",
+   "against": "-1.615542626712824723867923",
+   "digits": 17
+  },
+  "rock salt M": {
+   "computed": "1.747564594633182176519128",
+   "against": "1.747564594633182190636212",
+   "digits": 17
+  },
+  "Hasimoto xi": {
+   "computed": "2.837297479480619476665917",
+   "against": "2.837297479480619476665917",
+   "digits": 30
+  },
+  "caesium chloride": {
+   "computed": "1.762674773070988397935673",
+   "against": "1.762674773070988397935673",
+   "digits": 30
+  },
+  "four dimensions, 1/r^2": {
+   "computed": "2.772588722239781237668928",
+   "against": "2.772588722239781237668928",
+   "digits": 30
+  },
+  "four dimensions, 1/r": {
+   "computed": "1.839399084045047052130222",
+   "against": "1.839399084045047066247305",
+   "digits": 17
+  }
+ }
+}

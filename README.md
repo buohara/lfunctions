@@ -67,7 +67,7 @@ turn. For a half turn a point at the angle a from the axis moves by 2 sin a, and
 
 The three sums agree with the L-values to 20 digits, and the sums over the harmonics with the characters in 200 of 200
 cases for each turn ([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are
-classical. The same signs separate the two kinds of hydrogen molecule, row 17 below.
+classical. The same signs separate the two kinds of hydrogen molecule, on its card below.
 
 ## A Shorter Example: Three Turns of the Plane
 
@@ -101,52 +101,258 @@ enters the denominator of W, and the denominator becomes a curve or a surface wi
 
 ## Computed Systems
 
-The chain is applied to illustrative physical systems, from textbook cases to materials, quantum mechanics and field
-theory. In the systems below the extension and the L-function came out of the characters, and the computed values
-agree with the known ones. The numbers are those of the full record, [mining/SYSTEMS.md](mining/SYSTEMS.md).
+Each card is one physical system: the number d of directions, the group G, the group W of words in its letters, the
+extension field and the L-function. The picture shows the system, labelled by what its L-function or its partition
+function says. Beside it are the whole numbers of the field.
 
-| # | System | Characters | Extension | L-Function | Computed Values | Compared With |
-|---|---|---|---|---|---|---|
-| 1 | Ring of N masses | X with X^N = 1 | Q(ζ_N), ζ_N a root of 1 of order N | the zeta functions of Q(ζ_m), m dividing N | squared frequencies (1 − X)(1 − 1/X) = 2 − 2cos(2πk/N), 59 of 59 rings; their product N², 199 of 199 rings | direct solution; [Miezaki and Tamura](https://arxiv.org/abs/2605.09229) |
-| 2 | Square drum | exp(I k·x), k = m + ni | Q(i) | ζ(s)L(s, χ₋₄) − ζ(2s) | squared frequencies m² + n², 16 of 16 levels with their numbers of modes | direct solution with Bessel functions |
-| 3 | Triangular drum | exp(I k·x), k = a + b(1 + ω) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | squared frequencies 3, 7, 12, 13, 19, 21, …, 16 of 16 levels | [Bérard and Helffer](https://arxiv.org/abs/1503.00117) |
-| 4 | Heat in a ring, the problem of Fourier | exp(Ikx), k whole | Q | 2ζ(2s) | the transformation θ(t) = √(π/t) θ(π²/t) of the temperature at a point source, 40 of 40 times to 35 digits; θ(π) = π^(1/4)/Γ(3/4) = 1.0864348112 | [DLMF 20.7.32](https://dlmf.nist.gov/20.7) |
-| 5 | Grid of resistors, square | the translations, x = χ(1) and y = χ(i) | Q(i) | L(s, χ₋₄) | 1/2 between neighbours; 1/(2L(1, χ₋₄)) = 2/π = 0.6366197724 across a diagonal | [Cserti](https://arxiv.org/abs/cond-mat/9909120) |
-| 5 | Grid of resistors, triangular | the translations, x = χ(1) and y = χ(ω) | Q(ω) | L(s, χ₋₃) | 1/3 between neighbours; 8/3 − 4√3/π = 0.4613510850 at two steps | [Cserti](https://arxiv.org/abs/cond-mat/9909120) |
-| 6 | Checkerboard of charges | exp(2πI k·x), with the sign (−1)^(m+n) | Q(i) | ζ(s)L(s, χ₋₄) | energy 4(√2 − 1)ζ(½)L(½, χ₋₄) = −1.6155426267 | direct sum over the charges, 9 digits |
-| 6 | Rock salt | the null vectors (1, x, x²) of the conformal algebra, and the characters k of the translations | Q(√−m) for the ions at squared distance m = k², one field for each m | for each k, L(s − 1, χ₋ₘ)/(ζ(s)ζ(2s − 2)), the Fourier coefficient of the Eisenstein series of the integer conformal rotors | the constant of Madelung, 1.7475645946331821906 | [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X), 1.74756459 |
-| 7 | Vortex lattice of a superconductor, square and triangular | the translations that commute with D = ∇ + A | Q(i), Q(ω) | ζ(s)L(s, χ₋₄), ζ(s)L(s, χ₋₃) | the constants of Abrikosov: √(2/π) exp(L′(0, χ₋₄)) = 1.1803405990 for the square and 1.1595952670 for the triangle | [published values](https://arxiv.org/abs/2206.01227) 1.1803 and 1.1596; a direct numerical state, 16 digits |
-| 8 | Slow flow past a cubic array of spheres | the same as for rock salt | the same | the same | the constant of Hasimoto, 2.8372974794806194767, and the drag coefficient 2.83729748 × (3/4π)^(1/3) = 1.7601 | Hasimoto, J. Fluid Mech. 5, 317 (1959); a direct sum over cubes, 9 digits |
-| 9 | Electron in a square crystal | the translations X, Y, with X + 1/X + Y + 1/Y = E; outside the band X turns and Y decays | Q(i), from the turning X of norm 1; the characters form an elliptic curve, 15.a at energy 5 | the L-function of the curve twisted by χ₋₄ for the response; of the curve itself for the density of states | response at energy 5: L(15.a ⊗ χ₋₄, 1)/2π = 0.2540498400, 36 of 36 energies through the period of the curve; density of states at energy 1: 4L(1)/π² = 0.1419107581, 3 of 3 energies | the classical elliptic integrals 2K(4/E)/πE and K(√(1 − E²/16))/2π²; direct integration |
-| 10 | Graphene, where the bands touch | (ω, ω²) and (ω², ω) | Q(ω) | ζ(s)L(s, χ₋₃) | the bands touch at energy 0; the mean of log\|E\| is 3√3 L(2, χ₋₃)/(4π) = 0.3230659472 | [Castro Neto et al.](https://arxiv.org/abs/0709.1163); [Wu](https://arxiv.org/abs/cond-mat/0303251) |
-| 12 | Square crystal in a magnetic field | the translations that commute with D = ∇ + A, over q atoms for a field of 1/q unit | the same, at the energy P(E) of the crystal without a field; P(E) = E² − 4 at half a unit | the same | response at half a unit of field and energy 3: 3 L(15.a ⊗ χ₋₄, 1)/2π = 0.7621495201, 4 of 4 cases through the period of the curve; the bands, 6 of 6 fields | direct solution of the q × q equation, 10 digits |
-| 14 | The three cubic crystals: simple, body-centred, face-centred | the translations X, Y, Z, on the surface where the energy is the band edge | Q(√−6), Q(i), Q(ω) | the forms 24.3.h.a, 16.3.c.a, 12.3.c.a of the LMFDB | the constants of Watson: 3√6 L(1)/π = 1.5163860592, 8 L(1)/π = 1.3932039297, 6√3 L(1)/π = 1.3446611832 | [Guttmann](https://arxiv.org/abs/1004.1435) |
-| 16 | Particle on a ring, with a constant A = 1/5 | exp(Ikθ) | Q(√5) | ζ(2s) and L(2s, χ₅) | response Σ 1/(k + 1/5)² = 12 ζ(2) + (25/2) L(2, χ₅) = 28.5668513429 | direct solution, 30 digits |
-| 17 | Molecule at a half, a third and a quarter of a turn | sin(mα/2)/sin(α/2), m = 2j + 1 | Q(i), Q(ω), Q(√−2) | L(2s, χ₋₄), L(2s, χ₋₃), L(2s, χ₋₈) | the characters are χ₋₄(m), χ₋₃(m), χ₋₈(m), 200 of 200 each; from the half turn, the share of para-hydrogen is 99.82%, 50.62% and 25.07% at 20, 77 and 300 K | [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06% |
-| 23 | SU(3), with D on the group | the labels (a, b) | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) | D² = 4/3 for the quark state and 3 for the gluon state, 13 of 13 characters; the quark state times its mirror is 8 + 1 | [Particle Data Group](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf) |
-| 24 | Rock salt in four dimensions | exp(2πI k·x), k a quaternion, with an alternating sign | the quaternions of Hamilton, an algebra in place of a field | ζ(s)ζ(s − 1), with a changed factor at 2 | the constant of Madelung: 4 ln 2 = 2.7725887222 for the potential 1/r², and 8(5 − 3√2)ζ(½)ζ(−½) = 1.8393990840 for 1/r | direct sum, 31 digits; the closed form of Borwein and Borwein ([Lattice Sum](https://mathworld.wolfram.com/LatticeSum.html)) |
-| 25 | Caesium chloride | the same as for rock salt, with the ions of one kind moved by ½(1, 1, 1) | the same | the same | the constant of Madelung, 1.7626747730709883979 | the published 1.762675 |
-| 26 | Gravity: orbits about a Schwarzschild mass | the energy E and the angular momentum L of a test body, which v·D v = 0 conserves, with D = h(∇) + Ω | the orbit equation is an elliptic curve over Q; circular orbits carry Q(√(r(6M − r))): Q(√2) at 4M, Q(i) at 8M, Q(ω) at 9M and 24M | that of the curve; 57.c for the orbit between 13M and 5M | precession 2√65 L(57.c, 1) − 2π = 11.2167880005 per orbit; the ratio to L(E, 1) is rational at 65 of 65 orbits of rank 0; Mercury, 42.98″ per century, through the period of the curve | the formula of Darwin, Proc. R. Soc. A 249, 180 (1959); Nobili and Will, Nature 320, 39 (1986) |
-| 27 | Expanding universe of matter and a constant Λ | exp(I k·x), with the phase of light k(x − η) and η = ∫du/Y the conformal time | Q(ω), from the symmetry u → ωu of Y² = Ωₘu³ + Ω_Λ, u = 1 + z | that of the curve 36.a | conformal time from the big bang to the infinite future: 4 L(36.a, 1) Ωₘ^(−1/3) Ω_Λ^(−1/6), 39 of 39 densities; the age, 13.80 billion years at the densities of Planck | the Γ-function formula of [Coquereaux](https://arxiv.org/abs/1411.2192); [Planck](https://arxiv.org/abs/1807.06209), 13.797 ± 0.023 |
+Z² and Z³ are the steps of a crystal, Cₙ is the turns of order n, Dₙ adds the reflections, and A ⋊ B means that B turns
+A. W is the same as G when every closed word has the value 1. The full record, with digits and cases, is
+[mining/SYSTEMS.md](mining/SYSTEMS.md), and the groups were named and checked in [mining/ROUND_G.md](mining/ROUND_G.md).
+
+**Reading a field.** Each point is a whole number of the field, coloured by Frobenius when it belongs to a prime. The
+horizontal line holds the rational numbers, and the swap of the two roots is the reflection in it. A hollow point is a
+prime that splits or ramifies although no whole number of the field has it as norm.
+
+![Whole numbers of six extension fields, coloured by Frobenius](docs/figures/extension_fields.svg)
+
+### Vibrations and Heat
+
+#### Ring of N Masses
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 1 | D_N, the turns and reflections of N places | the same as G | Q(ζ_N) | the product of the zeta functions of Q(ζ_m), m dividing N |
+
+<img src="docs/figures/cards/ring.svg" width="68%" alt="Ring of N Masses"> <img src="docs/figures/cards/field_12.svg" width="30%" alt="The field of the 12th roots of 1">
+
+**Each factor of the L-function is one family of motions.** Compared with the direct solution, 199 of 199 rings, and [Miezaki and Tamura](https://arxiv.org/abs/2605.09229).
+
+#### Square Drum
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ D₄: steps, quarter turn, reflections | the same as G | Q(i) | ζ(s)L(s, χ₋₄) − ζ(2s) |
+
+<img src="docs/figures/cards/drum_square.svg" width="68%" alt="Square Drum"> <img src="docs/figures/cards/field_i_drum.svg" width="30%" alt="Q(i)">
+
+**The notes know the area, the edge and the corners.** Compared with the direct solution with Bessel functions, 16 of 16 levels.
+
+#### Triangular Drum
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ S₃: steps and the reflections of the edges | the same as G | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) |
+
+<img src="docs/figures/cards/drum_triangle.svg" width="68%" alt="Triangular Drum"> <img src="docs/figures/cards/field_w_drum.svg" width="30%" alt="Q(ω)">
+
+**Three sharper corners give 1/3 in place of 1/4.** Compared with [Bérard and Helffer](https://arxiv.org/abs/1503.00117), 16 of 16 levels.
+
+#### Heat in a Ring, the Problem of Fourier
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 1 | O(2) | the same as G | none: Q | 2ζ(2s) |
+
+<img src="docs/figures/cards/heat.svg" width="100%" alt="Heat in a Ring, the Problem of Fourier">
+
+**Early and late are mirror images, and they meet at t = π.** Compared with [DLMF 20.7.32](https://dlmf.nist.gov/20.7), 40 of 40 times.
+
+### Charges, Currents and Flow
+
+#### Checkerboard of Charges
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ D₄, each step changing the sign of the charge | the same as G | Q(i) | ζ(s)L(s, χ₋₄), changed at the prime 2 |
+
+<img src="docs/figures/cards/charges.svg" width="68%" alt="Checkerboard of Charges"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
+
+**The L-function adds up every push and pull on one charge.** Compared with a direct sum over the charges, 9 digits.
+
+#### Rock Salt
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | Z³ ⋊ O_h, each step changing the sign: the 48 turns and reflections of the cube | the same as G | Q(√−m) at distance √m | one for each m, L(s, χ) of Q(√−m) |
+
+<img src="docs/figures/cards/rocksalt.svg" width="68%" alt="Rock Salt"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
+
+**Each distance brings its field.** Compared with [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X): 1.7475645946.
+
+#### Caesium Chloride
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | Z³ ⋊ O_h, with a half step ½(1, 1, 1) that changes the sign | the same as G | Q(√−m) | one for each m, as for rock salt |
+
+<img src="docs/figures/cards/caesium.svg" width="68%" alt="Caesium Chloride"> <img src="docs/figures/cards/field_caesium.svg" width="30%" alt="Q(ω), Q(i), Q(√−2), Q(√−11)">
+
+**A half step moves the charges to other distances and other fields.** Compared with the published 1.762675.
+
+#### Rock Salt in Four Dimensions
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 4 | Z⁴ ⋊ W(B₄), of order 384, each step changing the sign | the same as G | none: Q, with letters in the quaternions of Hamilton | ζ(s)ζ(s − 1), changed at the prime 2 |
+
+<img src="docs/figures/cards/rocksalt4.svg" width="100%" alt="Rock Salt in Four Dimensions">
+
+**In four dimensions the sum closes.** Compared with a direct sum, 31 digits, and the closed form of Borwein and Borwein ([Lattice Sum](https://mathworld.wolfram.com/LatticeSum.html)).
+
+#### Slow Flow Past a Cubic Array of Spheres
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | Z³ ⋊ O_h | the same as G | Q(√−m), as for rock salt | as for rock salt, with every sign + |
+
+<img src="docs/figures/cards/flow.svg" width="68%" alt="Slow Flow Past a Cubic Array of Spheres"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
+
+**Spheres that fall together fall slower.** Compared with Hasimoto, J. Fluid Mech. 5, 317 (1959): 1.7601, from 2.8372974795.
+
+#### Grids of Resistors
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | square: Z² ⋊ D₄ | the same as G | Q(i) | L(s, χ₋₄) |
+| 2 | triangular: Z² ⋊ D₆ | the same as G | Q(ω) | L(s, χ₋₃) |
+
+<img src="docs/figures/cards/resistors.svg" width="79%" alt="Grids of Resistors"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
+
+**Each number is the resistance to the black point.** Compared with [Cserti](https://arxiv.org/abs/cond-mat/9909120).
+
+#### Vortex Lattice of a Superconductor
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | the steps and turns of the plane, with the field; C₄ for the square | the Heisenberg group of the plane; Z² on the vortices | Q(i) | ζ(s)L(s, χ₋₄) |
+| 2 | the same, with C₆ for the triangle | the same | Q(ω) | ζ(s)L(s, χ₋₃) |
+
+<img src="docs/figures/cards/vortex.svg" width="79%" alt="Vortex Lattice of a Superconductor"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
+
+**The triangle is the pattern that wins.** Compared with the [published values](https://arxiv.org/abs/2206.01227) 1.1803 and 1.1596.
+
+### Crystals
+
+#### Electron in a Square Crystal
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ D₄ | the same as G | Q(i) | inside the band, that of the curve, 15.a at energy 1; outside, its twist 15.a ⊗ χ₋₄ at energy 5 |
+
+<img src="docs/figures/cards/electron.svg" width="68%" alt="Electron in a Square Crystal"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
+
+**Inside the band the wave travels, and outside it dies out.** Compared with the classical elliptic integrals, 36 of 36 energies.
+
+#### Square Crystal in a Magnetic Field
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ C₄ | the Heisenberg group ⋊ C₄: the two steps commute up to a root of 1 | Q(i); at a fifth of a unit the curve also needs Q(√5) | as without the field, at the energy P(E) |
+
+<img src="docs/figures/cards/magnetic.svg" width="68%" alt="Square Crystal in a Magnetic Field"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
+
+**Half a unit of field makes energy 3 act as energy 5.** Compared with the direct solution, 10 digits.
+
+#### Graphene
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ D₆ | the same as G | Q(ω) | ζ(s)L(s, χ₋₃) |
+
+<img src="docs/figures/cards/graphene.svg" width="68%" alt="Graphene"> <img src="docs/figures/cards/field_w_graphene.svg" width="30%" alt="Q(ω)">
+
+**The bands touch at the two roots ω and ω².** Compared with [Castro Neto et al.](https://arxiv.org/abs/0709.1163) and [Wu](https://arxiv.org/abs/cond-mat/0303251).
+
+#### The Three Cubic Crystals
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | simple: Z³ ⋊ O_h, 6 steps | the same as G | Q(√−6) | 24.3.h.a |
+| 3 | body-centred: Z³ ⋊ O_h, 8 steps | the same as G | Q(i) | 16.3.c.a |
+| 3 | face-centred: Z³ ⋊ O_h, 12 steps | the same as G | Q(ω) | 12.3.c.a |
+
+<img src="docs/figures/cards/cubic.svg" width="100%" alt="The Three Cubic Crystals">
+
+**A random walker returns to its start with these chances.** Compared with [Guttmann](https://arxiv.org/abs/1004.1435). The turns are the same three times and the fields are not, and how G decides the field is the next target.
+
+### Quantum States and Groups
+
+#### Particle on a Ring, with A = 1/5
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 1 | SO(2) | the full turn of the ring is e^(2πI/5) | Q(√5) | ζ(2s) and L(2s, χ₅) |
+
+<img src="docs/figures/cards/ring_a.svg" width="68%" alt="Particle on a Ring, with A = 1/5"> <img src="docs/figures/cards/field_5.svg" width="30%" alt="Q(√5)">
+
+**The character χ₅ tells the ring with 1/5 from the ring with 2/5.** Compared with the direct solution, 30 digits.
+
+#### Molecule at a Half, a Third and a Quarter of a Turn
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | SO(3), at a half turn | SU(2) | Q(i) | L(2s, χ₋₄) |
+| 3 | at a third of a turn | SU(2) | Q(ω) | (1 + 2^(−2s)) L(2s, χ₋₃) |
+| 3 | at a quarter of a turn | SU(2) | Q(√−2) | L(2s, χ₋₈) |
+
+<img src="docs/figures/cards/molecule.svg" width="68%" alt="Molecule at a Half, a Third and a Quarter of a Turn"> <img src="docs/figures/cards/field_turns.svg" width="30%" alt="Q(i), Q(ω), Q(√−2)">
+
+**The signs of χ₋₄ sort hydrogen gas into two kinds.** Compared with [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06%; computed 99.82%, 50.62% and 25.07%.
+
+#### SU(3)
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 8 | SU(3) | the same as G, with centre Z/3 | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) |
+
+<img src="docs/figures/cards/su3.svg" width="68%" alt="SU(3)"> <img src="docs/figures/cards/field_w_su3.svg" width="30%" alt="Q(ω)">
+
+**The states of SU(3) have the L-function of the triangular drum.** Compared with the [Particle Data Group](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf): 4/3 and 3.
+
+### Gravity
+
+#### Orbit About a Black Hole
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 4 | the steps of time × O(3) × the reversal of time | the same as G | none for this orbit | that of the orbit curve, 57.c between 13M and 5M |
+
+<img src="docs/figures/cards/orbit.svg" width="100%" alt="Orbit About a Black Hole">
+
+**The L-function gives the angle of one lap.** Compared with the formula of Darwin, Proc. R. Soc. A 249, 180 (1959), and for Mercury, 42.98″ per century, Nobili and Will, Nature 320, 39 (1986).
+
+#### Expanding Universe of Matter and a Constant Λ
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 4 | E(3), the motions of flat space | the same as G | Q(ω) | that of y² = x³ + Ωₘ²Ω_Λ, a twist of 36.a |
+
+<img src="docs/figures/cards/universe.svg" width="68%" alt="Expanding Universe of Matter and a Constant Λ"> <img src="docs/figures/cards/field_w.svg" width="30%" alt="Q(ω)">
+
+**Light can cross only so much space, ever.** Compared with the formula of [Coquereaux](https://arxiv.org/abs/1411.2192), and for the age [Planck](https://arxiv.org/abs/1807.06209), 13.797 ± 0.023 billion years.
+
+### What Follows From G
+
+| Follows From (G, d) | Systems |
+|---|---|
+| field and L-function | the ring of masses, both drums, heat, both grids of resistors, graphene, the ring with A = 1/5, the molecule, SU(3) |
+| field; the L-function is from the earlier record and agrees | the checkerboard, rock salt in three and four dimensions, caesium chloride, the flow past spheres, the electron with and without a field |
+| neither; both are from the earlier record and agree | the vortex lattice |
+| neither, and no step is known yet | the three cubic crystals, the orbit, the universe |
 
 | Systems | Assumptions and Outside Inputs |
 |---|---|
-| 9, 10, 12, 14 | hopping between nearest atoms; for the simple and face-centred crystals, the pair of elliptic curves from known theory |
-| 7 | one unit of field for each vortex |
-| 17 | the measured rotational constant and the nuclear weights 1 and 3 |
-| 4, 6, 8, 25 | Poisson summation over the characters, the mirror of the Fourier analysis that D defines |
-| 27 | flat space, and the measured densities Ωₘ and Ω_Λ |
+| electron, graphene, the crystals | steps between nearest atoms only; for the simple and face-centred crystals, the pair of elliptic curves from known theory |
+| vortex lattice | one unit of field for each vortex |
+| molecule | the measured rotational constant and the nuclear weights 1 and 3 |
+| heat, rock salt, caesium chloride, flow | Poisson summation over the characters |
+| orbit, universe | Einstein's equation; for the universe also flat space, no radiation, and the measured Ωₘ, Ω_Λ and H₀ |
 
 | Prediction Made Before Its Check | Cases |
 |---|---|
 | Q(ω) for the triangular grid of resistors | 20 of 20 resistances |
 | the fields of the cubic crystals at three further energies: Q(√−2), Q(ω), Q(√−7) | 3 of 3 |
 | no twist in the density of states of the square crystal, where both characters turn | 3 of 3 energies |
-
-The whole numbers of six of the fields are drawn below, with the primes coloured by Frobenius. The horizontal line
-holds the rational numbers, and the swap of the two roots is the reflection in it.
-
-![Whole numbers of six extension fields, coloured by Frobenius](docs/figures/extension_fields.svg)
 
 ## Systems Under Test
 
@@ -163,15 +369,15 @@ In these systems one or more steps of the chain are open. Known values that were
 | 21 | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | ζ(2g − 2) for SU(2) with g handles, 20 digits | the surface, which comes from topology |
 | 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², 7 of 7 groups | the sum over all fields |
 
-A system moves to the first table when its extension and L-function come from the characters and a known value is
+A system moves to the cards above when its extension and L-function come from the characters and a known value is
 matched with no step open. Earlier results on some of these systems, obtained by counting on a mesh, are in
 [docs/RESULTS.md](docs/RESULTS.md) and [NOTES.md](experiments/mesh_lfunction/NOTES.md), and the approaches that failed
 are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 The steps for each system are those of [docs/CHAIN.md](docs/CHAIN.md). The predicted extension is recorded before
-anything is counted. The two tables were computed through an earlier form of the chain, which started from the action
-and its derivative D, and their columns keep its terms. That form is kept in the last section of
-[docs/RESULTS.md](docs/RESULTS.md).
+anything is counted. The systems were computed through an earlier form of the chain, which started from the action and
+its derivative D, and the table of systems under test keeps its terms. That form, with the earlier table of the
+computed systems, is kept at the end of [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Exploration Directions
 
@@ -182,8 +388,8 @@ and its derivative D, and their columns keep its terms. That form is kept in the
 5. Crystal nets: the 55 fields Q(√D) that no net has reached, and the six constants without a formula.
 6. Interacting QED on a cell of four sites of the mesh of four dimensions.
 7. Real materials: whether materials with one L-function share a measured curve.
-
-8. The systems of the first table and the materials of the round of 24 December 2026, taken again through (G, d).
+8. The step from G to the field for the three cubic crystals, which have the same turns and three different fields.
+9. The materials of the round of 24 December 2026, taken again through (G, d).
 
 The plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 

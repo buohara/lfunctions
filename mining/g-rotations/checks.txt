@@ -1,0 +1,63 @@
+/home/ben/.local/lib/python3.10/site-packages/sympy/polys/polytools.py:6282: SymPyDeprecationWarning: 
+
+Ordered comparisons with modular integers are deprecated.
+
+            Use e.g. int(a) < int(b) instead of a < b.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#modularinteger-compare
+for details.
+
+This has been deprecated since SymPy version 1.13. It
+will be removed in a future version of SymPy.
+
+  return sorted(factors, key=key)
+== groups
+  ring N = 5, D_5: turn and reflection (on 5 masses)         order  10  H_2 orders nothing
+  square drum, edge reflections only (Klein four)            order   4  squared lengths kept 2  H_2 orders [2]
+  square drum, D_4 = quarter turn + edge reflection          order   8  squared lengths kept 1  metric [1, 0, 0, 1]  I^2 = -1  H_2 orders [2]
+  triangular drum, edge reflections (S_3 = D_3)              order   6  squared lengths kept 1  metric [1, -1/2, -1/2, 1]  I^2 = -3/4  H_2 orders nothing
+  honeycomb / triangle tiling, D_6 = sixth turn + reflection order  12  squared lengths kept 1  metric [1, -1/2, -1/2, 1]  I^2 = -3/4  H_2 orders [2]
+  SU(3) Weyl group on the weights                            order   6  squared lengths kept 1  metric [1, 1/2, 1/2, 1]  I^2 = -3/4  H_2 orders nothing
+  D_4 (order 8, even N = 4 ring) for comparison: H_2 of the ring with N = 4: [2]
+== flux
+  z -> 1/z under y -> 1/y: 7 of 7 values q = 2..8; so a reflection allows only z = 1/z, z = +-1
+== ring
+  cycles of X -> X^p = degrees of the factors of X^N - 1 mod p: 450 of 450, N = 2..30, p < 60
+  squared frequency 2 - 2cos(2 pi/N) has degree phi(N)/2 (real subfield, fixed by the reflection X -> 1/X): 28 of 28
+  product of the squared frequencies = N^2: 199 of 199, N = 2..200
+== drums
+  square: labels = 4 sum chi_-4(d): 20000 of 20000;  modes = sum chi(d) - [N square]: 20000 of 20000;  labels off the modes = 4 x [square] (mirror labels): 20000 of 20000
+    first 16 levels (number of modes): [(2, 1), (5, 2), (8, 1), (10, 2), (13, 2), (17, 2), (18, 1), (20, 2), (25, 2), (26, 2), (29, 2), (32, 1), (34, 2), (37, 2), (40, 2), (41, 2)]
+  triangle: labels = 6 sum chi_-3(d): 20000 of 20000;  modes = sum chi(d) - [N square]: 20000 of 20000;  labels off the modes = 6 x [square] (mirror labels): 20000 of 20000
+    first 16 levels (number of modes): [(3, 1), (7, 2), (12, 1), (13, 2), (19, 2), (21, 2), (27, 1), (28, 2), (31, 2), (37, 2), (39, 2), (43, 2), (48, 1), (49, 2), (52, 2), (57, 2)]
+  square, norm 50: modes [(1, 7), (5, 5), (7, 1)] (5,5) sits on the diagonal mirror and is kept
+  covering radius^2: Z[i] 1/2, Z[omega] 1/3 (both < 1, so division with remainder and unique factorisation hold)
+  a label on an edge mirror (n = 0) gives the zero wave: True
+== heat
+  theta(pi) = 1.0864348112133080146, pi^(1/4)/Gamma(3/4) = 1.0864348112133080146
+  mirror theta(t) = sqrt(pi/t) theta(pi^2/t) (Poisson, outside input): 40 of 40 times t = 1/4..10, 25 digits
+  labels k != 0 by norm k^2: sum 1/(k^2)^s at s = 2: 2.16464646742227638 = 2 zeta(4) = 2.16464646742227638
+== graphene
+  D = sigma(1 + x + y), sigma x sigma = 1/x: D^2 = P on both atoms: True
+  touching points mod p (1 + X + Y = 0 = 1 + 1/X + 1/Y) = 1 + chi_-3(p): 45 of 45, 3 <= p < 200
+  mean of log|E| = 0.32306594721945051409,  3 sqrt3 L(2, chi_-3)/(4 pi) = 0.32306594721945051409
+== flux_ring
+  a = 1/5: sum 1/(k+a)^2 = 28.566851342925479362;  4 pi^2/|1 - z|^2 = 28.566851342925479362;  12 zeta(2) + 25/2 L(2, chi_5) = 28.566851342925479362
+  s = 2: sum 1/(k+1/5)^(2s) = 628.102647822534753;  5^(2s)/2 [(1 - 5^-2s) zeta(2s) + L(2s, chi_5)] = 628.102647822534753
+  s = 3: sum 1/(k+1/5)^(2s) = 15629.1915473031397;  5^(2s)/2 [(1 - 5^-2s) zeta(2s) + L(2s, chi_5)] = 15629.1915473031397
+  Frobenius z -> z^p: response at A = p/5 is pi^2 (2 + 2 chi_5(p)/sqrt5): 24 of 24 primes below 100
+  a -> a + 1 leaves z, and the response: -1.2622e-29
+== molecule
+  half turn: sum over odd m of chi(m)/m^2 = 0.91596559417721901505;  L(2, chi) = 0.91596559417721901505;  (1 - chi(2)/4) L(2, chi) = 0.91596559417721901505
+  third turn: sum over odd m of chi(m)/m^2 = 0.97662801612060787108;  L(2, chi) = 0.78130241289648629687;  (1 - chi(2)/4) L(2, chi) = 0.97662801612060787108
+  quarter turn: sum over odd m of chi(m)/m^2 = 1.0647341710435033704;  L(2, chi) = 1.0647341710435033704;  (1 - chi(2)/4) L(2, chi) = 1.0647341710435033704
+  T = 20 K: share of para = 99.82 %
+  T = 77 K: share of para = 50.62 %
+  T = 300 K: share of para = 25.07 %
+  swap of two spins on 2 x 2 = 4 states: trace 2, symmetric (4 + tr)/2 = 3, antisymmetric (4 - tr)/2 = 1
+== su3
+  Casimir of the 3: 1.333333333333 x 1 (True);  of the 8: 3.0 x 1 (True)
+  (N(a,b) - 3)/3 at the 3 = (2,1): 1.3333333333333333, at the 8 = (2,2): 3.0;  dimension ab(a+b)/2: 3, 8
+  centre: omega x 1 is in SU(3) (det 1): True ; acts on the 3 by omega, on 3-bar by omega^2, on the 8 by omega omega^2 = 1; triality = (a - b) mod 3: [1, 2, 0]
+  on the torus, trace of the adjoint = |chi_3|^2 - 1, so 3 x 3-bar = 8 + 1: 20 of 20 torus points
+  adjoint metric: d = 8, positive, I^2 = (-1)^28 det = +1 -> Q; the Weyl group metric on the weights is read in part groups

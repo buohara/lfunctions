@@ -1,0 +1,72 @@
+[
+ {
+  "row": "6 checkerboard",
+  "d": 2,
+  "G": "Z^2 x| D4 (p4m), eps(step)=-1; D4 order 8 fixes the metric",
+  "W": "closed words x y x^-1 y^-1 (Z) and turn-letter -1 (H2(D4)=Z/2); values 1 here; W acts as G",
+  "field": "Q(i)",
+  "L": "zeta(s)L(s,chi_-4), factor at 2 changed: -4(1-2^(1-s)) zeta(s) L(s,chi_-4)",
+  "constant": "-1.6155426267 unchanged",
+  "marks": {
+   "W": "derived",
+   "field": "derived",
+   "L": "consistent"
+  }
+ },
+ {
+  "row": "6 rock salt",
+  "d": 3,
+  "G": "Z^3 x| O_h (Pm-3m), eps(step)=-1; O (24) fixes the metric; conformal O(Q,Z) is larger and not a symmetry",
+  "W": "x_i x_j x_i^-1 x_j^-1 (Z^3), turn-letter -1; values 1; W acts as G; whole rotors of norm p act as correspondences",
+  "field": "Q(sqrt(-m)) per squarefree m",
+  "L": "per m: L(s,chi_D) of Q(sqrt(-m)); shell series r3(m)(1-2^(1-s))zeta(s)zeta(s-1)/L^(2)(s,chi_D)",
+  "constant": "1.7475645946 unchanged",
+  "marks": {
+   "W": "derived",
+   "field": "derived",
+   "L": "consistent"
+  }
+ },
+ {
+  "row": "8",
+  "d": 3,
+  "G": "Z^3 x| O_h, trivial character",
+  "W": "as rock salt",
+  "field": "Q(sqrt(-m)) per m",
+  "L": "as rock salt, all shells: Z(s)=sum r3(N)N^-s; vector flow = scalar x 2/3",
+  "constant": "2.8372974795 unchanged",
+  "marks": {
+   "W": "derived",
+   "field": "derived",
+   "L": "consistent"
+  }
+ },
+ {
+  "row": "24",
+  "d": 4,
+  "G": "Z^4 x| W(B4) (384), eps(step)=-1; Q8 fixes the metric; W(F4) triality identifies it with the Hurwitz lattice with sign",
+  "W": "x_i x_j x_i^-1 x_j^-1 (Z^6), H2(Q8)=0; values 1; whole letters = Hamilton quaternions, ramified at 2",
+  "field": "Q (I^2=1)",
+  "L": "zeta(s)zeta(s-1), factor at 2 changed: -8(1-2^(1-s))(1-2^(2-s))zeta(s)zeta(s-1)",
+  "constant": "4 ln 2; 1.8393990840 unchanged",
+  "marks": {
+   "W": "derived",
+   "field": "derived",
+   "L": "consistent"
+  }
+ },
+ {
+  "row": "25",
+  "d": 3,
+  "G": "bcc steps x| O_h (Im-3m), eps(h)=-1, eps(Z^3)=1",
+  "W": "all closed words 1",
+  "field": "Q(sqrt(-m)) per m; coset holds m = 3 mod 8",
+  "L": "as rock salt, read at eps(h)=-1",
+  "constant": "1.7626747731 unchanged",
+  "marks": {
+   "W": "derived",
+   "field": "derived",
+   "L": "consistent"
+  }
+ }
+]

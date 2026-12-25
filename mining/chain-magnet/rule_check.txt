@@ -1,0 +1,14 @@
+triangular Delta=1           rule = standard: True
+triangular Delta=0           rule = standard: True
+triangular Delta=1/2         rule = standard: True
+triangular Delta=Delta       rule = standard: True
+square Delta=1               rule = standard: True
+square XXZ (not in brief)    rule = standard: True
+honeycomb Q_n = [[3, x + y + 1], [1 + 1/y + 1/x, 3]]
+honeycomb Q_n Q_u = [[-x - x/y - y + 6 - 1/y - y/x - 1/x, 0], [0, -x - x/y - y + 6 - 1/y - y/x - 1/x]]
+honeycomb Delta=1            rule = standard: True
+cases passed 8 of 8
+one triangle: E2 - hand form = 0 (each corner is in 3 triangles: (1-D)/2 per triangle -> 3(1-D)/2 per corner)
+kagome Delta=1: det(s - Qn Qu) - board 86 = 0   commute: True
+kagome Delta=0: det(s - Qn Qu) - board 86 = 0   commute: True
+kagome Delta=Delta: det(s - Qn Qu) - board 86 = 0   commute: True

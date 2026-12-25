@@ -1,0 +1,21 @@
+[
+ {"row": 26, "system": "orbits about a Schwarzschild mass",
+  "d": "4, signs (1,3); split 1+1+2 at a point",
+  "G": "R x O(3) x {1,T}: time step, rotations and reflections about the centre, time reversal; infinite",
+  "W": {"group": "W = G", "closed_words_allowed": "-1 from the rotation letters in Spin(3); time step central", "values": "-1 acts as 1 on a body without spin"},
+  "field": "none for the orbit curve (no CM, rational 2-torsion); Q(sqrt(r(6M-r))) at the node of the circular orbit at r",
+  "L_function": "of the orbit curve; 57.c (57.c2) for turning radii 13M, 5M",
+  "constant": "11.2167880005, unchanged (11.2167880004925547003)",
+  "marks": {"W": "derived", "field": "not derived", "L_function": "not derived"},
+  "first_not_derived": "metric: A(r), B(r), C(r) free under G; A = 1/B = 1 - 2M/r from vacuum Einstein"},
+ {"row": 27, "system": "expanding universe of matter and Lambda",
+  "d": "4, signs (1,3); split 1+3",
+  "G": "E(3) = R^3 x| O(3) on slices of constant time; infinite",
+  "W": {"group": "W = G", "closed_words_allowed": "steps commute (closed word 1 = flat); -1 from rotation letters", "values": "1 on exp(I k.x)"},
+  "field": "Q(omega), CM of the curve; symmetry u -> omega u of the equation, not of the system",
+  "L_function": "y^2 = x^3 + Om^2 OL, sextic twist of 36.a; 36.a only if Om^2 OL in Q^6 or -27 Q^6; constant via real period of 36.a",
+  "constant": "4 L(36.a,1) Om^(-1/3) OL^(-1/6), unchanged, 18 digits at 3 of 3 densities",
+  "marks": {"W": "derived", "field": "not derived", "L_function": "not derived"},
+  "first_not_derived": "metric: a(t) free under G; Friedmann equation, dust and Lambda, densities",
+  "correction": "L-function column: sextic twist of 36.a, not 36.a; conductor 36 at 0 of 39 densities n/40"}
+]
