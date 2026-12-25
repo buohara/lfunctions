@@ -575,8 +575,5 @@ python3 -m route check                # rebuild in a scratch folder and report e
 
 ## Citation and Licence
 
-The article is [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf), and the article and the code are
-archived together on Zenodo. Version 1.3, of 24 December 2026, has the DOI
-[10.5281/zenodo.25586002](https://doi.org/10.5281/zenodo.25586002). The DOI
-[10.5281/zenodo.24902116](https://doi.org/10.5281/zenodo.24902116) covers all versions and resolves to the
-latest. The citation is in [CITATION.cff](CITATION.cff). The licence is MIT, in [LICENSE](LICENSE).
+The repository is archived on Zenodo under the DOI [10.5281/zenodo.24902116](https://doi.org/10.5281/zenodo.24902116), which
+resolves to the latest version. The citation is in [CITATION.cff](CITATION.cff). The licence is MIT, in [LICENSE](LICENSE).

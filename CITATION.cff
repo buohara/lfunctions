@@ -1,50 +1,27 @@
 cff-version: 1.2.0
-message: "If you use the article or the code, please cite the article below."
+message: "If you use this repository, please cite it as below."
 title: "lfunctions"
 type: software
 authors:
   - family-names: "O'Hara"
     given-names: "Ben"
-version: "1.3"
-doi: 10.5281/zenodo.25586002
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25586002
-    description: "Version 1.3, released on 24 December 2026"
-  - type: doi
-    value: 10.5281/zenodo.24902116
-    description: "All versions; this DOI always resolves to the latest one"
+abstract: >-
+  L-functions of physical systems, from geometry and symmetry. The inputs are the symmetry group of a
+  system and the number of its directions. They determine a geometric algebra and a derivative over the
+  group elements, and the inverse of the derivative leads to an extension field and an L-function, whose
+  values are compared with known constants of the system. Computed systems include crystals, drums, grids
+  of resistors, molecules and orbits.
+doi: 10.5281/zenodo.24902116
 repository-code: "https://github.com/buohara/lfunctions"
 license: MIT
-date-released: 2026-12-24
 keywords:
   - L-functions
+  - symmetry groups
   - geometric algebra
-  - lattice field theory
-  - Mahler measure
-  - lattice Green function
-  - partition functions
-  - gauge theory
-  - SU(3)
-  - mass gap
-  - field extensions
+  - extension fields
+  - Galois theory
   - Frobenius
-  - Langlands programme
   - characters
-  - rotors
-  - periodic table
-preferred-citation:
-  type: unpublished
-  title: "Meshes, Duals and Primes"
-  authors:
-    - family-names: "O'Hara"
-      given-names: "Ben"
-  year: 2026
-  month: 12
-  doi: 10.5281/zenodo.25586002
-  url: "https://github.com/buohara/lfunctions/blob/main/docs/lfunction/lfunction2.pdf"
-  abstract: >-
-    Numbers on the cells of a mesh obey flux conservation, on the mesh and on its dual. The two
-    constraints give one whole-number equation, whose solutions are counted modulo primes; the
-    counts form an L-function whose values are physical quantities of the mesh. Worked on a line,
-    the plane and four dimensions, with forces and the Ising model.
+  - Cauchy formula
+  - lattice sums
+  - mathematical physics
