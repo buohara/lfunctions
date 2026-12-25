@@ -43,6 +43,40 @@ The definitions and the derivations are in [docs/CHAIN.md](docs/CHAIN.md). The c
 carried out for a physical system given by its group and its dimension. It concerns one system at a time, and it makes no
 claim that systems or forces are unified.
 
+## The Existence of D and Its Gap
+
+D is a finite sum over the generators xᵢ of G, with one letter eᵢ for each, so it is defined for every G:
+
+D = Σ eᵢ ∧ (xᵢ − 1) + eᵢ · (1 − xᵢ⁻¹).
+
+The inverse D⁻¹ = D/D² needs D² to stay away from 0. The gap is the least value of −D². A number of size 1 in front of a
+generator changes no commutator, so the least value is taken over all such numbers as well.
+
+**Theorem.** On an irreducible character of G of finite dimension, the gap is greater than 0 exactly when two of the
+generators do not commute there.
+
+The proof uses E = Σ (eᵢ ∧ − eᵢ ·), the part of D that contains no element of G. The rules of the letters give
+
+E D + D E = Σ (2 − xᵢ − xᵢ⁻¹),
+
+and no commutator is left in it. If Dψ = 0, the mean of the left side on ψ is 0, and the mean of the right side is
+Σ |xᵢψ − ψ|². So every generator, with its number in front, leaves ψ unchanged. The multiples of ψ are then the whole
+character, and the generators commute. When they do not commute, −D² is never 0, and it has a least value because the
+numbers and the states of length 1 form a closed and bounded set. When they commute, each xᵢ is itself a number of size 1,
+and its inverse in front gives D = 0.
+
+| Rule | Gap |
+|---|---|
+| xy = yx | 0 |
+| x² = y² = 1 and xy = −yx | 4 − 2√3 = 0.536 |
+
+One gap holds for all characters with a commutator that is not 0 when the commutators generate a finite subgroup of G. It
+does not hold for every G: for two turns by an angle t about perpendicular axes, the gap goes to 0 with t.
+
+The letters here are perpendicular and of length 1, and the generators keep lengths. The theorem and the finite case are
+proved in [CauchyCondition.lean](lean/CauchyCondition.lean), and the derivation is in
+[docs/SEARCH.md](docs/SEARCH.md#the-proof-of-the-cauchy-condition-25-december-2026).
+
 ## Example: The Triangular Grid and Q(ω)
 
 <img src="docs/figures/example_grid.svg" width="100%" alt="The three turns, the squared lengths 7 and 5, and the resistances of the triangular grid">
