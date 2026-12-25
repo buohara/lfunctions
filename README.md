@@ -145,81 +145,7 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 **Early and late are mirror images, and they meet at t = π.** Compared with [DLMF 20.7.32](https://dlmf.nist.gov/20.7), 40 of 40 times.
 
-### Charges, Currents and Flow
-
-#### Checkerboard of Charges
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 2 | Z² ⋊ D₄, each step changing the sign of the charge | the same as G | Q(i) | ζ(s)L(s, χ₋₄), changed at the prime 2 |
-
-<img src="docs/figures/cards/charges.svg" width="68%" alt="Checkerboard of Charges"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
-
-**The L-function adds up every push and pull on one charge.** Compared with a direct sum over the charges, 9 digits.
-
-#### Rock Salt
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 3 | Z³ ⋊ O_h, each step changing the sign: the 48 turns and reflections of the cube | the same as G | Q(√−m) at distance √m | one for each m, L(s, χ) of Q(√−m) |
-
-<img src="docs/figures/cards/rocksalt.svg" width="68%" alt="Rock Salt"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
-
-**Each distance brings its field.** Compared with [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X): 1.7475645946.
-
-#### Caesium Chloride
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 3 | Z³ ⋊ O_h, with a half step ½(1, 1, 1) that changes the sign | the same as G | Q(√−m) | one for each m, as for rock salt |
-
-<img src="docs/figures/cards/caesium.svg" width="68%" alt="Caesium Chloride"> <img src="docs/figures/cards/field_caesium.svg" width="30%" alt="Q(ω), Q(i), Q(√−2), Q(√−11)">
-
-**A half step moves the charges to other distances and other fields.** Compared with the published 1.762675.
-
-#### Rock Salt in Four Dimensions
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 4 | Z⁴ ⋊ W(B₄), of order 384, each step changing the sign | the same as G | none: Q, with letters in the quaternions of Hamilton | ζ(s)ζ(s − 1), changed at the prime 2 |
-
-<img src="docs/figures/cards/rocksalt4.svg" width="100%" alt="Rock Salt in Four Dimensions">
-
-**In four dimensions the sum closes.** Compared with a direct sum, 31 digits, and the closed form of Borwein and Borwein ([Lattice Sum](https://mathworld.wolfram.com/LatticeSum.html)).
-
-#### Slow Flow Past a Cubic Array of Spheres
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 3 | Z³ ⋊ O_h | the same as G | Q(√−m), as for rock salt | as for rock salt, with every sign + |
-
-<img src="docs/figures/cards/flow.svg" width="68%" alt="Slow Flow Past a Cubic Array of Spheres"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
-
-**Spheres that fall together fall slower.** Compared with Hasimoto, J. Fluid Mech. 5, 317 (1959): 1.7601, from 2.8372974795.
-
-#### Grids of Resistors
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 2 | square: Z² ⋊ D₄ | the same as G | Q(i) | L(s, χ₋₄) |
-| 2 | triangular: Z² ⋊ D₆ | the same as G | Q(ω) | L(s, χ₋₃) |
-
-<img src="docs/figures/cards/resistors.svg" width="79%" alt="Grids of Resistors"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
-
-**Each number is the resistance to the black point.** Compared with [Cserti](https://arxiv.org/abs/cond-mat/9909120).
-
-#### Vortex Lattice of a Superconductor
-
-| d | G | W | Extension Field | L-Function |
-|---|---|---|---|---|
-| 2 | the steps and turns of the plane, with the field; C₄ for the square | the Heisenberg group of the plane; Z² on the vortices | Q(i) | ζ(s)L(s, χ₋₄) |
-| 2 | the same, with C₆ for the triangle | the same | Q(ω) | ζ(s)L(s, χ₋₃) |
-
-<img src="docs/figures/cards/vortex.svg" width="79%" alt="Vortex Lattice of a Superconductor"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
-
-**The triangle is the pattern that wins.** Compared with the [published values](https://arxiv.org/abs/2206.01227) 1.1803 and 1.1596.
-
-### Crystals
+### Materials in Two Dimensions
 
 #### Electron in a Square Crystal
 
@@ -251,6 +177,39 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 **The bands touch at the two roots ω and ω².** Compared with [Castro Neto et al.](https://arxiv.org/abs/0709.1163) and [Wu](https://arxiv.org/abs/cond-mat/0303251).
 
+#### Vortex Lattice of a Superconductor
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | the steps and turns of the plane, with the field; C₄ for the square | the Heisenberg group of the plane; Z² on the vortices | Q(i) | ζ(s)L(s, χ₋₄) |
+| 2 | the same, with C₆ for the triangle | the same | Q(ω) | ζ(s)L(s, χ₋₃) |
+
+<img src="docs/figures/cards/vortex.svg" width="79%" alt="Vortex Lattice of a Superconductor"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
+
+**The triangle is the pattern that wins.** Compared with the [published values](https://arxiv.org/abs/2206.01227) 1.1803 and 1.1596.
+
+### Materials in Three Dimensions
+
+#### Rock Salt
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | Z³ ⋊ O_h, each step changing the sign: the 48 turns and reflections of the cube | the same as G | Q(√−m) at distance √m | one for each m, L(s, χ) of Q(√−m) |
+
+<img src="docs/figures/cards/rocksalt.svg" width="68%" alt="Rock Salt"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
+
+**Each distance brings its field.** Compared with [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X): 1.7475645946.
+
+#### Caesium Chloride
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | Z³ ⋊ O_h, with a half step ½(1, 1, 1) that changes the sign | the same as G | Q(√−m) | one for each m, as for rock salt |
+
+<img src="docs/figures/cards/caesium.svg" width="68%" alt="Caesium Chloride"> <img src="docs/figures/cards/field_caesium.svg" width="30%" alt="Q(ω), Q(i), Q(√−2), Q(√−11)">
+
+**A half step moves the charges to other distances and other fields.** Compared with the published 1.762675.
+
 #### The Three Cubic Crystals
 
 | d | G | W | Extension Field | L-Function |
@@ -263,7 +222,38 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 **A random walker returns to its start with these chances.** Compared with [Guttmann](https://arxiv.org/abs/1004.1435). The turns are the same three times and the fields are not, and how G decides the field is the next target.
 
-### Quantum States and Groups
+### Electromagnetism
+
+#### Checkerboard of Charges
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | Z² ⋊ D₄, each step changing the sign of the charge | the same as G | Q(i) | ζ(s)L(s, χ₋₄), changed at the prime 2 |
+
+<img src="docs/figures/cards/charges.svg" width="68%" alt="Checkerboard of Charges"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
+
+**The L-function adds up every push and pull on one charge.** Compared with a direct sum over the charges, 9 digits.
+
+#### Rock Salt in Four Dimensions
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 4 | Z⁴ ⋊ W(B₄), of order 384, each step changing the sign | the same as G | none: Q, with letters in the quaternions of Hamilton | ζ(s)ζ(s − 1), changed at the prime 2 |
+
+<img src="docs/figures/cards/rocksalt4.svg" width="100%" alt="Rock Salt in Four Dimensions">
+
+**In four dimensions the sum closes.** Compared with a direct sum, 31 digits, and the closed form of Borwein and Borwein ([Lattice Sum](https://mathworld.wolfram.com/LatticeSum.html)).
+
+#### Grids of Resistors
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 2 | square: Z² ⋊ D₄ | the same as G | Q(i) | L(s, χ₋₄) |
+| 2 | triangular: Z² ⋊ D₆ | the same as G | Q(ω) | L(s, χ₋₃) |
+
+<img src="docs/figures/cards/resistors.svg" width="79%" alt="Grids of Resistors"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
+
+**Each number is the resistance to the black point.** Compared with [Cserti](https://arxiv.org/abs/cond-mat/9909120).
 
 #### Particle on a Ring, with A = 1/5
 
@@ -274,6 +264,20 @@ prime that splits or ramifies although no whole number of the field has it as no
 <img src="docs/figures/cards/ring_a.svg" width="68%" alt="Particle on a Ring, with A = 1/5"> <img src="docs/figures/cards/field_5.svg" width="30%" alt="Q(√5)">
 
 **The character χ₅ tells the ring with 1/5 from the ring with 2/5.** Compared with the direct solution, 30 digits.
+
+### Fluids
+
+#### Slow Flow Past a Cubic Array of Spheres
+
+| d | G | W | Extension Field | L-Function |
+|---|---|---|---|---|
+| 3 | Z³ ⋊ O_h | the same as G | Q(√−m), as for rock salt | as for rock salt, with every sign + |
+
+<img src="docs/figures/cards/flow.svg" width="68%" alt="Slow Flow Past a Cubic Array of Spheres"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
+
+**Spheres that fall together fall slower.** Compared with Hasimoto, J. Fluid Mech. 5, 317 (1959): 1.7601, from 2.8372974795.
+
+### Molecules
 
 #### Molecule at a Half, a Third and a Quarter of a Turn
 
@@ -286,6 +290,8 @@ prime that splits or ramifies although no whole number of the field has it as no
 <img src="docs/figures/cards/molecule.svg" width="68%" alt="Molecule at a Half, a Third and a Quarter of a Turn"> <img src="docs/figures/cards/field_turns.svg" width="30%" alt="Q(i), Q(ω), Q(√−2)">
 
 **The signs of χ₋₄ sort hydrogen gas into two kinds.** Compared with [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06%; computed 99.82%, 50.62% and 25.07%.
+
+### Nuclear
 
 #### SU(3)
 
