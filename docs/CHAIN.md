@@ -316,7 +316,7 @@ I commutes with every vector k, and (Ik)² = I²k².
 
 ## The Table by (G, d)
 
-The systems below are placed by their turns and their recorded fields. Their constants were obtained through the earlier form of the chain ([SYSTEMS.md](../mining/SYSTEMS.md)).
+The systems below are placed by their turns and their recorded fields. Their constants were obtained through the earlier form of the chain ([SYSTEMS.md](../mining/SYSTEMS.md)) and computed again from D, as described after the table.
 
 | G | d | Systems | Constants |
 |---|---|---|---|
@@ -331,6 +331,34 @@ The systems below are placed by their turns and their recorded fields. Their con
 | three turns and steps | 2 | triangular grid of resistors; triangular crystal; the magnets below | 8/3 − 4√3/π |
 
 A system that fits no row opens a new one.
+
+### The Cards of the README Read From D
+
+The 20 cards of the README were reviewed on 25 December 2026. They fall into four kinds.
+
+| Kind | Cards | How the Constant Follows |
+|---|---|---|
+| finite translations | ring of masses; square crystal; graphene; three cubic crystals; grids of resistors | D² follows from G, and the constant is a coefficient of 1/(E − D²) or a mean over the characters |
+| small translations | both drums; heat; rock salt in three and four dimensions; caesium chloride; checkerboard; ring with A = 1/5; flow past spheres | D is the limit of small x − 1, and the constant is a sum of a power of 1/(−D²) over the characters, or of its value over the elements |
+| commutators not 0 | square crystal in a field; molecule; SU(3); vortex lattice | the first three use grade 0 of D² alone; the vortex pattern solves Dψ = 0 for the whole D |
+| equation from outside | orbit; universe | D is not known from G |
+
+The constants of the first three kinds agree with the record in 30 of 30 values ([cards_from_d.py](../experiments/mesh_lfunction/cards_from_d.py)). Each system is derived from its commutators to D⁻¹ in [DERIVATIONS.md](DERIVATIONS.md).
+
+**The three cubic crystals.** The same 48 turns act on the translations in three ways, so the three groups have different commutators r x r⁻¹ x⁻¹. Each −D² is written with three letters, one for each of the elements u, v, w. With v₁, …, v₄ the
+diagonals of the cube, v₁ + v₂ + v₃ + v₄ = 0:
+
+| Crystal | u, v, w | Squares of the Letters; Products e₁·e₂, e₁·e₃, e₂·e₃ | −D² | I² | Field on Record |
+|---|---|---|---|---|---|
+| simple | the three edges | 1; 0, 0, 0 | 6 − Σ | −1 | Q(√−6) |
+| body-centred | v₁, v₁ + v₂, v₁ + v₂ + v₃ | 2; −1, 0, −1 | 8 − Σ | −4 | Q(i) |
+| face-centred | (1, 1, 0), (1, 0, 1), (0, 1, 1) | 3; −1, −1, −1 | 12 − Σ | −16 | Q(ω) |
+
+Each identity is checked on 20 of 20 characters. With E the number 6, 8 or 12, Q(√(I²E)) is the field on record for the simple and the face-centred crystal and not for the body-centred one, which is the 2 of 3 found by
+[g-crystals](../mining/g-crystals/FINDINGS.md).
+
+**The part with the commutators.** For small translations with the commutator B, the least −D·D is B and the least −D² is 0. The first is an electron without spin and the second an electron with spin and g = 2. The card of the square crystal in a
+field uses the first. For the same translations of finite size, xy = −yx, the two band edges are 4 − 2√2 and 4 − 2√3 ([proof](SEARCH.md#the-proof-of-the-cauchy-condition-25-december-2026)).
 
 ### Two Pieces of Three Turns: the Magnets and Kitaev's Model
 

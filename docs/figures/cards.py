@@ -171,7 +171,7 @@ def resistors():
         return P
     P = grid(2.6, 3.1, .92, (0, 1), ds, ((1, 0), (0, 1)), lambda i, j: abs(i) <= 2 and abs(j) <= 2); T = grid(7.8, 3.1, 1.05, (-.5, sqrt(3)/2), dt, ((1, 0), (0, 1), (1, 1)), lambda i, j: max(abs(i), abs(j), abs(i-j)) <= 2)
     for p in (P[1, 1], T[2, 0]): a.add_patch(Circle(p, .29, fill=False, ec=RED, lw=2.4, zorder=5))
-    text(a, 2.6, .52, "across a diagonal   " r"$1\,/\,2L(1,\chi_{-4})$" f" = {2/pi:.4f}", 12.5); text(a, 7.8, .52, "two steps   " r"$8/3 - 4\,/\,3L(1,\chi_{-3})$" f" = {8/3-4*sqrt(3)/pi:.4f}", 12.5); save(f, "resistors")
+    text(a, 2.6, .52, "across a diagonal   " r"$1\,/\,2L(1,\chi_{-4})$" f" = {2/pi:.4f}", 12.5); text(a, 7.8, .52, "twice along one direction   " r"$8/3 - 4\,/\,3L(1,\chi_{-3})$" f" = {8/3-4*sqrt(3)/pi:.4f}", 12.5); save(f, "resistors")
 def vortex():
     f, a = page(10.4, 5.4)
     for i, (tau, nm, ser, ref) in enumerate(((1j, "square", r"$1+4e^{-\pi}+4e^{-2\pi}+\cdots$", 1.1803405990), (.5+.75**.5*1j, "triangle", r"$1+6e^{-2\pi/\sqrt{3}}+6e^{-2\pi\sqrt{3}}+\cdots$", 1.1595952670))):
@@ -250,7 +250,7 @@ def cubic():
                 if p < q and sum(s != t for s, t in zip(p, q)) == 1: a.plot(*zip(pr(*p), pr(*q)), color=FAINT, lw=1.1, zorder=0)
         for p in nb: a.plot(*zip(pr(0, 0, 0), pr(*p)), color=RED, lw=1.5, zorder=2)
         for p in sorted(pts, key=lambda v: -v[1]): on = p in nb; a.add_patch(Circle(pr(*p), .15 if p == (0, 0, 0) else .10-.012*p[1], fc=RED if p == (0, 0, 0) else BLUE if on else "#c8d3df", ec="white", lw=1, zorder=5 if p == (0, 0, 0) else 3-p[1]))
-        text(a, cx, 8.3, f"{nm}, {z} steps", 13.5); text(a, cx, 4.72, f"{100*(1-1/u):.1f}% return", 18, weight="bold"); text(a, cx, 4.22, f"{u:.4f} visits", 13); text(a, cx, 3.8, f"{fl},  {form}  at s = 1", 11.5, SOFT); whole(f.add_axes([(cx-1.5)/10.4, .5/8.6, 3/10.4, 3/8.6]), {"Q(√−6)": -6, "Q(i)": -1, "Q(ω)": -3}[fl], R=5.6, ms=6)
+        text(a, cx, 8.3, f"{nm}, {z} neighbours", 13.5); text(a, cx, 4.72, f"{u:.4f}", 18, weight="bold"); text(a, cx, 4.22, f"{z}/(−D²) at its own source", 12); text(a, cx, 3.8, f"{fl},  {form}  at s = 1", 11.5, SOFT); whole(f.add_axes([(cx-1.5)/10.4, .5/8.6, 3/10.4, 3/8.6]), {"Q(√−6)": -6, "Q(i)": -1, "Q(ω)": -3}[fl], R=5.6, ms=6)
     key(a, 10.4, .2, n=12); a.set_xlim(0, 10.4); a.set_ylim(0, 8.6); save(f, "cubic")
 
 # ---- quantum states and groups
