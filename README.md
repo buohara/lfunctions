@@ -315,16 +315,18 @@ a b a⁻¹ b⁻¹,
 
 which is 1 exactly when a and b commute. The conductor counts the independent solutions that the residue changes. It is 0 for the trivial character and at least 2 for every other irreducible character of SU(3), when the words in a and b are dense in SU(3). The residue and the conductor are proved in [OneResidue.lean](lean/OneResidue.lean) and [Conductor.lean](lean/Conductor.lean). For a finite G, a residue that is not 1 means that the extension made by the solutions of Dψ = 0 is ramified at the point, by Riemann's existence theorem. The same reading for SU(3) is a conjecture ([details](docs/SEARCH.md#gauge-is-galois-and-the-residue-is-the-commutator-24-december-2026)).
 
-**With the rule [A₁, A₂] = iA₃, the mass is 0 or has a smallest size.** Here m² is the least value of D·D, without the curvature. Scaling A by t ≠ 0 multiplies m by |t| and keeps the rank of [A₁, A₂], so a commutator that is not 0 does not fix the size of m by itself. The rule does, because it holds for tA only at t = 0 and t = 1. Its solutions are the irreducible representations of SU(2), which SU(3) contains, one for each dimension d:
+**The rank drops from 2 to 0 at once.** Take A₁ = aT₁ and A₂ = aT₂ in the doublet of SU(2), which SU(3) contains. Here m² is the least value of D·D, without the curvature.
 
-| d | Rank of [A₁, A₂] | m² = (d − 1)/2 |
+| a | Rank of [A₁, A₂] | m |
 |---|---|---|
-| 1 | 0 | 0 |
-| 2 | 2 | 1/2 |
-| 3 | 2 | 1 |
-| 4 | 4 | 3/2 |
+| 1 | 2 | 0.5 |
+| 0.1 | 2 | 0.05 |
+| 0.01 | 2 | 0.005 |
+| 0 | 0 | 0 |
 
-This is proved in [Size.lean](lean/Size.lean), with the rule as an input ([details](docs/SEARCH.md#the-rule-that-fixes-the-size-24-december-2026)).
+The mass m = a/2 decreases with a and is 0 only at a = 0, where A₁ and A₂ commute. The rank does not decrease with a. It stays at 2 for every a ≠ 0 and is 0 at a = 0.
+
+The rule [A₁, A₂] = iA₃, in cyclic order, fixes the scale, because it holds for tA only at t = 0 and t = 1. The mass then jumps as well: m² = (d − 1)/2 for the irreducible solution of dimension d, which is 0 for d = 1 and at least 1/2 for every other d. This is proved in [Size.lean](lean/Size.lean), with the rule as an input ([details](docs/SEARCH.md#the-rule-that-fixes-the-size-24-december-2026)).
 
 **Conjecture.** For SU(3), D itself fixes the scale of A, and the mass is not 0 because the residue is not 1.
 
