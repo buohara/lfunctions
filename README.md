@@ -25,7 +25,8 @@ factors y has the squared length written below each picture. The term −st is t
 ## Method
 
 ```
-(G, d) ─► metric ─► geometric algebra, I ─► D ─► D⁻¹ ─► Frobenius ─► L-function ─► constant
+(G, d) ─► metric ─► geometric algebra, I ─► D ─► D² ─┬─► D⁻¹ ─► constant
+                                                     └─► characters ─► Frobenius ─► L-function ─► constant
 ```
 
 | Step | Meaning |
@@ -34,14 +35,55 @@ factors y has the squared length written below each picture. The term −st is t
 | Metric | The squared length that G leaves unchanged. It holds the angles between the directions. |
 | Geometric algebra, I | Each direction has a letter, and a vector multiplied by itself is its squared length. The product I of all the directions is an element of area or volume. For even d, √I² gives the extension field, which holds the numbers that the system needs beyond the fractions. |
 | D | The derivative, which compares each element with its neighbours. |
-| D⁻¹ | The Cauchy formula. It is the inverse of D, and it gives the response of the system to a source at one element. |
-| Frobenius | The map x → xᵖ. For each prime p it rearranges the algebraic numbers of the system. |
-| L-function | The record of these rearrangements over all the primes. |
-| Constant | A value of D⁻¹ or of the L-function, compared with a known number. |
+| D² | The derivative applied twice. It holds the neighbours of each element, and the commutators of G. |
+| D⁻¹ | The Cauchy formula, D/D². It is the inverse of D, and it gives the response of the system to a source at one element. |
+| Characters | The ways to replace the elements of G by numbers. On each of them D² takes a value. |
+| Frobenius | The map x → xᵖ. For each prime p it permutes the characters with a given value of D², or the numbers that factor D². |
+| L-function | The record of these permutations over all the primes. |
+| Constant | A number read from D⁻¹ or a value of the L-function, compared with a known number. |
+
+The [section on characters](#from-characters-to-the-l-function) works out the lower branch by hand.
 
 The definitions and the derivations are in [docs/CHAIN.md](docs/CHAIN.md). The conjecture is that these steps can be
 carried out for a physical system given by its group and its dimension. It concerns one system at a time, and it makes no
 claim that systems or forces are unified.
+
+## From Characters to the L-Function
+
+D is made of elements of G. A character turns the elements into numbers, and D² becomes a number with them. Frobenius then
+counts the characters on which D² has a given value, one prime at a time, and the L-function is the record of the counts.
+The construction of D and D⁻¹ uses neither characters nor Frobenius.
+
+| Term | Definition |
+|---|---|
+| Character of G | A number c(g) for each element g, with c(gh) = c(g)c(h). The relations of G decide which numbers are possible. Where the elements do not commute, matrices take the place of the numbers. |
+| D² = v | An equation for the characters. It selects those on which D² has the value v, a whole number. |
+| Extension field | The fractions together with the numbers that solve this equation, or that factor D². |
+| Frobenius at p | The map x → xᵖ modulo a prime p. It permutes the solutions of D² = v, and it leaves in place those that are whole numbers modulo p. |
+| L-function | A product with one factor for each prime p, which records the permutation at p. |
+
+**By hand.** Let x³ = 1 and d = 1, so D² = x + x⁻¹ − 2. The characters are the solutions x = 1, ω and ω² of the relation. D²
+is 0 on the first and −3 on the other two. The equation D² = −3 therefore selects ω and ω², and the extension field is
+Q(ω). Because ω³ = 1, the power ωᵖ depends only on the remainder of p after division by 3.
+
+| p | Frobenius | Solutions of D² = −3 Modulo p | Sign χ(p) | Factor, with z = p⁻ˢ |
+|---|---|---|---|---|
+| 7 | keeps ω and ω² | 2 and 4 | 1 | 1/(1 − z)² |
+| 5 | exchanges ω and ω² | none | −1 | 1/(1 − z²) |
+| 3 | ω and ω² are both 1 | 1 | 0 | 1/(1 − z) |
+
+The number of solutions is 1 + χ(p), and the factor is 1/((1 − z)(1 − χ(p)z)). The product over all primes is
+ζ(s)L(s, χ₋₃). The sign χ₋₃ belongs to the two solutions and their exchange. It is not a character of G.
+
+**One value or all values.** The L-function depends on which characters are counted.
+
+| Counted | Role of Frobenius | Example |
+|---|---|---|
+| one value, D² = v | It permutes the solutions. When they form a curve, the factor is 1/(1 − az + pz²), and the curve has p + 1 − a points modulo p. | The square crystal at energy 1 has D² = −3, which is the curve x + x⁻¹ + y + y⁻¹ = 1. At p = 11 it has 16 points, 4 of them at infinity, so a = −4. |
+| all values, as the sum of (−D²)⁻ˢ | It acts on the letters that factor −D². | The triangular drum has −D² = m² + mn + n² = (m − nω)(m − nω²), with ω = −e₁e₂. The value p occurs 1 + χ₋₃(p) times: twice for 7, at (1, 2) and (2, 1), and never for 5. |
+
+For the drum, the counts at the primes give the counts at all values, because the numbers m + nω with whole m and n factor
+into primes in only one way.
 
 ## The Existence of D and Its Gap
 
