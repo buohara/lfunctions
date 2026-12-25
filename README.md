@@ -309,6 +309,25 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 **The states of SU(3) have the L-function of the triangular drum.** Compared with the [Particle Data Group](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf): 4/3 and 3.
 
+**The residue is not 1 when G does not commute.** Take a closed surface with two independent cycles that carry a and b in G, and one point left out. The Cauchy formula leaves a single residue at that point,
+
+a b a⁻¹ b⁻¹,
+
+which is 1 exactly when a and b commute. The conductor counts the independent solutions that the residue changes. It is 0 for the trivial character and at least 2 for every other irreducible character of SU(3), when the words in a and b are dense in SU(3). The residue and the conductor are proved in [OneResidue.lean](lean/OneResidue.lean) and [Conductor.lean](lean/Conductor.lean). For a finite G, a residue that is not 1 means that the extension made by the solutions of Dψ = 0 is ramified at the point, by Riemann's existence theorem. The same reading for SU(3) is a conjecture ([details](docs/SEARCH.md#gauge-is-galois-and-the-residue-is-the-commutator-24-december-2026)).
+
+**With the rule [A₁, A₂] = iA₃, the mass is 0 or has a smallest size.** Here m² is the least value of D·D, without the curvature. Scaling A by t ≠ 0 multiplies m by |t| and keeps the rank of [A₁, A₂], so a commutator that is not 0 does not fix the size of m by itself. The rule does, because it holds for tA only at t = 0 and t = 1. Its solutions are the irreducible representations of SU(2), which SU(3) contains, one for each dimension d:
+
+| d | Rank of [A₁, A₂] | m² = (d − 1)/2 |
+|---|---|---|
+| 1 | 0 | 0 |
+| 2 | 2 | 1/2 |
+| 3 | 2 | 1 |
+| 4 | 4 | 3/2 |
+
+This is proved in [Size.lean](lean/Size.lean), with the rule as an input ([details](docs/SEARCH.md#the-rule-that-fixes-the-size-24-december-2026)).
+
+**Conjecture.** For SU(3), D itself fixes the scale of A, and the mass is not 0 because the residue is not 1.
+
 ### Gravity
 
 #### Orbit About a Black Hole
