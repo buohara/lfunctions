@@ -1,0 +1,199 @@
+# The commutators and d of the computed systems, and nothing else. derive.py reads this file and its first lines explain the format.
+
+[Ring of 12 Masses]
+d = 1
+x^12 = 1
+
+[Square Drum]
+d = 2
+XY - YX = 0
+rX - Yr = 0
+rY + Xr = 0
+
+[Triangular Drum]
+d = 2
+XY - YX = 0
+rX - Yr = 0
+rY + Xr + Yr = 0
+
+[Heat in a Ring]
+d = 1
+generators: X
+
+[Electron in a Square Crystal]
+d = 2
+xy - yx = 0
+rx - yr = 0
+ry - x^-1 r = 0
+
+[Square Crystal in Half a Unit of Field]
+d = 2
+xy + yx = 0
+rx - yr = 0
+ry - x^-1 r = 0
+
+[Graphene]
+d = 2
+uv - vu = 0
+h^2 = 1
+hu - u^-1 h = 0
+hv - v^-1 h = 0
+rh - uhr = 0
+ru - vu^-1 r = 0
+rv - u^-1 r = 0
+letters: h, uh, vh
+
+[Vortex Lattice]
+d = 2
+XY - YX = Z
+XZ - ZX = 0
+YZ - ZY = 0
+rX - Yr = 0
+rY + Xr = 0
+rZ - Zr = 0
+
+[Space of Three Directions]
+d = 3
+X1X2 - X2X1 = 0
+X1X3 - X3X1 = 0
+X2X3 - X3X2 = 0
+rX1 - X2r = 0
+rX2 + X1r = 0
+rX3 - X3r = 0
+sX1 - X2s = 0
+sX2 - X3s = 0
+sX3 - X1s = 0
+places: s1 s2 s3
+
+[Cubic Crystal, Edges]
+d = 3
+xy - yx = 0
+xz - zx = 0
+yz - zy = 0
+rx - yr = 0
+ry - x^-1 r = 0
+rz - zr = 0
+sx - ys = 0
+sy - zs = 0
+sz - xs = 0
+
+[Cubic Crystal, Diagonals of the Cube]
+d = 3
+v1v2 - v2v1 = 0
+v1v3 - v3v1 = 0
+v2v3 - v3v2 = 0
+rv1 - v2^-1 r = 0
+rv2 - v1v2v3 r = 0
+rv3 - v1^-1 r = 0
+sv1 - v1s = 0
+sv2 - v3s = 0
+sv3 - v1^-1 v2^-1 v3^-1 s = 0
+
+[Cubic Crystal, Diagonals of the Faces]
+d = 3
+w1w2 - w2w1 = 0
+w1w3 - w3w1 = 0
+w2w3 - w3w2 = 0
+rw1 - w3w2^-1 r = 0
+rw2 - w3r = 0
+rw3 - w3w1^-1 r = 0
+sw1 - w3s = 0
+sw2 - w1s = 0
+sw3 - w2s = 0
+
+[Space of Four Directions]
+d = 4
+X1X2 - X2X1 = 0
+X1X3 - X3X1 = 0
+X1X4 - X4X1 = 0
+X2X3 - X3X2 = 0
+X2X4 - X4X2 = 0
+X3X4 - X4X3 = 0
+rX1 - X2r = 0
+rX2 + X1r = 0
+rX3 - X3r = 0
+rX4 - X4r = 0
+sX1 - X2s = 0
+sX2 - X3s = 0
+sX3 - X4s = 0
+sX4 - X1s = 0
+places: s1 s2 s3 s4
+
+[Triangular Grid]
+d = 2
+xy - yx = 0
+rx - yr = 0
+ry - x^-1 y^-1 r = 0
+
+[Ring With a Full Turn c]
+d = 1
+x^5 = c
+xc - cx = 0
+
+[Rotations]
+d = 3
+X1X2 - X2X1 = X3
+X2X3 - X3X2 = X1
+X3X1 - X1X3 = X2
+
+[SU(3)]
+d = 8
+X1X2 - X2X1 = X3
+X1X3 - X3X1 = -X2
+X1Y1 - Y1X1 = 2H1
+X1Y2 - Y2X1 = Y3
+X1Y3 - Y3X1 = -Y2
+X1H1 - H1X1 = -2Y1
+X1H2 - H2X1 = Y1
+X2X3 - X3X2 = X1
+X2Y1 - Y1X2 = -Y3
+X2Y2 - Y2X2 = 2H2
+X2Y3 - Y3X2 = Y1
+X2H1 - H1X2 = Y2
+X2H2 - H2X2 = -2Y2
+X3Y1 - Y1X3 = -Y2
+X3Y2 - Y2X3 = Y1
+X3Y3 - Y3X3 = 2H1 + 2H2
+X3H1 - H1X3 = -Y3
+X3H2 - H2X3 = -Y3
+Y1Y2 - Y2Y1 = -X3
+Y1Y3 - Y3Y1 = -X2
+Y1H1 - H1Y1 = 2X1
+Y1H2 - H2Y1 = -X1
+Y2Y3 - Y3Y2 = X1
+Y2H1 - H1Y2 = -X2
+Y2H2 - H2Y2 = 2X2
+Y3H1 - H1Y3 = X3
+Y3H2 - H2Y3 = X3
+H1H2 - H2H1 = 0
+
+[SU(3) in the Generators T]
+d = 8
+T12T21 - T21T12 = H1
+T12T23 - T23T12 = T13
+T12T32 - T32T12 = 0
+T12T13 - T13T12 = 0
+T12T31 - T31T12 = -T32
+T12H1 - H1T12 = -2T12
+T12H2 - H2T12 = T12
+T21T23 - T23T21 = 0
+T21T32 - T32T21 = -T31
+T21T13 - T13T21 = T23
+T21T31 - T31T21 = 0
+T21H1 - H1T21 = 2T21
+T21H2 - H2T21 = -T21
+T23T32 - T32T23 = H2
+T23T13 - T13T23 = 0
+T23T31 - T31T23 = T21
+T23H1 - H1T23 = T23
+T23H2 - H2T23 = -2T23
+T32T13 - T13T32 = -T12
+T32T31 - T31T32 = 0
+T32H1 - H1T32 = -T32
+T32H2 - H2T32 = 2T32
+T13T31 - T31T13 = H1 + H2
+T13H1 - H1T13 = -T13
+T13H2 - H2T13 = -T13
+T31H1 - H1T31 = T31
+T31H2 - H2T31 = T31
+H1H2 - H2H1 = 0

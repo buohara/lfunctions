@@ -93,8 +93,8 @@ proved in [CauchyCondition.lean](lean/CauchyCondition.lean), and the derivation 
 
 The metric has no factors with fractions alone. With ω it factors as (s + tω)(s + tω²), which is why the extension field is
 Q(ω). The value 1/3 follows from the symmetry: the resistances to x, y and 1/xy add to 1, and the turn makes them equal.
-The counts agree in 400 of 400 cases and the resistances to 18 digits
-([group_derivative.py](experiments/mesh_lfunction/group_derivative.py)).
+The formula for the counts is classical and holds for every squared length. The resistances agree with a direct integral to
+18 digits ([group_derivative.py](experiments/mesh_lfunction/group_derivative.py)).
 
 ## Example: Rotations and the Spherical Harmonics
 
@@ -119,7 +119,7 @@ are the signs of Frobenius and of the L-function. Other turns give other extensi
 | third | Q(ω) | L(1, χ₋₃) = π/(3√3) |
 | quarter | Q(√−2) | L(1, χ₋₈) = π/(2√2) |
 
-The signs agree in 200 of 200 cases for each turn and the integrals to 20 digits
+The signs agree for every degree, because both sides repeat with the same period. The integrals agree to 20 digits
 ([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are classical. The same signs
 separate the two kinds of hydrogen molecule, on its card below. The derivation is in [docs/CHAIN.md](docs/CHAIN.md), and it
 is the model for the write-up of every system.
@@ -136,9 +136,9 @@ d = 3 it changes with the squared length m.
 | turns of the cube | 3 | s² + t² + u² | −1 | Q(√−m) | one for each m | rock salt, caesium chloride, slow flow past spheres |
 | quaternions | 4 | s² + t² + u² + w² | 1 | Q | ζ(s)ζ(s − 1), with a changed factor at 2 | rock salt in four dimensions |
 
-The L-functions are those of the number of whole vectors of each squared length. The rule at the primes holds in 302
-of 302, 301 of 301, 91 of 91 and 24 of 24 cases
-([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). In a crystal the energy E, measured
+The L-functions are those of the number of whole vectors of each squared length. Their factors at
+the primes are classical for these four metrics, and [metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py) compares
+them with direct counts. In a crystal the energy E, measured
 from the edge of the band, is added to D², and the solutions of D² + E = 0 form a curve or a surface with an L-function of
 its own.
 
@@ -152,27 +152,28 @@ The second table of a card holds −D², the governing equation in its standard 
 value of s at which the L-function gives the constant of the system. A translation x of a crystal enters −D² as
 |1 − x|² = 2 − x − x⁻¹, and Σ is the sum of the neighbours of 1. Where the translations can be as small as one likes, D is
 the limit of small x − 1, and a character with wave number k has −D² = k². In grade 0 means that the part of D² with the
-commutators is left out. The constants of 18 cards were computed again from D, and 30 of 30 values agree
+commutators is left out. The constants of 18 cards were computed again from D and agree with the record
 ([cards_from_d.py](experiments/mesh_lfunction/cards_from_d.py)). For the orbit and the universe D is not known from G.
 
-**From G to D⁻¹.** The third table of a card derives D and its inverse from the commutators. The rules are the same for every
-card.
+**From G to D⁻¹.** The third table of a card derives D and its inverse from the commutators of G and the number d. One program
+does this for every card, and it reads nothing else: [derive.py](experiments/mesh_lfunction/derive.py) with
+[groups.txt](experiments/mesh_lfunction/groups.txt).
 
-| Part | Rule |
+| Part | How It Follows |
 |---|---|
-| Commutators | The relations between the translations, and the elements rxr⁻¹ into which the turns r carry a translation x. These elements and their inverses are the neighbours of 1. |
-| Letters | There are d of them, eᵢ on an element uᵢ. G leaves D² unchanged only when every neighbour enters it with the same weight, taken as 1. This forces eᵢ·eⱼ = −1 when uᵢuⱼ⁻¹ is a neighbour and 0 when it is not. The square eᵢ² is the number of elements among 1 and the other uⱼ that differ from uᵢ by a neighbour. |
-| I | The product of the letters. I² comes out the same for every choice of the elements uᵢ. |
-| D² | −D² is the sum of \|1 − u\|² over the neighbours, with u and u⁻¹ counted once, and terms with commutators when the translations do not commute. |
-| D⁻¹ | D/D², where D² is not 0. For small translations in d directions the rotations leave only v/(S\|v\|ᵈ), with S = 2, 2π, 4π, 2π² for d = 1, 2, 3, 4. |
+| Commutators | gh − hg for the translations, or XY − YX for small motions, and what each turn r makes of them. The elements that the turns make of x, and their inverses, are the neighbours of 1. |
+| Letters | One letter eᵢ on each of d elements xᵢ. The numbers eᵢeⱼ + eⱼeᵢ = 2 eᵢ·eⱼ are the solution of linear equations: in the number part of D² every neighbour has the same coefficient, and every other element has 0. |
+| I | The product of the letters, e₁∧e₂∧… |
+| D | Σ eᵢ∧(xᵢ − 1) + eᵢ·(1 − xᵢ⁻¹), or Σ eᵢXᵢ for small motions |
+| D² | The number part −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ), and letters times commutators, such as e₁∧e₂∧(xy − yx). When G commutes, only the number part is left. |
+| D⁻¹ | D/D². When the commutators are not 0, an equation such as D⁴ + aD² + b = 0, with a and b that commute with G, gives −D(D² + a)/b. |
 
-For three turns these weights give e₁² = e₂² = 2 and I² = −3. The example above divides the letters by √2, which gives −3/4.
-The number agm(a, b) is the common limit of the arithmetic and geometric means of a and b. The full derivations are in
-[docs/DERIVATIONS.md](docs/DERIVATIONS.md), with what G does not supply, and a script tests their 105 numbered claims
+The output of the program and the numbers taken from it are in [docs/DERIVATIONS.md](docs/DERIVATIONS.md), with what G does
+not supply. A second script derives D² again with separate code and compares each number with a separate sum
 ([derivations.py](experiments/mesh_lfunction/derivations.py)).
 
 Z² and Z³ are the translations of a crystal, Cₙ is the turns of order n, Dₙ adds the reflections, and A ⋊ B means that B turns
-A. W is the same as G when every closed word has the value 1. The full record, with digits and cases, is
+A. W is the same as G when every closed word has the value 1. The full record is
 [mining/SYSTEMS.md](mining/SYSTEMS.md), and the groups were named and checked in [mining/ROUND_G.md](mining/ROUND_G.md).
 
 **Reading a field.** Each point is a whole number of the field, coloured by Frobenius when it belongs to a prime. The
@@ -195,15 +196,15 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 1](docs/DERIVATIONS.md#1-ring-of-n-masses) |
 |---|---|
-| Commutators | one translation x with xᴺ = 1; the reflection carries x to x⁻¹ |
-| Letters and I | e² = 1; I = e and I² = 1 |
+| Commutators | xᴺ = 1 for one translation x |
+| Letters and I | e₁² = 1; I = e₁ and I² = 1 |
 | D² | x + x⁻¹ − 2 |
-| D⁻¹ | e·K + e∧xK, with K = Σ (n/N − (N − 1)/2N) xⁿ for n = 0, …, N − 1, because (x − 1)K = 1 − (1/N) Σ xⁿ |
+| D⁻¹ | e₁·K + e₁∧xK, with K = Σ (n/N − (N − 1)/2N) xⁿ over n = 0, …, N − 1. The residue is (1 + x + … + xᴺ⁻¹)/N |
 | Not from G | nothing; the mass and the spring set the scale |
 
 <img src="docs/figures/cards/ring.svg" width="68%" alt="Ring of N Masses"> <img src="docs/figures/cards/field_12.svg" width="30%" alt="The field of the 12th roots of 1">
 
-**Each factor of the L-function is one family of motions.** Compared with the direct solution, 199 of 199 rings, and [Miezaki and Tamura](https://arxiv.org/abs/2605.09229).
+**Each factor of the L-function is one family of motions.** The product of −D² over the characters other than 1 is N² for every N, as derived above and by [Miezaki and Tamura](https://arxiv.org/abs/2605.09229).
 
 #### Square Drum
 
@@ -217,15 +218,16 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 2](docs/DERIVATIONS.md#2-square-drum) |
 |---|---|
-| Commutators | [X, Y] = 0 for small translations; the quarter turn carries X to Y and Y to −X; two parallel walls are mirrors that make a translation by 2π, for the side π |
-| Letters and I | e₁² = e₂² = 1, e₁·e₂ = 0; I = e₁e₂ and I² = −1 |
+| Commutators | XY − YX = 0; the quarter turn r gives rX − Yr = 0 and rY + Xr = 0 |
+| Letters and I | e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = 0; I = e₁e₂ and I² = −1 |
 | D² | X² + Y² |
-| D⁻¹ | D/D², with (−D²)⁻¹ = −(1/2π) ln \|(P(z) − P(w))/(P(z) − P(w̄))\| for a source at w. Here z = s + tI, w̄ is the mirror image of w, and P(z) = 1/z² + Σ (1/(z − λ)² − 1/λ²) over the translations λ |
+| D⁻¹ | D/(X² + Y²) |
+| Numbers | −D² = m² + n² with m, n = 1, 2, 3, … |
 | Not from G | that the walls act as −1 |
 
 <img src="docs/figures/cards/drum_square.svg" width="68%" alt="Square Drum"> <img src="docs/figures/cards/field_i_drum.svg" width="30%" alt="Q(i)">
 
-**The notes know the area, the edge and the corners.** Compared with the direct solution with Bessel functions, 16 of 16 levels.
+**The notes know the area, the edge and the corners.** Compared with a separate solution by Bessel functions for 16 levels and the number of modes at each.
 
 #### Triangular Drum
 
@@ -239,15 +241,16 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 3](docs/DERIVATIONS.md#3-triangular-drum) |
 |---|---|
-| Commutators | [X, Y] = 0 for small translations; a third of a turn carries X to Y and Y to −X − Y; the walls are mirrors that make the translations λ = I√3(a + bω), for the side 1 |
-| Letters and I | letters on x and xy: e₁² = e₂² = 2, e₁·e₂ = −1; I² = −3 |
-| D² | X² + Y² + (X + Y)², which is 3/2 times the sum of the squares of two perpendicular translations of length 1 |
-| D⁻¹ | D/D², with (−D²)⁻¹ = −(1/2π) ln \|(P′(z) − P′(w))/(P′(z) − P′(w̄))\| at the scale of the perpendicular translations; P′ is the rate of change of the P of the square drum, over these λ |
+| Commutators | XY − YX = 0; the third of a turn r gives rX − Yr = 0 and rY + (X + Y)r = 0 |
+| Letters and I | e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = 1; I = e₁∧e₂ and I² = −3/4 |
+| D² | X² + XY + Y² |
+| D⁻¹ | D/(X² + XY + Y²) |
+| Numbers | −D² = m² + mn + n² with m, n = 1, 2, 3, … |
 | Not from G | that the walls act as −1 |
 
 <img src="docs/figures/cards/drum_triangle.svg" width="68%" alt="Triangular Drum"> <img src="docs/figures/cards/field_w_drum.svg" width="30%" alt="Q(ω)">
 
-**Three sharper corners give 1/3 in place of 1/4.** Compared with [Bérard and Helffer](https://arxiv.org/abs/1503.00117), 16 of 16 levels.
+**Three sharper corners give 1/3 in place of 1/4.** Compared with the levels 3, 7, 12, 13, 19, …, 57 in [Bérard and Helffer](https://arxiv.org/abs/1503.00117).
 
 #### Heat in a Ring, the Problem of Fourier
 
@@ -261,15 +264,16 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 4](docs/DERIVATIONS.md#4-heat-in-a-ring) |
 |---|---|
-| Commutators | small translations x(s)x(t) = x(s + t) with x(2π) = 1 |
-| Letters and I | e² = 1; I = e and I² = 1 |
+| Commutators | one small motion X, with x(2π) = 1 for the translation by 2π |
+| Letters and I | e₁² = 1; I = e₁ and I² = 1 |
 | D² | X² |
-| D⁻¹ | e(1/2 − t/2π) for 0 < t < 2π; then (−D²)⁻¹ = π/6 − t/2 + t²/4π, and 2π times its value at the source is π²/3 |
+| D⁻¹ | e₁K, with K = Σ (t/2π − 1/2) x(t) over the circle |
+| Numbers | the sum of 1/n² over n ≠ 0 is π²/3 |
 | Not from G | nothing; the conductivity sets the scale |
 
 <img src="docs/figures/cards/heat.svg" width="100%" alt="Heat in a Ring, the Problem of Fourier">
 
-**Early and late are mirror images, and they meet at t = π.** Compared with [DLMF 20.7.32](https://dlmf.nist.gov/20.7), 40 of 40 times.
+**Early and late are mirror images, and they meet at t = π.** The mirror relation is [DLMF 20.7.32](https://dlmf.nist.gov/20.7).
 
 ### Materials in Two Dimensions
 
@@ -285,15 +289,16 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 5](docs/DERIVATIONS.md#5-electron-in-a-square-crystal) |
 |---|---|
-| Commutators | xyx⁻¹y⁻¹ = 1; the quarter turn r gives rxr⁻¹ = y and ryr⁻¹ = x⁻¹ |
-| Letters and I | e₁² = e₂² = 1, e₁·e₂ = 0; I² = −1 |
-| D² | x + x⁻¹ + y + y⁻¹ − 4 |
-| D⁻¹ | D/D². With the energy added, the coefficient of 1 in 1/(E − 4 − D²) is 1/agm(E, √(E² − 16)), which is 1/agm(5, 3) = 0.2540498400 at E = 5 |
+| Commutators | xy − yx = 0; the quarter turn r gives rx − yr = 0 and ry − x⁻¹r = 0 |
+| Letters and I | e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = 0; I = e₁e₂ and I² = −1 |
+| D² | S − 4, with S = x + x⁻¹ + y + y⁻¹ |
+| D⁻¹ | D/(S − 4) |
+| Numbers | the coefficient of 1 in 1/(E − S) is 1/E + 4/E³ + 36/E⁵ + 400/E⁷ + …, which is 0.2540498400 at E = 5 |
 | Not from G | the energy E |
 
 <img src="docs/figures/cards/electron.svg" width="68%" alt="Electron in a Square Crystal"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
 
-**Inside the band the wave travels, and outside it dies out.** Compared with the classical elliptic integrals, 36 of 36 energies.
+**Inside the band the wave travels, and outside it dies out.** Compared with the classical elliptic integrals at the energies 5 to 40.
 
 #### Square Crystal in a Magnetic Field
 
@@ -307,10 +312,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 6](docs/DERIVATIONS.md#6-square-crystal-in-half-a-unit-of-field) |
 |---|---|
-| Commutators | xyx⁻¹y⁻¹ = −1, with the same quarter turn |
-| Letters and I | e₁² = e₂² = 1, e₁·e₂ = 0; I² = −1 |
-| D² | (−D² − 4)² = 8 + T on all grades, with T = x² + x⁻² + y² + y⁻²; the least −D² is 4 − 2√3 |
-| D⁻¹ | −D(8 + D²)/(8 − T). The coefficient of 1 in (−D²)⁻¹ is 4/agm(8, 4√3) = 0.5365910036, with no energy put in. Grade 0 alone at E = 3 gives 3/agm(5, 3) = 0.7621495201 |
+| Commutators | xy + yx = 0, so xy − yx = 2xy; the same quarter turn |
+| Letters and I | e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = 0; I = e₁e₂ and I² = −1 |
+| D² | S − 4 + e₁∧e₂∧(xy − yx) + e₁·e₂·(x⁻¹y⁻¹ − y⁻¹x⁻¹) − e₁∧e₂·(xy⁻¹ − y⁻¹x) − e₂∧e₁·(yx⁻¹ − x⁻¹y) |
+| D⁻¹ | −D(D² + 8)/(8 − T), with T = x² + x⁻² + y² + y⁻², because D⁴ + 8D² + 8 − T = 0 |
+| Numbers | the coefficient of 1 in (−D²)⁻¹ is 0.5365910036, with no energy put in; the number part alone gives 0.7621495201 at E = 3 |
 | Not from G | nothing for the first number; E = 3 for the second |
 
 <img src="docs/figures/cards/magnetic.svg" width="68%" alt="Square Crystal in a Magnetic Field"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
@@ -329,10 +335,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 7](docs/DERIVATIONS.md#7-graphene) |
 |---|---|
-| Commutators | three half turns carry an atom to its neighbours: h₁² = h₂² = h₃² = 1 and (h₁h₂h₃)² = 1, with h₁h₂h₁h₂ not 1; a third of a turn carries h₁ to h₂ to h₃ |
-| Letters and I | three equal letters in two directions have e₁ + e₂ + e₃ = 0, so eᵢ² = 1 and eᵢ·eⱼ = −1/2; I = e₁∧e₂ and I² = −3/4 |
-| D² | −\|1 + ωx + ω²y\|² on half of the grades, and the same with ω and ω² exchanged on the other half |
-| D⁻¹ | D/D², whose residues are at x = y = 1 and at x = ω, y = ω², the two places where the bands touch. The mean of ½ ln(−D²) is 0.3230659472 |
+| Commutators | uv − vu = 0, h² = 1, hu − u⁻¹h = 0 and hv − v⁻¹h = 0; the third of a turn carries h to uh to vh |
+| Letters and I | letters on h, uh, vh: eᵢ² = 1, e₁ + e₂ + e₃ = 0, so eᵢeⱼ + eⱼeᵢ = −1; I = e₁∧e₂ and I² = −3/4 |
+| D² | ½(u + u⁻¹ + v + v⁻¹ + uv⁻¹ + u⁻¹v) − 3, and letters times the commutators u − u⁻¹, v − v⁻¹, uv⁻¹ − u⁻¹v |
+| D⁻¹ | −D(D² + a)/b, because D⁴ + aD² + b = 0, with a = 6 − u − u⁻¹ − v − v⁻¹ − uv⁻¹ − u⁻¹v and b = \|1 + ωu + ω²v\|² \|1 + ω²u + ωv\|² |
+| Numbers | the residues are where b = 0, the places where the bands touch; the mean of ½ ln(−D²) is 0.3230659472 |
 | Not from G | nothing |
 
 <img src="docs/figures/cards/graphene.svg" width="68%" alt="Graphene"> <img src="docs/figures/cards/field_w_graphene.svg" width="30%" alt="Q(ω)">
@@ -352,10 +359,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 8](docs/DERIVATIONS.md#8-vortex-lattice-of-a-superconductor) |
 |---|---|
-| Commutators | [X, Y] = Z for small translations, and Z commutes with both; on a character Z² = −B² |
-| Letters and I | e₁² = e₂² = 1, e₁·e₂ = 0; I² = −1; for three turns, the letters of the triangular drum |
-| D² | X² + Y² + IZ, with the values −2Bn for n = 0, 1, 2, … |
-| D⁻¹ | −D/2Bn for n ≥ 1. The residue at n = 0 is the pattern, Dψ = 0. The mean of \|ψ\|⁴ over the square of the mean of \|ψ\|² is Σ exp(−π\|g\|²/area): 1.1803405990 for the square and 1.1595952670 for the triangle |
+| Commutators | XY − YX = Z, and Z commutes with X and Y |
+| Letters and I | e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = 0; I = e₁e₂ and I² = −1 |
+| D² | X² + Y² + e₁e₂Z |
+| D⁻¹ | D/D². [D², [D², X]] = −4Z²X, so the values of D² lie at equal distances: −D² = 2Bn with Z² = −B² and n = 0, 1, 2, … |
+| Numbers | the residue at n = 0 is the pattern, Dψ = 0. The mean of \|ψ\|⁴ over the square of the mean of \|ψ\|² is 1.1803405990 for the square and 1.1595952670 for the triangle |
 | Not from G | the equation of the superconductor, which makes this ratio the quantity to be least; one unit of field for each vortex |
 
 <img src="docs/figures/cards/vortex.svg" width="79%" alt="Vortex Lattice of a Superconductor"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
@@ -376,10 +384,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 9](docs/DERIVATIONS.md#9-rock-salt) |
 |---|---|
-| Commutators | the small translations X, Y, W of space commute; the turns of the cube carry them into each other |
-| Letters and I | squares 1, products 0; I = e₁e₂e₃ and I² = −1 |
-| D² | X² + Y² + W² |
-| D⁻¹ | v/(4π\|v\|³), and (−D²)⁻¹ = 1/(4π\|v\|). The potential at one charge is Σ (−1)^(a+b+c)/\|g\| over g = (a, b, c) not 0, which is −1.7475645946 |
+| Commutators | XᵢXⱼ − XⱼXᵢ = 0 for three small motions; the quarter turns carry each to every other |
+| Letters and I | eᵢ² = 1 and eᵢeⱼ + eⱼeᵢ = 0; I = e₁e₂e₃ and I² = −1 |
+| D² | X₁² + X₂² + X₃² |
+| D⁻¹ | v/\|v\|³, with v the place |
+| Numbers | Σ (−1)^(a+b+c)/\|g\| over g = (a, b, c) not 0 is −1.7475645946 |
 | Not from G | the charges ±1; the sum has no closed form here |
 
 <img src="docs/figures/cards/rocksalt.svg" width="68%" alt="Rock Salt"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
@@ -398,10 +407,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 10](docs/DERIVATIONS.md#10-caesium-chloride) |
 |---|---|
-| Commutators | as for rock salt; the crystal is generated by the half translations v₁, …, v₄ along the diagonals of the cube, which commute, with v₁v₂v₃v₄ = 1 |
-| Letters and I | small translations: squares 1, products 0, I² = −1; the crystal: letters on v₁, v₁v₂, v₁v₂v₃ with squares 2 and products −1, 0, −1, I² = −4 |
-| D² | X² + Y² + W² in space |
-| D⁻¹ | v/(4π\|v\|³). The sum of ±1/\|g\| over the crystal, in units of the nearest distance, is −1.7626747731 |
+| Commutators | XᵢXⱼ − XⱼXᵢ = 0 for three small motions; the quarter turns carry each to every other |
+| Letters and I | eᵢ² = 1 and eᵢeⱼ + eⱼeᵢ = 0; I = e₁e₂e₃ and I² = −1 |
+| D² | X₁² + X₂² + X₃² |
+| D⁻¹ | v/\|v\|³, with v the place |
+| Numbers | the half translations along the diagonals of the cube commute, with v₁v₂v₃v₄ = 1, and change the sign of the charge; Σ ±1/\|g\| is −1.7626747731 in units of the nearest distance |
 | Not from G | the charges ±1; the sum has no closed form here |
 
 <img src="docs/figures/cards/caesium.svg" width="68%" alt="Caesium Chloride"> <img src="docs/figures/cards/field_caesium.svg" width="30%" alt="Q(ω), Q(i), Q(√−2), Q(√−11)">
@@ -422,10 +432,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 11](docs/DERIVATIONS.md#11-the-three-cubic-crystals) |
 |---|---|
-| Commutators | the translations commute; the turns of the cube carry x to the 3 edges, the 4 diagonals of the cube, or the 6 diagonals of the faces, each with its inverse |
-| Letters and I | simple: squares 1, products 0, I² = −1; body-centred: squares 2, products −1, 0, −1, I² = −4; face-centred: squares 3, products −1, I² = −16 |
-| D² | Σ − 6, Σ − 8 and Σ − 12 |
-| D⁻¹ | D/D². The coefficient of 1 in 6/(−D²), 8/(−D²) and 12/(−D²) is the mean over t of 6/agm(10 − 2cos t, 2 − 2cos t), 1/agm(1, \|sin t\|) and 12/agm(16, 8\|sin t\|): 1.516386, 1.393204 and 1.344661 |
+| Commutators | three translations commute; the turns of the cube carry x to the 3 edges, the 4 diagonals of the cube or the 6 diagonals of the faces |
+| Letters and I | eᵢ² = 1. Edges: every eᵢeⱼ + eⱼeᵢ = 0, I² = −1. Diagonals of the cube: −1, 0, −1, I² = −1/2. Diagonals of the faces: −2/3 each, I² = −16/27 |
+| D² | S − 6, ½(S − 8) and ⅓(S − 12), with S the sum of the neighbours |
+| D⁻¹ | D/D² |
+| Numbers | the coefficients of 1 in 6/(6 − S), 8/(8 − S) and 12/(12 − S) are 1.516386, 1.393204 and 1.344661 |
 | Not from G | nothing |
 
 <img src="docs/figures/cards/cubic.svg" width="100%" alt="The Three Cubic Crystals">
@@ -446,10 +457,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 12](docs/DERIVATIONS.md#12-checkerboard-of-charges) |
 |---|---|
-| Commutators | the small translations of space as for rock salt; the charges are carried by x and y with xyx⁻¹y⁻¹ = 1 and a quarter turn |
-| Letters and I | squares 1, products 0; I² = −1 for the three directions of space and for the two of the plane |
-| D² | X² + Y² + W² |
-| D⁻¹ | v/(4π\|v\|³). The potential at one charge is Σ (−1)^(a+b)/√(a² + b²) = −1.6155426267 |
+| Commutators | XᵢXⱼ − XⱼXᵢ = 0 for three small motions; the quarter turns carry each to every other |
+| Letters and I | eᵢ² = 1 and eᵢeⱼ + eⱼeᵢ = 0; I = e₁e₂e₃ and I² = −1 |
+| D² | X₁² + X₂² + X₃² |
+| D⁻¹ | v/\|v\|³, with v the place |
+| Numbers | Σ (−1)^(a+b)/\|g\| over the translations g = xᵃyᵇ of the plane, not 1, is −1.6155426267 |
 | Not from G | the charges ±1; the closed form of the sum needs the Frobenius step |
 
 <img src="docs/figures/cards/charges.svg" width="68%" alt="Checkerboard of Charges"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
@@ -468,10 +480,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 13](docs/DERIVATIONS.md#13-rock-salt-in-four-dimensions) |
 |---|---|
-| Commutators | four small translations commute; quarter turns carry each direction to every other |
-| Letters and I | squares 1, products 0; I = e₁e₂e₃e₄ and I² = 1 |
+| Commutators | XᵢXⱼ − XⱼXᵢ = 0 for four small motions; the quarter turns carry each to every other |
+| Letters and I | eᵢ² = 1 and eᵢeⱼ + eⱼeᵢ = 0; I = e₁e₂e₃e₄ and I² = 1 |
 | D² | X₁² + X₂² + X₃² + X₄² |
-| D⁻¹ | v/(2π²\|v\|⁴), and (−D²)⁻¹ = 1/(4π²\|v\|²). The sum of ±1/\|g\|² is −2.7725887222, which is −4 ln 2 |
+| D⁻¹ | v/\|v\|⁴ |
+| Numbers | Σ (−1)^(a+b+c+f)/\|g\|² over g not 0 is −2.7725887222, which is −4 ln 2 |
 | Not from G | the charges ±1; the proof of 4 ln 2 needs the Frobenius step |
 
 <img src="docs/figures/cards/rocksalt4.svg" width="100%" alt="Rock Salt in Four Dimensions">
@@ -491,10 +504,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 14](docs/DERIVATIONS.md#14-grids-of-resistors) |
 |---|---|
-| Commutators | xyx⁻¹y⁻¹ = 1; square: rxr⁻¹ = y and ryr⁻¹ = x⁻¹; triangular: rxr⁻¹ = y and ryr⁻¹ = (xy)⁻¹ |
-| Letters and I | square: squares 1, product 0, I² = −1; triangular, letters on x and xy: squares 2, product −1, I² = −3 |
-| D² | Σ − 4 and Σ − 6 |
-| D⁻¹ | D/D². The resistance to g is the coefficient of 1 in (2 − g − g⁻¹)/(−D²). Square: 1/2 to x and 2/π to xy. Triangular: 1/3 to x, 2√3/π − 2/3 to x²y and 8/3 − 4√3/π to x² |
+| Commutators | xy − yx = 0 and rx − yr = 0, with ry − x⁻¹r = 0 for the square and ry − x⁻¹y⁻¹r = 0 for the triangle |
+| Letters and I | square, letters on x and y: e₁e₂ + e₂e₁ = 0, I² = −1. Triangle, letters on x and xy: e₁e₂ + e₂e₁ = −1, I² = −3/4 |
+| D² | S − 4 and ½(S − 6), with S the sum of the neighbours |
+| D⁻¹ | D/D² |
+| Numbers | the resistance to g is the coefficient of 1 in (2 − g − g⁻¹)/(n − S), with n = 4 or 6. Square: 1/2 to x and 2/π to xy. Triangle: 1/3 to x, 2√3/π − 2/3 to xy⁻¹ and 8/3 − 4√3/π to x² |
 | Not from G | nothing; the resistance of one bond sets the scale |
 
 <img src="docs/figures/cards/resistors.svg" width="79%" alt="Grids of Resistors"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
@@ -513,10 +527,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 15](docs/DERIVATIONS.md#15-particle-on-a-ring-with-a-full-turn-of-value-c) |
 |---|---|
-| Commutators | small translations x(s)x(t) = x(s + t) with x(2π) = c, a number of size 1 |
-| Letters and I | e² = 1; I = e and I² = 1 |
-| D² | X² |
-| D⁻¹ | e/(1 − c⁻¹), the same number at every place. 2π times (−D²)⁻¹ at the source is 4π²/\|1 − c\|², which is 28.5668513429 for c⁵ = 1 with \|1 − c\|² = (5 − √5)/2 |
+| Commutators | xᴺ = c and xc − cx = 0, with N without bound |
+| Letters and I | e₁² = 1; I = e₁ and I² = 1 |
+| D² | x + x⁻¹ − 2 |
+| D⁻¹ | e₁·K + e₁∧xK, with K = (1 + x + … + xᴺ⁻¹)/(c − 1), because (x − 1)K = 1. There is no residue |
+| Numbers | 4π²/\|1 − c\|², which is 28.56685134 for c⁵ = 1 with \|1 − c\|² = (5 − √5)/2 |
 | Not from G | the value c of the full turn |
 
 <img src="docs/figures/cards/ring_a.svg" width="68%" alt="Particle on a Ring, with A = 1/5"> <img src="docs/figures/cards/field_5.svg" width="30%" alt="Q(√5)">
@@ -537,10 +552,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 16](docs/DERIVATIONS.md#16-slow-flow-past-a-cubic-array-of-spheres) |
 |---|---|
-| Commutators | as for rock salt |
-| Letters and I | squares 1, products 0; I² = −1 |
-| D² | X² + Y² + W² |
-| D⁻¹ | v/(4π\|v\|³). From −D²u + Dp = f and D·u = 0 the flow is u = −D⁻³(D∧f) = (f/r + v(v·f)/r³)/8π. The sum of 1/\|g\| over the array, less its mean, is −2.8372974795 |
+| Commutators | XᵢXⱼ − XⱼXᵢ = 0 for three small motions; the quarter turns carry each to every other |
+| Letters and I | eᵢ² = 1 and eᵢeⱼ + eⱼeᵢ = 0; I = e₁e₂e₃ and I² = −1 |
+| D² | X₁² + X₂² + X₃² |
+| D⁻¹ | v/\|v\|³, with v the place |
+| Numbers | from −D²u + Dp = f and D·u = 0, one force f gives u = ½(f/\|v\| + v(v·f)/\|v\|³); Σ 1/\|g\| over the array, less its mean, is −2.8372974795 |
 | Not from G | the condition D·u = 0, the equal forces and the spheres; the sum has no closed form here |
 
 <img src="docs/figures/cards/flow.svg" width="68%" alt="Slow Flow Past a Cubic Array of Spheres"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
@@ -563,10 +579,11 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 17](docs/DERIVATIONS.md#17-rotations-of-a-molecule) |
 |---|---|
-| Commutators | [X₁, X₂] = X₃, [X₂, X₃] = X₁ and [X₃, X₁] = X₂ for small rotations |
-| Letters and I | squares 1, products 0; I = e₁e₂e₃, I² = −1, and I commutes with every letter |
-| D² | ID − C, with C = −(X₁² + X₂² + X₃²) = l(l + 1) |
-| D⁻¹ | (I − D)/C, because D(I − D) = C. The values of −D² are l² and (l + 1)², and the card uses the grade 0 part C |
+| Commutators | X₁X₂ − X₂X₁ = X₃, X₂X₃ − X₃X₂ = X₁ and X₃X₁ − X₁X₃ = X₂ |
+| Letters and I | eᵢ² = 1 and eᵢeⱼ + eⱼeᵢ = 0; I = e₁e₂e₃, I² = −1, and I commutes with every letter |
+| D² | X₁² + X₂² + X₃² + e₁e₂X₃ − e₁e₃X₂ + e₂e₃X₁ = ID − C, with C = −(X₁² + X₂² + X₃²) |
+| D⁻¹ | (I − D)/C, because D(I − D) = C |
+| Numbers | C = l(l + 1), and the values of −D² are l² and (l + 1)²; the card uses the number part C |
 | Not from G | the moment of inertia, the temperature and the nuclear weights, so the shares of hydrogen are not derived |
 
 <img src="docs/figures/cards/molecule.svg" width="68%" alt="Molecule at a Half, a Third and a Quarter of a Turn"> <img src="docs/figures/cards/field_turns.svg" width="30%" alt="Q(i), Q(ω), Q(√−2)">
@@ -587,11 +604,12 @@ prime that splits or ramifies although no whole number of the field has it as no
 
 | From G to D⁻¹ | [Derivation 18](docs/DERIVATIONS.md#18-su3) |
 |---|---|
-| Commutators | [Eᵢⱼ, Eₖₗ] is Eᵢₗ when j = k, less Eₖⱼ when i = l; the 8 small motions are the sums of Eᵢⱼ in which E₁₁, E₂₂ and E₃₃ have coefficients that add to 0 |
-| Letters and I | G keeps one squared length on the 8 directions, so the letters have squares 1 and products 0; I² = 1 |
-| D² | C_T − 2C − 3, with C the value on the character and C_T its value on each part T of the states and letters taken together |
-| D⁻¹ | D/D². The values of −D² are 13/3, 7/3 and 1/3 on the character of dimension 3, and 9, 6, 3 and 1 on that of dimension 8. On the trivial character D = 0. The card uses the grade 0 part C, 4/3 and 3 |
-| Not from G | nothing; a factor ½ in C sets the scale |
+| Commutators | TᵢⱼTₖₗ − TₖₗTᵢⱼ is Tᵢₗ for j = k, less Tₖⱼ for i = l; the 8 small motions are combinations of the Tᵢⱼ ([all 28 commutators](docs/DERIVATIONS.md#18-su3)) |
+| Letters and I | for the generators Tᵢⱼ, T₁₁ − T₂₂ and T₂₂ − T₃₃, whose commutators are whole combinations of each other, I² = −1/3, and Q(√I²) = Q(ω) |
+| D² | −C + Σ eᵢeⱼ(XᵢXⱼ − XⱼXᵢ) over i < j = C′ − 2C − 3, with C = −Σ Xᵢ², and C′ the same number for the states and the letters taken together |
+| D⁻¹ | −D/(2C + 3 − C′) |
+| Numbers | the values of −D² are 13/3, 7/3 and 1/3 on the character of dimension 3, and 9, 6, 3 and 1 on that of dimension 8. On the trivial character D = 0. The card uses the number part C, 4/3 and 3 |
+| Not from G | nothing; half of each motion sets the scale |
 
 <img src="docs/figures/cards/su3.svg" width="68%" alt="SU(3)"> <img src="docs/figures/cards/field_w_su3.svg" width="30%" alt="Q(ω)">
 
@@ -666,11 +684,11 @@ The rule [A₁, A₂] = iA₃, in cyclic order, fixes the scale, because it hold
 | heat, rock salt, caesium chloride, flow | Poisson summation over the characters |
 | orbit, universe | Einstein's equation; for the universe also flat space, no radiation, and the measured Ωₘ, Ω_Λ and H₀ |
 
-| Prediction Made Before Its Check | Cases |
+| Prediction Made Before Its Check | Result |
 |---|---|
-| Q(ω) for the triangular grid of resistors | 20 of 20 resistances |
-| the fields of the cubic crystals at three further energies: Q(√−2), Q(ω), Q(√−7) | 3 of 3 |
-| no twist in the density of states of the square crystal, where both characters turn | 3 of 3 energies |
+| Q(ω) for the triangular grid of resistors | held: the resistances contain √3/π, where those of the square grid contain 1/π |
+| the fields of the cubic crystals at three further energies: Q(√−2), Q(ω), Q(√−7) | held at all three |
+| no twist in the density of states of the square crystal, where both characters turn | held at the energies 1, 2 and 3 |
 
 ## Systems Under Test
 
@@ -685,12 +703,12 @@ The groups are those of the computed systems.
 | | **Materials in Three Dimensions** | | | | |
 | 15 | Silicon | ∇ with the wells of the atoms | the measured band energies | the numbers of states | the energies |
 | | **Electromagnetism** | | | | |
-| 18 | Hydrogen atom | ∇ + A on a spinor, in the form of Hestenes | levels −1/2n² with n² states; the fine structure | both; 21 of 21 [published energies](https://arxiv.org/abs/1506.01885) from Z = 1 to 110, which contain √((j + ½)² − α²) | an L-function for the energies |
+| 18 | Hydrogen atom | ∇ + A on a spinor, in the form of Hestenes | levels −1/2n² with n² states; the fine structure | both, and the [published energies](https://arxiv.org/abs/1506.01885) from Z = 1 to 110, which contain √((j + ½)² − α²) | an L-function for the energies |
 | 20 | Photon | ∇ in four dimensions | k² = 0 with two states | both, from the action | a constant to compare with its L-function |
 | | **Nuclear** | | | | |
-| 19 | Oscillator in three dimensions, and bands of light nuclei | D on SU(3) | 1, 3, 6, 10 states per level; the band of ²⁰Ne | the levels, 7 of 7; Q(√2), Q(√5) and Q(√3) at a quarter, a fifth and a sixth of a turn; the spins of the band, 5 of 5 | a published value at a turn; the spacing of the band, 0 of 3 |
+| 19 | Oscillator in three dimensions, and bands of light nuclei | D on SU(3) | 1, 3, 6, 10 states per level; the band of ²⁰Ne | the levels; Q(√2), Q(√5) and Q(√3) at a quarter, a fifth and a sixth of a turn; the spins 0, 2, 4, 6 and 8 of the band | a published value at a turn; the spacing of the band, which the present form does not reproduce |
 | 21 | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | ζ(2g − 2) for SU(2) with g handles, 20 digits | the surface, which comes from topology |
-| 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², 7 of 7 groups | the sum over all fields |
+| 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², for n = 2 to 8 | the sum over all fields |
 
 A system moves to the cards above when its extension and L-function come from the characters and a known value is
 matched with no step open. Earlier results on some of these systems, obtained by counting on a mesh, are in
@@ -734,20 +752,20 @@ The rotations of spacetime and the rotations of SU(3) each give an extension of 
 
 The results are for one copy of the group. The full record is in the last section of [docs/RESULTS.md](docs/RESULTS.md).
 
-| Object | Rotations of SU(3), Q(ω) | Rotations of Spacetime, Q(i) | Cases, SU(3); Spacetime |
+| Object | Rotations of SU(3), Q(ω) | Rotations of Spacetime, Q(i) | Basis |
 |---|---|---|---|
 | Vacuum | √−3, the prime where the two roots coincide | 1 + i, the same | exact |
-| Gauge choices | rational numbers times the units | the same | 3,720 of 3,720 for each |
-| Energy D² | norm(β) − 1, for the character √−3 β | (norm − 1)/2 | 2,700 of 2,700; 4,050 of 4,050 |
+| Gauge choices | rational numbers times the units | the same | exact |
+| Energy D² | norm(β) − 1, for the character √−3 β | (norm − 1)/2 | exact |
 | First state above the vacuum | the gluon's character, D² = 3 | the bivector, D² = 2 | |
-| Sum of D over one class of characters | η(3z)⁸ | η(4z)⁶ | 2,500 of 2,500 terms each |
+| Sum of D over one class of characters | η(3z)⁸ | η(4z)⁶ | compared for the first 2,500 terms |
 
-| Further Result | Cases |
+| Further Result | Basis |
 |---|---|
-| Frobenius at p keeps ω for p = 1 and swaps it for p = 2 modulo 3, which gives ζ(s)L(s, χ₋₃) | 166 of 166 primes |
-| A wave on Q(i, ω) has three frequencies: j₄ (spacetime), j₃ (SU(3)) and N (stretch), with N + j₄ + j₃ even | 44 of 44 |
-| The two sums of D multiply, prime by prime, into one wave of Q(i, ω) | 365 of 365 primes |
-| The product of two characters shifts the whole number of one by the terms of the other | 625 of 625 pairs |
+| Frobenius at p keeps ω for p = 1 and swaps it for p = 2 modulo 3, which gives ζ(s)L(s, χ₋₃) | exact |
+| A wave on Q(i, ω) has three frequencies: j₄ (spacetime), j₃ (SU(3)) and N (stretch), with N + j₄ + j₃ even | a wave does not see the unit (1 + √3)/(1 + i); compared numerically |
+| The two sums of D multiply, prime by prime, into one wave of Q(i, ω) | compared at the primes from 5 to 2,500; not proved |
+| The product of two characters shifts the whole number of one by the terms of the other | the rule for products of characters |
 
 **A possible mass gap, by hand.** The vacuum is √−3 times 1, with D² = 1 − 1 = 0, and the gluon's character is √−3
 times 2, with D² = 4 − 1 = 3. Nothing lies between: no number of Q(ω) has norm 2, and norm 3 gives √−3 · √−3 = −3,

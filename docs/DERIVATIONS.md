@@ -1,455 +1,1212 @@
 # Derivations of the Computed Systems
 
-Each computed system of the [README](../README.md) is derived here from its generators and their commutators. The order is the same every time: the commutators, the products of the letters (the blades), the pseudoscalar I, and D⁻¹ in closed form.
-A constant is given when it follows from D⁻¹. The Frobenius step is not used, and it is treated as open in the last section.
-
-The document is written so that a reader can refute it. Every claim has a number, and the script tests each number:
+Each computed system of the [README](../README.md) is derived here from the commutators of its group G and the number d of directions. One program does it for all of them. It reads the commutators and d, and it writes out the letters, I, D, D² and D⁻¹.
 
 ```sh
-python3 experiments/mesh_lfunction/derivations.py          # 105 claims, about 6 seconds; the exit code is the number that failed
-python3 experiments/mesh_lfunction/derivations.py 5 6      # systems 5 and 6 only
-python3 experiments/mesh_lfunction/derivations.py break    # 8 copies with one ingredient changed in each
+python3 experiments/mesh_lfunction/derive.py                                 # every group; under a second
+python3 experiments/mesh_lfunction/derive.py graphene                        # one group
+python3 experiments/mesh_lfunction/derive.py --write docs/DERIVATIONS.md     # writes the blocks of section 3 again
 ```
 
-The script needs numpy and mpmath. It reads nothing from this repository and takes no published value as an input.
+The commutators are in [groups.txt](../experiments/mesh_lfunction/groups.txt), and a new system is a few lines in the same form. The program works in fractions. It multiplies out every equation for D² and D⁻¹ before it prints it, and it gives the reason when the commutators contradict each other or do not fix the letters.
 
-| Mark | Meaning | How It Is Refuted |
-|---|---|---|
-| exact | whole-number or fraction arithmetic in the group algebra, with D built from its definition | one coefficient that differs |
-| two ways | the closed form against a separate sum or integral | a difference beyond the digits shown |
-| compared | the value agrees with a known closed form that is not derived here | it is not counted as a derivation |
-| control | a wrong statement that has to fail | the control passes |
+The blocks in section 3 are the output of the program. The text under a block takes a number out of D⁻¹. A second script, which shares no code with the first, derives D and D² again and compares every number with a separate sum. The marks at the right of a line, such as 5.4, name its checks.
 
-The last command changes one ingredient at a time: x − 1 in both parts of D, a wrong product of letters, a missing sign in the outer product, xy = yx in place of xy = −yx, a wrong I², and three others. Each of the 8 changed copies fails at claims that use the ingredient.
-The algebra written out in the text and not covered by a claim number is meant to be checked by hand.
+```sh
+python3 experiments/mesh_lfunction/derivations.py        # every check; a few seconds
+python3 experiments/mesh_lfunction/derivations.py 6      # system 6 only
+python3 experiments/mesh_lfunction/derivations.py break  # one ingredient changed in each copy; every copy has to fail
+```
 
-## 1. What Is Assumed
+## 1. The Language
 
-| # | Assumption |
+| Object | Meaning |
 |---|---|
-| A1 | G is given by generators and relations. The generators are translations x, y, … and turns r. |
-| A2 | Each letter e multiplies by the geometric product, in which the square of a vector is a number. Then eᵢ∧ and eᵢ· obey eᵢ∧ eⱼ· + eⱼ· eᵢ∧ = eᵢ·eⱼ, and two of the same kind anticommute. |
-| A3 | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, one letter for each of d elements xᵢ. |
-| A4 | G keeps D². The turns carry the generator x to a set S of elements, its orbit, with u and u⁻¹ counted once. The number part (grade 0) of −D² is the sum of \|1 − u\|² over S, where \|1 − u\|² = (1 − u)(1 − u⁻¹) = 2 − u − u⁻¹. The factor 1 in front fixes the scale. |
-| A5 | On the characters used, every element of G keeps lengths. |
-| A6 | Where the translations can be as small as one likes, D is the limit of small x − 1, and xᵢ − 1 becomes a rate of change Xᵢ. |
+| G | Translations x, y, … or small motions X, Y, …, and turns r, with their commutators. With d, this is the only input. |
+| gh − hg | The commutator. It is 0 when g and h commute. |
+| eᵢ | One letter for each of d elements. The numbers eᵢeⱼ + eⱼeᵢ = 2 eᵢ·eⱼ are not chosen. G fixes them, up to one scale. |
+| e∧, e· | The two halves of multiplication by e, e = e∧ + e·. They satisfy eᵢ∧eⱼ∧ = −eⱼ∧eᵢ∧, eᵢ·eⱼ· = −eⱼ·eᵢ· and eᵢ·eⱼ∧ + eⱼ∧eᵢ· = the number eᵢ·eⱼ. |
+| I | The product of the letters, e₁∧e₂∧…. |
+| ⟨a⟩ | The coefficient of the element 1 in a. |
+| J | A number with J² = −1. On a state where x and x⁻¹ differ, it is (x − x⁻¹) divided by its size. |
 
-**The number i.** It is not put in. On a character with x ≠ x⁻¹, the element J = (x − x⁻¹)/|x − x⁻¹| commutes with the translations, and J² = −1 because (x − x⁻¹)² = x² + x⁻² − 2 = −|x − x⁻¹|². It is written i below. I is the product of the letters and is a different object.
+**The derivative.** It is the difference between the elements xᵢ and 1:
 
-## 2. Lemmas
+```
+D = Σ eᵢ∧(xᵢ − 1) + eᵢ·(1 − xᵢ⁻¹)          and for small motions, x = 1 + X,   D = Σ eᵢXᵢ
+```
 
-### L1. D² for Commuting Translations
+**The condition.** G keeps the number part of D²: r D² = D² r for every turn r. When G has no turns besides its own motions, these take their place.
 
-The terms eᵢ∧ eⱼ∧ and eᵢ· eⱼ· cancel in pairs, because the letters anticommute and the translations commute. The mixed terms give
+**The assumption.** Every element of G keeps lengths, so the reverse of x is x⁻¹, and the reverse of a small motion X is −X.
 
-D² = −Σ (eᵢ·eⱼ)(1 − xᵢ)(1 − xⱼ⁻¹).
+## 2. The Rules
 
-It is a number on every character and the same on all 2ᵈ grades (L1, exact, for letters with arbitrary products).
+**D².** Multiplying out D times D with the products of e∧ and e· gives, in every group,
 
-### L2. The Commutator Terms
+```
+D² = − Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ)                                             over all i, j
+     + Σ [ eᵢ∧eⱼ∧ (xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ· (xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]              over i < j
+     − Σ eᵢ∧eⱼ· (xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ)                                              over i ≠ j       R4
 
-When the translations do not commute, four terms are added:
+D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ)                                   small motions    R6
+```
 
-D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ_{i<j} eᵢ∧eⱼ∧ [xᵢ, xⱼ] + Σ_{i<j} eᵢ·eⱼ· [xᵢ⁻¹, xⱼ⁻¹] + Σ_{i≠j} eᵢ∧ eⱼ· [xⱼ⁻¹, xᵢ].
+The first sum is the number part. Everything else is a letter times a commutator, so D² is a number on every character when G commutes.
 
-This holds for xy = z yx with z free (L2, exact).
+**The letters.** The turns carry one element x to a set of elements, its neighbours. G keeps the number part only when every neighbour has the same coefficient in it and every other element has the coefficient 0. These are linear equations for the numbers eᵢ·eⱼ.
 
-### L3. The Blades Are Forced by the Orbit
+**The inverse.** D commutes with D², so an equation for D² with coefficients a, b that commute with G gives D⁻¹:
 
-For two elements u and v, (1 − u)(1 − v⁻¹) + (1 − v)(1 − u⁻¹) = |1 − u|² + |1 − v|² − |u − v|². Put into L1, this gives
+```
+D² holds no letter            D⁻¹ = D/D²
+D² = ID − C                   D(I − D) = C            D⁻¹ = (I − D)/C
+D⁴ + aD² + b = 0              D · D(D² + a) = −b      D⁻¹ = −D(D² + a)/b
+```
 
-−D² = Σ aᵢ |1 − uᵢ|² + Σ_{i<j} bᵢⱼ |uᵢ − uⱼ|², with bᵢⱼ = −eᵢ·eⱼ and aᵢ = Σⱼ eᵢ·eⱼ.
+A state with Dψ = 0 is a residue, and D⁻¹ is taken on the other states.
 
-The elements |1 − u|² for different u are independent, so A4 leaves no freedom:
+**The inverse in space.** The places sᵢ satisfy Xᵢsⱼ − sⱼXᵢ = 1 for i = j, and 0 otherwise. Let v = Σ sᵢeⁱ with eⁱ·eⱼ = 1 for i = j, and 0 otherwise. Then
 
-- eᵢ·eⱼ = −1 when uᵢuⱼ⁻¹ is in S, and 0 otherwise;
-- eᵢ² = the number of elements among 1 and the other uⱼ that differ from uᵢ by an element of S.
+```
+D|v|² − |v|²D = 2v,   so D acts on |v|ᵏ as k v|v|ᵏ⁻²                          R7
+D(v|v|⁻ᵈ) = d|v|⁻ᵈ − d vv|v|⁻ᵈ⁻² = 0 away from v = 0                          R8
+```
 
-The uᵢ are independent, so the elements uᵢ and uᵢuⱼ⁻¹ in the sum are all different, and the list of them has to hold the whole orbit. All such choices of d elements were enumerated, and I² does not depend on the choice.
-
-| Turns; Orbit S of x | d | Elements With Letters | Blades | I² | Choices With the Same I² |
-|---|---|---|---|---|---|
-| quarter turn: x, y | 2 | x, y | e₁² = e₂² = 1, e₁·e₂ = 0 | −1 | 12 of 12 |
-| three turns: x, y, xy | 2 | x, xy | e₁² = e₂² = 2, e₁·e₂ = −1 | −3 | 6 of 6 |
-| cube: x, y, w, the edges | 3 | x, y, w | squares 1, products 0 | −1 | 128 of 128 |
-| cube: v₁, v₂, v₃, v₄, the diagonals, with v₁v₂v₃v₄ = 1 | 3 | v₁, v₁v₂, v₁v₂v₃ | squares 2; e₁·e₂ = e₂·e₃ = −1, e₁·e₃ = 0 | −4 | 24 of 24 |
-| cube: the 6 diagonals of the faces | 3 | xy, xw, yw | squares 3, products −1 | −16 | 8 of 8 |
-
-I = e₁ ∧ … ∧ e_d. For d = 2, I² = (e₁·e₂)² − e₁²e₂². In general I² = (−1)^(d(d−1)/2) times the determinant of the table of products eᵢ·eⱼ. For three turns, dividing every letter by √2 gives e₁² = e₂² = 1, e₁·e₂ = −1/2 and I² = −3/4, the scale used in [CHAIN.md](CHAIN.md).
-
-Two wrong choices are kept as controls. Perpendicular letters on x and xy give a D² that the third of a turn changes. Letters on x and y at 120 degrees give the list x, y, xy⁻¹, which does not hold the orbit.
-
-### L4. The Inverse
-
-D² commutes with D, so D⁻¹ = D/D² wherever D² is not 0. With a number m, (D − m)⁻¹ = (D + m)/(D² − m²). The places where D² = 0 are the residues.
-
-For commuting translations −D² is 0 only on the character 1. Statements about D⁻¹ there are made on the other characters, and D⁻¹ is set to 0 on the character 1.
-
-### L5. The Inverse for Small Translations
-
-A4 gives D² = Σ Xᵢ² in perpendicular letters of length 1. All rotations of the d directions keep it, so its inverse at a distance v from the source is K = v f(|v|). Then D K = d·f + |v| f′, which is 0 away from the source only for f = c/|v|ᵈ. The factor c is fixed by one unit of source:
-
-**K = v/(S_d |v|ᵈ)**, with S_d the area of the unit sphere: 2, 2π, 4π, 2π² for d = 1, 2, 3, 4.
-
-The inverse of −D² is −ln|v|/2π for d = 2, 1/(4π|v|) for d = 3 and 1/(4π²|v|²) for d = 4.
-
-### L6. A Subgroup That Acts by a Sign
-
-If a subgroup W of G acts on the states by numbers χ(g), the inverse on those states is Σ χ(g) K(v − g v₀) over g in W.
-
-### L7. Two Means
-
-**One character.** Let λ + λ⁻¹ = A with 0 < λ < 1. Then 1/(A − y − y⁻¹) = Σ λ^|n| yⁿ/(λ⁻¹ − λ), so the coefficient of 1 is 1/√(A² − 4).
-
-**Two factors.** Let agm(a, b) be the common limit of the arithmetic and the geometric mean. For J(a, b) = ∫ dt/√((t² + a²)(t² + b²)) over the line, the substitution t → (t − ab/t)/2 gives J(a, b) = J((a + b)/2, √(ab)). At a = b = m the integral is π/m, so J(a, b) = π/agm(a, b). With t = tan(β/2),
-
-**mean over β of 1/√((A − B cos β)(C − D cos β)) = 1/agm(√((A − B)(C + D)), √((A + B)(C − D)))**.
-
-### L8. A Sum Over Elements Cut in Two
-
-On a circle the sum over the elements of a Gaussian equals the sum over the characters of a Gaussian, since both solve ∂f/∂t = X²f from the same source. Writing |g|^(−2s) as an integral over t and cutting it at t = 1 gives, for χ(g) = ±1 on whole vectors g of d directions,
-
-π^(−s)Γ(s) Σ χ(g)/|g|^(2s) = Σ_{g≠0} χ(g) Γ(s, π|g|²)/(π|g|²)ˢ + Σ_{k≠0} Γ(d/2 − s, π|k|²)/(π|k|²)^(d/2−s) − 1/s − [1/(d/2 − s) if χ = 1].
-
-Here k runs over the characters: whole vectors for χ = 1, and vectors with every entry half an odd number for χ(g) = (−1)^(sum of g). Both sums fall as exp(−π|g|²).
+So D⁻¹ is v/|v|ᵈ, in the unit in which this is the answer to one source.
 
 ## 3. The Systems
 
 ### 1. Ring of N Masses
 
-**Commutators.** One translation x with xᴺ = 1. A mirror carries x to x⁻¹. d = 1.
+The block is for N = 12. The same lines hold for every N, with n/N − (N − 1)/2N in K.
 
-**Blades and I.** The orbit is x alone, so e² = 1 and I = e, I² = 1.
+<!-- derive: Ring of 12 Masses -->
+```
+d = 1
 
-**D².** −D² = 2 − x − x⁻¹.
+Commutators
+  x¹² = 1
 
-**D⁻¹.** Let K = Σ (n/N − (N − 1)/2N) xⁿ, n = 0 to N − 1. In (x − 1) Σ n xⁿ every coefficient is −1 except that of 1, which is N − 1. So (x − 1)K = 1 − (1/N)Σ xⁿ, which is 1 on every character other than 1. Hence
+Neighbours of 1
+  x and its inverse
 
-**D⁻¹ = e·K + e∧ xK.** The coefficients are the places n/N on the ring, less their mean.
+Letters
+  e₁ on x
+  e₁² = 1
 
-**Constants.** The coefficient of xⁿ in 1/(−D²) is (N² − 1)/12N − n(N − n)/2N. The product of −D² over the characters other than 1 is N², since ∏(t − ζᵏ) = 1 + t + … + t^(N−1) is N at t = 1.
+I
+  I = e₁,   I² = 1
 
-**Not from G.** Nothing. Mass and spring set the scale. *Claims 1.1 to 1.3, exact.*
+D
+  D = e₁∧(x − 1) + e₁·(1 − x⁻¹)
+
+D²
+  D² = −e₁²(1 − x⁻¹)(1 − x)
+  number part
+    x + x⁻¹ − 2
+
+D⁻¹
+  D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = x + x⁻¹ − 2
+  In closed form:
+  (x − 1)(1 + x + … + x¹¹) = x¹² − 1 = 0
+  P = (1 + x + … + x¹¹)/12 has (x − 1)P = 0 and DP = 0. It is the residue.
+  K = Σ (n/12 − 11/24) xⁿ over n = 0, …, 11,   (x − 1)K = 1 − P
+  D⁻¹ = e₁·K + e₁∧xK,   D D⁻¹ = 1 − P
+```
+<!-- end -->
+
+The numbers. Let K̄ be K with x⁻¹ in place of x. Then ⟨KK̄⟩ = Σ (n/N − (N−1)/2N)² = (N² − 1)/12N. The product of −D² over the values of x other than 1 is N², because (xᴺ − 1)/(x − 1) is N at x = 1 (1.5).
+
+Not from G: nothing.
 
 ### 2. Square Drum
 
-**Commutators.** Small translations X, Y with [X, Y] = 0. A quarter turn carries X to Y and Y to −X. The four walls are mirrors. Two parallel mirrors make a translation by twice the side, 2π for the side π. d = 2.
+<!-- derive: Square Drum -->
+```
+d = 2
 
-**Blades and I.** e₁² = e₂² = 1, e₁·e₂ = 0, I = e₁e₂, I² = −1. A vector is v = s e₁ + t e₂ = e₁z = z̄e₁, with z = s + tI and z̄ = s − tI its mirror. Since |v|² = zz̄, the inverse of L5 is v/(2π|v|²) = (1/(2πz)) e₁.
+Commutators
+  XY − YX = 0
+  rX − Yr = 0
+  rY + Xr = 0
 
-**D⁻¹.** The state is 0 on a wall, so each mirror acts as −1. By L6 the inverse is the sum of 1/(2π(z − g w)) over the translations and the four images w, −w (sign +), w̄, −w̄ (sign −). Let P(z) = 1/z² + Σ (1/(z − λ)² − 1/λ²) over the translations λ ≠ 0. It is the sum over the translations of the rate of change
-of 1/z, with the sign changed. Then
+Letters
+  e₁ on X,   e₂ on Y
+  The turns keep one sum of products of two motions, up to scale. It is the number part of D²:
+  X² + Y²
+  e₁² = e₂² = 1
+  e₁e₂ + e₂e₁ = 0
 
-**(−D²)⁻¹ = −(1/2π) ln |(P(z) − P(w))/(P(z) − P(w̄))|**, and D⁻¹ = −D(−D²)⁻¹.
+I
+  I = e₁e₂,   I² = −1
 
-Proof. P takes each value twice in a cell, so the numerator is 0 only at ±w and the denominator only at ±w̄, which are the four images. On a wall, z and its mirror image differ by a translation or a sign, so P(z) is its own mirror, and real, there, the ratio has size 1, and the logarithm is 0.
+D
+  D = e₁X + e₂Y
 
-**Not from G.** That the walls act as −1. *Claim 2.1 exact; 2.2 to 2.4 two ways, against the images and against the sum over m² + n², 12 digits.*
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X² + Y²
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = X² + Y²
+```
+<!-- end -->
+
+The states. The walls a and b belong to G, with aX + Xa = 0, aY − Ya = 0, bX − Xb = 0 and bY + Yb = 0, and they act as −1. Two parallel walls give the translation by 2π, which is therefore (−1)(−1) = 1. So X = mJ and Y = nJ with whole m and n. If m = 0, the wall a changes nothing in ψ and ψ = aψ = −ψ = 0, so m and n start at 1.
+
+```
+−D² = m² + n² = (m + nI)(m − nI),   m, n = 1, 2, 3, …                        2.2
+```
+
+Not from G: that the walls act as −1.
 
 ### 3. Triangular Drum
 
-**Commutators.** Small translations X, Y with [X, Y] = 0, and a third of a turn r with r X r⁻¹ = Y, r Y r⁻¹ = −X − Y. The three walls are mirrors, at a triangle with side 1. d = 2.
+<!-- derive: Triangular Drum -->
+```
+d = 2
 
-**Blades and I.** From L3, e₁² = e₂² = 2 and e₁·e₂ = −1 on x and xy, so I² = −3. On the character (m, n) of the drum, −D² is m² + mn + n² up to scale.
+Commutators
+  XY − YX = 0
+  rX − Yr = 0
+  rY + Xr + Yr = 0
 
-**D⁻¹.** The mirrors make the translations Λ = I√3 · {a + bω}, with ω a third of a turn. The images of w are w, ωw, ω²w (sign +) and w̄, ωw̄, ω²w̄ (sign −). The rate of change P′ of the function P of Λ satisfies P′(ωz) = P′(z) and takes each value three times. By the argument of system 2,
+Letters
+  e₁ on X,   e₂ on Y
+  The turns keep one sum of products of two motions, up to scale. It is the number part of D²:
+  X² + XY + Y²
+  e₁² = e₂² = 1
+  e₁e₂ + e₂e₁ = 1
 
-**(−D²)⁻¹ = −(1/2π) ln |(P′(z) − P′(w))/(P′(z) − P′(w̄))|**.
+I
+  I = e₁∧e₂,   I² = −3/4
 
-**Not from G.** That the walls act as −1. *Claim 3.1 exact; 3.2 and 3.3 two ways, 11 digits.*
+D
+  D = e₁X + e₂Y
+
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X² + XY + Y²
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = X² + XY + Y²
+```
+<!-- end -->
+
+With e₁e₂ + e₂e₁ = 0 in place of 1, the turn does not keep D² (3.3, control).
+
+The states. The wall X → −X, Y → X + Y keeps D² as well (3.2). As for the square, X = mJ and Y = nJ with m, n from 1.
+
+```
+−D² = m² + mn + n² = (m − nω)(m − nω²),   m, n = 1, 2, 3, …                  3.4
+ω = −e₁e₂:   ω² + ω + 1 = 0
+```
+
+Not from G: that the walls act as −1.
 
 ### 4. Heat in a Ring
 
-**Commutators.** Small translations x(t) with x(s)x(t) = x(s + t) and x(2π) = 1. d = 1.
+This is system 1 with x = x(2π/N) and N without bound, so that X = (N/2π)(x − 1) and x(2π) = 1.
 
-**Blades and I.** e² = 1, I = e.
+<!-- derive: Heat in a Ring -->
+```
+d = 1
 
-**D⁻¹.** D = eX. The inverse rises by 1 at the source and falls evenly elsewhere, because the character 1 is removed:
+Commutators
+  X alone
 
-**D⁻¹ = e(1/2 − t/2π)** for 0 < t < 2π, the limit of system 1.
+Letters
+  e₁ on X
+  Every motion commutes with one sum of products of two motions, up to scale. It is the number part of D²:
+  X²
+  e₁² = 1
 
-Its value on the character k is e/(ik). Integrating once more with mean 0, (−D²)⁻¹ = π/6 − t/2 + t²/4π.
+I
+  I = e₁,   I² = 1
 
-**Constant.** 2π(−D²)⁻¹ at the source is **π²/3**. It is the sum of 1/k² over k ≠ 0, which is the excess heat at the source added over all time.
+D
+  D = e₁X
 
-**Not from G.** Nothing. The conductivity sets the scale. *Claims 4.1 and 4.2, two ways.*
+D²
+  number part
+    X²
+
+D⁻¹
+  D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = X²
+```
+<!-- end -->
+
+The equation (x − 1)K = 1 − P of system 1 becomes XK = 1 − P, with K = Σ (t/2π − ½) x(t) over the circle, and D⁻¹ = e₁K.
+
+The number. The sum of 1/|x − 1|² over the N − 1 values of x other than 1 is N⟨KK̄⟩ = (N² − 1)/12. In terms of X it is
+
+```
+(2π/N)² (N² − 1)/12  →  π²/3                                                 4.1
+```
+
+Not from G: nothing.
 
 ### 5. Electron in a Square Crystal
 
-**Commutators.** xyx⁻¹y⁻¹ = 1, r x r⁻¹ = y, r y r⁻¹ = x⁻¹. d = 2.
+<!-- derive: Electron in a Square Crystal -->
+```
+d = 2
 
-**Blades and I.** e₁² = e₂² = 1, e₁·e₂ = 0, I² = −1.
+Commutators
+  xy − yx = 0
+  rx − yr = 0
+  ry − x⁻¹ r = 0
 
-**D².** −D² = 4 − x − x⁻¹ − y − y⁻¹.
+Neighbours of 1
+  x, y, and their inverses. The turns carry them into each other.
 
-**D⁻¹.** Let E − 4 = m². By L4, 1/(E − 4 − D²) is the inverse of −D² with the energy added. L7 is used for y and then for x: the first gives 1/√((E − 2 − 2cos θ)(E + 2 − 2cos θ)), and the second gives
+Letters
+  e₁ on x,   e₂ on y
+  Coefficients in the number part of D². The neighbours have one and the same, and every other element has 0:
+    x      e₁² + e₁·e₂ = 1
+    y      e₁·e₂ + e₂² = 1
+    xy⁻¹   −e₁·e₂ = 0
+  e₁² = e₂² = 1
+  e₁e₂ + e₂e₁ = 0
 
-**coefficient of 1 = 1/agm(E, √(E² − 16))** for every E > 4.
+I
+  I = e₁e₂,   I² = −1
 
-**Constant.** At E = 5 it is 1/agm(5, 3) = 0.25404984002426.
+D
+  D = e₁∧(x − 1) + e₁·(1 − x⁻¹)
+    + e₂∧(y − 1) + e₂·(1 − y⁻¹)
 
-**Not from G.** The energy E. *Claims 5.1 and 5.2 exact; 5.3 two ways at E = 5, 6 and 9, against Σ C(2n, n)²/E^(2n+1), 14 digits.*
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    x + x⁻¹ + y + y⁻¹ − 4
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = x + x⁻¹ + y + y⁻¹ − 4
+```
+<!-- end -->
+
+The number. Let S = x + x⁻¹ + y + y⁻¹. With the energy E, 1/(E − 4 − D²) = 1/(E − S) = 1/E + S/E² + S²/E³ + …. Write x = uv and y = uv⁻¹ with uv − vu = 0.
+
+```
+S = (u + u⁻¹)(v + v⁻¹)                                                       5.2
+⟨S²ⁿ⟩ = C(2n, n)²:   1, 4, 36, 400, 4900, …                                   5.3
+⟨1/(E − S)⟩ = 1/E + 4/E³ + 36/E⁵ + 400/E⁷ + …
+            = 0.2540498400 at E = 5                                          5.4
+```
+
+Not from G: the energy E.
 
 ### 6. Square Crystal in Half a Unit of Field
 
-**Commutators.** xyx⁻¹y⁻¹ = −1, with the same quarter turn. X = x² and Y = y² commute with everything. d = 2.
+<!-- derive: Square Crystal in Half a Unit of Field -->
+```
+d = 2
 
-**Blades and I.** The grade 0 part of D² is that of system 5, so e₁² = e₂² = 1, e₁·e₂ = 0, I² = −1.
+Commutators
+  xy + yx = 0
+  rx − yr = 0
+  ry − x⁻¹ r = 0
 
-**D².** Write −D² = 4 − s + c, with s = x + x⁻¹ + y + y⁻¹ and c the commutator terms of L2. Every element in c is x^(±1)y^(±1) up to a sign, and it anticommutes with x and with y, so sc = −cs. Also c² = 4, and s² = 4 + T with T = X + X⁻¹ + Y + Y⁻¹. Therefore
+Neighbours of 1
+  x, y, and their inverses. The turns carry them into each other.
 
-(−D² − 4)² = 8 + T on all four grades.
+Letters
+  e₁ on x,   e₂ on y
+  Coefficients in the number part of D². The neighbours have one and the same, and every other element has 0:
+    x      e₁² + e₁·e₂ = 1
+    y      e₁·e₂ + e₂² = 1
+    xy⁻¹   e₁·e₂ = 0
+  e₁² = e₂² = 1
+  e₁e₂ + e₂e₁ = 0
 
-**D⁻¹.** With Q = −D² this reads Q(8 − Q) = 8 − T, so
+I
+  I = e₁e₂,   I² = −1
 
-**D⁻¹ = −D(8 + D²)/(8 − T)**.
+D
+  D = e₁∧(x − 1) + e₁·(1 − x⁻¹)
+    + e₂∧(y − 1) + e₂·(1 − y⁻¹)
 
-T is the sum of the neighbours of a square crystal with the translations X, Y, and 8 plays the part of E in system 5. The coefficient of 1 in 8 + D² is 4. Hence
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    x + x⁻¹ + y + y⁻¹ − 4
+  commutators
+    e₁∧e₂∧ (xy − yx)         = e₁∧e₂∧ 2xy
+    e₁·e₂· (x⁻¹y⁻¹ − y⁻¹x⁻¹) = e₁·e₂· 2x⁻¹y⁻¹
+    −e₁∧e₂· (xy⁻¹ − y⁻¹x)    = −e₁∧e₂· 2xy⁻¹
+    −e₂∧e₁· (yx⁻¹ − x⁻¹y)    = e₂∧e₁· 2x⁻¹y
 
-**coefficient of 1 in (−D²)⁻¹ = 4/agm(8, 4√3) = 0.536591003575**.
+D⁻¹
+  D² times D² holds nothing but D² and sums a, b that commute with G:
+  D⁴ + aD² + b = 0
+  a = 8
+  b = −x² − x⁻² − y² − y⁻² + 8
+  D · D(D² + a) = −b
+  D⁻¹ = −D(D² + a)/b
+```
+<!-- end -->
 
-No energy is put in. The inverse exists because the least −D² is 4 − 2√3, by the [proof of the gap](SEARCH.md#the-proof-of-the-cauchy-condition-25-december-2026).
+The number. Write b = 8 − T with T = x² + x⁻² + y² + y⁻². The equation for D² gives (−D²)⁻¹ = (D² + 8)/(8 − T). Here ⟨8 + D²⟩ = 4 (6.7), and T is the S of system 5 for the translations x² and y², which commute.
 
-**The number on the card.** It uses grade 0 alone, where s² = 4 + T. Then 1/(E − s) = (E + s)/(E² − 4 − T), and the coefficient of 1 is E/agm(E² − 4, √((E² − 4)² − 16)). At E = 3 it is 3/agm(5, 3) = 0.762149520073.
+```
+⟨(−D²)⁻¹⟩ = 4⟨1/(8 − T)⟩ = 4(1/8 + 4/8³ + 36/8⁵ + 400/8⁷ + …)
+          = 0.5365910036                                                     6.8
+```
 
-**Not from G.** Nothing for the first number. For the second, E = 3 and the choice of grade 0. *Claims 6.1 and 6.2 exact; 6.3 to 6.5 two ways.*
+No energy is put in. (D² + 4)² = 16 − b = 8 + T is at most 12, so the least −D² is 4 − 2√3 (6.5, 6.9).
+
+The card uses the number part alone, S − 4 with S as in system 5. Here S² = 4 + T (6.4), so ⟨1/(E − S)⟩ = E⟨1/(E² − 4 − T)⟩. At E = 3 this is 3⟨1/(5 − T)⟩ = 3 · 0.2540498400 = 0.7621495201.
+
+Not from G: E = 3, for the number on the card.
 
 ### 7. Graphene
 
-**Commutators.** The atoms are the elements of a group. Each atom has three neighbours, reached by the half turns h₁, h₂, h₃ about the middles of its three bonds:
+Three half turns h, uh, vh carry an atom to its three neighbours, and u, v are the translations.
 
-h₁² = h₂² = h₃² = 1, (h₁h₂h₃)² = 1, and a third of a turn carries h₁ → h₂ → h₃ → h₁.
+<!-- derive: Graphene -->
+```
+d = 2
 
-The half turns do not commute: h₁h₂h₁h₂ is the square of the translation h₁h₂. d = 2.
+Commutators
+  uv − vu = 0
+  h² = 1
+  hu − u⁻¹ h = 0
+  hv − v⁻¹ h = 0
+  rh − uhr = 0
+  ru − vu⁻¹ r = 0
+  rv − u⁻¹ r = 0
 
-**Blades and I.** The orbit has three elements and there are two directions. The third of a turn makes the three letters equal in length, with one common product c. In two directions e₁∧e₂∧e₃ = 0, so 1 − 3c² + 2c³ = (1 − c)²(1 + 2c) = 0. The root c = 1 has all the letters on one line. So c = −1/2, and e₁ + e₂ + e₃ = 0.
-I = e₁∧e₂ and I² = −3/4.
+Neighbours of 1
+  h, uh, vh. The turns carry them into each other.
 
-**D.** Since h⁻¹ = h, D = Σ Eᵢ(hᵢ − 1) with Eᵢ = eᵢ∧ − eᵢ·. The sum of the Eᵢ is 0, so D = E₁h₁ + E₂h₂ + E₃h₃. The rules of the letters give Eᵢ² = −1 and E₁E₂ + E₂E₁ = 1. Let ω = (E₁E₂)². Then ω² + ω + 1 = 0, E₁⁻¹E₂ = ω², E₁⁻¹E₃ = ω, and
+Letters
+  e₁ on h,   e₂ on uh,   e₃ on vh
+  The turns carry the 3 letters into each other and keep no direction, so e₁ + e₂ + e₃ = 0.
+  The product with e₁ gives 1 + 2 e₁·e₂ = 0.
+  e₁² = e₂² = e₃² = 1
+  e₁e₂ + e₂e₁ = e₁e₃ + e₃e₁ = e₂e₃ + e₃e₂ = −1
 
-**D = E₁(h₁ + ω²h₂ + ωh₃).**
+I
+  I = e₁∧e₂,   I² = −3/4
 
-**D².** With translations x and y of the crystal, −D² = |1 + ωx + ω²y|² on one half of the grades, and the same with ω and ω² exchanged on the other half. The number part alone is (9 − H²)/2, with H = h₁ + h₂ + h₃.
+D
+  D = e₁∧(h − 1) + e₁·(1 − h)
+    + e₂∧(uh − 1) + e₂·(1 − uh)
+    + e₃∧(vh − 1) + e₃·(1 − vh)
 
-**D⁻¹.** D⁻¹ = D/D² with this D². The residues sit where 1 + ωx + ω²y = 0. That happens at x = y = 1 and at x = ω, y = ω², which are the two places where the bands of graphene touch. They are zeros of D², with no energy put in.
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    (1/2)u + (1/2)u⁻¹ + (1/2)v + (1/2)v⁻¹ + (1/2)uv⁻¹ + (1/2)u⁻¹v − 3
+  commutators
+    e₁∧e₂∧ (huh − uhh)    = e₁∧e₂∧ (−u + u⁻¹)
+    e₁·e₂· (huh − uhh)    = e₁·e₂· (−u + u⁻¹)
+    −e₁∧e₂· (huh − uhh)   = −e₁∧e₂· (−u + u⁻¹)
+    −e₂∧e₁· (uhh − huh)   = −e₂∧e₁· (u − u⁻¹)
+    e₁∧e₃∧ (hvh − vhh)    = e₁∧e₃∧ (−v + v⁻¹)
+    e₁·e₃· (hvh − vhh)    = e₁·e₃· (−v + v⁻¹)
+    −e₁∧e₃· (hvh − vhh)   = −e₁∧e₃· (−v + v⁻¹)
+    −e₃∧e₁· (vhh − hvh)   = −e₃∧e₁· (v − v⁻¹)
+    e₂∧e₃∧ (uhvh − vhuh)  = e₂∧e₃∧ (uv⁻¹ − u⁻¹v)
+    e₂·e₃· (uhvh − vhuh)  = e₂·e₃· (uv⁻¹ − u⁻¹v)
+    −e₂∧e₃· (uhvh − vhuh) = −e₂∧e₃· (uv⁻¹ − u⁻¹v)
+    −e₃∧e₂· (vhuh − uhvh) = −e₃∧e₂· (−uv⁻¹ + u⁻¹v)
 
-**Constant.** The standard equation has the values |H| = |1 + x + y|. The change x → ωx, y → ω²y carries one into the other, so every mean over the characters is the same. The mean over y of ln|a + y| is ln max(|a|, 1), so
+D⁻¹
+  D² times D² holds nothing but D² and sums a, b that commute with G:
+  D⁴ + aD² + b = 0
+  a = −u − u⁻¹ − v − v⁻¹ − uv⁻¹ − u⁻¹v + 6
+  b = −u − u⁻¹ − v − v⁻¹ + u² − uv − uv⁻¹ + u⁻² − u⁻¹v − u⁻¹v⁻¹ + v² + v⁻² − u²v⁻¹ − uv⁻² − u⁻²v − u⁻¹v² + u²v⁻²
+      + u⁻²v² + 6
+  D · D(D² + a) = −b
+  D⁻¹ = −D(D² + a)/b
+```
+<!-- end -->
 
-**mean of ½ ln(−D²) = (1/π)∫₀^(2π/3) ln(2cos(a/2)) da = (1/π) Σ (−1)^(n+1) sin(2πn/3)/n² = 0.323065947219**.
+The factors. The two values of −D² at given u, v have the product b. With a number w that satisfies w² + w + 1 = 0, and the bar for u⁻¹, v⁻¹, w² in place of u, v, w,
 
-**Not from G.** Nothing for the number. Its reading as the entropy of dimers on the honeycomb is a theorem from outside. *Claims 7.1 to 7.4 exact; 7.5 on 100 of 100 characters; 7.6 two ways.*
+```
+b = f f̄ g ḡ,   f = 1 + wu + w²v,   g = 1 + w²u + wv                          7.9
+```
+
+Dψ = 0 needs f = 0 or g = 0. This happens at u = v = 1, at u = w, v = w² and at u = w², v = w. At u = v = 1 both vanish. No energy is put in.
+
+The number. The mean of ½ ln(−D²) is a quarter of the mean of ln b, so it is the mean of ln|1 + x + y| over numbers x, y of size 1. The mean over y of ln|a + y| is the larger of ln|a| and 0, which leaves the mean of ln|1 + x| where |1 + x| > 1.
+
+```
+(√3/2π)(1 + 1/2² − 1/4² − 1/5² + 1/7² + 1/8² − …) = 0.3230659472              7.8
+```
+
+Not from G: nothing.
 
 ### 8. Vortex Lattice of a Superconductor
 
-**Commutators.** Small translations with [X, Y] = Z, and Z commutes with both. By A5 the elements exp(tZ) keep lengths, so on a character Z² = −B² with B a real number, taken greater than 0. d = 2.
+<!-- derive: Vortex Lattice -->
+```
+d = 2
 
-**Blades and I.** e₁² = e₂² = 1, e₁·e₂ = 0 for the quarter turn, I = e₁e₂, I² = −1. For three turns the metric of system 3 is used.
+Commutators
+  XY − YX = Z
+  XZ − ZX = 0
+  YZ − ZY = 0
+  rX − Yr = 0
+  rY + Xr = 0
+  rZ − Zr = 0
 
-**D².** D² = X² + Y² + IZ. The element IZ/B squares to (−1)(−1) = 1, so it is ±1 on two halves of the grades. Let J = Z/B, with J² = −1, a = X − JY and a† = −X − JY. Then a†a = −(X² + Y²) − B and aa† − a†a = 2B, so a†a has the values 2Bn, n = 0, 1, 2, …. On the two halves −D² = 2Bn and 2B(n + 1).
+Letters
+  e₁ on X,   e₂ on Y
+  The turns keep one sum of products of two motions, up to scale. It is the number part of D²:
+  X² + Y²
+  e₁² = e₂² = 1
+  e₁e₂ + e₂e₁ = 0
 
-**D⁻¹.** D⁻¹ = −D/2Bn for n ≥ 1. At n = 0 there is a residue: the states with **aψ = 0**, which is Dψ = 0. The projection on them is the sum over all translations g of exp(−B|g|²/4) g, times B/2π.
+I
+  I = e₁e₂,   I² = −1
 
-**Constant.** Let the translations of a lattice Λ with area 2π/B commute and act on ψ by numbers of size 1. There is one such ψ. A wave exp(ik·v) restricted to the states with aψ = 0 is exp(−|k|²/4B) times the translation by |k|/B across k. For k in the dual of Λ that translation is in Λ. So the waves in |ψ|² have the sizes exp(−B|g|²/4), and
+D
+  D = e₁X + e₂Y
 
-**mean of |ψ|⁴ / (mean of |ψ|²)² = Σ exp(−π|g|²/area)** over g in Λ: 1.180340599016 for the quarter turn and 1.159595266964 for three turns.
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X² + Y²
+  commutators
+    e₁e₂ (XY − YX) = e₁e₂ Z
 
-**Not from G.** The equation of the superconductor, which makes this ratio the quantity to be least, and one unit of field for each cell. *Claim 8.1 exact; 8.2 and 8.3 two ways, with ψ built on a grid.*
+D⁻¹
+  D commutes with D², so D⁻¹ = D/D² wherever D² is not 0.
+  With [a, b] = ab − ba:
+  [D², X] = −2YZ
+  [D², [D², X]] = −4Z²X
+  So X changes the value of D² by a root of λ² = −4Z², and the values of D² lie at equal distances.
+```
+<!-- end -->
+
+The levels. Z is a number on the states. Lengths are kept, so Z = BJ, and λ = ±2B. Let a = X − JY and b = X + JY.
+
+```
+ab = X² + Y² + J(XY − YX) = X² + Y² − B
+ba = X² + Y² − J(XY − YX) = X² + Y² + B
+ab − ba = −2B                                                                8.2
+(e₁e₂J)² = 1,   so D² = ba where e₁e₂J = 1, and D² = ab where e₁e₂J = −1     8.3
+(ba)bⁿ − bⁿ(ba) = −2nB bⁿ                                                    8.4
+```
+
+Starting from aψ = 0, the values of −D² are 2nB with n = 0, 1, 2, ….
+
+```
+D⁻¹ = −D/2nB for n ≥ 1
+Dψ = 0 for n = 0:   aψ = 0, the pattern
+```
+
+The number. Let Λ be a crystal whose translations commute with X and Y and act on ψ by numbers of size 1. Its cell has the area 2π/B. A wave in |ψ|² acts on ψ as such a number times x(g) = exp(sX + tY), with g = (s, t) in Λ. Write sX + tY = αa + βb, so αβ = |g|²/4.
+
+```
+exp(αa + βb) = exp(βb) exp(αa) exp(−½αβ(ba − ab)) = exp(βb) exp(αa) exp(−B|g|²/4)
+```
+
+aψ = 0 removes exp(αa), and its reverse removes exp(βb). The wave therefore has the size exp(−B|g|²/4), and the sum of the squares is
+
+```
+mean of |ψ|⁴ / (mean of |ψ|²)² = Σ exp(−B|g|²/2) over g in Λ
+    quarter turn   1.1803405990
+    three turns    1.1595952670                                              8.5
+```
+
+Not from G: the equation of the superconductor, which asks for the least value of this ratio, and one unit of field for each vortex.
 
 ### 9. Rock Salt
 
-**Commutators.** Small translations X, Y, W of space, all commuting, and the 48 turns and mirrors of the cube. d = 3.
+<!-- derive: Space of Three Directions -->
+```
+d = 3
 
-**Blades and I.** Squares 1, products 0. I = e₁e₂e₃ and I² = −1.
+Commutators
+  X₁X₂ − X₂X₁ = 0
+  X₁X₃ − X₃X₁ = 0
+  X₂X₃ − X₃X₂ = 0
+  rX₁ − X₂r = 0
+  rX₂ + X₁r = 0
+  rX₃ − X₃r = 0
+  sX₁ − X₂s = 0
+  sX₂ − X₃s = 0
+  sX₃ − X₁s = 0
+  Xᵢsⱼ − sⱼXᵢ = 1 for i = j, and 0 otherwise
 
-**D⁻¹.** **K = v/(4π|v|³)**, and (−D²)⁻¹ = 1/(4π|v|).
+Letters
+  e₁ on X₁,   e₂ on X₂,   e₃ on X₃
+  The turns keep one sum of products of two motions, up to scale. It is the number part of D²:
+  X₁² + X₂² + X₃²
+  e₁² = e₂² = e₃² = 1
+  e₁e₂ + e₂e₁ = e₁e₃ + e₃e₁ = e₂e₃ + e₃e₂ = 0
 
-**Constant.** The translations of the crystal along the edges change the sign of the charge, so χ(g) = (−1)^(sum of g). By L6 the potential at one charge is Σ χ(g)/|g|, and by L8 with s = 1/2 it is −1.747564594633.
+I
+  I = e₁e₂e₃,   I² = −1
 
-This is a sum of the closed form over the crystal. No closed form for the sum follows from this derivation.
+D
+  D = e₁X₁ + e₂X₂ + e₃X₃
 
-**Not from G.** The charges ±1. *Claim 9.1 exact; 9.2 and 9.3 two ways, against cubes of charges, 6 digits.*
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X₁² + X₂² + X₃²
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = X₁² + X₂² + X₃²
+  On functions of the places, let v = Σ sᵢeⁱ with eⁱ·eⱼ = 1 for i = j and 0 otherwise:
+  |v|² = vv = s₁² + s₂² + s₃²
+  Dv = 3,   D|v|² = 2v
+  D(v/|v|³) = 3/|v|³ − 3vv/|v|⁵ = 0 away from v = 0
+  D⁻¹ = v/|v|³, up to the number that sets the size of one source
+```
+<!-- end -->
+
+The number. The translations of the crystal, g = (a, b, c) in whole numbers, act on the charges as (−1)^(a+b+c). With D⁻¹ = −D(1/|v|), the potential at one charge is the sum over G of that sign over |g|, taken over growing cubes:
+
+```
+Σ (−1)^(a+b+c)/|g| = −1.7475645946     over g ≠ 1                            9.2
+```
+
+Not from G: the charges ±1.
 
 ### 10. Caesium Chloride
 
-**Commutators.** The translations of space as in system 9. The crystal is generated by the four half translations v₁, …, v₄ along the diagonals of the cube, with v₁v₂v₃v₄ = 1. Each changes the sign of the charge, and four signs multiply to 1, as the relation requires. d = 3.
+D⁻¹ = v/|v|³ is that of system 9. The crystal is generated by the half translations along the four diagonals of the cube, whose own letters are in system 11:
 
-**Blades and I.** For the finite translations L3 gives squares 2, products −1, 0, −1 and I² = −4. For the small translations of space, squares 1, products 0 and I² = −1.
+```
+vᵢvⱼ − vⱼvᵢ = 0,   v₁v₂v₃v₄ = 1                                              10.1
+```
 
-**D⁻¹.** K = v/(4π|v|³), as in system 9.
+Each vᵢ changes the sign of the charge. This is allowed because (−1)⁴ = 1.
 
-**Constant.** The sum of ±1/|g| over the crystal, in units of the nearest distance √3/2, is −1.762674773071 by L8. No closed form for the sum follows from this derivation.
+```
+Σ ±1/|g| = −1.7626747731     in units of the nearest distance                10.2
+```
 
-**Not from G.** The charges ±1. *Claim 10.1 exact; 10.2 two ways, 5 digits. The cells of the comparison have the second moment 3/4, which shifts the potential inside by −(2π/3)(3/4) = −π/2, and this is taken off.*
+Not from G: the charges ±1.
 
 ### 11. The Three Cubic Crystals
 
-**Commutators.** Three commuting translations and the turns of the cube. The turns act on the generator in three ways, with the orbits of L3: the edges, the diagonals of the cube, and the diagonals of the faces. d = 3.
+**Edges of the cube.**
 
-**Blades and I.** From L3: I² = −1, −4 and −16.
+<!-- derive: Cubic Crystal, Edges -->
+```
+d = 3
 
-**D².** −D² = 6 − Σ, 8 − Σ and 12 − Σ, with Σ the sum of the neighbours. With p, q, r = 2cos α, 2cos β, 2cos γ, Σ is p + q + r, pqr and pq + qr + rp.
+Commutators
+  xy − yx = 0
+  xz − zx = 0
+  yz − zy = 0
+  rx − yr = 0
+  ry − x⁻¹ r = 0
+  rz − zr = 0
+  sx − ys = 0
+  sy − zs = 0
+  sz − xs = 0
 
-**D⁻¹.** L7 is used twice in each case. It leaves one mean over an angle t:
+Neighbours of 1
+  x, y, z, and their inverses. The turns carry them into each other.
 
-| Crystal | Coefficient of 1 in E/(−D²) | Value |
-|---|---|---|
-| simple, E = 6 | mean of 6/agm(10 − 2cos t, 2 − 2cos t) | 1.51638606 |
-| body-centred, E = 8 | mean of 1/agm(1, sin t) | 1.39320393 |
-| face-centred, E = 12 | mean of 12/agm(16, 8 sin t) | 1.34466118 |
+Letters
+  e₁ on x,   e₂ on y,   e₃ on z
+  Coefficients in the number part of D². The neighbours have one and the same, and every other element has 0:
+    x      e₁² + e₁·e₂ + e₁·e₃ = 1
+    y      e₁·e₂ + e₂² + e₂·e₃ = 1
+    z      e₁·e₃ + e₂·e₃ + e₃² = 1
+    xy⁻¹   −e₁·e₂ = 0
+    xz⁻¹   −e₁·e₃ = 0
+    yz⁻¹   −e₂·e₃ = 0
+  e₁² = e₂² = e₃² = 1
+  e₁e₂ + e₂e₁ = e₁e₃ + e₃e₁ = e₂e₃ + e₃e₂ = 0
 
-For the face-centred crystal the mean over r is 1/√((12 − pq)² − 4(p + q)²). Its two factors are (12 − 2p) − q(p + 2) and (12 + 2p) − q(p − 2), and L7 gives 1/agm(16, 8|sin α|).
+I
+  I = e₁e₂e₃,   I² = −1
 
-**Not from G.** Nothing. The value of E is where the inverse is taken without an added energy. The forms of these numbers in gamma functions are due to Watson (1939) and are not derived here. *Claims 11.1 to 11.3 exact; 11.4 to 11.6 two ways, 5 digits; 11.7 compared.*
+D
+  D = e₁∧(x − 1) + e₁·(1 − x⁻¹)
+    + e₂∧(y − 1) + e₂·(1 − y⁻¹)
+    + e₃∧(z − 1) + e₃·(1 − z⁻¹)
+
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    x + x⁻¹ + y + y⁻¹ + z + z⁻¹ − 6
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = x + x⁻¹ + y + y⁻¹ + z + z⁻¹ − 6
+```
+<!-- end -->
+
+**Diagonals of the cube.** The fourth diagonal is v₄⁻¹ = v₁v₂v₃.
+
+<!-- derive: Cubic Crystal, Diagonals of the Cube -->
+```
+d = 3
+
+Commutators
+  v₁v₂ − v₂v₁ = 0
+  v₁v₃ − v₃v₁ = 0
+  v₂v₃ − v₃v₂ = 0
+  rv₁ − v₂⁻¹ r = 0
+  rv₂ − v₁v₂v₃ r = 0
+  rv₃ − v₁⁻¹ r = 0
+  sv₁ − v₁s = 0
+  sv₂ − v₃s = 0
+  sv₃ − v₁⁻¹ v₂⁻¹ v₃⁻¹ s = 0
+
+Neighbours of 1
+  v₁, v₂, v₁v₂v₃, v₃, and their inverses. The turns carry them into each other.
+
+Letters
+  e₁ on v₁,   e₂ on v₁v₂,   e₃ on v₁v₂v₃
+  Coefficients in the number part of D². The neighbours have one and the same, and every other element has 0:
+    v₁       e₁² + e₁·e₂ + e₁·e₃ = 1/2
+    v₁v₂     e₁·e₂ + e₂² + e₂·e₃ = 0
+    v₁v₂v₃   e₁·e₃ + e₂·e₃ + e₃² = 1/2
+    v₂       −e₁·e₂ = 1/2
+    v₂v₃     −e₁·e₃ = 0
+    v₃       −e₂·e₃ = 1/2
+  e₁² = e₂² = e₃² = 1
+  e₁e₂ + e₂e₁ = e₂e₃ + e₃e₂ = −1
+  e₁e₃ + e₃e₁ = 0
+
+I
+  I = e₁∧e₂∧e₃,   I² = −1/2
+
+D
+  D = e₁∧(v₁ − 1) + e₁·(1 − v₁⁻¹)
+    + e₂∧(v₁v₂ − 1) + e₂·(1 − v₁⁻¹v₂⁻¹)
+    + e₃∧(v₁v₂v₃ − 1) + e₃·(1 − v₁⁻¹v₂⁻¹v₃⁻¹)
+
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    (1/2)v₁ + (1/2)v₁⁻¹ + (1/2)v₂ + (1/2)v₂⁻¹ + (1/2)v₃ + (1/2)v₃⁻¹ + (1/2)v₁v₂v₃ + (1/2)v₁⁻¹v₂⁻¹v₃⁻¹ − 4
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = (1/2)v₁ + (1/2)v₁⁻¹ + (1/2)v₂ + (1/2)v₂⁻¹ + (1/2)v₃ + (1/2)v₃⁻¹ + (1/2)v₁v₂v₃ + (1/2)v₁⁻¹v₂⁻¹v₃⁻¹ − 4
+```
+<!-- end -->
+
+**Diagonals of the faces.** With w₁ = xy, w₂ = xz and w₃ = yz, the other three are the quotients, such as w₁w₂⁻¹ = yz⁻¹.
+
+<!-- derive: Cubic Crystal, Diagonals of the Faces -->
+```
+d = 3
+
+Commutators
+  w₁w₂ − w₂w₁ = 0
+  w₁w₃ − w₃w₁ = 0
+  w₂w₃ − w₃w₂ = 0
+  rw₁ − w₃w₂⁻¹ r = 0
+  rw₂ − w₃r = 0
+  rw₃ − w₃w₁⁻¹ r = 0
+  sw₁ − w₃s = 0
+  sw₂ − w₁s = 0
+  sw₃ − w₂s = 0
+
+Neighbours of 1
+  w₁, w₂⁻¹w₃, w₃, w₁⁻¹w₂, w₁⁻¹w₃, w₂, and their inverses. The turns carry them into each other.
+
+Letters
+  e₁ on w₁,   e₂ on w₂,   e₃ on w₃
+  Coefficients in the number part of D². The neighbours have one and the same, and every other element has 0:
+    w₁       e₁² + e₁·e₂ + e₁·e₃ = 1/3
+    w₂       e₁·e₂ + e₂² + e₂·e₃ = 1/3
+    w₃       e₁·e₃ + e₂·e₃ + e₃² = 1/3
+    w₁⁻¹w₂   −e₁·e₂ = 1/3
+    w₁⁻¹w₃   −e₁·e₃ = 1/3
+    w₂⁻¹w₃   −e₂·e₃ = 1/3
+  e₁² = e₂² = e₃² = 1
+  e₁e₂ + e₂e₁ = e₁e₃ + e₃e₁ = e₂e₃ + e₃e₂ = −2/3
+
+I
+  I = e₁∧e₂∧e₃,   I² = −16/27
+
+D
+  D = e₁∧(w₁ − 1) + e₁·(1 − w₁⁻¹)
+    + e₂∧(w₂ − 1) + e₂·(1 − w₂⁻¹)
+    + e₃∧(w₃ − 1) + e₃·(1 − w₃⁻¹)
+
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    (1/3)w₁ + (1/3)w₁⁻¹ + (1/3)w₂ + (1/3)w₂⁻¹ + (1/3)w₃ + (1/3)w₃⁻¹ + (1/3)w₁w₂⁻¹ + (1/3)w₁w₃⁻¹ + (1/3)w₁⁻¹w₂ + (1/3)w₁⁻¹w₃
+    + (1/3)w₂w₃⁻¹ + (1/3)w₂⁻¹w₃ − 4
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = (1/3)w₁ + (1/3)w₁⁻¹ + (1/3)w₂ + (1/3)w₂⁻¹ + (1/3)w₃ + (1/3)w₃⁻¹ + (1/3)w₁w₂⁻¹ + (1/3)w₁w₃⁻¹ + (1/3)w₁⁻¹w₂
+         + (1/3)w₁⁻¹w₃ + (1/3)w₂w₃⁻¹ + (1/3)w₂⁻¹w₃ − 4
+```
+<!-- end -->
+
+The numbers. Let S be the sum of the n neighbours, inverses included. Then n/(n − S) = 1 + S/n + S²/n² + …, and ⟨Sᵏ⟩ is a whole number.
+
+```
+edges                    1, 0, 6,  0,  90, …      ⟨6/(6 − S)⟩   = 1.516386
+diagonals of the cube    1, 0, 8,  0, 216, …      ⟨8/(8 − S)⟩   = 1.393204
+diagonals of the faces   1, 0, 12, 48, 540, …     ⟨12/(12 − S)⟩ = 1.344661   11.5, 11.6
+```
+
+For the diagonals S = (u + u⁻¹)(v + v⁻¹)(w + w⁻¹), so ⟨S²ⁿ⟩ = C(2n, n)³ (11.7).
+
+Not from G: nothing.
 
 ### 12. Checkerboard of Charges
 
-**Commutators.** The small translations of space as in system 9. The charges are moved by the translations x and y of a plane, which commute and are carried into each other by a quarter turn. d = 3 for D, and 2 for the charges.
+D⁻¹ = v/|v|³ is that of system 9 (12.1). The charges are moved by the translations x, y of a plane, which commute and act as −1.
 
-**Blades and I.** As in system 9 for D, and as in system 5 for the plane.
+```
+Σ (−1)^(a+b)/|g| = −1.6155426267     over g = xᵃyᵇ ≠ 1                       12.2
+```
 
-**D⁻¹.** K = v/(4π|v|³).
-
-**Constant.** Σ (−1)^(s+t)/√(s² + t²) = −1.615542626713 by L8 with d = 2, s = 1/2. Its closed form needs the count of whole vectors of each length, which belongs to the Frobenius step.
-
-**Not from G.** The charges ±1. *Claims 12.1 and 12.2 two ways, 6 digits.*
+Not from G: the charges ±1.
 
 ### 13. Rock Salt in Four Dimensions
 
-**Commutators.** Four commuting small translations and the quarter turns that carry each direction to any other. d = 4.
+<!-- derive: Space of Four Directions -->
+```
+d = 4
 
-**Blades and I.** Squares 1, products 0. I = e₁e₂e₃e₄ and I² = 1.
+Commutators
+  X₁X₂ − X₂X₁ = 0
+  X₁X₃ − X₃X₁ = 0
+  X₁X₄ − X₄X₁ = 0
+  X₂X₃ − X₃X₂ = 0
+  X₂X₄ − X₄X₂ = 0
+  X₃X₄ − X₄X₃ = 0
+  rX₁ − X₂r = 0
+  rX₂ + X₁r = 0
+  rX₃ − X₃r = 0
+  rX₄ − X₄r = 0
+  sX₁ − X₂s = 0
+  sX₂ − X₃s = 0
+  sX₃ − X₄s = 0
+  sX₄ − X₁s = 0
+  Xᵢsⱼ − sⱼXᵢ = 1 for i = j, and 0 otherwise
 
-**D⁻¹.** **K = v/(2π²|v|⁴)**, and (−D²)⁻¹ = 1/(4π²|v|²).
+Letters
+  e₁ on X₁,   e₂ on X₂,   e₃ on X₃,   e₄ on X₄
+  The turns keep one sum of products of two motions, up to scale. It is the number part of D²:
+  X₁² + X₂² + X₃² + X₄²
+  e₁² = e₂² = e₃² = e₄² = 1
+  every eᵢeⱼ + eⱼeᵢ = 0
 
-**Constant.** Σ (−1)^(sum of g)/|g|² = −2.772588722240 by L8 with s = 1. It equals −4 ln 2, and the proof needs the count of whole vectors of each length.
+I
+  I = e₁e₂e₃e₄,   I² = 1
 
-**Not from G.** The charges ±1. *Claim 13.1 exact; 13.2 and 13.3 two ways, 5 digits; 13.4 compared.*
+D
+  D = e₁X₁ + e₂X₂ + e₃X₃ + e₄X₄
+
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X₁² + X₂² + X₃² + X₄²
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = X₁² + X₂² + X₃² + X₄²
+  On functions of the places, let v = Σ sᵢeⁱ with eⁱ·eⱼ = 1 for i = j and 0 otherwise:
+  |v|² = vv = s₁² + s₂² + s₃² + s₄²
+  Dv = 4,   D|v|² = 2v
+  D(v/|v|⁴) = 4/|v|⁴ − 4vv/|v|⁶ = 0 away from v = 0
+  D⁻¹ = v/|v|⁴, up to the number that sets the size of one source
+```
+<!-- end -->
+
+The number, with D⁻¹ = −½D(1/|v|²):
+
+```
+Σ (−1)^(a+b+c+f)/|g|² = −2.7725887222     over g ≠ 1                         13.2
+```
+
+Not from G: the charges ±1.
 
 ### 14. Grids of Resistors
 
-**Commutators.** Those of system 5 for the square. For the triangle, xy = yx, r x r⁻¹ = y, r y r⁻¹ = (xy)⁻¹. d = 2.
+The square is the group of system 5 (14.1). The triangle has a third of a turn.
 
-**Blades and I.** Square: squares 1, product 0, I² = −1. Triangle: squares 2, product −1, I² = −3.
+<!-- derive: Triangular Grid -->
+```
+d = 2
 
-**D².** −D² = 4 − Σ and 6 − Σ.
+Commutators
+  xy − yx = 0
+  rx − yr = 0
+  ry − x⁻¹ y⁻¹ r = 0
 
-**D⁻¹.** The resistance between 1 and g is the coefficient of 1 in (2 − g − g⁻¹)/(−D²). From the equation (−D²)G = 1, the sum of R(gu) − R(g) over the neighbours u is 2 at g = 1 and 0 elsewhere.
+Neighbours of 1
+  x, y, xy, and their inverses. The turns carry them into each other.
 
-**Constants.**
+Letters
+  e₁ on x,   e₂ on xy
+  Coefficients in the number part of D². The neighbours have one and the same, and every other element has 0:
+    x    e₁² + e₁·e₂ = 1/2
+    xy   e₁·e₂ + e₂² = 1/2
+    y    −e₁·e₂ = 1/2
+  e₁² = e₂² = 1
+  e₁e₂ + e₂e₁ = −1
 
-| Resistance To | Derivation | Value |
-|---|---|---|
-| x, square | the four neighbours are carried into each other, and 4R = 2 | 1/2 |
-| xy, square | with xy = u² and xy⁻¹ = v², −D² = 4 − 4cos α cos β and 2 − u² − u⁻² = 4sin²α. The mean over β is 4sin²α/√(16 − 16cos²α) = \|sin α\| | 2/π |
-| x, triangle | six neighbours, and 6R = 2 | 1/3 |
-| x²y, triangle | with c = cos φ, the mean over the second angle leaves the mean over φ of (2 − c² − \|sin φ\|√(4 − c²))/c², whose antiderivative is 2tan φ − φ − √(4 − c²)/c − arcsin(c/2) | 2√3/π − 2/3 |
-| x², triangle | the rule at g = x: 0 + R(x²) + 2R(x) + 2R(x²y) = 6R(x) | 8/3 − 4√3/π |
+I
+  I = e₁∧e₂,   I² = −3/4
 
-**Not from G.** Nothing. The resistance of one bond sets the scale. *Claims 14.1 and 14.2 exact; 14.3 to 14.7 two ways, 10 digits.*
+D
+  D = e₁∧(x − 1) + e₁·(1 − x⁻¹)
+    + e₂∧(xy − 1) + e₂·(1 − x⁻¹y⁻¹)
+
+D²
+  D² = −Σ (eᵢ·eⱼ)(1 − xⱼ⁻¹)(1 − xᵢ) + Σ [ eᵢ∧eⱼ∧(xᵢxⱼ − xⱼxᵢ) + eᵢ·eⱼ·(xᵢ⁻¹xⱼ⁻¹ − xⱼ⁻¹xᵢ⁻¹) ]
+       − Σ eᵢ∧eⱼ·(xᵢxⱼ⁻¹ − xⱼ⁻¹xᵢ), the second sum over i < j and the third over i ≠ j
+  number part
+    (1/2)x + (1/2)x⁻¹ + (1/2)y + (1/2)y⁻¹ + (1/2)xy + (1/2)x⁻¹y⁻¹ − 3
+  commutators
+    every one is 0
+
+D⁻¹
+  Every commutator is 0, so D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = (1/2)x + (1/2)x⁻¹ + (1/2)y + (1/2)y⁻¹ + (1/2)xy + (1/2)x⁻¹y⁻¹ − 3
+```
+<!-- end -->
+
+The letters on x and y instead give the neighbours x, y and xy⁻¹, which the turn does not carry into each other (14.3, control).
+
+The resistance to g is R(g) = ⟨(2 − g − g⁻¹)/(n − S)⟩, with n = 4 or 6. This is (2 − g − g⁻¹) times (−D²)⁻¹, up to the scale of D².
+
+```
+square     R(x) + R(y) = ⟨(4 − S)/(4 − S)⟩ = 1,  R(x) = R(y):       R(x) = 1/2     14.6
+triangle   R(x) + R(y) + R(xy) = 1, all three equal:                R(x) = 1/3     14.8
+triangle   Σ over the six neighbours u of R(xu) − R(x) is 0:
+           R(1) + 2R(x) + 2R(xy⁻¹) + R(x²) = 6R(x)                                  
+```
+
+With x = uv, y = uv⁻¹, p = u + u⁻¹ and q = v + v⁻¹, the two that are left are means over one number u of size 1:
+
+```
+square     R(xy)   = ⟨(4 − p²)/(4 − pq)⟩ = mean of ½√(4 − p²) = 2/π                14.7
+triangle   6 − S = 8 − p² − pq,   2 − xy⁻¹ − x⁻¹y = 4 − q²                         14.4
+           (8 − p²)² − 4p² = (16 − p²)(4 − p²)                                     14.5
+           R(xy⁻¹) = mean of (8 − p² − √((16 − p²)(4 − p²)))/p² = 2√3/π − 2/3      14.9
+           R(x²)   = 4R(x) − 2R(xy⁻¹) = 8/3 − 4√3/π                                14.10
+```
+
+Not from G: nothing.
 
 ### 15. Particle on a Ring, With a Full Turn of Value c
 
-**Commutators.** Small translations x(t) with x(2π) = c, a number of size 1. d = 1.
+The block cuts the circle into 5 parts. The same lines hold for every number N of parts. The value c is a number of size 1 other than 1.
 
-**Blades and I.** e² = 1, I = e.
+<!-- derive: Ring With a Full Turn c -->
+```
+d = 1
 
-**D⁻¹.** D = eX. The inverse is constant away from the source and rises by 1 there. After a full turn it is multiplied by c, so a constant κ has κ − κ/c = 1, and
+Commutators
+  x⁵ = c
+  xc − cx = 0
 
-**D⁻¹ = e/(1 − c⁻¹)**, one number at every place.
+Neighbours of 1
+  x and its inverse
 
-**Constant.** (−D²)⁻¹ is a straight line α + βt with β(1 − c⁻¹) = −1 and α + 2πβ = cα. So α = 2π/|1 − c|², and
+Letters
+  e₁ on x
+  e₁² = 1
 
-**2π(−D²)⁻¹ at the source = 4π²/|1 − c|²**, the sum of 1/(k + a)² over whole k for c = exp(2πia).
+I
+  I = e₁,   I² = 1
 
-For c⁵ = 1, |1 − c|² = 2 − c − c⁻¹ is a root of u² − 5u + 5 = 0, which is (5 − √5)/2 or (5 + √5)/2.
+D
+  D = e₁∧(x − 1) + e₁·(1 − x⁻¹)
 
-**Not from G.** The value c of the full turn, 1/5 of a unit on the card. *Claims 15.1 to 15.3, two ways, 12 digits.*
+D²
+  D² = −e₁²(1 − x⁻¹)(1 − x)
+  number part
+    x + x⁻¹ − 2
+
+D⁻¹
+  D² holds no letter and commutes with G:
+  D⁻¹ = D/D²,   D² = x + x⁻¹ − 2
+  In closed form:
+  (x − 1)(1 + x + … + x⁴) = x⁵ − 1 = c − 1
+  K = (1 + x + … + x⁴)/(c − 1),   (x − 1)K = 1
+  D⁻¹ = e₁·K + e₁∧xK,   D D⁻¹ = 1
+```
+<!-- end -->
+
+There is no residue. The coefficients of K are one number, 1/(c − 1), at every place.
+
+The number. The sum of 1/|x − 1|² over the N values of x is N⟨KK̄⟩ = N²/|1 − c|² (15.2). For small motions it is multiplied by (2π/N)², and N drops out: 4π²/|1 − c|².
+
+```
+c⁵ = 1:   1 + c + c² + c³ + c⁴ = 0
+u = |1 − c|² = 2 − c − c⁻¹:   u² − 5u + 5 = 0,   u = ½(5 ∓ √5)               15.3
+4π²/u = 28.56685134 for the smaller u                                        15.4
+```
+
+Not from G: the value c.
 
 ### 16. Slow Flow Past a Cubic Array of Spheres
 
-**Commutators.** Those of system 9. d = 3.
+D⁻¹ = v/|v|³ is that of system 9 (16.1). The flow u and the force f are vectors, with −D²u + Dp = f and D·u = 0.
 
-**Blades and I.** Squares 1, products 0, I² = −1.
+One source f at v = 0:
 
-**D⁻¹.** The flow u and the force f are vectors, with −D²u + Dp = f and D·u = 0. Taking D· gives p = D⁻²(D·f). Since f = D⁻¹(D·f + D∧f), what is left is f − Dp = D⁻¹(D∧f), and
+```
+D(v·f/|v|)   = f/|v| − v(v·f)/|v|³
+D²(v·f/|v|)  = −2 v·f/|v|³ = −2p,   p = v·f/|v|³
+u            = f/|v| − ½D(v·f/|v|) = ½(f/|v| + v(v·f)/|v|³)
+D²u          = −½D(−2p) = Dp   away from v = 0
+D·u          = −p + p = 0                                                    16.2
+```
 
-**u = −D⁻³(D∧f)**.
+The mean over the turns of the cube carries v(v·f) to ⅓|v|²f (16.3), so u becomes ⅔ f/|v|.
 
-With (−D²)⁻¹ = 1/(4πr) and (−D²)⁻² = −r/8π, this is u = (f/r + v(v·f)/r³)/8π.
+```
+Σ 1/|g| over g ≠ 1, less its mean = −2.8372974795                            16.4
+```
 
-**Constant.** The turns of the cube average v(v·f)/r³ to f/(3r), so each sphere acts as f/(6πr). The sum over the array, less its mean, is 1/a − ξ for a small sphere of radius a, in units of the spacing, with ξ = 2.837297479481 by L8. No closed form for the sum follows from this derivation.
-
-**Not from G.** The condition D·u = 0, the equal forces, and the spheres. *Claims 16.1 to 16.4, two ways; the last to 5 digits, with the shift −π/3 of the comparison cells taken off.*
+Not from G: the condition D·u = 0, the equal forces, and the spheres.
 
 ### 17. Rotations of a Molecule
 
-**Commutators.** Three small rotations with [X₁, X₂] = X₃, [X₂, X₃] = X₁, [X₃, X₁] = X₂. d = 3.
+<!-- derive: Rotations -->
+```
+d = 3
 
-**Blades and I.** Conjugation by X₃ carries X₁ to X₂ and X₂ to −X₁, so the squares are equal and the products are 0. The scale is 1. I = e₁e₂e₃, I² = −1, and I commutes with every letter. X₁² + X₂² + X₃² commutes with the rotations, and it is −C on an irreducible character.
+Commutators
+  X₁X₂ − X₂X₁ = X₃
+  X₂X₃ − X₃X₂ = X₁
+  X₃X₁ − X₁X₃ = X₂
 
-**D².** For small rotations the outer and inner parts join, and D = Σ eᵢXᵢ. The cross terms are e₁e₂[X₁, X₂] and its cycles. With e₁e₂ = I e₃ they add to I D. So
+Letters
+  e₁ on X₁,   e₂ on X₂,   e₃ on X₃
+  Every motion commutes with one sum of products of two motions, up to scale. It is the number part of D²:
+  X₁² + X₂² + X₃²
+  e₁² = e₂² = e₃² = 1
+  e₁e₂ + e₂e₁ = e₁e₃ + e₃e₁ = e₂e₃ + e₃e₂ = 0
 
-D² − I D + C = 0.
+I
+  I = e₁e₂e₃,   I² = −1
 
-**D⁻¹.** The equation gives it at once:
+D
+  D = e₁X₁ + e₂X₂ + e₃X₃
 
-**D⁻¹ = (I − D)/C.**
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X₁² + X₂² + X₃²
+  commutators
+    e₁e₂ (X₁X₂ − X₂X₁) = e₁e₂ X₃
+    e₁e₃ (X₁X₃ − X₃X₁) = −e₁e₃ X₂
+    e₂e₃ (X₂X₃ − X₃X₂) = e₂e₃ X₁
 
-**The levels.** (D − I/2)² = −(C + 1/4). On the character with top number l, the values of iX₃ run from −l to l. The top state ψ has (iX₁ − X₂)ψ = 0, which gives C = l² + l. So C + 1/4 = (l + 1/2)², the values of D are −lI and (l + 1)I, and −D² is l² or (l + 1)². The two values of D differ by (2l + 1)I, and 2l + 1 is the number of states.
+D⁻¹
+  I commutes with every letter, and the commutators add up to ID.
+  C = −X₁² − X₂² − X₃² commutes with G.
+  D² = ID − C
+  D(I − D) = C
+  D⁻¹ = (I − D)/C
+```
+<!-- end -->
 
-**Not from G.** The moment of inertia, the temperature and the weights 1 and 3 of the nuclei. The shares of the two kinds of hydrogen on the card use all three, so they are not derived here. *Claims 17.1 and 17.2 exact, with a control; 17.3 to 17.5 two ways, l = 0 to 8.*
+The levels. Let M = X₁ + JX₂.
+
+```
+X₃M − MX₃ = −JM                    so M raises JX₃ by 1
+(X₁ − JX₂)M = X₁² + X₂² + JX₃                                                17.5
+Mψ = 0, JX₃ψ = lψ:   0 = −C + l² + l,   C = l(l + 1)
+(D − ½I)² = −C − ¼ = −(l + ½)²,   −D² = l² or (l + 1)²
+```
+
+The card uses the number part, C.
+
+Not from G: the moment of inertia, the temperature, and the weights 1 and 3 of the nuclei. The shares of the two kinds of hydrogen use them, so they are not derived.
 
 ### 18. SU(3)
 
-**Commutators.** Let E_ij, i, j = 1, 2, 3, have [E_ij, E_kl] = E_il when j = k, less E_kj when i = l. The combinations with ΣE_ii = 0 are the 8 small motions X_a, with [X_a, X_b] = Σ f_abc X_c. d = 8.
+Let Tᵢⱼ carry the state j to the state i, with
 
-**Blades and I.** Exactly one squared length on the 8 directions is kept by G, so 8 letters can be taken perpendicular and of length 1. I is the product of the 8 letters, and I² = (−1)²⁸ = 1.
+```
+TᵢⱼTₖₗ − TₖₗTᵢⱼ = Tᵢₗ for j = k,  less Tₖⱼ for i = l                          18.1
+```
 
-**The scale and C.** Let C = ½(Σ E_ij E_ji − ⅓(Σ E_ii)²). On three states Σ E_ij E_ji is 3, so C = ½(3 − ⅓) = 4/3. On the 8 motions themselves, Σ [E_ij, [E_ji, E₁₃]] = 6E₁₃, so C = 3. The factor ½ is the choice of scale.
+The 8 small motions are Xₖ = Tᵢⱼ − Tⱼᵢ and Yₖ = J(Tᵢⱼ + Tⱼᵢ) for ij = 12, 23, 13, with H₁ = J(T₁₁ − T₂₂) and H₂ = J(T₂₂ − T₃₃).
 
-**D².** The products S_c = −¼ Σ f_cab e_a e_b turn the letters as X_c turns the motions, and they have the value C = 3. The cross terms of D² are −2 Σ S_c X_c. Completing the square with X + S, which has the value C_T,
+<!-- derive: SU(3) -->
+```
+d = 8
 
-**−D² = 2C + 3 − C_T.**
+Commutators
+  X₁X₂ − X₂X₁ = X₃
+  X₁X₃ − X₃X₁ = −X₂
+  X₁Y₁ − Y₁X₁ = 2H₁
+  X₁Y₂ − Y₂X₁ = Y₃
+  X₁Y₃ − Y₃X₁ = −Y₂
+  X₁H₁ − H₁X₁ = −2Y₁
+  X₁H₂ − H₂X₁ = Y₁
+  X₂X₃ − X₃X₂ = X₁
+  X₂Y₁ − Y₁X₂ = −Y₃
+  X₂Y₂ − Y₂X₂ = 2H₂
+  X₂Y₃ − Y₃X₂ = Y₁
+  X₂H₁ − H₁X₂ = Y₂
+  X₂H₂ − H₂X₂ = −2Y₂
+  X₃Y₁ − Y₁X₃ = −Y₂
+  X₃Y₂ − Y₂X₃ = Y₁
+  X₃Y₃ − Y₃X₃ = 2H₁ + 2H₂
+  X₃H₁ − H₁X₃ = −Y₃
+  X₃H₂ − H₂X₃ = −Y₃
+  Y₁Y₂ − Y₂Y₁ = −X₃
+  Y₁Y₃ − Y₃Y₁ = −X₂
+  Y₁H₁ − H₁Y₁ = 2X₁
+  Y₁H₂ − H₂Y₁ = −X₁
+  Y₂Y₃ − Y₃Y₂ = X₁
+  Y₂H₁ − H₁Y₂ = −X₂
+  Y₂H₂ − H₂Y₂ = 2X₂
+  Y₃H₁ − H₁Y₃ = X₃
+  Y₃H₂ − H₂Y₃ = X₃
+  H₁H₂ − H₂H₁ = 0
 
-**D⁻¹.** D⁻¹ = D/D², one number on each part T of the states and letters taken together:
+Letters
+  e₁ on X₁,   e₂ on X₂,   e₃ on X₃,   e₄ on Y₁,   e₅ on H₁,   e₆ on Y₂,   e₇ on Y₃,   e₈ on H₂
+  Every motion commutes with one sum of products of two motions, up to scale. It is the number part of D²:
+  X₁² + X₂² + X₃² + Y₁² + (4/3)H₁² + (4/3)H₁H₂ + Y₂² + Y₃² + (4/3)H₂²
+  e₁² = e₂² = e₃² = e₄² = e₆² = e₇² = 1,   e₅² = e₈² = 4/3
+  e₅e₈ + e₈e₅ = 4/3
+  every other eᵢeⱼ + eⱼeᵢ = 0
 
-| Character | C | C_T | −D² |
-|---|---|---|---|
-| 1 | 0 | 3 | 0 |
-| 3 | 4/3 | 4/3, 10/3, 16/3 | 13/3, 7/3, 1/3 |
-| 8 | 3 | 0, 3, 6, 8 | 9, 6, 3, 1 |
+I
+  I = e₁∧e₂∧e₃∧e₄∧e₅∧e₆∧e₇∧e₈,   I² = 4/3
 
-D⁻¹ exists on the characters 3 and 8, and not on the character 1, where every motion is 0.
+D
+  D = e₁X₁ + e₂X₂ + e₃X₃ + e₄Y₁ + e₅H₁ + e₆Y₂ + e₇Y₃ + e₈H₂
 
-**The numbers on the card.** 4/3 and 3 are C, the number part of −D².
+D²
+  D² = Σ (eᵢ·eⱼ) XᵢXⱼ + Σ eᵢ∧eⱼ (XᵢXⱼ − XⱼXᵢ), the second sum over i < j
+  number part
+    X₁² + X₂² + X₃² + Y₁² + (4/3)H₁² + (4/3)H₁H₂ + Y₂² + Y₃² + (4/3)H₂²
+  commutators
+    e₁e₂ (X₁X₂ − X₂X₁) = e₁e₂ X₃
+    e₁e₃ (X₁X₃ − X₃X₁) = −e₁e₃ X₂
+    e₁e₄ (X₁Y₁ − Y₁X₁) = e₁e₄ 2H₁
+    e₁e₅ (X₁H₁ − H₁X₁) = −e₁e₅ 2Y₁
+    e₁e₆ (X₁Y₂ − Y₂X₁) = e₁e₆ Y₃
+    e₁e₇ (X₁Y₃ − Y₃X₁) = −e₁e₇ Y₂
+    e₁e₈ (X₁H₂ − H₂X₁) = e₁e₈ Y₁
+    e₂e₃ (X₂X₃ − X₃X₂) = e₂e₃ X₁
+    e₂e₄ (X₂Y₁ − Y₁X₂) = −e₂e₄ Y₃
+    e₂e₅ (X₂H₁ − H₁X₂) = e₂e₅ Y₂
+    e₂e₆ (X₂Y₂ − Y₂X₂) = e₂e₆ 2H₂
+    e₂e₇ (X₂Y₃ − Y₃X₂) = e₂e₇ Y₁
+    e₂e₈ (X₂H₂ − H₂X₂) = −e₂e₈ 2Y₂
+    e₃e₄ (X₃Y₁ − Y₁X₃) = −e₃e₄ Y₂
+    e₃e₅ (X₃H₁ − H₁X₃) = −e₃e₅ Y₃
+    e₃e₆ (X₃Y₂ − Y₂X₃) = e₃e₆ Y₁
+    e₃e₇ (X₃Y₃ − Y₃X₃) = e₃e₇ (2H₁ + 2H₂)
+    e₃e₈ (X₃H₂ − H₂X₃) = −e₃e₈ Y₃
+    e₄e₅ (Y₁H₁ − H₁Y₁) = e₄e₅ 2X₁
+    e₄e₆ (Y₁Y₂ − Y₂Y₁) = −e₄e₆ X₃
+    e₄e₇ (Y₁Y₃ − Y₃Y₁) = −e₄e₇ X₂
+    e₄e₈ (Y₁H₂ − H₂Y₁) = −e₄e₈ X₁
+    e₅e₆ (H₁Y₂ − Y₂H₁) = e₅e₆ X₂
+    e₅e₇ (H₁Y₃ − Y₃H₁) = −e₅e₇ X₃
+    e₆e₇ (Y₂Y₃ − Y₃Y₂) = e₆e₇ X₁
+    e₆e₈ (Y₂H₂ − H₂Y₂) = e₆e₈ 2X₂
+    e₇e₈ (Y₃H₂ − H₂Y₃) = e₇e₈ X₃
 
-**Not from G.** Nothing, apart from the scale. *Claims 18.1 and 18.3 exact; 18.2 and 18.4 two ways.*
+D⁻¹
+  D commutes with D², so D⁻¹ = D/D² wherever D² is not 0.
+  Let S_k be the sum of products of two letters whose commutators turn the letters as X_k turns the motions.
+  Write (A, B) = Σ gᵢⱼAᵢBⱼ with gᵢⱼ = eᵢ·eⱼ, and C = −(X, X), which commutes with G.
+  D² = −C − 2(S, X)
+  −(S, S) = 12
+  S + X has the commutators of X. C′ = −(S + X, S + X) = C − 2(S, X) + 12
+  −D² = C + 2(S, X) = 2C + 12 − C′
+  D⁻¹ = −D/(2C + 12 − C′)
+```
+<!-- end -->
+
+The numbers. The card counts with half of each motion, so its C, C′ and −D² are a quarter of those in the block, and −D² = 2C + 3 − C′. Then C is ½ Σ TᵢⱼTⱼᵢ, less the part of T₁₁ + T₂₂ + T₃₃. On the top state, where T₁₂, T₁₃, T₂₃ give 0, let T₁₁ − T₂₂ = m and T₂₂ − T₃₃ = n. The commutators TᵢⱼTⱼᵢ − TⱼᵢTᵢⱼ = Tᵢᵢ − Tⱼⱼ give
+
+```
+C = ⅓(m² + mn + n²) + m + n
+```
+
+| States | C | Tops (m, n) of S + X | C′ | −D² |
+|---|---|---|---|---|
+| 1 | 0 | (1, 1) | 3 | 0 |
+| 3 | 4/3 | (1, 0), (0, 2), (2, 1) | 4/3, 10/3, 16/3 | 13/3, 7/3, 1/3 |
+| 8 | 3 | (0, 0), (1, 1), (3, 0), (2, 2) | 0, 3, 6, 8 | 9, 6, 3, 1 |
+
+The table is line 18.4. The card uses the number part C, 4/3 and 3 (18.2).
+
+The field. The program also takes the generators Tᵢⱼ, H₁ = T₁₁ − T₂₂ and H₂ = T₂₂ − T₃₃ themselves, whose commutators 18.1 hold no J (`derive.py "generators t"`). Their letters give I² = −1/3, so √I² lies in Q(√−3) = Q(ω), the field on the card. In the block above five of the eight motions carry a factor J, which changes the sign of I² and gives 4/3. For SU(3) the field is read from the commutators of the Tᵢⱼ.
+
+Not from G: nothing. The half of each motion is the scale.
 
 ## 4. What Is Not Derived
 
 | Item | State |
 |---|---|
-| Orbit about a black hole; expanding universe | Both start from Einstein's equation. No G and commutators are known here that give a D for them, so they have no derivation. |
-| Which generator x is taken | The orbit of x decides the neighbours. It is part of A1. For a material, that only the nearest atoms matter is an assumption. |
-| The scale | One factor for each system, set by A4. |
-| Energies, charges, the full turn c, walls, the moment of inertia, the temperature | They are listed under each system as not from G. |
-| The sums 1.747564594633, 1.762674773071 and 2.837297479481 | They follow as sums of D⁻¹ over a crystal. No closed form is claimed. |
-| The gamma-function forms for the cubic crystals | Compared, not derived. |
+| Orbit about a black hole; expanding universe | Both start from Einstein's equation. No G is known here whose commutators give their D. |
+| The element x that the turns carry around | Part of G. For a material, that only the nearest atoms matter is an assumption. |
+| The four sums over a crystal (9.2, 10.2, 12.2, 16.4) and 13.2 | They follow from D⁻¹ as sums over G. No closed form is derived. |
 
-**Comparison with the record.** The cards rest on 30 recorded values ([cards_from_d.py](../experiments/mesh_lfunction/cards_from_d.py)). Of these, 23 are derived here, and 23 of 23 agree.
-The other seven are the count of levels of the square drum, the corner numbers 1/4 and 1/3 of the two drums, an identity for graphene, and the three shares of hydrogen. New here are 0.536591003575 for the whole D of system 6 and the values of −D² of system 18.
+**Comparison.** These numbers have other names in the literature. The names are not used above.
 
-**Where another D is in use.** The script cards_from_d.py takes the translations x and y of the triangular grid for graphene, with −D² = 9 − |1 + x + y|². The derivation and the card take the half turns, which carry an atom to its neighbours, and the touching points become the zeros of D². Both give 0.323065947219.
-The constants on the cards of systems 6, 17 and 18 use the number part of D² alone, and the derivations give the whole D².
+| Line | Number | Known As |
+|---|---|---|
+| 5.4 | 0.2540498400 | 1/agm(5, 3), with agm the arithmetic-geometric mean |
+| 6.8 | 0.5365910036 | 4/agm(8, 4√3) |
+| 7.8 | 0.3230659472 | 3√3 L(2, χ₋₃)/4π |
+| 11.6 | 1.516386, 1.393204, 1.344661 | the integrals of Watson (1939) |
+| 13.2 | −2.7725887222 | −4 ln 2 |
 
 ## 5. The Frobenius Step (Open)
 
-The step from D⁻¹ to an L-function is not settled. Five facts are checked, and they are a starting point.
+The same objects are used: x, K, I. The step is not settled, and four lines are a starting point.
 
-1. **Frobenius moves the elements.** On the ring of system 1, x → xᵖ carries the coefficient of xⁿ in K to that of x^(pn). A sum of the coefficients against a character χ of the numbers modulo N is then multiplied by χ(p) (F.3, exact).
-2. **D⁻¹ holds an L-value.** For the real odd characters χ of N = 3, 4, 7, 8, the sum −Σ χ(n)[xⁿ]K times π/√N is L(1, χ) (F.1, two ways). By hand for N = 3: the coefficients of x and x² differ by 1/3, and π/(3√3) = 0.6046.
-3. **Modulo p, Frobenius is the p-th power.** (x − 1)ᵖ = xᵖ − 1 modulo p, so the difference in D is carried to its own p-th power (F.2, exact).
-4. **The even characters are in D⁻².** For χ(−1) = 1 the sum against K is 0, and the coefficients of 1/(−D²) take its place: the sum of χ(n) times the coefficient of xⁿ, multiplied by 2π²/N^(3/2), is L(2, χ) for N = 5, 8, 12 (F.6, two ways). By hand for N = 5: the sum is 2/5.
-5. **Frobenius gives a sign to I.** Iᵖ = (I²)^((p−1)/2) I. Modulo p this is χ₋₄(p) I for I² = −1 and χ₋₃(p) I for I² = −3 (F.4, exact).
+```
+(x − 1)ᵖ = xᵖ − 1   modulo p                                                 F.1
+x → xᵖ carries the coefficient Kₙ of xⁿ to xᵖⁿ,
+      and multiplies Σ χ(n)Kₙ by χ(p)                                        F.3
+−(π/√N) Σ χ(n)Kₙ = 1 + χ(2)/2 + χ(3)/3 + …                                   F.2
+I  = e₁e₂, I² = −1:           Iᵖ = I for p = 1 and −I for p = 3 modulo 4
+ω  = e₁e₂, ω² + ω + 1 = 0:    ωᵖ = ω for p = 1 and ω² for p = 2 modulo 3     F.4
+```
 
-Facts 1, 2 and 4 cover d = 1. For d = 2 and more, Frobenius acts on the translations by fact 1 and on the letters by fact 5. One rule that carries D as a whole, and gives the counts behind systems 2, 3, 12 and 13, is the open question.
+F.2 and F.3 are for the ring of N = 3, 4, 7, 8 and the signs χ with χ(−1) = −1. By hand for N = 3: K₁ − K₂ = −1/3, and 1 − 1/2 + 1/4 − 1/5 + … = π/(3√3).
+
+For d = 1, Frobenius acts on the elements. For d = 2 it acts on the elements and on the letters. One rule that carries D as a whole is the open question.

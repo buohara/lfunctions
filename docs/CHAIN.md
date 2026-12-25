@@ -210,8 +210,8 @@ The inputs were three directions, the rotations, and nothing else.
 |---|---|
 | the metric from q and r; the letters; I; the half turn and the quarter turn as words; D K = 0 | exact |
 | 2l + 1 products on the residues, and one polynomial with D² = 0 in each class | l = 0 to 6 |
-| the sum over the harmonics as (yᵐ − y⁻ᵐ)/(y − y⁻¹) and as χ(2l + 1) | 200 of 200 for each turn |
-| χ₋₃(m) for every m, with the letter whose cube is 1 | 400 of 400 |
+| the sum over the harmonics as (yᵐ − y⁻ᵐ)/(y − y⁻¹) and as χ(2l + 1) | every degree: both sides repeat, with the period 4, 6 and 8 in m |
+| χ₋₃(m) for every m, with the letter whose cube is 1 | every m: both sides repeat after 3 |
 | W multiplies degree l by 2π/(2l + 1) | l = 0 to 10, exact |
 | the three constants | 20 digits |
 
@@ -287,17 +287,17 @@ the crystal without a field, with E² − 4 in place of E. This is the rule of r
 
 | Rule | Evidence |
 |---|---|
-| G keeps exactly one squared length, up to scale, when it does not split the d directions over the real numbers. | proved below; 5 of 5 cases |
+| G keeps exactly one squared length, up to scale, when it does not split the d directions over the real numbers. | proved below |
 | For even d the field is Q(√I²), and G alone fixes it. | proved below for the scale; counts at the primes in the table |
-| For d = 3 the field moves with the squared length m, and is Q(√(I²m)). | 91 of 91 counts |
+| For d = 3 the field moves with the squared length m, and is Q(√(I²m)). | (Ik)² = I²k², shown below; compared with the counts in the table |
 
-| G | d | Metric | I² | Field | L-Function of the Count | Primes |
+| G | d | Metric | I² | Field | L-Function of the Count | Compared With Direct Counts |
 |---|---|---|---|---|---|---|
-| quarter turn | 2 | s² + t² | −1 | Q(i) | ζ(s)L(s, χ₋₄) | 302 of 302 |
-| three turns | 2 | s² − st + t² | −3/4 | Q(ω) | ζ(s)L(s, χ₋₃) | 301 of 301 |
-| turns of the cube | 3 | s² + t² + u² | −1 | Q(√−m) for each squarefree m | one for each m | 91 of 91 |
-| quaternions | 4 | s² + t² + u² + w² | 1 | Q | ζ(s)ζ(s − 1), with a changed factor at 2 | 24 of 24 |
-| even permutations of 5 things | 4 | e_i² = 1, neighbours −1/2 | 5/16 | Q(√5) | a sum of two, L(s, χ₅)ζ(s − 1) and ζ(s)L(s − 1, χ₅) | 24 of 24 |
+| quarter turn | 2 | s² + t² | −1 | Q(i) | ζ(s)L(s, χ₋₄) | odd primes to 2,000 |
+| three turns | 2 | s² − st + t² | −3/4 | Q(ω) | ζ(s)L(s, χ₋₃) | primes from 5 to 2,000 |
+| turns of the cube | 3 | s² + t² + u² | −1 | Q(√−m) for each squarefree m | one for each m | squared lengths to 900 |
+| quaternions | 4 | s² + t² + u² + w² | 1 | Q | ζ(s)ζ(s − 1), with a changed factor at 2 | odd primes to 100 |
+| even permutations of 5 things | 4 | e_i² = 1, neighbours −1/2 | 5/16 | Q(√5) | a sum of two, L(s, χ₅)ζ(s − 1) and ζ(s)L(s − 1, χ₅) | odd primes to 100 |
 
 **One squared length.** Let two squared lengths be kept by G, the first of them positive. The second, compared with the first, has directions in which it is largest. G carries those directions into each other, so they form a
 part that G keeps. If G does not split the directions, they are all of them, and the second is a multiple of the first.
@@ -343,7 +343,7 @@ The 20 cards of the README were reviewed on 25 December 2026. They fall into fou
 | commutators not 0 | square crystal in a field; molecule; SU(3); vortex lattice | the first three use grade 0 of D² alone; the vortex pattern solves Dψ = 0 for the whole D |
 | equation from outside | orbit; universe | D is not known from G |
 
-The constants of the first three kinds agree with the record in 30 of 30 values ([cards_from_d.py](../experiments/mesh_lfunction/cards_from_d.py)). Each system is derived from its commutators to D⁻¹ in [DERIVATIONS.md](DERIVATIONS.md).
+The constants of the first three kinds agree with the record ([cards_from_d.py](../experiments/mesh_lfunction/cards_from_d.py)). Each system is derived from its commutators to D⁻¹ in [DERIVATIONS.md](DERIVATIONS.md) by one program, [derive.py](../experiments/mesh_lfunction/derive.py).
 
 **The three cubic crystals.** The same 48 turns act on the translations in three ways, so the three groups have different commutators r x r⁻¹ x⁻¹. Each −D² is written with three letters, one for each of the elements u, v, w. With v₁, …, v₄ the
 diagonals of the cube, v₁ + v₂ + v₃ + v₄ = 0:
@@ -351,10 +351,10 @@ diagonals of the cube, v₁ + v₂ + v₃ + v₄ = 0:
 | Crystal | u, v, w | Squares of the Letters; Products e₁·e₂, e₁·e₃, e₂·e₃ | −D² | I² | Field on Record |
 |---|---|---|---|---|---|
 | simple | the three edges | 1; 0, 0, 0 | 6 − Σ | −1 | Q(√−6) |
-| body-centred | v₁, v₁ + v₂, v₁ + v₂ + v₃ | 2; −1, 0, −1 | 8 − Σ | −4 | Q(i) |
-| face-centred | (1, 1, 0), (1, 0, 1), (0, 1, 1) | 3; −1, −1, −1 | 12 − Σ | −16 | Q(ω) |
+| body-centred | v₁, v₁ + v₂, v₁ + v₂ + v₃ | 1; −1/2, 0, −1/2 | ½(8 − Σ) | −1/2 | Q(i) |
+| face-centred | (1, 1, 0), (1, 0, 1), (0, 1, 1) | 1; −1/3, −1/3, −1/3 | ⅓(12 − Σ) | −16/27 | Q(ω) |
 
-Each identity is checked on 20 of 20 characters. With E the number 6, 8 or 12, Q(√(I²E)) is the field on record for the simple and the face-centred crystal and not for the body-centred one, which is the 2 of 3 found by
+Each identity is exact ([derivation 11](DERIVATIONS.md#11-the-three-cubic-crystals)). With E the constant term of −D², which is 6, 4 or 4, Q(√(I²E)) is the field on record for the simple and the face-centred crystal and not for the body-centred one, as found by
 [g-crystals](../mining/g-crystals/FINDINGS.md).
 
 **The part with the commutators.** For small translations with the commutator B, the least −D·D is B and the least −D² is 0. The first is an electron without spin and the second an electron with spin and g = 2. The card of the square crystal in a
@@ -371,9 +371,9 @@ and they add to 9 (checked). The second is the metric of the triangular crystal.
 | Denominator | Systems | L-Function | Counted In |
 |---|---|---|---|
 | P | graphene; Kitaev's model without flux | field Q(ω), constants in Γ(1/3) | [w-kitaev](../mining/w-kitaev/FINDINGS.md) |
-| 9 − P | honeycomb antiferromagnet; triangular magnet with spins in the plane (XY); Kitaev's model with −1 on every hexagon | 24.3.h.a, field Q(√−6), also that of the simple cubic crystal | the same, 23 of 23 primes |
-| P(9 − P) | triangular antiferromagnet with 120° order | 8.3.d.a twisted by (3/·), field Q(√−2) | [w-spinwaves](../mining/w-spinwaves/FINDINGS.md), 27 of 27 primes |
-| (3 + P)(9 − P) | the same magnet at half anisotropy | no field, 26 of 27 primes | the same |
+| 9 − P | honeycomb antiferromagnet; triangular magnet with spins in the plane (XY); Kitaev's model with −1 on every hexagon | 24.3.h.a, field Q(√−6), also that of the simple cubic crystal | the same, at the primes from 5 to 97 |
+| P(9 − P) | triangular antiferromagnet with 120° order | 8.3.d.a twisted by (3/·), field Q(√−2) | [w-spinwaves](../mining/w-spinwaves/FINDINGS.md), at the primes from 5 to 109; 18 coefficients were fitted, and the other 9 primes are the test |
+| (3 + P)(9 − P) | the same magnet at half anisotropy | no field: the count is not 0 modulo p at any prime from 5 to 109 but one | the same |
 
 Kitaev's surface is t² = 9 − |1 − u − v|², and u → −u, v → −v turns it into that of the honeycomb magnet. In the last row 3 + P is not a piece of G, and the field is lost. These products came from the
 standard spin-wave calculation. Their derivation from (G, d), with the spin turn as a letter of G, is open.
