@@ -93,6 +93,9 @@ Each card is one physical system: the number d of directions, the group G, the g
 extension field and the L-function. The picture shows the system, labelled by what its L-function or its partition
 function says. Beside it are the whole numbers of the field.
 
+The second table of a card holds the governing equation in its standard form, its constants and its source, and the value
+of s at which the L-function gives the constant of the system.
+
 Z² and Z³ are the steps of a crystal, Cₙ is the turns of order n, Dₙ adds the reflections, and A ⋊ B means that B turns
 A. W is the same as G when every closed word has the value 1. The full record, with digits and cases, is
 [mining/SYSTEMS.md](mining/SYSTEMS.md), and the groups were named and checked in [mining/ROUND_G.md](mining/ROUND_G.md).
@@ -111,6 +114,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 1 | D_N, the turns and reflections of N places | the same as G | Q(ζ_N) | the product of the zeta functions of Q(ζ_m), m dividing N |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| q̈ₙ = qₙ₊₁ − 2qₙ + qₙ₋₁ | mass 1, spring 1 | none | 1 |
+
 <img src="docs/figures/cards/ring.svg" width="68%" alt="Ring of N Masses"> <img src="docs/figures/cards/field_12.svg" width="30%" alt="The field of the 12th roots of 1">
 
 **Each factor of the L-function is one family of motions.** Compared with the direct solution, 199 of 199 rings, and [Miezaki and Tamura](https://arxiv.org/abs/2605.09229).
@@ -120,6 +127,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 2 | Z² ⋊ D₄: steps, quarter turn, reflections | the same as G | Q(i) | ζ(s)L(s, χ₋₄) − ζ(2s) |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| ∂²u/∂t² = ∇²u, with u = 0 on the edge | speed 1 | none | 1, ½ and 0: area, edge, corners |
 
 <img src="docs/figures/cards/drum_square.svg" width="68%" alt="Square Drum"> <img src="docs/figures/cards/field_i_drum.svg" width="30%" alt="Q(i)">
 
@@ -131,6 +142,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 2 | Z² ⋊ S₃: steps and the reflections of the edges | the same as G | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| ∂²u/∂t² = ∇²u, with u = 0 on the edge | speed 1 | none | 1, ½ and 0: area, edge, corners |
+
 <img src="docs/figures/cards/drum_triangle.svg" width="68%" alt="Triangular Drum"> <img src="docs/figures/cards/field_w_drum.svg" width="30%" alt="Q(ω)">
 
 **Three sharper corners give 1/3 in place of 1/4.** Compared with [Bérard and Helffer](https://arxiv.org/abs/1503.00117), 16 of 16 levels.
@@ -140,6 +155,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 1 | O(2) | the same as G | none: Q | 2ζ(2s) |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| ∂u/∂t = ∂²u/∂x² | conductivity 1 | one point of heat at t = 0 | 1: the excess heat at that point, added over all time, is π²/3 |
 
 <img src="docs/figures/cards/heat.svg" width="100%" alt="Heat in a Ring, the Problem of Fourier">
 
@@ -153,6 +172,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 2 | Z² ⋊ D₄ | the same as G | Q(i) | inside the band, that of the curve, 15.a at energy 1; outside, its twist 15.a ⊗ χ₋₄ at energy 5 |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²ψ + Vψ = Eψ | V, a deep well on each atom; E = 5 in units of the coupling of neighbours | one point, for the response | 1 |
+
 <img src="docs/figures/cards/electron.svg" width="68%" alt="Electron in a Square Crystal"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
 
 **Inside the band the wave travels, and outside it dies out.** Compared with the classical elliptic integrals, 36 of 36 energies.
@@ -162,6 +185,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 2 | Z² ⋊ C₄ | the Heisenberg group ⋊ C₄: the two steps commute up to a root of 1 | Q(i); at a fifth of a unit the curve also needs Q(√5) | as without the field, at the energy P(E) |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −(∇ − IA)²ψ + Vψ = Eψ | as above, with half a unit of field; E = 3 | one point, for the response | 1 |
 
 <img src="docs/figures/cards/magnetic.svg" width="68%" alt="Square Crystal in a Magnetic Field"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
 
@@ -173,6 +200,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 2 | Z² ⋊ D₆ | the same as G | Q(ω) | ζ(s)L(s, χ₋₃) |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²ψ + Vψ = Eψ | V, a deep well on each atom; E = 0 where the bands touch | none | 2 |
+
 <img src="docs/figures/cards/graphene.svg" width="68%" alt="Graphene"> <img src="docs/figures/cards/field_w_graphene.svg" width="30%" alt="Q(ω)">
 
 **The bands touch at the two roots ω and ω².** Compared with [Castro Neto et al.](https://arxiv.org/abs/0709.1163) and [Wu](https://arxiv.org/abs/cond-mat/0303251).
@@ -183,6 +214,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 2 | the steps and turns of the plane, with the field; C₄ for the square | the Heisenberg group of the plane; Z² on the vortices | Q(i) | ζ(s)L(s, χ₋₄) |
 | 2 | the same, with C₆ for the triangle | the same | Q(ω) | ζ(s)L(s, χ₋₃) |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −(∇ − IA)²ψ = αψ − b\|ψ\|²ψ | α and b; one unit of field for each vortex | the condensate itself, through \|ψ\|² | 0, through the slope of L(s, χ) |
 
 <img src="docs/figures/cards/vortex.svg" width="79%" alt="Vortex Lattice of a Superconductor"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
 
@@ -196,6 +231,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 3 | Z³ ⋊ O_h, each step changing the sign: the 48 turns and reflections of the cube | the same as G | Q(√−m) at distance √m | one for each m, L(s, χ) of Q(√−m) |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²φ = 4πρ | unit charge | ρ, charges ±1 that alternate | ½, since the potential is 1/r |
+
 <img src="docs/figures/cards/rocksalt.svg" width="68%" alt="Rock Salt"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
 
 **Each distance brings its field.** Compared with [Borwein, Borwein and Pinner](https://doi.org/10.1090/S0002-9947-98-02228-X): 1.7475645946.
@@ -205,6 +244,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 3 | Z³ ⋊ O_h, with a half step ½(1, 1, 1) that changes the sign | the same as G | Q(√−m) | one for each m, as for rock salt |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²φ = 4πρ | unit charge | ρ, charges ±1 at the centres and the corners | ½ |
 
 <img src="docs/figures/cards/caesium.svg" width="68%" alt="Caesium Chloride"> <img src="docs/figures/cards/field_caesium.svg" width="30%" alt="Q(ω), Q(i), Q(√−2), Q(√−11)">
 
@@ -218,6 +261,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | 3 | body-centred: Z³ ⋊ O_h, 8 steps | the same as G | Q(i) | 16.3.c.a |
 | 3 | face-centred: Z³ ⋊ O_h, 12 steps | the same as G | Q(ω) | 12.3.c.a |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²ψ + Vψ = Eψ | V, a deep well on each atom; E at the edge of the band | one point, for the response | 1 |
+
 <img src="docs/figures/cards/cubic.svg" width="100%" alt="The Three Cubic Crystals">
 
 **A random walker returns to its start with these chances.** Compared with [Guttmann](https://arxiv.org/abs/1004.1435). The turns are the same three times and the fields are not, and how G decides the field is the next target.
@@ -230,6 +277,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 |---|---|---|---|---|
 | 2 | Z² ⋊ D₄, each step changing the sign of the charge | the same as G | Q(i) | ζ(s)L(s, χ₋₄), changed at the prime 2 |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²φ = 4πρ, in space of three dimensions | unit charge | ρ, charges ±1 that alternate on a plane | ½, since the potential is 1/r |
+
 <img src="docs/figures/cards/charges.svg" width="68%" alt="Checkerboard of Charges"> <img src="docs/figures/cards/field_i.svg" width="30%" alt="Q(i)">
 
 **The L-function adds up every push and pull on one charge.** Compared with a direct sum over the charges, 9 digits.
@@ -239,6 +290,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 4 | Z⁴ ⋊ W(B₄), of order 384, each step changing the sign | the same as G | none: Q, with letters in the quaternions of Hamilton | ζ(s)ζ(s − 1), changed at the prime 2 |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²φ = 4π²ρ | unit charge | ρ, charges ±1 that alternate | 1, since the potential is 1/r² |
 
 <img src="docs/figures/cards/rocksalt4.svg" width="100%" alt="Rock Salt in Four Dimensions">
 
@@ -251,6 +306,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | 2 | square: Z² ⋊ D₄ | the same as G | Q(i) | L(s, χ₋₄) |
 | 2 | triangular: Z² ⋊ D₆ | the same as G | Q(ω) | L(s, χ₋₃) |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²V = J, with differences between neighbours for ∇² | resistance 1 | J, a current in at one point and out at another | 1 |
+
 <img src="docs/figures/cards/resistors.svg" width="79%" alt="Grids of Resistors"> <img src="docs/figures/cards/field_i_w.svg" width="19%" alt="Q(i) and Q(ω)">
 
 **Each number is the resistance to the black point.** Compared with [Cserti](https://arxiv.org/abs/cond-mat/9909120).
@@ -260,6 +319,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 1 | SO(2) | the full turn of the ring is e^(2πI/5) | Q(√5) | ζ(2s) and L(2s, χ₅) |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −(d/dθ − IA)²ψ = Eψ | A = 1/5 | one point, for the response | 1 |
 
 <img src="docs/figures/cards/ring_a.svg" width="68%" alt="Particle on a Ring, with A = 1/5"> <img src="docs/figures/cards/field_5.svg" width="30%" alt="Q(√5)">
 
@@ -272,6 +335,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 3 | Z³ ⋊ O_h | the same as G | Q(√−m), as for rock salt | as for rock salt, with every sign + |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| μ∇²u = ∇p − f, with ∇·u = 0 | viscosity μ | f, the same force at each sphere | ½ |
 
 <img src="docs/figures/cards/flow.svg" width="68%" alt="Slow Flow Past a Cubic Array of Spheres"> <img src="docs/figures/cards/field_rocksalt.svg" width="30%" alt="Q(i), Q(√−2), Q(ω), Q(√−5)">
 
@@ -287,6 +354,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | 3 | at a third of a turn | SU(2) | Q(ω) | (1 + 2^(−2s)) L(2s, χ₋₃) |
 | 3 | at a quarter of a turn | SU(2) | Q(√−2) | L(2s, χ₋₈) |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −(ħ²/2J) ∇²ψ = Eψ on the rotations | moment of inertia J | none | 0, −1, −2, … for a warm gas |
+
 <img src="docs/figures/cards/molecule.svg" width="68%" alt="Molecule at a Half, a Third and a Quarter of a Turn"> <img src="docs/figures/cards/field_turns.svg" width="30%" alt="Q(i), Q(ω), Q(√−2)">
 
 **The signs of χ₋₄ sort hydrogen gas into two kinds.** Compared with [published shares](https://arxiv.org/abs/quant-ph/0509046) 99.81%, 50.47% and 25.06%; computed 99.82%, 50.62% and 25.07%.
@@ -298,6 +369,10 @@ prime that splits or ramifies although no whole number of the field has it as no
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 8 | SU(3) | the same as G, with centre Z/3 | Q(ω) | ζ(s)L(s, χ₋₃) − ζ(2s) |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| −∇²ψ = Cψ on the group | none | none | none: 4/3 and 3 are levels C |
 
 <img src="docs/figures/cards/su3.svg" width="68%" alt="SU(3)"> <img src="docs/figures/cards/field_w_su3.svg" width="30%" alt="Q(ω)">
 
@@ -332,6 +407,10 @@ The rule [A₁, A₂] = iA₃, in cyclic order, fixes the scale, because it hold
 |---|---|---|---|---|
 | 4 | the steps of time × O(3) × the reversal of time | the same as G | none for this orbit | that of the orbit curve, 57.c between 13M and 5M |
 
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| d²u/dφ² + u = M/L² + 3Mu², with u = 1/r | mass M, angular momentum L | the mass, M/L² | 1 |
+
 <img src="docs/figures/cards/orbit.svg" width="100%" alt="Orbit About a Black Hole">
 
 **The L-function gives the angle of one lap.** Compared with the formula of Darwin, Proc. R. Soc. A 249, 180 (1959), and for Mercury, 42.98″ per century, Nobili and Will, Nature 320, 39 (1986).
@@ -341,6 +420,10 @@ The rule [A₁, A₂] = iA₃, in cyclic order, fixes the scale, because it hold
 | d | G | W | Extension Field | L-Function |
 |---|---|---|---|---|
 | 4 | E(3), the motions of flat space | the same as G | Q(ω) | that of y² = x³ + Ωₘ²Ω_Λ, a twist of 36.a |
+
+| Governing Equation | Constants | Source | s |
+|---|---|---|---|
+| (da/dt)² = H₀²(Ωₘ/a + Ω_Λ a²) | H₀, Ωₘ, Ω_Λ | matter and Λ | 1 |
 
 <img src="docs/figures/cards/universe.svg" width="68%" alt="Expanding Universe of Matter and a Constant Λ"> <img src="docs/figures/cards/field_w.svg" width="30%" alt="Q(ω)">
 
