@@ -7,20 +7,27 @@ user's (24 December 2026).
 chain says why it does.
 
 ```
-(G, d) ─► metric ─► W, its Cauchy formula ─► Frobenius ─► L-function ─► constant
+(G, d) ─► metric ─► geometric algebra, I ─► D ─► D⁻¹ ─► Frobenius ─► L-function ─► constant
 ```
 
 | Step | Content |
 |---|---|
-| 1. (G, d) | G is the group of the system, and d is the number of directions it acts on. They are the only inputs. |
-| 2. Metric | The squared length of d directions that G leaves unchanged. |
-| 3. W | The Cauchy formula of that metric. Its numerator is the boundary, a sum over letters. Its denominator is the metric, and the residues sit where the denominator is 0. |
-| 4. Frobenius | At each prime p it permutes the roots of the denominator. |
-| 5. L-function | The record of those permutations over all the primes. |
-| 6. Constant | A coefficient or a value of W, set against a known or measured number. |
+| 1. (G, d) | G is the symmetry group of the system, given by its generators and their commutators, and d is the number of directions it acts on. They are the only inputs. |
+| 2. Metric | The squared length of the d directions that G leaves unchanged. |
+| 3. Group geometric algebra | One letter eᵢ for each direction, with the square of a vector equal to its squared length. The pseudoscalar I is the outer product of the letters. I² is computed from the metric and is not set to −1. |
+| 4. Group geometric derivative | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with xᵢ the translation along direction i and f a sum of group elements. |
+| 5. Cauchy formula | D⁻¹ = D/D². Its boundary gives the waves, and its residues sit where D² is 0. |
+| 6. Frobenius | At each prime p it permutes the roots of D². |
+| 7. L-function | The record of those permutations over all the primes. |
+| 8. Constant | A coefficient or a value of D⁻¹, set against a known or measured number. |
 
-W is one object. There is no separate derivative to choose and no separate space to supply: the derivative is the denominator of W, and space is the directions that G moves. The product is the
-geometric product of Hestenes throughout.
+**The two differences.** The exterior part uses xᵢ − 1 and the interior part uses 1 − xᵢ⁻¹. For commuting translations and letters with the inner products gᵢⱼ this gives D² = −Σ gᵢⱼ (xᵢ − 1)(xⱼ⁻¹ − 1), the metric read on the differences, with the
+sign that makes D the geometric derivative for small translations. With xᵢ − 1 in both parts, D² for two perpendicular letters is (x − 1)² + (y − 1)², which is also 0 at x = i, y = −i. When the translations do not commute, the exterior part applied twice to a scalar f gives e₁ ∧ e₂ (xy − yx)f.
+Checked by [group_derivative.py](../experiments/mesh_lfunction/group_derivative.py).
+
+**Notation.** In the sections below, written on 24 December 2026, W is the Cauchy formula, and "the denominator of W" is −D², with the energy added where there is one. On the cards of the README W is the group of words in the letters of G.
+
+There is no separate space to supply: space is the directions that G moves. The product is the geometric product of Hestenes throughout.
 
 **The standard of detail.** The case of the rotations in three dimensions, worked below, is the model for every system. Each step of the chain has its own heading and is derived from the step before it, with a line that can be
 checked by hand. A formula, a group or a constant that is quoted and not derived is an import. It is left out, or it is listed at the end under outside inputs. Standard names and sources come after the derivation, for comparison.
@@ -73,7 +80,7 @@ A squared length is a sum of the six products s², t², u², st, tu, su with six
 
 The metric is s² + t² + u², up to scale. The rotations are now all the motions that keep this metric and can be reached from the motion that does nothing.
 
-### Step 3. W, the Cauchy Formula
+### Steps 3 to 5. The Algebra, the Derivative and the Cauchy Formula
 
 **The letters.** Each direction has a letter, and a vector is v = s e₁ + t e₂ + u e₃. The one rule is that v v is the metric. Multiplying out v v and comparing with s² + t² + u² gives
 
@@ -111,7 +118,7 @@ and its term of degree 2 is the same harmonic. So the boundary and the residues 
 **No smaller pieces.** The turns that keep u multiply each of the products by a different number, so a part that G keeps is made of whole products. The replacement α → cα + kβ, β → −kα + cβ with c² + k² = 1 is a rotation: it turns s and u into each other by twice the angle and keeps t. It takes any one of the products of degree 2l to a sum that contains α^(2l), and
 α^(2l) to a sum that contains all of them. So G does not split the 2l + 1 harmonics of degree l.
 
-### Step 4. Frobenius
+### Step 6. Frobenius
 
 **The numbers.** The turn by an angle θ that keeps u multiplies z₊ by cos θ + I sin θ and z₋ by the inverse. It therefore multiplies α by y and β by 1/y, with y = cos(θ/2) + I sin(θ/2). The harmonics are multiplied by y^(2l), y^(2l−2), …, y^(−2l). With
 m = 2l + 1 their sum is
@@ -130,7 +137,7 @@ since multiplying the left side by y − y⁻¹ cancels every term but two.
 
 By hand for the half turn, y = I. The three harmonics of degree 1 give −1 + 1 − 1 = −1, and I³ = −I. The five of degree 2 give 1 − 1 + 1 − 1 + 1 = 1, and I⁵ = I. The value is 0 where p divides the square, as for the third of a turn at 3.
 
-### Step 5. The L-Function
+### Step 7. The L-Function
 
 **The signs multiply.** Let χ(m) be the value at m. Since yᵐⁿ is (yⁿ)ᵐ, and yⁿ is y or y⁻¹ up to a sign that cancels, χ(mn) = χ(m)χ(n). When χ(n) is 0, both sides are 0. By hand for the half turn, χ(3)χ(5) = −1 · 1 = −1, and
 χ(15) = −1.
@@ -151,7 +158,7 @@ For the half turn this is (2π)ˢ L(s, χ₋₄). The variable s is the number o
 
 **The prime 2.** G has only odd m, since 2l + 1 is odd. W also has the products of α and β of odd degree, which have even m. For the third of a turn the letter whose cube is 1 gives χ₋₃(m) for every m, even and odd, and the prime 2 is back.
 
-### Step 6. The Constant
+### Step 8. The Constant
 
 With s = 1 the same number is found directly, without harmonics. It is the sum over the sphere of 1/(2|x − x′|), with x′ the image of x under the turn. For the half turn a point at the angle a from the axis is moved by 2 sin a, and the circle at that angle has the length 2π sin a. So
 the sum is

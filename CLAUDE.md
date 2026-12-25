@@ -93,7 +93,7 @@ explained away. A regularity counts as measured only with the number of cases th
 ## The Chain for One System
 
 ```
-(G, d) ─► metric ─► W, its Cauchy formula ─► Frobenius ─► L-function ─► constant
+(G, d) ─► metric ─► geometric algebra, I ─► D ─► D⁻¹ ─► Frobenius ─► L-function ─► constant
 ```
 
 The goal of the work on a system, in the user's words (2026-12-24): "I want them working from group theory reasoning - forget meshes, lattices, standard methods. The goal is to port standard results into the group/number
@@ -103,10 +103,12 @@ Every system is taken through this chain. [docs/CHAIN.md](docs/CHAIN.md) states 
 evidence, and what is recorded. An agent reads it before it starts.
 The worked case of the rotations in three dimensions and the spherical harmonics is the model for every system: one heading for each step, and each step derived from the one before (user, 2026-12-24). The README carries the short form.
 
-- The only inputs are the group G, which holds the steps as well as the turns, and the number d of directions it acts on. G fixes the metric, and the metric defines W.
-- W is the Cauchy formula of G in dimension d. There is no separate derivative D beside it.
+- The only inputs are the symmetry group G, given by its generators (translations as well as turns) and their commutators, and the number d of directions it acts on. The commutators fix the metric.
+- The metric gives the group geometric algebra: one letter eᵢ for each direction, and the pseudoscalar I. I² is computed from the metric and is not set to −1 (user, 2026-12-25).
+- The group geometric derivative acts on sums of group elements: D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with xᵢ the translation along direction i. Movements are differences of group elements, and not partial derivatives on a space.
+- The Cauchy formula is D⁻¹ = D/D². The name W is kept for the group of words in the letters of G, as on the cards of the README. Text of 24 December 2026 and earlier also uses W for the Cauchy formula.
 - Boundary and coboundary are one thing, joined by the geometric product of Hestenes. The field is not split into dA + A∧A.
-- A standard result is what the chain has to reproduce. It is used to find G and d and to check the denominator of W. Its method and its vocabulary are not carried along the chain: no meshes, no lattices, no
+- A standard result is what the chain has to reproduce. It is used to find G and d and to check D². Its method and its vocabulary are not carried along the chain: no meshes, no lattices, no
   perturbation theory, no diagonalisation of a Hamiltonian as a step.
 
 ## The Route Code
@@ -125,14 +127,14 @@ identifying modules, `count.py`, `frobenius.py` and `identify.py`.
 
 ## Working Rules
 
-Roles. Geometric algebra gives the metric, the letters and W from the group. The Langlands tools work on the denominator of W: Galois groups, Frobenius, characteristic equations. Materials datasets supply the
+Roles. Geometric algebra gives the metric, the letters, I and D from the group. The Langlands tools work on D²: Galois groups, Frobenius, characteristic equations. Materials datasets supply the
 standard results to reproduce.
 
 Themes to name when proposing or reporting a step: GA, GC, primal/dual, Langlands, Fourier, Galois.
 
 Time is not special: it is one of the d directions, and the metric carries its sign.
 
-Before counting, state how the denominator of W follows from the group, and check its sign and one simple limit against the standard result. Before building
+Before counting, state how D² follows from the group, and check its sign and one simple limit against the standard result. Before building
 in a new direction, check the literature and report one-line verdicts.
 
 ## Where things are

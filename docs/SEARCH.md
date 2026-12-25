@@ -2361,3 +2361,246 @@ In Lean −i∂ᵢ and Aᵢ enter as symmetric operators that commute with the l
 the question is the distance between its two lowest numbers.
 
 **Next target.** A as the unknown, in the smallest case, A constant. The operator is −∂²/∂A² + Σ|[Aᵢ, Aⱼ]|² on functions of the matrices Aᵢ.
+
+## The Constants as Coefficients of a Group Element (25 December 2026)
+
+This is a line of thought in progress, and the README does not use it yet. The user's aim is a computational method: a person who studies a system names its group and its constants, and the measured expectation values
+follow. The user's principle is that the best mathematics has the fewest variables that explain the different systems.
+
+**The picture.**
+
+```
+W + constants ─► element a ─► 1/a, with Δ underneath ─► ln Δ  = L-values
+                                                        slope = expectation values
+```
+
+| Ingredient | Role |
+|---|---|
+| W | the group of words in the letters of G. It supplies the words and the rule for multiplying them. |
+| constants | the coefficients of the words. They pick one element a. |
+| Δ | the plain number left underneath when a is inverted |
+| ln Δ | its slope in one constant is an expectation value, and the logarithms of its factors give L-values |
+
+**An inverse by hand.** Let X³ = 1 and a = 2 + X. Then (2 + X)(4 − 2X + X²) = 8 + X³ = 9, so 1/a = (4 − 2X + X²)/9 and Δ = 9. For a = x + yX + wX² the number is Δ = x³ + y³ + w³ − 3xyw, which has one factor for each
+dimension in which G acts: x + y + w for d = 1, and s² − st + t² for d = 2, with s = x − w and t = y − w.
+
+**The slope by hand.** The coefficient of 1 in 1/a is (x² − yw)/Δ, and this is one third of the slope of ln Δ in x. Three masses in a triangle with springs K have a = K(2 − X − X²). On d = 2 this is 3K, so Δ = (3K)² and the slope of
+ln Δ in K is 2/K. Divided among three springs and multiplied by kT, it is the average squared stretch of one spring, 2kT/(3K). Three resistors R have the same element with 1/R in place of K, and the resistance between two corners is 2R/3.
+
+**The L-function by hand.** Five equal masses in a ring have X⁵ = 1 and a = K(2 − X − 1/X), with the values K(5 ± √5)/2 in Q(√5). Frobenius sends X to Xᵖ. It keeps the two values for p = 1 and 4 modulo 5 and swaps them for p = 2 and 3, which gives
+L(s, χ₅). The logarithm of the ratio of the two values is √5 L(1, χ₅), and K cancels. For graphene the average of ln|1 + x + y| over the characters is 3√3 L(2, χ₋₃)/(4π).
+
+### Groups, Units and Coefficients
+
+The user's guess is that placing the constants is an exercise in balancing units, with length and mass as the two units that matter. The words of a group carry no units of mass, so every term of a has to come out in the same unit, and this decides
+which constant stands on which letter. Let λ be the letter for the rate of change in time.
+
+| Letter | Unit of the Letter | Spring: Constant, Unit | Circuit: Constant |
+|---|---|---|---|
+| λ² | 1/time² | M, mass | L |
+| λ | 1/time | b, mass/time | R |
+| 1 | none | K, mass/time² | 1/C |
+
+Every term then has the unit mass/time², and a = Mλ² + bλ + K. Time is one of the directions, so its unit is a length, and two units are left. They have different roles.
+
+| Unit | Role |
+|---|---|
+| mass | a common factor of the whole element. It scales Δ and does not move its zeros. |
+| length | attached to the letters. A change of the unit by c sends λ to λ/c, M to c²M and b to cb, and a stays the same. |
+
+A change of units is itself a group that acts on the constants. What it leaves unchanged are the pure numbers, here b²/(MK), and only these can change the extension field: b²/(MK) = 0 gives Q(i), 1 gives Q(ω), 4 gives a double root, and 9 gives
+Q(√5).
+
+| Object | What It Is |
+|---|---|
+| group | the letters and their multiplication |
+| units | a second group, the changes of scale, which acts on the letters and on the constants at once |
+| coefficients | the constants on the letters, up to a change of units. What is left is the pure numbers. |
+
+### SU(3) in Four Dimensions
+
+G is one group with twelve letters: four translations and the eight turns X₁, …, X₈ of SU(3). The question is how many different coefficients the element a can have.
+
+**Two coefficients.** G keeps one squared length for each part of its letters that it does not split. It does not split the four translations, and it does not split the eight turns. All four translations therefore carry one coefficient and all eight
+turns carry one coefficient, μ. No other choice is left unchanged by G.
+
+**Units.** The turns obey [X₁, X₂] = iX₃. If every letter is multiplied by c, the left side takes c² and the right side c, so c = 1: a letter that does not commute has its size fixed by its own rule and has no unit. A translation has the unit 1/length. The terms
+of a balance only when **μ has the unit 1/length**, a whole power. It sets the size, as K/M does for the spring. Reading it as a mass takes one conversion that is the same for every system, ħ/c = 3.518 × 10⁻⁴³ kg·m: the mass is
+μ times ħ/c.
+
+**The square.** The letters of the translations anticommute with those of SU(3), so the cross terms cancel, and
+
+(element)² = (part of the translations) + μ² (a² + ab + b²)/3, with whole numbers a, b ≥ 1 that label the states of SU(3).
+
+| State | (a, b) | a² + ab + b² | Square of the SU(3) Part |
+|---|---|---|---|
+| dimension 1 | (1, 1) | 3 | μ² |
+| dimension 3 | (2, 1) | 7 | 7μ²/3 |
+| dimension 8 | (2, 2) | 12 | 4μ² |
+
+The whole numbers 3, 7, 12, 13, 19, 21, … are norms of Q(ω) and the levels of the triangular drum, with the L-function ζ(s)L(s, χ₋₃) − ζ(2s). SU(3) fixes all of them, and μ is the one number to be supplied.
+
+**The thirds.** The fraction is in the pure numbers and not in the unit. Since a² + ab + b² = (a − b)² + 3ab, the square is a whole number exactly when 3 divides a − b. By hand, (2, 1) gives 7/3 and (2, 2) gives 4. The states with thirds are the
+ones that the centre of SU(3) multiplies by ω or ω².
+
+**The rule for the size of A.** With A = μX the rule reads [A₁, A₂] = iμA₃, and both sides have the unit 1/length². The rule [A₁, A₂] = iA₃ of 24 December is the case μ = 1. The group fixes the ratios, and μ sets the size. The conjecture of the README that D itself
+fixes the scale of A would need a reason for the value of μ.
+
+**Against data.** The comparison of 24 December ([w-sun-data](../mining/w-sun-data/FINDINGS.md)) used masses from published simulations. The part that depends on the state, 4/3 and 3 above the state of dimension 1, is seen to a few percent in d = 4. The constant 1 of the state of
+dimension 1 is not the lowest mass of the gauge field. What the lab measures at μ itself is open.
+
+| Part | Checked |
+|---|---|
+| one coefficient for 8 letters, one for 4, two for all 12 | computed, [su3_element.py](../experiments/mesh_lfunction/su3_element.py) |
+| the squares 1, 7/3 and 4 | computed on the states of dimension 1, 3 and 8, the same script |
+| the cross terms cancel | proved in [AnyField.lean](../lean/AnyField.lean) |
+
+### The Value of s
+
+For a field that spreads freely from its source the potential falls as 1/r^(d−2), with d the dimension the field fills, so s = (d − 2)/2. Six of the six cards with such a field agree: s = 0, read through the slope, for the vortex lattice; ½ for rock
+salt, caesium chloride, the flow past spheres and the checkerboard of charges; and 1 for rock salt in four dimensions. The charges of the checkerboard lie in d = 2, which gives Q(i), and their field fills d = 3, which gives s = ½. The repulsion of
+touching ions in salt does not spread. It falls as about 1/r⁸, and its power has to be supplied.
+
+### Status
+
+| Statement | State |
+|---|---|
+| the inverse, Δ and its factors; the slope rule for three turns; the balance of units for the spring | exact, by hand |
+| the slope as an expectation value | exact for linear systems in equilibrium: springs, circuits, electrons that ignore each other |
+| ln Δ gives L-values | two systems: the ring of five masses and graphene |
+| s = (d − 2)/2 | 6 of 6 cards with a freely spreading field |
+| SU(3) in d = 4 has two coefficients, one for the translations and one, μ, with the unit 1/length, for the eight turns | exact |
+| the same picture for systems that interact strongly | a guess |
+
+### Open
+
+1. The name W. Step 3 of the chain calls W the Cauchy formula, and the cards call W the group of words. The proposal is to keep W for the group and to write 1/a for the Cauchy formula.
+2. The three cubic crystals have the same turns, the same d and three different fields. Either their full groups or their elements a differ in a way that is not yet written down.
+3. Whether length and mass can both be letters of the group, so that the constants are not a separate input. For the letters of SU(3) the answer is no, since their rule fixes their size.
+4. Δ when the letters of W do not commute, where a factor of degree 2 or more is left.
+5. ln Δ for the other cards.
+6. The value of μ, the coefficient of SU(3) in d = 4, and the measured quantity that shows it.
+
+## The Metric, the Volume Element and the Cauchy Condition From Group Elements (25 December 2026)
+
+This section fills in the link from (G, d) to the inverse, in the user's reading: G is the generators with their commutators, the commutators create the metric, a movement is a difference of group elements, and the volume element is the product
+of such differences. No space, no points and no derivatives enter.
+
+**The commutators create the metric.** Take a turn J and two translations with [J, P₁] = iP₂, [J, P₂] = −iP₁ and [P₁, P₂] = iκJ. The squared length of a generator is what it gives back when it acts twice on the others. P₁ returns κ on J and κ on P₂, so
+the metric is 2κ(p₁² + p₂²) + 2j². The number κ has the unit 1/length² and is the curvature: positive for the sphere, 0 for flat space, negative for the saddle. The two translations have equal lengths for every κ, so the shape p₁² + p₂² remains when κ goes to 0 and only the size is lost.
+
+**A letter is a difference (g − h).** Let g₁² = g₂² = 1, and let z be the commutator, with g₂g₁ = z g₁g₂ and z² = 1. Take h = z g, so e = ½(g − z g). Then
+
+(g₁ − h₁)(g₂ − h₂) = g₁g₂ − h₁g₂ − g₁h₂ + h₁h₂ = 2(g₁g₂ − z g₁g₂), and I = e₁e₂ = ½(g₁g₂ − z g₁g₂).
+
+In the other order g₂g₁ = z g₁g₂, so e₂e₁ = ½(z g₁g₂ − g₁g₂) = −I. What acts as 1 on the letters is ½(1 − z), and e₁² is equal to it. Since (g₁g₂)² = z, I² = ½(z − 1) = −1.
+
+| Property | Comes From |
+|---|---|
+| length of a letter | the square of g |
+| e₁e₂ = −e₂e₁ | the commutator z |
+| volume element I | the product of the differences |
+| I² = −1, and with it Q(i) | (g₁g₂)² = z |
+
+| d | Group Elements | I² | I Commutes With Every Letter |
+|---|---|---|---|
+| 2 | 8 | −1 | no |
+| 3 | 16 | −1 | yes |
+| 4 | 32 | 1 | no |
+| 5 | 64 | 1 | yes |
+
+**Two choices of h.** A letter uses h = z g, and a movement uses h = 1. For translations x and y the movements are x − 1 and y − 1, and
+
+(x − 1)(y − 1) − (y − 1)(x − 1) = xy − yx = (z − 1) yx, with z the commutator of x and y.
+
+**The derivative.** A letter acts on f in two ways, e f = e ∧ f + e · f. The exterior part goes with x − 1 and the interior part with 1 − x⁻¹:
+
+D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f.
+
+When the translations commute, −D² = Σ|1 − xᵢ|² for perpendicular letters, which is the metric read on the differences and the operator of the crystals and the grids of resistors. For small translations D is the geometric derivative. When they do not commute, the
+exterior part applied twice to a scalar f gives e₁ ∧ e₂ (z − 1) yx f: the pair of letters and the commutator of the same pair of translations appear together.
+
+**A form that fails.** With x − 1 in both parts, D² = (x − 1)² + (y − 1)² + I (z − 1) yx. This is an exact identity, and for commuting translations it is also 0 at x = i, y = −i, where −Σ|1 − xᵢ|² is −4. It has a wave that the system does not have.
+
+**The Cauchy condition** is D f = 0, with f a sum of group elements. For f = u + I w, read with x − 1 in both parts, it is (x − 1)u = (y − 1)w and (y − 1)u = −(x − 1)w. With M = (x − 1)² + (y − 1)² these give M u = (z − 1) yx w and M w = −(z − 1) yx u. When x and y commute, u and w
+separate. When they do not, the commutator ties them together.
+
+Everything in the two tables and the identity for D² is checked by [group_letters.py](../experiments/mesh_lfunction/group_letters.py), the letters in whole-number arithmetic for d = 1 to 5.
+
+### Interior and Exterior Parts
+
+For f = e₁u + e₂v, with u and v sums of group elements, the one product D f contains both parts:
+
+D f = [(1 − x⁻¹)u + (1 − y⁻¹)v] + I [(x − 1)v − (y − 1)u].
+
+The first bracket is the interior part and the second is the exterior part. On a scalar u the exterior part taken twice gives (x − 1)(y − 1)u − (y − 1)(x − 1)u = (z − 1) yx u, which is 0 for every u exactly when the translations commute.
+
+### What I² = −1 Forces
+
+**The commutator is a sign.** Let g₁² be a number. It commutes with g₂, and carrying g₂ past g₁ twice gives z², so z² = 1.
+
+**The signs of the lengths.** Let each g square to 1 or to z, which gives e² = 1 or e² = −1. Reordering (g₁…g_d)² takes d(d − 1)/2 swaps, each with one z, and every letter that squares to z adds one more. I² = −1 exactly when the total is odd.
+
+| d | Swaps | (Letters With e² = 1, Letters With e² = −1) |
+|---|---|---|
+| 2 | 1 | (2, 0), (0, 2) |
+| 3 | 3 | (3, 0), (1, 2) |
+| 4 | 6 | (3, 1), (1, 3) |
+| 5 | 10 | (4, 1), (2, 3), (0, 5) |
+
+In d = 4 the only choices are three letters of one sign and one of the other, the signs of spacetime. In d = 5 the first choice is that of the conformal algebra. The parity rule is known for geometric algebras; here it comes from counting the commutators.
+
+**The size.** For perpendicular letters of squared lengths q₁, …, q_d, I² = ± q₁ ⋯ q_d. I² = −1 therefore fixes the volume of one cell and no single length. When G does not split the directions, all lengths are equal and the length is fixed too. This is the size that flat space
+leaves open, and setting it is a choice of unit.
+
+**The angle.** Two letters at 120 degrees have e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1. Then w = e₁e₂ obeys w² + w + 1 = 0, so w is ω, and I = ½(e₁e₂ − e₂e₁) = ω + ½ has I² = −3/4. To make it −1 the metric has to be multiplied by 2/√3, and √3 is not in Q(ω). I² is therefore
+read and not set: its sign gives the signs of the lengths, its size gives the volume, and the root of it gives the field, Q(i) for −1 and Q(ω) for −3/4.
+
+Checked by [group_volume.py](../experiments/mesh_lfunction/group_volume.py): the parity rule in 62 of 62 choices of signs for d = 1 to 5 in whole-number arithmetic, the case of 120 degrees, and the interior and exterior parts.
+
+### Points as Group Elements
+
+Here the points themselves are elements of G, and no separate letters are supplied. The pseudoscalar of two points x and y is the exterior product of the differences x − 1 and y − 1,
+
+I = ½[(x − 1)(y − 1) − (y − 1)(x − 1)] = ½(xy − yx).
+
+**Points that commute** have I = 0. Flat space has no pseudoscalar made of its own points, and the letters e have to be supplied beside them.
+
+**SU(2).** For two points at the angles α and β from 1, whose axes are at the angle φ,
+
+I² = −(sin α sin β sin φ)².
+
+The value depends on the pair, and its largest size is 1.
+
+**What I² = −1 forces.** Let G act by turns, which keep the length of a state, and let I be the average of the signed products of d differences ½(gᵢ − hᵢ). If I² = −1, then hᵢ = −gᵢ and gᵢgⱼ = −gⱼgᵢ for every pair.
+Proof: each product has size at most 1, so their average has size at most 1. I² = −1 makes I keep every length, and an average of vectors of length at most 1 has length 1 only when they are all equal and of length 1. So all the signed products are equal to I, each ½(gᵢ − hᵢ) keeps every length, and the
+same argument gives hᵢ = −gᵢ. Cancelling the common factors leaves gᵢgⱼ = −gⱼgᵢ.
+The letters of the last section are therefore points of G, with their commutator z = −1, and one z serves both.
+
+**SU(3) cannot reach −1.** The commutator would be −1, and the elements of SU(3) that commute with everything are 1, ω and ω². The largest size of I that every state of the triplet sees is √3/2, and it is reached exactly when xy = ω^(±1) yx:
+
+| Group | Largest Size of I | Reached For | Power of I That Is a Number |
+|---|---|---|---|
+| commuting | 0 | always | |
+| SU(n), n even | 1 | z = −1 | I², when x² and y² are numbers |
+| SU(n), n odd | cos(90°/n) | z of order n nearest to −1 | Iⁿ |
+| SU(3) | √3/2 | z = ω or ω² | I³ = (√3/2)³ i, for x³ = y³ = 1 and z = ω |
+
+Proof of the bound for odd n: the n angles of a commutator add to a whole number of full turns. If all of them were within 180°/n of 180°, their sum would lie strictly between two neighbouring multiples of 360°. So one of them is at least 180°/n away from 180°, and its size is at most cos(90°/n).
+
+The number 3/4 = (√3/2)² is also the size of I² for the three turns of the plane, where e₁e₂ = ω. Both come from ω.
+
+**The value of I².** It is computed for each space and not set.
+
+| Space | I² |
+|---|---|
+| flat, two perpendicular letters | −1 |
+| flat, two letters at 120 degrees | −3/4 |
+| SU(2), two points | −(sin α sin β sin φ)², from 0 to −1 |
+
+Two flat cases differ, so the angle of the letters enters as well as the curvature.
+
+Checked by [group_points.py](../experiments/mesh_lfunction/group_points.py): the formula in SU(2) as I² = −(size)² for 2,000 of 2,000 random pairs, the largest sizes for n = 2 to 7 reached and not passed by 20,000 random pairs each, and I³. The derivative and the case of Q(ω), which is the first example of the README, are checked by
+[group_derivative.py](../experiments/mesh_lfunction/group_derivative.py).
+
+**Open.** The inverse of D when the translations do not commute; and the squares of the g from the commutators of G, in place of 1 or z by hand.
