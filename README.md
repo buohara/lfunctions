@@ -50,40 +50,28 @@ claim that systems or forces are unified.
 
 ## From Characters to the L-Function
 
-D is made of elements of G. A character turns the elements into numbers, and D² becomes a number with them. Frobenius then
-counts the characters on which D² has a given value, one prime at a time, and the L-function is the record of the counts.
-The construction of D and D⁻¹ uses neither characters nor Frobenius.
+A character turns the elements of G into numbers, and D² becomes a number with them. Frobenius counts the characters with a
+given value of D² at each prime, and the L-function records the counts.
+
+<img src="docs/figures/characters.svg" width="100%" alt="The three characters of x³ = 1, Frobenius at 7 and at 5, and the number of solutions of D² = −3 at each prime">
 
 | Term | Definition |
 |---|---|
-| Character of G | A number c(g) for each element g, with c(gh) = c(g)c(h). The relations of G decide which numbers are possible. Where the elements do not commute, matrices take the place of the numbers. |
-| D² = v | An equation for the characters. It selects those on which D² has the value v, a whole number. |
-| Extension field | The fractions together with the numbers that solve this equation, or that factor D². |
-| Frobenius at p | The map x → xᵖ modulo a prime p. It permutes the solutions of D² = v, and it leaves in place those that are whole numbers modulo p. |
-| L-function | A product with one factor for each prime p, which records the permutation at p. |
+| Character of G | A number c(g) for each element g, with c(gh) = c(g)c(h). The relations of G decide which numbers are possible. Matrices take their place where the elements do not commute. |
+| Extension field | The fractions together with the numbers that solve D² = v, or that factor D². |
+| Frobenius at p | The map x → xᵖ modulo p. It permutes the solutions of D² = v, for a whole number v, and it keeps those that are whole numbers modulo p. |
+| L-function | The product over the primes of one factor for each permutation. |
 
-**By hand.** Let x³ = 1 and d = 1, so D² = x + x⁻¹ − 2. The characters are the solutions x = 1, ω and ω² of the relation. D²
-is 0 on the first and −3 on the other two. The equation D² = −3 therefore selects ω and ω², and the extension field is
-Q(ω). Because ω³ = 1, the power ωᵖ depends only on the remainder of p after division by 3.
+In the picture d = 1 and D² = x + x⁻¹ − 2. Let χ(p) be 1 when Frobenius keeps ω, −1 when it exchanges ω and ω², and 0 at
+p = 3, where they coincide. There are 1 + χ(p) solutions, the factor is 1/((1 − p⁻ˢ)(1 − χ(p)p⁻ˢ)), and the product is
+ζ(s)L(s, χ₋₃).
 
-| p | Frobenius | Solutions of D² = −3 Modulo p | Sign χ(p) | Factor, with z = p⁻ˢ |
-|---|---|---|---|---|
-| 7 | keeps ω and ω² | 2 and 4 | 1 | 1/(1 − z)² |
-| 5 | exchanges ω and ω² | none | −1 | 1/(1 − z²) |
-| 3 | ω and ω² are both 1 | 1 | 0 | 1/(1 − z) |
+There are two ways to count.
 
-The number of solutions is 1 + χ(p), and the factor is 1/((1 − z)(1 − χ(p)z)). The product over all primes is
-ζ(s)L(s, χ₋₃). The sign χ₋₃ belongs to the two solutions and their exchange. It is not a character of G.
-
-**One value or all values.** The L-function depends on which characters are counted.
-
-| Counted | Role of Frobenius | Example |
-|---|---|---|
-| one value, D² = v | It permutes the solutions. When they form a curve, the factor is 1/(1 − az + pz²), and the curve has p + 1 − a points modulo p. | The square crystal at energy 1 has D² = −3, which is the curve x + x⁻¹ + y + y⁻¹ = 1. At p = 11 it has 16 points, 4 of them at infinity, so a = −4. |
-| all values, as the sum of (−D²)⁻ˢ | It acts on the letters that factor −D². | The triangular drum has −D² = m² + mn + n² = (m − nω)(m − nω²), with ω = −e₁e₂. The value p occurs 1 + χ₋₃(p) times: twice for 7, at (1, 2) and (2, 1), and never for 5. |
-
-For the drum, the counts at the primes give the counts at all values, because the numbers m + nω with whole m and n factor
-into primes in only one way.
+| Counted | Example |
+|---|---|
+| one value of D² | For the square crystal at energy 1, D² = −3 is the curve x + x⁻¹ + y + y⁻¹ = 1. With p + 1 − a points modulo p, the factor is 1/(1 − az + pz²), where z = p⁻ˢ. At p = 11 there are 16 points, 4 of them at infinity, and a = −4. |
+| all values, as the sum of (−D²)⁻ˢ | For the triangular drum, −D² = m² + mn + n² = (m − nω)(m − nω²) with ω = −e₁e₂. The value p occurs 1 + χ₋₃(p) times: twice for 7 and never for 5. The primes give the count at every value, because the numbers m + nω factor into primes in only one way. |
 
 ## The Existence of D and Its Gap
 

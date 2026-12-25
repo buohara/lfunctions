@@ -1,6 +1,6 @@
-"""The three pictures of the README's opening: directions as labels of neighbours, the triangular grid with Q(omega), and the spherical harmonics.
+"""The four pictures of the README's opening: directions as labels of neighbours, the triangular grid with Q(omega), the spherical harmonics, and the characters of x^3 = 1 under Frobenius.
 
-    python3 examples.py      writes directions.svg, example_grid.svg and example_sphere.svg; PNG=folder also writes previews
+    python3 examples.py      writes directions.svg, example_grid.svg, example_sphere.svg and characters.svg; PNG=folder also writes previews
 
 Every number printed on a picture is computed here, and the asserts compare it with its closed form."""
 import os
@@ -69,4 +69,22 @@ def sphere():
     near(Lchi(X4, 1), pi/4); text(a, 4.0, 5.32, "spherical harmonics,  + kept and − reversed by a half turn", 13, SOFT); text(a, 8.15, 5.32, "how many", 13, SOFT); text(a, 9.45, 5.32, "sum", 13, SOFT)
     text(a, 5.2, .3, "1 − 1/3 + 1/5 − 1/7 + …  =  L(1, χ₋₄)  =  π/4", 16); a.plot([7.55, 10.0], [.72, .72], color=FAINT, lw=1); a.set_xlim(0, 10.4); a.set_ylim(0, 5.6); save(f, "example_sphere")
 
-if __name__ == "__main__": directions(); grid(); sphere()
+def characters():
+    f, a = page(10.4, 4.9); W = np.exp(2j*pi/3); cy, R = 2.95, .92; D2 = lambda c: c+1/c-2; near(abs(D2(1)), 0); near(abs(D2(W)+3), 0); near(abs(D2(W**2)+3), 0); near(abs(W**7-W), 0); near(abs(W**5-W**2), 0)
+    roots = lambda p: [x for x in range(1, p) if (x*x+x+1) % p == 0]; assert roots(7) == [2, 4] and roots(5) == []
+    def point(x, y, s, c): a.add_patch(Circle((x, y), .25, fc=c, ec="white", lw=1.3, zorder=5)); text(a, x, y-.005, s, 14, "white", weight="bold", zorder=6)
+    bend = lambda p, q, c, r: a.annotate("", q, p, arrowprops=dict(arrowstyle="-|>,head_width=.28,head_length=.5", color=c, lw=2, shrinkA=15, shrinkB=15, connectionstyle=f"arc3,rad={r}"), zorder=4)
+    for cx, title, hot in ((1.75, "x³ = 1 has three characters", RED), (5.2, "Frobenius at 7:  ω⁷ = ω", BLUE), (8.65, "Frobenius at 5:  ω⁵ = ω²", ORANGE)):
+        text(a, cx, 4.62, title, 14); a.add_patch(Circle((cx, cy), R, fill=False, ec=FAINT, lw=1.4)); P = [(cx+R*(W**k).real, cy+R*(W**k).imag) for k in range(3)]
+        for (x, y), s, c in zip(P, ("1", "ω", "ω²"), (GREY, hot, hot)): point(x, y, s, c)
+        if hot == RED: text(a, P[0][0]+.05, P[0][1]-.42, "D² = 0", 12, SOFT); text(a, P[1][0]+.68, P[1][1]-.12, "D² = −3", 12, RED); text(a, P[2][0]+.68, P[2][1]+.12, "D² = −3", 12, RED)
+        if hot == BLUE:
+            for (x, y), s, n in zip(P[1:], (1, -1), roots(7)): a.add_patch(Circle((x-.17, y+s*.29), .2, fill=False, ec=BLUE, lw=2, zorder=3)); text(a, x+.5, y-s*.1, f"= {n}", 13, BLUE)
+        if hot == ORANGE: bend(P[1], P[2], ORANGE, .45); bend(P[2], P[1], ORANGE, .45)
+    for x, s, c in ((1.75, "D² = −3 selects ω and ω²", RED), (5.2, "both stay:  2 solutions", BLUE), (8.65, "they change places:  none", ORANGE)): text(a, x, 1.6, s, 13, c)
+    primes = [p for p in range(2, 38) if all(p % q for q in range(2, p))]; x0, dx = 3.62, .56; a.plot([.4, 10.0], [1.27, 1.27], color=FAINT, lw=1); text(a, 1.75, .9, "prime p", 12.5, SOFT); text(a, 1.75, .42, "solutions modulo p", 12.5, SOFT)
+    for k, p in enumerate(primes):
+        n = len(roots(p)); assert n == 1+X3[p % 3]; c = {2: BLUE, 1: GREY, 0: ORANGE}[n]; text(a, x0+k*dx, .9, p, 13, c); text(a, x0+k*dx, .42, n, 15, c, weight="bold")
+    a.set_xlim(0, 10.4); a.set_ylim(.1, 5.0); save(f, "characters")
+
+if __name__ == "__main__": directions(); grid(); sphere(); characters()
