@@ -372,15 +372,20 @@ The rule [A₁, A₂] = iA₃, in cyclic order, fixes the scale, because it hold
 ## Systems Under Test
 
 In these systems one or more steps of the chain are open. Known values that were already reproduced are stated.
+The groups are those of the computed systems.
 
 | # | System | Derivative D | Known Result to Match | Reached So Far | Open Step |
 |---|---|---|---|---|---|
-| 11 | Kagome crystal | the same | the flat band | the band, with Q(ω); an elliptic curve at a general energy | a published constant at a general energy |
+| | **Materials in Two Dimensions** | | | | |
+| 11 | Kagome crystal | ∇ with the wells of the atoms | the flat band | the band, with Q(ω); an elliptic curve at a general energy | a published constant at a general energy |
 | 13 | Ising magnet | the characters of the group Z/2 at each atom | the critical temperature of Onsager, 2.2691853142 | T_c = √2/L(1, χ₈), 25 digits, with Q(√2) | that the transition is unique |
+| | **Materials in Three Dimensions** | | | | |
 | 15 | Silicon | ∇ with the wells of the atoms | the measured band energies | the numbers of states | the energies |
+| | **Electromagnetism** | | | | |
 | 18 | Hydrogen atom | ∇ + A on a spinor, in the form of Hestenes | levels −1/2n² with n² states; the fine structure | both; 21 of 21 [published energies](https://arxiv.org/abs/1506.01885) from Z = 1 to 110, which contain √((j + ½)² − α²) | an L-function for the energies |
-| 19 | Oscillator in three dimensions, and bands of light nuclei | D on SU(3) | 1, 3, 6, 10 states per level; the band of ²⁰Ne | the levels, 7 of 7; Q(√2), Q(√5) and Q(√3) at a quarter, a fifth and a sixth of a turn; the spins of the band, 5 of 5 | a published value at a turn; the spacing of the band, 0 of 3 |
 | 20 | Photon | ∇ in four dimensions | k² = 0 with two states | both, from the action | a constant to compare with its L-function |
+| | **Nuclear** | | | | |
+| 19 | Oscillator in three dimensions, and bands of light nuclei | D on SU(3) | 1, 3, 6, 10 states per level; the band of ²⁰Ne | the levels, 7 of 7; Q(√2), Q(√5) and Q(√3) at a quarter, a fifth and a sixth of a turn; the spins of the band, 5 of 5 | a published value at a turn; the spacing of the band, 0 of 3 |
 | 21 | Gauge field on a surface | D on SU(2) and SU(3) | the exact partition function as a sum over characters | ζ(2g − 2) for SU(2) with g handles, 20 digits | the surface, which comes from topology |
 | 22 | Running of the gluon coupling | ∇ + A | −11n/3 for SU(n) | 11n/3 as a coefficient of D², 7 of 7 groups | the sum over all fields |
 
