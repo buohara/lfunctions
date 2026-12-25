@@ -52,7 +52,7 @@ claim that systems or forces are unified.
 | (G, d) | two translations x and y, and a third of a turn that carries x to y; d = 2 |
 | Metric | s² − st + t² |
 | Geometric algebra | The letters satisfy e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1. The product ω = e₁e₂ satisfies ω² + ω + 1 = 0, and I² = −3/4. |
-| Derivative | D² = ⅔ (the sum of the six neighbours − 6) |
+| Derivative | D² = ½ (the sum of the six neighbours − 6) |
 | Frobenius | At 7 the equation for ω has the solution 2, since 4 + 2 + 1 = 7. At 5 it has none. |
 | L-function | 6 ζ(s)L(s, χ₋₃) counts the elements of each squared length: twelve for 7 and none for 5. |
 | Constant | On a grid of unit resistors, the resistance is 1/3 to a neighbour and 8/3 − 4/(3 L(1, χ₋₃)) to x². |

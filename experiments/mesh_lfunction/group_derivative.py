@@ -27,11 +27,13 @@ if __name__=='__main__':
     print('s^2 - st + t^2 is kept by the turn:',all(N2(f((a,b)))==N2((a,b)) for a in range(-9,10) for b in range(-9,10)))
     g=np.array([[1,-.5],[-.5,1]]); W,C=parts(g); e1,e2=W[0]+C[0],W[1]+C[1]; m=e1@e2; I=(e1@e2-e2@e1)/2; u=np.eye(4)
     print('omega = e1e2: omega^2+omega+1 = 0',np.allclose(m@m+m+u,0),'; I = omega+1/2',np.allclose(I,m+u/2),'; I^2 = -3/4',np.allclose(I@I,-.75*u))
-    # D takes the reciprocal letters. The neighbours x and xy are at 60 degrees, with inner products 1 and 1/2
-    G=np.linalg.inv([[1,.5],[.5,1]]); ok=0
-    for _ in range(10): x,y=ph(2); M=D([x,x@y],G); six=x+iv(x)+y+iv(y)+x@y+iv(x@y); ok+=np.allclose(M@M,np.kron(u,2/3*(six-6*n)))
-    print(f'D^2 = 2/3 (sum of the six neighbours - 6) in {ok} of 10')
-    a=1e-3; k=np.array([.7,-.4]); P=[k@np.array(q) for q in ((1,0),(.5,3**.5/2))]; M=D([np.array([[np.exp(1j*a*q)]]) for q in P],G); print('small translations: D^2/a^2 =',round(float((M@M)[0,0].real)/a**2,6),'; -|k|^2 =',round(-float(k@k),6))
+    # one letter for x and one for xy, with e1e2 + e2e1 = 2c. The turn x -> y -> 1/(xy) must leave D^2 unchanged
+    def moved(c):
+        x,y=ph(2); q=lambda x,y:(lambda M:M@M)(D([x,x@y],[[1,c],[c,1]])); return abs(q(y,iv(x@y))-q(x,y)).max()
+    print('change of D^2 under the turn, by c:',{c:round(moved(c),6) for c in (-1,-.75,-.5,-.25,0,.5)})
+    ok=0
+    for _ in range(10): x,y=ph(2); M=D([x,x@y],g); six=x+iv(x)+y+iv(y)+x@y+iv(x@y); ok+=np.allclose(M@M,np.kron(u,(six-6*n)/2))
+    print(f'c = -1/2: D^2 = (sum of the six neighbours - 6)/2 in {ok} of 10')
     N=400; R=range(-24,25); c={}
     for s in R:
         for t in R: q=s*s-s*t+t*t; c[q]=c.get(q,0)+1

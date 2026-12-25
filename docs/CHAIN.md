@@ -15,14 +15,14 @@ chain says why it does.
 | 1. (G, d) | G is the symmetry group of the system, given by its generators and their commutators, and d is the number of directions it acts on. They are the only inputs. |
 | 2. Metric | The squared length of the d directions that G leaves unchanged. |
 | 3. Group geometric algebra | One letter eᵢ for each direction, with the square of a vector equal to its squared length. The pseudoscalar I is the outer product of the letters. I² is computed from the metric and is not set to −1. |
-| 4. Group geometric derivative | D f = Σ eⁱ ∧ (xᵢ − 1)f + eⁱ · (1 − xᵢ⁻¹)f, with xᵢ the translation along direction i and f a sum of group elements. The eⁱ are the reciprocal letters: eⁱ · eⱼ is 1 for i = j and 0 otherwise. For perpendicular letters of length 1 they are the eᵢ. |
+| 4. Group geometric derivative | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with one letter eᵢ for each translation xᵢ, and f a sum of group elements. The products eᵢeⱼ + eⱼeᵢ are fixed by the condition that G leaves D² unchanged. |
 | 5. Cauchy formula | D⁻¹ = D/D². Its boundary gives the waves, and its residues sit where D² is 0. |
 | 6. Frobenius | At each prime p it permutes the roots of D². |
 | 7. L-function | The record of those permutations over all the primes. |
 | 8. Constant | A coefficient or a value of D⁻¹, set against a known or measured number. |
 
-**The two differences.** The exterior part uses xᵢ − 1 and the interior part uses 1 − xᵢ⁻¹. For commuting translations this gives D² = −Σ (eⁱ · eʲ)(xᵢ − 1)(xⱼ⁻¹ − 1), the metric read on the differences, with the
-sign that makes D the geometric derivative for small translations. With xᵢ − 1 in both parts, D² for two perpendicular letters is (x − 1)² + (y − 1)², which is also 0 at x = i, y = −i. When the translations do not commute, the exterior part applied twice to a scalar f gives e₁ ∧ e₂ (xy − yx)f.
+**The two differences.** The exterior part uses xᵢ − 1 and the interior part uses 1 − xᵢ⁻¹. For commuting translations this gives D² = −Σ (eᵢ · eⱼ)(xᵢ − 1)(xⱼ⁻¹ − 1), the metric read on the differences, with the
+sign that makes D the geometric derivative for small translations and perpendicular letters. With xᵢ − 1 in both parts, D² for two perpendicular letters is (x − 1)² + (y − 1)², which is also 0 at x = i, y = −i. When the translations do not commute, the exterior part applied twice to a scalar f gives e₁ ∧ e₂ (xy − yx)f.
 Checked by [group_derivative.py](../experiments/mesh_lfunction/group_derivative.py).
 
 **Notation.** In the sections below, written on 24 December 2026, W is the Cauchy formula, and "the denominator of W" is −D², with the energy added where there is one. On the cards of the README W is the group of words in the letters of G.
@@ -54,12 +54,18 @@ The metric is s² − st + t², up to scale. In terms of the two directions, e�
 
 **ω by hand.** The letters satisfy e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1. Let ω = e₁e₂. Then ω² = e₁(e₂e₁)e₂ = e₁(−1 − e₁e₂)e₂ = −ω − 1, so ω² + ω + 1 = 0, and I = ½(e₁e₂ − e₂e₁) = ω + ½.
 
-**The derivative.** With the translations, G has the generators x, y and r, where xy = yx, r x r⁻¹ = y and r y r⁻¹ = (xy)⁻¹. The neighbours of 1 are x, y, xy and their inverses. D is written with the pair x and xy, which are at 60 degrees, so that their differences 1 − x, 1 − xy and x − xy are
-all between neighbours. The reciprocal letters of this pair have the squares 4/3 and the inner product −2/3, and
+**The derivative.** With the translations, G has the generators x, y and r, where xy = yx, r x r⁻¹ = y and r y r⁻¹ = (xy)⁻¹. The neighbours of 1 are x, y, xy and their inverses. D is written with one letter for x and one for xy, both of length 1, and e₁e₂ + e₂e₁ = 2c. With
+|g − h|² = (g − h)(g⁻¹ − h⁻¹),
 
-D² = −⅔(|1 − x|² + |1 − xy|² + |x − xy|²) = ⅔(x + x⁻¹ + y + y⁻¹ + xy + (xy)⁻¹ − 6), with |g − h|² = (g − h)(g⁻¹ − h⁻¹).
+D² = −(1 + c)|1 − x|² − (1 + c)|1 − xy|² + c|x − xy|².
 
-**The constant.** On the triangular grid of unit resistors, the resistance between 1 and g is the coefficient of 1 in (2 − g − g⁻¹)/(6 − the sum of the six neighbours), and the denominator is −(3/2)D².
+The turn r carries the three terms into each other, since |x − xy|² = |1 − y|². So G leaves D² unchanged only when 1 + c = −c. This gives c = −1/2, which is the angle of 120 degrees and the equation of ω, and
+
+D² = ½(x + x⁻¹ + y + y⁻¹ + xy + (xy)⁻¹ − 6).
+
+For the quarter turn, with one letter for x and one for y, the same condition gives c = 0.
+
+**The constant.** On the triangular grid of unit resistors, the resistance between 1 and g is the coefficient of 1 in (2 − g − g⁻¹)/(6 − the sum of the six neighbours), and the denominator is −2D².
 
 | g | Resistance | Reason |
 |---|---|---|
