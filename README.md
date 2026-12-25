@@ -65,22 +65,10 @@ turn. For a half turn a point at the angle a from the axis moves by 2 sin a, and
 | third | I√3 | Q(ω) | π²/√3 = 5.6982187578, with the prime 2 left out | L(1, χ₋₃) = π/(3√3) |
 | quarter | I√2 | Q(√−2) | π²/√2 = 6.9788641996 | L(1, χ₋₈) = π/(2√2) |
 
-The three sums agree with the L-values to 20 digits, and the sums over the harmonics with the characters in 200 of 200
-cases for each turn ([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are
+In the table ω is a root of x² + x + 1. The three sums agree with the L-values to 20 digits, and the sums over the
+harmonics with the characters in 200 of 200 cases for each turn
+([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are
 classical. The same signs separate the two kinds of hydrogen molecule, on its card below.
-
-## A Shorter Example: Three Turns of the Plane
-
-The group G is the three turns of the plane by 0, 120 and 240 degrees, and d = 2.
-
-1. On whole coordinates one turn is (s, t) → (−t, s − t), and the next gives (t − s, −s).
-2. The square of the first coordinate, summed over the three turns, is s² + t² + (t − s)² = 2(s² − st + t²). The
-   metric is s² − st + t².
-3. The Cauchy formula of a vector v is v⁻¹ = v/v². Its denominator is s² − st + t² = (s + tω)(s + tω²), with ω a root
-   of x² + x + 1, so the numbers lie in the extension Q(ω).
-4. Frobenius at 7 leaves ω in place, since ω⁷ = ω, and the denominator splits modulo 7. Frobenius at 5 swaps ω and
-   ω², and it does not split.
-5. The factors of the primes multiply to the L-function ζ(s)L(s, χ₋₃).
 
 ## The Table by Group and Dimension
 
