@@ -555,6 +555,10 @@ have a gap. The setup ruled out is any cause of the gap taken from the centre or
 - **A mass for the field's own waves around a fixed constant A** (`grade_zero.py`, 24 December 2026). The operator of small waves of the field holds
   the commutator twice and is below 0 at some real wave for every constant A with a commutator: 26 of 26 for SU(2), 84 of 84 random, 10 of 10
   for SU(3). Such an A is not at rest. The setup ruled out is A held fixed.
+- **(√p − 1)² as the least −D·D in every dimension for d = 4** (`cauchy_condition.py`, 25 December 2026). The four elements (2 ± i ± j ± k)/√7 of
+  SU(2) were predicted to keep |λ| ≤ 2√7 on every character but the trivial one. The bound holds in 60 of 60 odd dimensions and 56 of 60
+  even ones, and fails in dimensions 2, 18, 92 and 108. A gap is still there, with least value 1.953 in place of 2.708. For d = 3 and p = 5
+  the bound holds in 120 of 120. The setup ruled out is the bound on the even dimensions for these elements; the reason is open.
 
 ## Pattern so far
 

@@ -2604,3 +2604,178 @@ Checked by [group_points.py](../experiments/mesh_lfunction/group_points.py): the
 [group_derivative.py](../experiments/mesh_lfunction/group_derivative.py).
 
 **Open.** The inverse of D when the translations do not commute; and the squares of the g from the commutators of G, in place of 1 or z by hand.
+
+## D Without A, and the Cauchy Condition (25 December 2026)
+
+The user's statement: "I think this geometric derivative over groups in different directions and the Cauchy/Ramification condition is the crux of it." Here D is the group geometric derivative of [CHAIN.md](CHAIN.md), made of d group
+elements xᵢ that do not commute. No A is put in. The question is where D² = 0, because D⁻¹ = D/D² fails there.
+
+**D contains the field.** D² on a scalar has two parts.
+
+| Part of D² | Value |
+|---|---|
+| grade 0, called D·D | −Σ \|1 − xᵢ\|² |
+| grade 2, the field | xᵢxⱼ − xⱼxᵢ |
+
+D acting on the field leaves Σᵢ (2xⱼ − xᵢxⱼxᵢ⁻¹ − xᵢ⁻¹xⱼxᵢ), which is −D·D acting on xⱼ by conjugation. Conjugation is the gauge change, and this is the user's line D²A = m²A with the part of xⱼ that turns in the place of A.
+
+**By hand.** Let x₁ = (1 + 2i)/√5, x₂ = (1 + 2j)/√5 and x₃ = (1 + 2k)/√5 in SU(2). Each is a turn by θ with cos θ = −3/5. Conjugating x₂ by x₁ and by x₁⁻¹, and adding, multiplies its part in j by 2 cos θ. The same holds for x₃, so
+
+m² = 4(1 − cos θ) = 32/5.
+
+When the x's commute, m² = 0.
+
+**The condition.** For light D² = 0 where every xᵢ acts as 1. For any two elements
+
+xy − yx = (x − 1)(y − 1) − (y − 1)(x − 1),
+
+so a ψ on which both differences vanish is one on which the commutator vanishes. If the commutators leave no ψ alone, the differences cannot all vanish together, and the ramified point of light is gone. The 1 in x − 1 is the identity of G, so there is no
+stretch of x that would change the size of the difference.
+
+**The commutator is read on the character.** For x = i and y = j the commutator element is −1. In dimensions 5, 7 and 9 it acts as 1, so x and y commute there, and D² = 0 on some ψ.
+
+**Ramification.** With 2d = p + 1, let −D·D = p + 1 − λ and λ = y + p/y. The equation y² − λy + p = 0 has a double root at λ = ±2√p.
+
+| Character | y | −D·D |
+|---|---|---|
+| trivial | 1 or p | 0 |
+| double root | √p | p + 1 − 2√p = (√p − 1)² |
+| the others, when \|y\| = √p | on the circle of radius √p | at least (√p − 1)² |
+
+The gap is then the distance from the trivial character to the ramified point.
+
+| Elements | p | Least −D·D, dimensions 2 to 121 | (√p − 1)² | λ between ±2√p |
+|---|---|---|---|---|
+| d = 3, (1 + 2i)/√5 and the same with j, k | 5 | 1.548 | 1.528 | 120 of 120 |
+| d = 4, (2 + i + j + k)/√7, (2 + i − j − k)/√7, (2 − i + j − k)/√7, (2 − i − j + k)/√7 | 7 | 1.953 | 2.708 | 116 of 120, not in dimensions 2, 18, 92, 108 |
+| three commuting turns | | 0.0056 among the first 10,000 characters, and falling | | |
+
+For d = 4 all 60 odd dimensions pass. These are the ones that conjugation sees.
+
+**With waves.** Each xᵢ is multiplied by a translation e^(ikᵢ) that commutes with everything. If (1 − e^(ik)g)ψ is small, then so is (1 − g)(ψψ†), where g acts by conjugation, k cancels, and at most 1/n of ψψ† in squared length lies on the trivial character. This gives
+
+−D·D ≥ ¼(√p − 1)²(1 − 1/n) for every k and every dimension n ≥ 2,
+
+wherever the odd dimensions obey the bound of the table. The least values found over all k in dimensions 2 to 12 are 1.25 for d = 3 and 1.24 for d = 4, and 22 of 22 are above this bound.
+
+**The whole D².** With every grade kept, no k with D = 0 was found. The six searches in each case agree to 14 digits.
+
+| Least −D² over all k | n = 2 | n = 3 | n = 4 | n = 5 | n = 6 |
+|---|---|---|---|---|---|
+| d = 3 | 0.301 | 0.626 | 0.568 | 0.425 | 0.352 |
+| d = 4 | 0.096 | 0.386 | 0.691 | | |
+
+At k = 0 the least values are 0.464 for d = 3 in dimensions 2 to 60, and 0.810 for d = 4 in dimensions 2 to 30. So D⁻¹ = D/D² exists on every character tested other than the trivial one.
+
+**The size of the turn sets the gap.** For d = 3 and dimension 2, with all three turns set to the angle t:
+
+| t | −D·D | −D·D / t² | whole −D² | whole −D² / t⁴ |
+|---|---|---|---|---|
+| 126.87° (√5) | 1.901 | 0.388 | 0.301 | 0.0125 |
+| 60° | 0.523 | 0.477 | 0.0228 | 0.0189 |
+| 15° | 0.0342 | 0.4986 | 0.0000973 | 0.0207 |
+| 5° | 0.00381 | 0.4998 | 0.00000121 | 0.0208 |
+
+The constant A of 24 December is the limit of small turns. −D·D/t² tends to (n − 1)/2, the theorem on the size of the rule. The whole −D² falls as t⁴, so −D²/t² tends to 0. This is the zero found on
+24 December for a constant A, and group elements of a fixed size lift it. In dimension 3 and for d = 4 the powers are the same.
+
+**Small differences and gauge waves.** For small differences P the leftover of D on the field is −Σᵢ [Pᵢ,[Pᵢ,Pⱼ]], and setting it to 0 gives waves with no A. For SU(2) with Pᵢ = f(t)Jᵢ and [J₁, J₂] = J₃ it is f″ = −2f³, so f′² = a⁴ − f⁴. The period is
+(8/a) L(E, 1) = 5.24411510858424/a, with E: y² = x³ + 4x of conductor 32. For light it is f″ = 0. The equation keeps its form under P → sP, so a is free and these waves have no smallest frequency. The stretch belongs to the P's and not to the x's.
+
+**Next targets.**
+
+| Target | Content |
+|---|---|
+| What fixes the turn | (G, d) has not fixed it: the x's were chosen. A guess: the x's are all the whole-number elements of one prime size p up to units. There are p + 1 of them, so 2d = p + 1, which gives p = 5 for d = 3 and p = 7 for d = 4. The turn then cannot shrink, since cos(θ/2) is 1/√5 or 2/√7. |
+| The four misses | dimensions 2, 18, 92 and 108 for d = 4 |
+| The sign of time | all signs are plus here |
+| The x's as the unknown | the x's are given here, and are not solved for as waves of the field |
+| Every k and every dimension | proved in the next section: least −D² ≥ (least −D·D)²/4d |
+
+Checked by [cauchy_condition.py](../experiments/mesh_lfunction/cauchy_condition.py) in about 20 seconds.
+
+**Literature (from memory, not searched).** The bound for d = 3 is the theorem of Lubotzky, Phillips and Sarnak. A gap for elements of SU(2) with algebraic entries whose words fill the group is the theorem of Bourgain and Gamburd. The wave f″ = −2f³ is that of Matinyan and Savvidy
+(1979). The bound with waves, the whole D² and 2d = p + 1 as a rule for the turn have not been looked up.
+
+## The Proof of the Cauchy Condition (25 December 2026)
+
+The user's statement: for a given G and its commutators, D exists, and if the commutators of the generators are not 0, a gap exists. The section uses G, its generators x₁ … x_d, one letter eᵢ of length 1 for each, perpendicular to the others,
+and the characters of G. On a character every xᵢ keeps lengths. All squares of letters are plus.
+
+**D exists.** D = Σ eᵢ ∧ (xᵢ − 1) + eᵢ · (1 − xᵢ⁻¹) is a finite sum of group elements times letters, so it is defined for every G.
+
+**The numbers cᵢ.** Multiplying xᵢ by a number cᵢ of size 1 changes no commutator element xyx⁻¹y⁻¹. A statement about commutators therefore has to hold for every choice of the cᵢ, and below each xᵢ stands for cᵢxᵢ.
+
+### The Identity
+
+Let E = Σ (eᵢ∧ − eᵢ·). It is the part of D that contains no element of G. Two outer products anticommute, two inner products anticommute, and eᵢ∧ eⱼ· + eⱼ· eᵢ∧ = eᵢ·eⱼ. Multiplying out,
+
+E D + D E = Σ (1 − xᵢ⁻¹) − (xᵢ − 1) = Σ (2 − xᵢ − xᵢ⁻¹) = Σ |1 − xᵢ|² = −D·D.
+
+D² contains the commutators, and E D + D E contains none. The same line with 0 in the place of every xᵢ has D = −E and gives E² = −d.
+
+By hand for d = 1, on the pair (f, g e₁): D(f, g) = ((1 − x⁻¹)g, (x − 1)f) and E(f, g) = (−g, f). Then ED + DE multiplies both f and g by 2 − x − x⁻¹.
+
+### The Whole D² With Every Grade
+
+Let λ be the least value of −D·D. The mirror of D is −D and the mirror of E is −E, so for every ψ
+
+λ|ψ|² ≤ ⟨ψ, (E D + D E)ψ⟩ ≤ 2 |Eψ| |Dψ| = 2√d |ψ| |Dψ|.
+
+On a ψ of grade 0, |Dψ|² = Σ |(xᵢ − 1)ψ|². Together,
+
+**λ²/4d ≤ least −D² ≤ λ.**
+
+So Dψ = 0 exactly when every xᵢ leaves ψ alone. The higher grades can lower the gap from λ to λ²/4d and cannot close it.
+
+### One Character
+
+**The condition.** On a character of finite dimension with no smaller part, D⁻¹ = D/D² exists with one least size for every choice of the cᵢ, exactly when some commutator is not 0.
+
+1. If −D·D is 0 on ψ, every generator multiplies ψ by a number. The multiples of ψ are then kept by G, so they are the whole character, and every commutator is 0.
+2. The cᵢ and the ψ of length 1 form a closed and bounded set, so when a commutator is not 0 there is a least value λ > 0.
+3. If every commutator is 0, the character has dimension 1 and xᵢ = bᵢ. The choice cᵢ = 1/bᵢ gives D = 0.
+
+**By hand.** For x² = y² = 1 and xy = −yx, the least −D·D is 4 − 2√2 = 1.1716 and the least −D² is 4 − 2√3 = (√3 − 1)² = 0.5359. The commutator 2xy adds a third square under the root.
+
+**The table of the last section is explained.** In dimension 2 the lower bound is reached. In dimension 3 it is not.
+
+| d, dimension | least −D·D | λ²/4d | least −D² |
+|---|---|---|---|
+| 3, 2 | 1.90122 | 0.30122 | 0.30122 |
+| 4, 2 | 1.23877 | 0.09591 | 0.09591 |
+| 3, 3 | 1.60000 | 0.21333 | 0.62642 |
+| 4, 3 | 2.26148 | 0.31964 | 0.38591 |
+
+For small turns λ = t²/2 at d = 3, so λ²/4d = t⁴/48 = 0.0208 t⁴, the number found there by search.
+
+### All Characters at Once
+
+**When one bound holds.** Let the commutators of G generate a finite subgroup G′. Each element of G′ is a word in the xᵢ whose powers of every xᵢ add to 0, so the cᵢ cancel in it. Let ℓ be the greatest length needed. Then on every character
+with no smaller part on which some commutator is not 0, of any dimension,
+
+−D·D ≥ 2/ℓ² and −D² ≥ 1/(d ℓ⁴).
+
+1. The states that G′ leaves alone are kept by G, so they are 0 or the whole character. They are not the whole, since a commutator is not 0. So the sum of gψ over G′ is 0.
+2. The mean of |gψ − ψ|² over G′ is then 2 for |ψ| = 1, so some g in G′ has |gψ − ψ|² ≥ 2.
+3. A word of length ℓ moves ψ by at most ℓ times the largest move of a generator. So some generator has |xᵢψ − ψ|² ≥ 2/ℓ².
+
+| Rule on x and y | One bound for all characters |
+|---|---|
+| xy = z yx with z of order m, z commuting with both | yes: ℓ = 4, 4, 6, 8, 8, 10 for m = 2, 3, 4, 6, 8, 12, and the least −D·D is above 2/ℓ² in 6 of 6 |
+| xy = z yx with z of infinite order | no: 1.034, 0.580, 0.302, 0.154 in dimensions 5, 10, 20, 40 |
+| no rule | no: turns by t about two axes give 8 sin²(t/4), which goes to 0 with t while xy ≠ yx |
+
+So commutators that are not 0 give a gap on each character for every G. One gap for all characters needs a rule in G that keeps the commutators from becoming small, and a finite G′ is one such rule.
+
+**Next targets.**
+
+| Target | Content |
+|---|---|
+| The exact rule | Which G with infinite G′ have one bound. A first part: if each xᵢ is a product of at most L commutators of conjugates of the generators, then the largest size ε of xᵢ − 1 obeys ε ≤ 2Lε², because uv − vu = (u − 1)(v − 1) − (v − 1)(u − 1). So ε is 0 or at least 1/2L, and the turns cannot shrink. This bounds the largest move and not yet the least. |
+| Signs | With a letter of square −1 the identity still holds, with E = v∧ − v· and v · eᵢ = 1. The mirror of D is no longer −D, so the size needs a new argument. |
+
+**Evidence.** The identity, the bound, the condition on one character and the bound for all characters with G′ finite are proved in [CauchyCondition.lean](../lean/CauchyCondition.lean), with the letters built on all 2ᵈ grades. The constant in Lean for the last one is
+smaller than 2/ℓ². [cauchy_proof.py](../experiments/mesh_lfunction/cauchy_proof.py) checks the identity in 80 of 80 random cases with letters at any angle, the two-sided bound in 80 of 80, and every number of this section, in about 10 seconds.
+
+**Literature.** Two web searches on 25 December 2026 did not find the identity. For G with no cᵢ, one bound for all characters is Kazhdan's property (T).
