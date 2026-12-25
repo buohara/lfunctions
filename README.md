@@ -2,118 +2,93 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
-This repository attaches L-functions to physical systems. The inputs are the symmetry group G of a system, given by its
-generators, and the number d of directions that G acts on. Together they determine a geometric algebra with a
-pseudoscalar I and a derivative D over the elements of G. The L-function is read from the inverse of D.
+Each field of physics has its own equations and its own methods for solving them. A crystal, a drum, a molecule and an
+orbit about a black hole look unrelated on paper, and the calculations for each can become long and specialised. What
+these systems have in common is geometry and symmetry.
+
+This repository takes geometry and symmetry as the starting point. The inputs are the motions that leave a system
+unchanged and the number of its directions. The aim is to obtain from these the numbers that are measured, such as
+frequencies, energies and resistances. The numbers of one system are collected in an L-function, which is a series with
+one factor for each prime number. Twenty systems are computed below, each on its own card.
+
+## Directions and Neighbours
+
+The positions in a system are treated as elements of its symmetry group. A direction is a label for one of the neighbours
+of an element, and the coordinates count how many times each label is used. Two directions need not be at 90 degrees. The
+symmetry decides the angle between them, and the squared length records it.
+
+<img src="docs/figures/directions.svg" width="100%" alt="Directions as labels of neighbours, for a quarter turn and for a third of a turn">
+
+Here 1 is the starting element, x and y are the two directions, and 1/x undoes x. The element with s factors x and t
+factors y has the squared length written below each picture. The term −st is the angle of 120 degrees.
+
+## Method
 
 ```
 (G, d) ─► metric ─► geometric algebra, I ─► D ─► D⁻¹ ─► Frobenius ─► L-function ─► constant
 ```
 
-| Step | Content |
+| Step | Meaning |
 |---|---|
-| 1. (G, d) | G is the symmetry group of the system, given by its generators and their commutators. The number of directions G acts on is d. |
-| 2. Metric | The commutators carry the directions into each other. The metric is the squared length that this leaves unchanged. When G does not split the directions there is exactly one, up to scale. |
-| 3. Group geometric algebra | Each direction i has a letter eᵢ, and the square of a vector is its squared length. The outer product of the letters is the pseudoscalar I. The value of I² follows from the metric. For even d, √I² gives the extension field. |
-| 4. Group geometric derivative | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, where xᵢ is the translation along direction i and f is a sum of group elements. The first part is the exterior derivative and the second is the interior derivative. |
-| 5. Cauchy formula | The inverse of D, which is D⁻¹ = D/D². When the translations commute, −D² is the metric of the differences xᵢ − 1. The boundary gives the waves of the system, and the residues, where D² = 0, give algebraic numbers. |
-| 6. Frobenius | The map x → xᵖ permutes those numbers at each prime p. |
-| 7. L-function | The permutations generate an L-function. |
-| 8. Constant | The values of D⁻¹ and of the L-function are set against the known constants of the system. |
+| (G, d) | G is the symmetry group of the system, given by its generators, and d is the number of its directions. |
+| Metric | The squared length that G leaves unchanged. It holds the angles between the directions. |
+| Geometric algebra, I | Each direction has a letter, and a vector multiplied by itself is its squared length. The product I of all the directions is an element of area or volume. For even d, √I² gives the extension field, which holds the numbers that the system needs beyond the fractions. |
+| D | The derivative, which compares each element with its neighbours. |
+| D⁻¹ | The Cauchy formula. It is the inverse of D, and it gives the response of the system to a source at one element. |
+| Frobenius | The map x → xᵖ. For each prime p it rearranges the algebraic numbers of the system. |
+| L-function | The record of these rearrangements over all the primes. |
+| Constant | A value of D⁻¹ or of the L-function, compared with a known number. |
 
-The conjecture is that the chain can be carried out for a physical system given by its group and its dimension. In
-Langlands' correspondence Frobenius is the Galois side and the waves are the harmonic side. The conjecture concerns
-one system at a time, and it makes no claim that systems or forces are unified.
+The definitions and the derivations are in [docs/CHAIN.md](docs/CHAIN.md). The conjecture is that these steps can be
+carried out for a physical system given by its group and its dimension. It concerns one system at a time, and it makes no
+claim that systems or forces are unified.
 
-The work is numerical. Each identity is reported with its digits, and each rule with the cases tested. The chain is
-described in full, with the way a standard equation is translated into it, in [docs/CHAIN.md](docs/CHAIN.md).
+## Example: The Triangular Grid and Q(ω)
 
-## Example: Three Turns of the Plane and Q(ω)
+<img src="docs/figures/example_grid.svg" width="100%" alt="The three turns, the squared lengths 7 and 5, and the resistances of the triangular grid">
 
-**1. (G, d).** G has three generators: the translations x and y, and r, a third of a turn. They satisfy xy = yx,
-r x r⁻¹ = x⁻¹y and r y r⁻¹ = x⁻¹. The number of directions is d = 2.
+| Step | Result |
+|---|---|
+| (G, d) | two translations x and y, and a third of a turn that carries x to y; d = 2 |
+| Metric | s² − st + t² |
+| Geometric algebra | The letters satisfy e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1. The product ω = e₁e₂ satisfies ω² + ω + 1 = 0, and I² = −3/4. |
+| Derivative | D² = ⅔ (the sum of the six neighbours − 6) |
+| Frobenius | At 7 the equation for ω has the solution 2, since 4 + 2 + 1 = 7. At 5 it has none. |
+| L-function | 6 ζ(s)L(s, χ₋₃) counts the elements of each squared length: twelve for 7 and none for 5. |
+| Constant | On a grid of unit resistors, the resistance is 1/3 to a neighbour and 8/3 − 4/(3 L(1, χ₋₃)) to x². |
 
-**2. Metric.** Let s and t stand for the differences x − 1 and y − 1 of small translations. Then r carries s to t − s,
-t − s to −t, and −t to s. The sum of the three squares is unchanged, and it is s² + (t − s)² + t² = 2(s² − st + t²). The
-metric is s² − st + t².
+The metric has no factors with fractions alone. With ω it factors as (s + tω)(s + tω²), which is why the extension field is
+Q(ω). The value 1/3 follows from the symmetry: the resistances to x, y and 1/xy add to 1, and the turn makes them equal.
+The counts agree in 400 of 400 cases and the resistances to 18 digits
+([group_derivative.py](experiments/mesh_lfunction/group_derivative.py)).
 
-**3. Algebra.** The metric gives e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1. Let ω = e₁e₂. Then
-ω² = e₁(e₂e₁)e₂ = e₁(−1 − e₁e₂)e₂ = −ω − 1, so ω² + ω + 1 = 0. The pseudoscalar is I = ½(e₁e₂ − e₂e₁) = ω + ½, and
-I² = −3/4. The extension is Q(√−3) = Q(ω).
+## Example: Rotations and the Spherical Harmonics
 
-**4. Derivative.** With |g − h|² = (g − h)(g⁻¹ − h⁻¹), the square of D is
+<img src="docs/figures/example_sphere.svg" width="100%" alt="The spherical harmonics of degree 0 to 3, with their signs under a half turn">
 
-D² = −½(|1 − x|² + |1 − y|² + |x − y|²) = ½(x + x⁻¹ + y + y⁻¹ + xy⁻¹ + x⁻¹y) − 3.
+| Step | Result |
+|---|---|
+| (G, d) | the rotations and translations of space; d = 3 |
+| Metric | s² + t² + u² |
+| Geometric algebra | The three letters are perpendicular, so e₁e₂ = −e₂e₁, and I = e₁e₂e₃ has I² = −1. |
+| Cauchy formula | x/\|x\|³, up to the factor 4π. Its residues are the spherical harmonics, which come in groups of 1, 3, 5, 7, … |
+| Frobenius | The map I → Iᵖ gives I³ = −I, I⁵ = I and I⁷ = −I. |
+| L-function | 1 − 1/3ˢ + 1/5ˢ − 1/7ˢ + … = L(s, χ₋₄) |
+| Constant | π/4 at s = 1, which agrees with a direct integral over the sphere |
 
-**5. Cauchy formula.** For small translations the inverse is v/v², with v = se₁ + te₂ and v² = (s + tω)(s + tω²). The
-residues are at the two roots ω and ω².
+A half turn keeps some of the harmonics and reverses the others. The signs in each group add to +1, −1, +1, −1, …, and these
+are the signs of Frobenius and of the L-function. Other turns give other extension fields.
 
-**6. Frobenius.** At 7 the equation ω² + ω + 1 = 0 has the solution 2, since 4 + 2 + 1 = 7. The two roots are fixed, and
-12 whole vectors have squared length 7. At 5 there is no solution. The two roots are exchanged, and no whole vector has
-squared length 5.
-
-**7. L-function.** The number of whole vectors of squared length m is 6 times the coefficient of m⁻ˢ in ζ(s)L(s, χ₋₃).
-
-**8. Constant.** On the triangular grid of unit resistors, the resistance between 1 and g is the coefficient of 1 in
-(2 − g − g⁻¹)/(−2D²).
-
-| g | Resistance | Reason |
+| Turn | Extension Field | L-Value |
 |---|---|---|
-| x | 1/3 | The terms for x, y and x⁻¹y add to 1, and r carries them into each other. |
-| x² | 8/3 − 4/(3 L(1, χ₋₃)) = 0.4613510850 | L(1, χ₋₃) = 1 − 1/2 + 1/4 − 1/5 + … = π/(3√3) |
+| half | Q(i) | L(1, χ₋₄) = π/4 |
+| third | Q(ω) | L(1, χ₋₃) = π/(3√3) |
+| quarter | Q(√−2) | L(1, χ₋₈) = π/(2√2) |
 
-The identities are exact, the count of vectors holds for 400 of 400 values of m, and the two resistances agree with the
-direct integral to 18 digits ([group_derivative.py](experiments/mesh_lfunction/group_derivative.py)).
-
-## Example: Rotations in Three Dimensions and the Spherical Harmonics
-
-The inputs are three directions, their rotations and their translations. The full derivation is
-in [docs/CHAIN.md](docs/CHAIN.md), and it is the model for the write-up of every system.
-
-**1. (G, d).** G is generated by the rotations about one centre and the translations, and d = 3, with coordinates
-(s, t, u). Two of its motions are a quarter turn, (s, t, u) → (−t, s, u), and a third of a turn, (s, t, u) → (u, s, t).
-
-**2. Metric.** A squared length is a sum of the products s², t², u², st, tu and su. The quarter turn done twice changes
-the sign of tu and su, so they are absent. The third of a turn carries tu to st, so st is absent, and it moves s², t² and
-u² in a cycle, so they have equal weight. The metric is s² + t² + u².
-
-**3. Algebra.** The letters e₁, e₂, e₃ of the three directions are defined by v² = s² + t² + u² for v = se₁ + te₂ + ue₃.
-This gives e₁e₂ = −e₂e₁, and I = e₁e₂e₃ has I² = −1.
-
-**4. Derivative.** The translations commute. For small translations the differences xᵢ − 1 and 1 − xᵢ⁻¹ agree to first
-order, and D is the geometric derivative of space.
-
-**5. Cauchy formula.** The inverse of a vector is v⁻¹ = v/v². In space the inverse of D is K/4π, with K = x/|x|³. Its
-residues sit where the metric is 0, and there (s + It)(s − It) = −u². Replacing each such pair by −u² leaves 2l + 1
-products in degree l. They are the spherical harmonics.
-
-| l | Products Left on the Residues | How Many |
-|---|---|---|
-| 0 | 1 | 1 |
-| 1 | s + It, u, s − It | 3 |
-| 2 | (s + It)², (s + It)u, u², (s − It)u, (s − It)² | 5 |
-
-**6. Frobenius.** A turn by the angle θ about u multiplies the harmonics of degree l by powers of a root of 1. With
-y = cos(θ/2) + I sin(θ/2) and m = 2l + 1, they add to (yᵐ − y⁻ᵐ)/(y − y⁻¹). When m is a prime p, the numerator is the
-denominator after y → yᵖ. The harmonics of dimension p therefore record what Frobenius at p does to y − y⁻¹. For a half
-turn this is 2I: the three harmonics of degree 1 add to −1, and I³ = −I; the five of degree 2 add to 1, and I⁵ = I.
-
-**7. L-function.** On the unit sphere K multiplies the harmonics of dimension m by 2π/m. Applied s times under a half
-turn, it gives (2π)ˢ (1 − 1/3ˢ + 1/5ˢ − 1/7ˢ + …) = (2π)ˢ L(s, χ₋₄). The variable s is the number of times K is applied.
-
-**8. Constant.** For s = 1 the same number is the sum over the sphere of 1/(2|x − x′|), with x′ the image of x under the
-turn. For a half turn a point at the angle a from the axis moves by 2 sin a, and the sum is π²/2. So L(1, χ₋₄) = π/4.
-
-| Turn | y − y⁻¹ | Extension | Sum Over the Sphere | L-Value |
-|---|---|---|---|---|
-| half | 2I | Q(i) | π²/2 = 4.9348022005 | L(1, χ₋₄) = π/4 |
-| third | I√3 | Q(ω) | π²/√3 = 5.6982187578, with the prime 2 left out | L(1, χ₋₃) = π/(3√3) |
-| quarter | I√2 | Q(√−2) | π²/√2 = 6.9788641996 | L(1, χ₋₈) = π/(2√2) |
-
-In the table ω is a root of x² + x + 1. The three sums agree with the L-values to 20 digits, and the sums over the
-harmonics with the characters in 200 of 200 cases for each turn
-([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are
-classical. The same signs separate the two kinds of hydrogen molecule, on its card below.
+The signs agree in 200 of 200 cases for each turn and the integrals to 20 digits
+([metric_of_g.py](experiments/mesh_lfunction/metric_of_g.py)). The harmonics and the values are classical. The same signs
+separate the two kinds of hydrogen molecule, on its card below. The derivation is in [docs/CHAIN.md](docs/CHAIN.md), and it
+is the model for the write-up of every system.
 
 ## The Table by Group and Dimension
 

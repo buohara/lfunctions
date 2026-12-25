@@ -104,8 +104,9 @@ evidence, and what is recorded. An agent reads it before it starts.
 The worked case of the rotations in three dimensions and the spherical harmonics is the model for every system: one heading for each step, and each step derived from the one before (user, 2026-12-24). The README carries the short form.
 
 - The only inputs are the symmetry group G, given by its generators (translations as well as turns) and their commutators, and the number d of directions it acts on. The commutators fix the metric.
+- A direction is a label for a neighbour among the group elements. Directions are not assumed to be at 90 degrees; the symmetry fixes the angle, and the metric records it (user, 2026-12-25).
 - The metric gives the group geometric algebra: one letter eᵢ for each direction, and the pseudoscalar I. I² is computed from the metric and is not set to −1 (user, 2026-12-25).
-- The group geometric derivative acts on sums of group elements: D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with xᵢ the translation along direction i. Movements are differences of group elements, and not partial derivatives on a space.
+- The group geometric derivative acts on sums of group elements: D f = Σ eⁱ ∧ (xᵢ − 1)f + eⁱ · (1 − xᵢ⁻¹)f, with xᵢ the translation along direction i and eⁱ the reciprocal letters. Movements are differences of group elements, and not partial derivatives on a space.
 - The Cauchy formula is D⁻¹ = D/D². The name W is kept for the group of words in the letters of G, as on the cards of the README. Text of 24 December 2026 and earlier also uses W for the Cauchy formula.
 - Boundary and coboundary are one thing, joined by the geometric product of Hestenes. The field is not split into dA + A∧A.
 - A standard result is what the chain has to reproduce. It is used to find G and d and to check D². Its method and its vocabulary are not carried along the chain: no meshes, no lattices, no

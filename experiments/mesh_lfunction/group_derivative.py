@@ -22,13 +22,16 @@ if __name__=='__main__':
         k=(.7,-.4,1.1); W,C=parts(np.eye(3)); print('translations of size',a,': distance of D/a from the geometric derivative',round(abs(D([np.array([[np.exp(1j*a*q)]]) for q in k],np.eye(3))/a-sum(1j*q*(w+c) for q,w,c in zip(k,W,C))).max(),6))
     w=np.exp(2j*np.pi/3); X=np.diag([1,w,w*w]); Y=np.roll(np.eye(3),1,0); o=np.eye(3); S=D([X,Y],np.eye(2)); S=S@S
     print('xy = w yx, D^2 on a scalar: number part',np.allclose(S[:3,:3],X+iv(X)+Y+iv(Y)-4*o),'; e1^e2 part is xy - yx',np.allclose(S[9:,:3],X@Y-Y@X))
-    print('--- three turns: r x 1/r = y/x, r y 1/r = 1/x')
-    f=lambda v:(-v[0]-v[1],v[0]); v=(1,0); o3=[v,f(v),f(f(v)),f(f(f(v)))]; print('x -> y/x -> 1/y -> x in exponents:',o3)
+    print('--- three turns: r x 1/r = y, r y 1/r = 1/(xy); x and y at 120 degrees')
+    f=lambda v:(-v[1],v[0]-v[1]); v=(1,0); print('x -> y -> 1/(xy) -> x in exponents:',[v,f(v),f(f(v)),f(f(f(v)))]); N2=lambda v:v[0]**2-v[0]*v[1]+v[1]**2
+    print('s^2 - st + t^2 is kept by the turn:',all(N2(f((a,b)))==N2((a,b)) for a in range(-9,10) for b in range(-9,10)))
     g=np.array([[1,-.5],[-.5,1]]); W,C=parts(g); e1,e2=W[0]+C[0],W[1]+C[1]; m=e1@e2; I=(e1@e2-e2@e1)/2; u=np.eye(4)
     print('omega = e1e2: omega^2+omega+1 = 0',np.allclose(m@m+m+u,0),'; I = omega+1/2',np.allclose(I,m+u/2),'; I^2 = -3/4',np.allclose(I@I,-.75*u))
-    ok=0
-    for _ in range(10): x,y=ph(2); M=D([x,y],g); ok+=np.allclose(M@M,np.kron(u,-(sq(n-x)+sq(n-y)+sq(x-y))/2))
-    print(f'D^2 = -(|1-x|^2+|1-y|^2+|x-y|^2)/2 in {ok} of 10')
+    # D takes the reciprocal letters. The neighbours x and xy are at 60 degrees, with inner products 1 and 1/2
+    G=np.linalg.inv([[1,.5],[.5,1]]); ok=0
+    for _ in range(10): x,y=ph(2); M=D([x,x@y],G); six=x+iv(x)+y+iv(y)+x@y+iv(x@y); ok+=np.allclose(M@M,np.kron(u,2/3*(six-6*n)))
+    print(f'D^2 = 2/3 (sum of the six neighbours - 6) in {ok} of 10')
+    a=1e-3; k=np.array([.7,-.4]); P=[k@np.array(q) for q in ((1,0),(.5,3**.5/2))]; M=D([np.array([[np.exp(1j*a*q)]]) for q in P],G); print('small translations: D^2/a^2 =',round(float((M@M)[0,0].real)/a**2,6),'; -|k|^2 =',round(-float(k@k),6))
     N=400; R=range(-24,25); c={}
     for s in R:
         for t in R: q=s*s-s*t+t*t; c[q]=c.get(q,0)+1
