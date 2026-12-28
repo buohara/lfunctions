@@ -73,6 +73,18 @@ There are two ways to count.
 | one value of D² | For the square crystal at energy 1, D² = −3 is the curve x + x⁻¹ + y + y⁻¹ = 1. With p + 1 − a points modulo p, the factor is 1/(1 − az + pz²), where z = p⁻ˢ. At p = 11 there are 16 points, 4 of them at infinity, and a = −4. |
 | all values, as the sum of (−D²)⁻ˢ | For the triangular drum, −D² = m² + mn + n² = (m − nω)(m − nω²) with ω = −e₁e₂. The value p occurs 1 + χ₋₃(p) times: twice for 7 and never for 5. The primes give the count at every value, because the numbers m + nω factor into primes in only one way. |
 
+### Conjecture: Frobenius and the Partition Function
+
+D is a rule at one site, and it gives the characters, which are the waves the system can have. Dividing each of the d
+directions into N sites allows N waves along it, those with xᴺ = 1. Frobenius at p sends x to xᵖ, which shuffles
+the characters and divides the waves into cycles. On seven sites, Frobenius at 2 gives the cycles x → x² → x⁴ and
+x³ → x⁶ → x⁵, and it keeps x⁰.
+
+The conjecture is that this pattern of cycles is the common source of the partition function and the L-function of a physical
+system. The partition function counts the waves on a large number of sites at every value of D². The L-function counts the
+waves on p − 1 sites, and on the extensions pᵏ − 1, at one value of D² modulo p, for every prime p. The worked case and the open questions are in
+[docs/WAVES.md](docs/WAVES.md).
+
 ## The Existence of D and Its Gap
 
 D is a finite sum over the generators xᵢ of G, with one letter eᵢ for each, so it is defined for every G:
