@@ -85,6 +85,41 @@ system. The partition function counts the waves on a large number of sites at ev
 waves on p − 1 sites, and on the extensions pᵏ − 1, at one value of D² modulo p, for every prime p. The worked case and the open questions are in
 [docs/WAVES.md](docs/WAVES.md).
 
+### Characters as Coin Flips
+
+For independent copies of a system, each character is a coin. Let v be the value of −D² on the character. Its factor in
+the partition function is 1 + qᵛ, where 1 stands for "not taken" and qᵛ for "taken", and q is a number between 0 and 1
+fixed by the temperature. Divided by its own sum, the factor is (1 − p) + p with the bias p = qᵛ/(1 + qᵛ). The partition
+function is the product of the coins. Multiplied out, it gives the probability of each total value, in the way that
+(p + (1 − p))ⁿ gives the number of heads in n tosses. With many coins in play, the totals follow a bell curve.
+
+<img src="docs/figures/coins.svg" width="100%" alt="The six coins of x⁶ = 1 with their factors, and the probability of each total for the 36 coins of x⁶ = y⁶ = 1 at q = 1 and q = 0.8, each beside the bell curve with the same centre and width">
+
+The ring x⁶ = 1 has six characters, with the values 0, 1, 3, 4, 3, 1. Two directions with x⁶ = y⁶ = 1 have 36
+characters, and each value is the sum of two of these. For the 36 coins the probability differs from the bell curve by at
+most 1.2% of its peak at q = 1 and by 6.8% at q = 0.8. Lowering q, which is cooling, tilts every coin toward "not taken" and
+moves the curve to the left. At q = ½ few coins are in play, and the difference is 21%.
+
+An expectation value is a sum over the coins: the mean total is Σ p(c) v(c). For the ring of six at q = ½ the values
+0, 1, 3, 4 have the biases 1/2, 1/3, 1/9, 1/17, and the mean total is 2 · 1/3 + 6 · 1/9 + 4 · 1/17 = 80/51. With
+q = e^(−1/T) the bias is 1/(e^(v/T) + 1), the occupation of Fermi and Dirac. A coin that can be taken any number of times
+has the factor 1/(1 − qᵛ), which gives the occupation of Bose and Einstein. Both products follow from the exchange of
+identical copies, with one definition: only what the exchange leaves unchanged is counted.
+
+Frobenius supplies the biases. A wave is a whole number k, and it is the basic character r raised to k. The primes of k
+act on r by Frobenius, and the value of wave k follows from the value of r by one rule for each prime: F₂(v) = v(4 − v),
+F₃(v) = v(3 − v)², F₅(v) = v(v² − 5v + 5)². For x⁶ = 1 the basic value is 1:
+
+| Wave k | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Primes of k | none | 2 | 3 | 2 · 2 | 5 | 2 · 3 |
+| Value | 1 | F₂(1) = 3 | F₃(1) = 4 | F₂(3) = 3 | F₅(1) = 1 | F₂(4) = 0 |
+
+The primes of k fix the bias of coin k, and the coins multiply into the partition function. This is complete for a group
+that commutes. For a group that does not commute, Frobenius still permutes the values, and it does not build the whole
+list; that case is open. Six systems are worked through in [docs/lfunction/tally.pdf](docs/lfunction/tally.pdf), and
+`experiments/mesh_lfunction/tally_systems.py` recomputes their numbers.
+
 ## The Existence of D and Its Gap
 
 D is a finite sum over the generators xᵢ of G, with one letter eᵢ for each, so it is defined for every G:

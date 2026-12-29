@@ -1,0 +1,363 @@
+% Build with: make tally.pdf (lualatex). Working note for the round on the tally (mining/ROUND_Z.md).
+%
+% Brief (user, 2026-12-28): terse; one section for each system; in each, the generators and numbers of G, the
+% derivation of D and its k-vectors, the characters of D, how Frobenius shuffles them for different primes, and
+% the statistical generators given by the characters.
+%
+% Every number is recomputed by experiments/mesh_lfunction/tally_systems.py (it prints one line for each section).
+% The derivations line by line are in mining/z-d, z-rings, z-field, z-primefield, z-exchange and z-ising
+% (DERIVATION.md in each), and the audit of them is mining/z-audit/AUDIT.md.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\paragraph}[1]{\par\smallskip{\bfseries\boldmath #1}\hspace{0.6em}}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\w}{\wedge}
+\newcommand{\half}{\tfrac12}
+
+\begin{document}
+{\LARGE From $(G, d, n)$ to the Tally: Six Systems\par}
+\smallskip
+{\small Working note, 28 December 2026\par}
+\medskip
+
+Each section takes one system through five parts: the group $G$ and its numbers, $D$ and its $k$-vectors, the
+characters, Frobenius, and the generators of the tally. Every number is recomputed by \texttt{tally\_systems.py} in
+\texttt{experiments/mesh\_lfunction}. The derivations, line by line, are in the folders \texttt{mining/z-*}. The audit
+of them found each one strict in the group, the letters and arithmetic once its inputs are listed; an input that
+$G$ does not fix is named below where it enters.
+
+\section{Notation}
+
+\paragraph{Inputs.} The group $G$, by generators $x_1, \dots, x_d$ and relations; the number $d$ of directions; and
+$n$, the table $g_{ij} = e_i \cdot e_j$ of the $d$ letters, with squares $n_i = g_{ii}$.
+
+\paragraph{$D$.} The grade of a product of $k$ different letters is $k$. A letter multiplies in two halves: $e_i\w$ raises the grade by one and $e_i\cdot$ lowers it by one.
+The halves obey three rules,
+\[
+(e_i\w)(e_j\w) + (e_j\w)(e_i\w) = 0, \qquad (e_i\cdot)(e_j\cdot) + (e_j\cdot)(e_i\cdot) = 0, \qquad
+(e_i\w)(e_j\cdot) + (e_j\cdot)(e_i\w) = g_{ij},
+\]
+and $D$ puts one half beside each of the two differences of a generator:
+\[
+D = \sum_i e_i\w\,(x_i - 1) + e_i\cdot\,(1 - x_i^{-1}).
+\]
+
+\paragraph{$k$-Vectors.} In $D^2$ the first two rules leave only commutators of the generators, and the third turns
+the mixed products into the numbers $g_{ij}$. So $D^2 = S + B$, where, with $a_i = x_i - 1$, $b_j = 1 - x_j^{-1}$ and
+$[g, h] = gh - hg$,
+\begin{align*}
+S &= \half\sum_{i,j} g_{ij}\,(a_ib_j + b_ja_i),\\
+B &= \sum_{i<j} (e_i\w)(e_j\w)\,[x_i, x_j] + (e_i\cdot)(e_j\cdot)\,[x_i^{-1}, x_j^{-1}]
+   + \half\sum_{i,j}\big((e_i\w)(e_j\cdot) - (e_j\cdot)(e_i\w)\big)\,[x_j^{-1}, x_i].
+\end{align*}
+$S$ holds no letter, so it keeps the grade. In $B$ the first term raises the grade by two, the second lowers it by
+two and the third keeps it. Every term of $B$ holds a commutator, so $B = 0$ when $G$ commutes. The pseudoscalar is $I = e_1\w\cdots\w e_d$,
+with $I^2 = (-1)^{d(d-1)/2}\det g$. $G$ leaves $S$ unchanged exactly when $S$ commutes with every element of $G$,
+which is a linear condition on the table $g$.
+
+\paragraph{Characters.} A character $\rho$ of $G$ replaces its elements by numbers, or by matrices of dimension
+$\dim\rho$ when $G$ does not commute. The values on $\rho$ are those of $-S$, and those of $-D^2$ on $\rho$ with the
+$2^d$ products of the letters.
+
+\paragraph{Frobenius.} Frobenius at a prime $p$ is $x \to x^p$. On a character with trace $\chi$ it is
+$\chi(g) \to \chi(g^p)$. The values are the roots of a polynomial $T(v)$ with rational coefficients. Modulo $p$ this
+polynomial splits into factors, and Frobenius at $p$ carries the roots of one factor into each other in a cycle. Two
+values $a \pm \sqrt b$ are kept apart when $b$ is a square modulo $p$, and exchanged when it is not.
+
+\paragraph{Generators.} Three objects hold the statistics of the values, each character $\rho$ taken $\dim\rho$ times:
+\[
+T(v) = \prod\,(v - \text{value}), \qquad Z(q) = \sum q^{\text{value}}, \qquad
+\sum \text{value}^k = |G| \times \big(\text{the coefficient of 1 in } (-S)^k\big).
+\]
+$q$ is a marker and nothing else. The third needs no character.
+
+\paragraph{Coins.} For independent copies of the system each character is a coin. Its factor $1 + q^{v}$ is
+``not taken'' plus ``taken'', and divided by its own sum it is $(1 - p) + p$ with the bias $p = q^{v}/(1 + q^{v})$. The
+partition function is the product of the coins,
+\[
+\mathcal Z(q) = \prod_c \big(1 + q^{v(c)}\big), \qquad \text{mean total} = \sum_c p_c\,v(c),
+\]
+and multiplying it out gives the distribution of the total value, as $(p + (1 - p))^n$ gives the distribution of
+heads. Here $q$ is a number between 0 and 1, fixed by the temperature. $G$, $D^2$ and Frobenius supply the values,
+which are the biases; they do not touch $q$ or the product. Section 6 derives this product from the exchange, with
+its partner $\prod_c 1/(1 - q^{v(c)})$, where a character is taken any number of times.
+
+\section{The Ring $x^N = 1$}
+
+\paragraph{$G$.} One generator $x$ with $x^N = 1$; $N$ elements; $d = 1$; $n$: $e^2 = 1$.
+
+\paragraph{$D$ and Its $k$-Vectors.}
+$D = e\w(x - 1) + e\cdot(1 - x^{-1})$. Since $(e\w)^2 = (e\cdot)^2 = 0$ and $(e\w)(e\cdot) + (e\cdot)(e\w) = 1$,
+\[
+D^2 = (x - 1)(1 - x^{-1}) = -(2 - x - x^{-1}) = S ,
+\]
+with no letter left in it. $B = 0$. $I = e$ and $I^2 = 1$.
+
+\paragraph{Characters.} A character replaces $x$ by a number $c$ that obeys the relation of $G$, so $c^N = 1$.
+There are $N$ such numbers. With $c$ in the place of $x$, $-D^2$ becomes a number, the value of the character:
+\[
+v(c) = 2 - c - c^{-1} .
+\]
+For $N = 6$ the numbers are the roots of $x^6 - 1 = (x - 1)(x + 1)(x^2 + x + 1)(x^2 - x + 1)$. Let $r$ be a root of
+the last factor, $r^2 - r + 1 = 0$. Then $r^3 = -1$, since $r^3 + 1 = (r + 1)(r^2 - r + 1)$, and the six numbers are
+the powers of $r$. The equation divided by $r$ reads $r + 1/r = 1$, so $v(r) = 2 - 1 = 1$. Its square reads
+$r^2 + 1/r^2 = -1$, so $v(r^2) = 3$. And $v(-1) = 2 + 1 + 1 = 4$.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$c$ & $1$ & $r$ & $r^2$ & $-1$ & $r^{-2}$ & $r^{-1}$\\
+$v(c)$ & 0 & 1 & 3 & 4 & 3 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Frobenius.} $c \to c^p$. Since $x^p - 1 = (x - 1)(1 + x + \dots + x^{p-1})$, the value moves by a
+polynomial with whole coefficients, $v(c^p) = F_p(v(c))$, and $F_p(v) \equiv v^p$ modulo $p$:
+\[
+F_2 = v(4 - v), \qquad F_3 = v(3 - v)^2, \qquad F_5 = v(v^2 - 5v + 5)^2 .
+\]
+For $p$ prime to $N$ it permutes the characters. For $N = 5$ the values are $0$ and $(5 \pm \sqrt5)/2$, each of the
+last two twice; $p \equiv \pm 1$ modulo 5 keeps the two and $p \equiv \pm 2$ exchanges them. For $p$ dividing $N$ it
+sends the characters $p$ to 1 onto those of $x^{N/p} = 1$: $F_2$ sends the six values $0, 1, 1, 3, 3, 4$ to
+$0, 3, 3, 3, 3, 0$, the values of $x^3 = 1$ twice, and $F_3$ sends them to $0, 4, 4, 0, 0, 4$, the values of $x^2 = 1$
+three times. On this group every shuffle of the values is a map of $G$.
+
+Read backwards, the rule builds the values: each value $w$ of $x^{N/p} = 1$ splits into the $p$ solutions of
+$F_p(v) = w$. From the one value 0 of $x = 1$, the equation $v(3 - v)^2 = 0$ gives $0, 3, 3$ for $x^3 = 1$. Then
+$v(4 - v) = 0$ gives $0, 4$, and $v(4 - v) = 3$ gives $1, 3$, twice: the six values of $x^6 = 1$, from the primes 2
+and 3 alone.
+
+\paragraph{Generators.} Let $F_N$ be the polynomial with $F_N(2 - x - x^{-1}) = 2 - x^N - x^{-N}$. Then
+$F_{ab} = F_a \circ F_b$ and
+\[
+T_N(v) = (-1)^{N+1} F_N(v) :
+\]
+the polynomial of the values is composed from the rules of the primes of $N$, with no character listed.
+For $N = 6$: $T_6 = -F_2(F_3(v)) = v(v-1)^2(v-3)^2(v-4)$ and $Z_6(q) = 1 + 2q + 2q^3 + q^4$.
+\[
+\sum_c v(c)^k = N\sum_j (-1)^{jN}\binom{2k}{k + jN} .
+\]
+The characters of exact order $m > 1$ have the product of values $p^2$ when $m$ is a power of a prime $p$, and 1
+otherwise, because the product is the square of the value at 1 of the polynomial of the roots of 1 of order $m$.
+
+\paragraph{Coins.} For $x^6 = 1$ the partition function is $\mathcal Z = (1 + 1)(1 + q)^2(1 + q^3)^2(1 + q^4)$. At
+$q = \half$ the coins with the values $0, 1, 3, 4$ have the biases $\tfrac12, \tfrac13, \tfrac19, \tfrac1{17}$, and
+the mean total is $2 \cdot 1 \cdot \tfrac13 + 2 \cdot 3 \cdot \tfrac19 + 4 \cdot \tfrac1{17} = \tfrac{80}{51}$.
+
+\section{The Group of Six Elements}
+
+\paragraph{$G$.} Generators $x, y$ with $x^3 = y^2 = 1$ and $yxy = x^{-1}$; 6 elements; $d = 2$, a letter on $x$ and
+a letter on $y$; $n$: the squares $n_1, n_2$. $G$ fixes the product $e_1 \cdot e_2$.
+
+\paragraph{$D$ and Its $k$-Vectors.} Since $y = y^{-1}$, the two differences of $y$ are $y - 1$ and $-(y - 1)$, and
+\[
+D = e_1\w\,(x - 1) + e_1\cdot\,(1 - x^{-1}) + \big({e_2\w} - {e_2\cdot}\big)\,(y - 1).
+\]
+$G$ leaves $S$ unchanged exactly when $e_1 \cdot e_2 = -\tfrac23 n_2$. Then
+\begin{align*}
+S &= -(n_1 - \tfrac23 n_2)(2 - x - x^{-1}) - \tfrac23 n_2\,(3 - y - xy - x^{-1}y),\\
+B &= u\,(x - x^{-1})\,y, \qquad u = \big({e_1\w} + {e_1\cdot}\big)\big({e_2\w} - {e_2\cdot}\big), \qquad u^2 = n_1n_2,\\
+B^2 &= n_1n_2\,(2 - x - x^{-1}), \qquad I^2 = -n_2(9n_1 - 4n_2)/9 .
+\end{align*}
+All four commutators in $B$ are $\pm(x - x^{-1})\,y$, which is why one product $u$ of halves stands before it.
+
+\paragraph{Characters.} There are three. $B$ is 0 on the first two, where $x = x^{-1}$, and $B^2 = 3n_1n_2$ on the
+third.\nopagebreak
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Character & $x$ & $y$ & $-S$ & $-D^2$\\
+\midrule
+unit & $1$ & $1$ & $0$ & $0$\\
+sign & $1$ & $-1$ & $4n_2$ & $4n_2$\\
+matrix, dimension 2 & $\begin{pmatrix} 0 & -1\\ 1 & -1\end{pmatrix}$ & $\begin{pmatrix} 0 & 1\\ 1 & 0\end{pmatrix}$ & $3n_1$ & $3n_1 \pm \sqrt{3n_1n_2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row by hand: the matrix of $x$ obeys $1 + x + x^{-1} = 0$, so $2 - x - x^{-1} = 3$ and
+$y + xy + x^{-1}y = (1 + x + x^{-1})\,y = 0$. Then $-S = 3(n_1 - \tfrac23 n_2) + 2n_2 = 3n_1$. Since $-D^2 = -S - B$
+and $B^2 = 3n_1n_2$, the two values of $-D^2$ are $3n_1 \pm \sqrt{3n_1n_2}$.
+
+\paragraph{Frobenius.} Every $p$ prime to 6 leaves the three characters unchanged, since their traces are whole
+numbers. The two values $3n_1 \pm \sqrt{3n_1n_2}$ are kept modulo $p$ when $3n_1n_2$ is a square modulo $p$ and
+exchanged otherwise; for $n_1 = n_2 = 1$ they are kept at 11, 13, 23 and exchanged at 5, 7, 17, 19. This shuffle is
+not a map of $G$. At $p = 2$ the relation reads $yxy^{-1} = x^2$: the element $y$ is Frobenius at 2 on $x^3 = 1$,
+and the matrix character is its cycle $\{\omega, \omega^2\}$ joined into one character.
+
+\paragraph{Generators.} For $-S$ on the six elements, $T(v) = v\,(v - 4n_2)(v - 3n_1)^4$ and
+$Z(q) = 1 + q^{4n_2} + 4q^{3n_1}$. For $-D^2$, with the four products of the letters,
+$T(v) = v^4 (v - 4n_2)^4 \big((v - 3n_1)^2 - 3n_1n_2\big)^8$.
+
+\section{The Group $xy = zyx$ With $z^3 = 1$}
+
+\paragraph{$G$.} Generators $x, y, z$ with $x^3 = y^3 = z^3 = 1$, $xy = zyx$, and $z$ commuting with $x$ and $y$;
+27 elements; $d = 2$, letters on $x$ and $y$; $n$: $e_1^2 = e_2^2 = 1$. The product $e_1 \cdot e_2 = 0$ is an input:
+no table makes $G$ leave $S$ unchanged, since $xyx^{-1} = zy$.
+
+\paragraph{$D$ and Its $k$-Vectors.} $D$ is the general form with two letters, and
+\[
+S = -(2 - x - x^{-1}) - (2 - y - y^{-1}), \qquad [x, y] = (z - 1)\,yx, \qquad I^2 = -1 .
+\]
+Each of the four commutators in $B$ has the factor $z - 1$ or $z^{-1} - 1$, so $B = 0$ where $z \to 1$.
+
+\paragraph{Characters.} With $z \to 1$: nine of dimension 1, $x \to \omega^a$, $y \to \omega^b$, and $2 - \omega^a - \omega^{-a}$ is 0 for
+$a = 0$ and 3 otherwise; the value is the sum for $a$ and for $b$, which is 0 once, 3 four times and 6 four times. With $z \to \omega$ and $z \to \omega^2$: two of dimension 3, where $x$ moves
+three columns in a cycle and $y$ multiplies them by $1, z, z^2$. There $E = x + x^{-1} + y + y^{-1}$ obeys
+$E^3 - 6E = 4$, with the roots $-2$ and $1 \pm \sqrt3$, and $-S = 4 - E$. On each of these two,
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$-S$ & $6$ and $3 \pm \sqrt3$: the roots of $(v - 6)(v^2 - 6v + 6)$\\
+$-D^2$ & $6$ four times, and the four roots of $v + 3/v = 6 \pm \sqrt3$ twice each\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Frobenius.} $p \equiv 1$ modulo 3 leaves every character unchanged. $p \equiv 2$ modulo 3 exchanges
+$(a, b)$ with $(-a, -b)$ and the two matrix characters with each other. The values move differently:
+$\sqrt3 = c + 1/c$ with $c^{12} = 1$, so $p \equiv \pm 1$ modulo 12 keeps $3 \pm \sqrt3$ and $p \equiv \pm 5$
+exchanges them. At $p = 7$ every character of $G$ is unchanged and the two values are exchanged: the shuffle of the
+values is not a map of $G$. At $p = 3$, the prime of $G$, $T(v) \equiv v^{27}$.
+
+\paragraph{Generators.} For $-S$ on the 27 elements,
+\[
+T(v) = v\,(v - 3)^4 (v - 6)^{10} (v^2 - 6v + 6)^6, \qquad
+Z(q) = 1 + 4q^3 + 10q^6 + 6q^{3 - \sqrt3} + 6q^{3 + \sqrt3} .
+\]
+
+\section{The Maps $x \to ax + b$ Modulo 5}
+
+\paragraph{$G$.} Generators $t$ ($x \to x + 1$) and $m$ ($x \to 2x$) with $t^5 = m^4 = 1$ and $mtm^{-1} = t^2$;
+20 elements; $d = 2$, letters on $t$ and $m$; $n$: $e_1^2 = e_2^2 = 1$. The product $e_1 \cdot e_2 = 0$ is an input, as
+in the last section.
+
+\paragraph{$D$ and Its $k$-Vectors.} $D$ is the general form with two letters, and
+\[
+S = -(2 - t - t^{-1}) - (2 - m - m^{-1}), \qquad [m, t] = t\,(t - 1)\,m, \qquad I^2 = -1 .
+\]
+Each commutator in $B$ has a factor $t^k - 1$, so $B = 0$ where $t \to 1$.
+
+\paragraph{Characters.} With $t \to 1$: four of dimension 1, $m \to i^k$, with the values $2 - i^k - i^{-k} = 0, 2, 4, 2$. One of
+dimension 4, on the four characters $\zeta, \zeta^2, \zeta^4, \zeta^3$ of $t^5 = 1$ other than 1, which $m$ permutes.
+On it,
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$-S$ & $(9 \pm \sqrt{21})/2$ and $(9 \pm \sqrt5)/2$: the roots of $P = (v^2 - 9v + 15)(v^2 - 9v + 19)$\\
+$-D^2$ & $\big(9 \pm \sqrt{23 \pm 2\sqrt{41}}\,\big)/2$, four times each: $u^2 + 29u + 200 = 0$ with $u = v^2 - 9v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$P = Q^2 - 4$ with $Q = v^2 - 9v + 17$.
+
+\paragraph{Frobenius.} The relation $mtm^{-1} = t^2$ says that $m$ is Frobenius at 2 on $t^5 = 1$, and the matrix
+character is its cycle $\zeta \to \zeta^2 \to \zeta^4 \to \zeta^3$ joined into one character. $p \equiv 3$ modulo 4
+exchanges $m \to i$ with $m \to -i$, and no prime moves the matrix character. Its values move by two squares: the
+pair with $\sqrt5$ is kept when 5 is a square modulo $p$, and the pair with $\sqrt{21}$ when 21 is. At $p = 41$ both
+pairs are kept. At $p = 61$ the pair with $\sqrt{21}$ is exchanged, although $g \to g^{61}$ fixes every element of
+$G$. At $p = 5$, the prime of $t$, $P \equiv v\,(v - 2)^2 (v - 4)$: the values of the four characters of dimension 1.
+With $m^4 = \theta$ in place of $m^4 = 1$, the values obey $Q(v)^2 = 2 + \theta + 1/\theta$; with $\theta = w^2$ and
+$y = w - 1/w$ this is the curve $y^2 = Q(v)^2 - 4$, of conductor 105 (105.a3 in the LMFDB).
+
+\paragraph{Generators.} For $-S$ on the 20 elements,
+\[
+T(v) = v\,(v - 2)^2 (v - 4)\,P(v)^4 \equiv \big(v\,(v - 2)^2 (v - 4)\big)^5 \ \text{modulo } 5, \qquad
+Z(q) = 1 + 2q^2 + q^4 + 4\!\!\sum_{P(v) = 0}\!\! q^v .
+\]
+
+\section{Identical Copies With the Exchange}
+
+\paragraph{$G$.} $k$ commuting copies $x_1, \dots, x_k$ of $x^N = 1$, and the exchanges $s_i$ with $s_i^2 = 1$ and
+$s_ix_i = x_{i+1}s_i$; $N^k\,k!$ elements; $d = k$, one letter for each copy; $n$: $e_i^2 = 1$ and
+$e_i \cdot e_j = b$. The exchange leaves $b$ free. $b = 0$ is forced when $G$ also holds the reversal of one copy,
+and $b = 0$ is taken here.
+
+\paragraph{$D$ and Its $k$-Vectors.} The copies commute, so $B = 0$ and
+\[
+-D^2 = \sum_i\,(2 - x_i - x_i^{-1}), \qquad I = e_1 \cdots e_k, \qquad I^2 = (-1)^{k(k-1)/2} .
+\]
+The exchange is taken to move the letters with the copies (an input); $G$ then leaves $D$ itself unchanged, and an
+exchange of two copies sends $I$ to $-I$. An element is called kept when the exchange leaves it unchanged (a
+definition). The kept
+elements of grade 0 are sums of characters over an orbit of the exchange; those of grade $k$ are $I$ times a sum
+that changes sign.
+
+\paragraph{Characters.} Of the copies: $(c_1, \dots, c_k)$ with $c_i^N = 1$ and the value $\sum_i v(c_i)$,
+$v(c) = 2 - c - 1/c$. An orbit of the exchange is fixed by the number of copies at each $c$: any numbers that add
+to $k$ on grade 0, and only 0 or 1 on grade $k$. The two grades are the two signs of the exchange.
+
+\paragraph{Frobenius.} On $p$ copies at one character $c$, the element $x_1 \cdots x_p$, which commutes with all of
+$G$, has the value $c^p$. In the tally Frobenius is the map $q \to q^p$, with $Z_1(q^p) \equiv Z_1(q)^p$ modulo $p$,
+and the tally of $k$ copies is made from $Z_1$ by these maps alone:
+\[
+k\,Z_k^{\pm}(q) = \sum_{j=1}^{k} (\pm 1)^{j-1}\,Z_1(q^j)\,Z_{k-j}^{\pm}(q), \qquad Z_0 = 1 .
+\]
+
+\paragraph{Generators.} With a second marker $t$ for the number of copies,
+\[
+\sum_k t^k Z_k^{+} = \prod_c \frac{1}{1 - t\,q^{v(c)}}, \qquad \sum_k t^k Z_k^{-} = \prod_c \big(1 + t\,q^{v(c)}\big),
+\]
+the products over the $N$ characters of one copy. For $x^6 = 1$ the first is
+$1/\big((1 - t)(1 - tq)^2(1 - tq^3)^2(1 - tq^4)\big)$, and
+\begin{align*}
+Z_2^{+} &= 1 + 2q + 3q^2 + 2q^3 + 5q^4 + 2q^5 + 3q^6 + 2q^7 + q^8,\\
+Z_2^{-} &= 2q + q^2 + 2q^3 + 5q^4 + 2q^5 + q^6 + 2q^7 .
+\end{align*}
+By hand, from the six values $0, 1, 1, 3, 3, 4$: the coefficient 5 of $q^4$ counts $0 + 4$ once and $1 + 3$ four times,
+in both. The coefficient of $q^2$ is 3 in $Z_2^{+}$, for the three ways to take two of the two characters with value
+1, and 1 in $Z_2^{-}$, where the two must differ.
+
+\section{Signs on $N \times M$ Places}
+
+\paragraph{$G$.} Generators $x, y, R$ with $x^N = y^M = 1$, $xy = yx$, $R^2 = 1$, and the elements
+$R_g = gRg^{-1}$, for $g = x^iy^j$, commuting with each other; $2^{NM}NM$ elements; $d = 2$, letters on $x$ and $y$;
+$n$: $e_1^2 = e_2^2 = 1$, and $e_1 \cdot e_2 = 0$ as an input. The tallied element is also an input, by definition:
+\[
+H = \half\sum_g\,\big[(1 - R_gR_{xg}) + (1 - R_gR_{yg})\big], \qquad R_gR_{xg} = R_g\,x\,R_g\,x^{-1},
+\]
+which is $-D^2$ carried to the $R_g$ by conjugation. Each term is a commutator of a sign element and a translation.
+
+\paragraph{$D$ and Its $k$-Vectors.} On the translations $D^2 = -(2 - x - x^{-1}) - (2 - y - y^{-1})$, of grade 0.
+$G$ does not leave it unchanged, since $R_g\,x\,R_g \neq x$. A second set of letters appears in one row of $M$
+places: with $F_j$ the change of the sign at place $j$, the $2M$ elements
+$a_j = F_1 \cdots F_{j-1}R_j$ and $b_j = a_jF_j$ anticommute, with $a_j^2 = 1$ and $b_j^2 = -1$. Their pseudoscalar
+$I = F_1 \cdots F_M$ changes every sign of the row, and $I^2 = 1$. The element that carries one row to the next is
+a product of factors $1 + q\,a_jb_j$ and $\half(1 + q) + \half(1 - q)\,b_ja_{j+1}$, each a number plus a bivector,
+and $\half(1 \pm I)$ splits it into two pieces.
+
+\paragraph{Characters.} Of the $R_g$: a sign $\pm 1$ at each place, $2^{NM}$ characters, and the value of $H$ is the
+number of unequal neighbours. The result needs only the characters $x \to c_1$, $y \to c_2$ of the translations. With
+$\mu = 1 - 2q - q^2$ and $\kappa = q(1 - q^2)$,
+\[
+f(c_1, c_2) = \mu^2 + \kappa\,\big[(2 - c_1 - c_1^{-1}) + (2 - c_2 - c_2^{-1})\big] = (\mu + D_\kappa)(\mu - D_\kappa),
+\]
+where $D_\kappa$ is $D$ with letters of square $\kappa$. For signs $a, b = \pm 1$, $P_{ab}$ is the root with first
+coefficient 1 of the product of $f$ over $c_1^N = a$, $c_2^M = b$; it has whole coefficients.
+
+\paragraph{Frobenius.} $(c_1, c_2) \to (c_1^p, c_2^p)$. An odd $p$ prime to $NM$ permutes the characters of each of
+the four sets, which is why each product of $f$ has whole coefficients. The prime 2 does not keep the four sets apart, and
+$P_{+b}(2N, M) = P_{+b}(N, M)\,P_{-b}(N, M)$. For a length $p$ times longer the element $x^N$ has order $p$, the
+characters that it moves come in sets of $p$, and
+\[
+Z_{pN, M}(q) \equiv Z_{N, M}(q^p) \ \text{modulo } p .
+\]
+At $q = i$, for odd $N$ and $M$ with largest common divisor $g$,
+$Z(i) = \pm 2^{(NM + 2g - 1)/2}$, and the sign is the sign of the permutation that Frobenius at 2 makes on the $NM$
+characters of the translations: $+$ for $NM \equiv \pm 1$ modulo 8. It is $128$ for $3 \times 3$ and $-2048$ for
+$3 \times 7$.
+
+\paragraph{Generators.}
+\[
+Z(q) = \half\,\big(P_{++} + P_{+-} + P_{-+} + P_{--}\big).
+\]
+For $2 \times 2$ it is $2 + 12q^4 + 2q^8$: of the 16 characters, the two with all signs equal have the value 0, the
+two with every neighbour unequal have the value 8, and the other twelve have the value 4. For $3 \times 3$ it is
+$2 + 18q^4 + 48q^6 + 198q^8 + 144q^{10} + 102q^{12}$. The script compares it with the count over all the signs for
+nine sizes, from $2 \times 2$ to $4 \times 4$, $2 \times 9$ and $3 \times 7$. The same form does not carry to three directions,
+where a place with three neighbours is not a product of two letters.
+
+\end{document}
