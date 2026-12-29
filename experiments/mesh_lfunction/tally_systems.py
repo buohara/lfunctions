@@ -3,6 +3,8 @@
 Every number of the document is recomputed here with whole numbers and fractions, without the tool of round Z
 (mining/z-d/gd.py).  The tallies of signs are counted state by state and compared with roots taken at 90 digits.
 
+The last block checks the lines on the L-function in the README section Characters as Coin Flips.
+
 Run with: python3 tally_systems.py     (a few seconds)
 """
 from collections import Counter
@@ -261,3 +263,53 @@ print('   Z(i) for 3x3, 3x5, 3x7:', [sum(s_ * (1, 0, -1, 0)[e % 4] for e, s_ in 
 print('   2 x 2:', show(tallies[2, 2]))
 print('   3 x 3:', show(tallies[3, 3]))
 print('every line of docs/lfunction/tally.tex checked')
+
+
+# ------------------------------------------------------------------ the coins of the L-function (README, Characters as Coin Flips)
+def cycles(N, p):
+    """the cycles of c -> c^p on the N characters r^k of x^N = 1, each as the list of its k"""
+    seen, out = set(), []
+    for k in range(N):
+        if k not in seen:
+            cyc, j = [], k
+            while j not in seen:
+                seen.add(j)
+                cyc.append(j)
+                j = j * p % N
+            out.append(cyc)
+    return out
+
+
+chi3 = lambda p: (0, 1, -1)[p % 3]
+assert sorted(map(len, cycles(6, 5))) == [1, 1, 2, 2] and sorted(map(len, cycles(6, 7))) == [1] * 6
+assert sorted(cycles(6, 5)) == [[0], [1, 5], [2, 4], [3]]
+for p in sp.primerange(5, 200):                                                                     # one coin for each cycle
+    coins_p = sp.prod([1 - t ** len(c) for c in cycles(6, p)])
+    assert sp.expand(coins_p - (1 - t) ** 4 * (1 - chi3(p) * t) ** 2) == 0
+assert cycles(5, 2) == [[0], [1, 2, 4, 3]]
+lo, hi = (5 - sp.sqrt(5)) / 2, (5 + sp.sqrt(5)) / 2
+val5 = lambda k: sp.nsimplify(sp.simplify(2 - 2 * sp.cos(2 * sp.pi * k / 5)), [sp.sqrt(5)])
+assert [sp.simplify(val5(k) - w) for k, w in zip((1, 2, 4, 3), (lo, hi, lo, hi))] == [0] * 4
+assert sp.simplify(lo * (4 - lo) - hi) == 0 and sp.simplify(hi * (4 - hi) - lo) == 0
+F = {2: lambda w: w * (4 - w), 3: lambda w: w * (3 - w) ** 2, 5: lambda w: w * (w * w - 5 * w + 5) ** 2}
+for N in (5, 6, 7, 12):                                                                             # D^2 commutes with Frobenius
+    for p, rule in F.items():
+        for k in range(N):
+            c = mp.e ** (2j * mp.pi * k / N)
+            assert abs((2 - c ** p - c ** -p) - rule(2 - c - 1 / c)) < mp.mpf(10) ** -60
+
+
+def sign_of_doubling(N, M):
+    """sign of the permutation (a, b) -> (2a, 2b) of the N M characters of the translations"""
+    places = [(a, b) for a in range(N) for b in range(M)]
+    image = [places.index((2 * a % N, 2 * b % M)) for a, b in places]
+    return sp.combinatorics.Permutation(image).signature()
+
+
+at_i = lambda k: sum(s_ * (1, 0, -1, 0)[e % 4] for e, s_ in enumerate(tallies[k]))
+for (N, M), expected in (((3, 3), 128), ((3, 5), 256), ((3, 7), -2048)):
+    assert at_i((N, M)) == expected == sign_of_doubling(N, M) * 2 ** ((N * M + 2 * gcd(N, M) - 1) // 2)
+print('7. coins of the L-function: x^6 = 1 has the factor 1/((1 - t)^4 (1 - chi(p) t)^2) from the cycles at every prime from 5 to 199;')
+print('   x^5 = 1 at 2: one cycle t, t^2, t^4, t^3 with the values (5 -+ sqrt 5)/2 exchanged by F_2; v(c^p) = F_p(v(c)) for N = 5, 6, 7, 12;')
+print('   Z(i) = sign of Frobenius at 2 times a power of 2:', [at_i(k) for k in ((3, 3), (3, 5), (3, 7))])
+print('the lines on the L-function in the README section Characters as Coin Flips checked')

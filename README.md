@@ -118,7 +118,23 @@ F₃(v) = v(3 − v)², F₅(v) = v(v² − 5v + 5)². For x⁶ = 1 the basic va
 The primes of k fix the bias of coin k, and the coins multiply into the partition function. This is complete for a group
 that commutes. For a group that does not commute, Frobenius still permutes the values, and it does not build the whole
 list; that case is open. Six systems are worked through in [docs/lfunction/tally.pdf](docs/lfunction/tally.pdf), and
-`experiments/mesh_lfunction/tally_systems.py` recomputes their numbers.
+`experiments/mesh_lfunction/tally_systems.py` recomputes their numbers and those of the conjecture below.
+
+An L-function is a product of coins as well. The factor 1/(1 − p⁻ˢ) = 1 + p⁻ˢ + p⁻²ˢ + … is a coin that can be taken any
+number of times, and each outcome of all such coins is one whole number, by its factoring into primes. G and Frobenius
+alone supply these coins: a prime p has one coin for each cycle of Frobenius on the characters, with the factor
+1/(1 − tⁿ) for a cycle of n characters, where t = p⁻ˢ. For x⁶ = 1, Frobenius at 5 has the cycles {1}, {r³}, {r, r⁵},
+{r², r⁴} and the factor 1/((1 − t)²(1 − t²)²), and Frobenius at 7 keeps all six characters, with the factor 1/(1 − t)⁶.
+At every prime other than 2 and 3 this is the factor of ζ(s)⁴L(s, χ₋₃)².
+
+The conjecture is that the partition function of a physical system is tied to this L-function through D²: the L-function
+holds the cycles, D² places a value on each character of a cycle, and the partition function is the product of the coins
+with those values. The coefficients of D² are whole numbers or fractions, so D² commutes with Frobenius:
+v(cᵖ) = F_p(v(c)). A cycle of characters therefore carries a closed chain of values. For x⁵ = 1, Frobenius at 2 has the
+cycle t → t² → t⁴ → t³, and F₂ exchanges the values (5 − √5)/2 and (5 + √5)/2 along it. One relation between the two
+products is established. For signs on N × M places with N and M odd, the partition function at q = i is a power of 2 times
+the sign of the permutation that Frobenius at 2 makes on the NM characters: 128 for 3 × 3, 256 for 3 × 5 and −2048 for
+3 × 7. A rule that carries one product into the other is the next target.
 
 ## The Existence of D and Its Gap
 
