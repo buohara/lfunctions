@@ -8,8 +8,9 @@ these systems have in common is geometry and symmetry.
 
 This repository takes geometry and symmetry as the starting point. The inputs are the motions that leave a system
 unchanged and the number of its directions. The aim is to obtain from these the numbers that are measured, such as
-frequencies, energies and resistances. The numbers of one system are collected in an L-function, which is a series with
-one factor for each prime number. Twenty systems are computed below, each on its own card.
+frequencies, energies and resistances. The numbers of one system are collected in a partition function, which gives its
+averages, and in an L-function, which is a product with one factor for each prime number. Twenty systems are computed
+below, each on its own card.
 
 ## Directions and Neighbours
 
@@ -25,122 +26,85 @@ factors y has the squared length written below each picture. The term −st is t
 ## Method
 
 ```
-(G, d) ─► metric ─► geometric algebra, I ─► D ─► D² ─┬─► D⁻¹ ─► constant
-                                                     └─► characters ─► Frobenius ─► L-function ─► constant
+(G, d) ─► field K ─► geometric algebra over K ─► D ─► D² ─┬─► D⁻¹ ─► constant
+                                                          ├─► coins ─► Z ─► expectation value
+                                                          └─► Frobenius ─► L-function ─► constant
 ```
 
 | Step | Meaning |
 |---|---|
-| (G, d) | G is the symmetry group of the system, given by its generators, and d is the number of its directions. |
-| Metric | The squared length that G leaves unchanged. It holds the angles between the directions. |
-| Geometric algebra, I | Each direction has a letter, and a vector multiplied by itself is its squared length. The product I of all the directions is an element of area or volume. For even d, √I² gives the extension field, which holds the numbers that the system needs beyond the fractions. |
-| D | The derivative, which compares each element with its neighbours. |
-| D² | The derivative applied twice. It holds the neighbours of each element, and the commutators of G. |
-| D⁻¹ | The Cauchy formula, D/D². It is the inverse of D, and it gives the response of the system to a source at one element. |
-| Characters | The ways to replace the elements of G by numbers. On each of them D² takes a value. |
-| Frobenius | The map x → xᵖ. For each prime p it permutes the characters with a given value of D², or the numbers that factor D². |
+| (G, d) | G is the symmetry group of the system, given by its generators and their relations, and d is the number of its directions. |
+| Field K | A character replaces the elements of G by numbers and keeps their products. These numbers and the fractions generate a field K, in which differences and division are defined. |
+| Geometric algebra over K | Each direction has a letter, and the coefficients are numbers of K. The products of the letters are the metric: the squared lengths and the angles that G leaves unchanged. The product I of all the letters is an element of area or volume, and for even d the field Q(√I²) holds the numbers that factor D². |
+| D | The derivative, an element of this algebra. Each letter stands beside the differences of the number of its generator, so D compares each element with its neighbours. |
+| D² | On each character it is a number of K, and −D² is the value of the character. Where G does not commute, D² also holds the commutators. |
+| D⁻¹ | The Cauchy formula, D/D². The division is defined because K is a field. It gives the response of the system to a source at one element. |
+| Coins, Z | Each character is a coin with the factor 1 + qᵛ, where v is its value. The partition function Z is the product of the coins, and an expectation value is a sum over them. |
+| Frobenius | The symmetry of K that raises every root of 1 to the power p. For each prime p it permutes the characters with a given value of D², or the numbers that factor D². |
 | L-function | The record of these permutations over all the primes. |
-| Constant | A number read from D⁻¹ or a value of the L-function, compared with a known number. |
+| Constant | A number read from D⁻¹, from Z or from a value of the L-function, compared with a known number. |
 
-The [section on characters](#from-characters-to-the-l-function) works out the lower branch by hand.
+The sections below take the steps in this order, each with a case by hand. The definitions and the derivations are in
+[docs/CHAIN.md](docs/CHAIN.md). The conjecture is that these steps can be carried out for a physical system given by its
+group and its dimension. It concerns one system at a time, and it makes no claim that systems or forces are unified.
 
-The definitions and the derivations are in [docs/CHAIN.md](docs/CHAIN.md). The conjecture is that these steps can be
-carried out for a physical system given by its group and its dimension. It concerns one system at a time, and it makes no
-claim that systems or forces are unified.
+## The Field of G
 
-## From Characters to the L-Function
+A group has products and no sums. D takes differences, and its inverse needs division, so the elements of G are first
+replaced by numbers. A character is a number c(g) for each element g, with c(gh) = c(g)c(h), and the relations of G
+decide which numbers are possible. The numbers of the characters, together with the fractions, generate a field K: every
+sum, difference, product and quotient of its numbers stays in it.
 
-A character turns the elements of G into numbers, and D² becomes a number with them. Frobenius counts the characters with a
-given value of D² at each prime, and the L-function records the counts.
+| G | Characters | Field K |
+|---|---|---|
+| x³ = 1 | x becomes 1, ω or ω², with ω² + ω + 1 = 0 | Q(ω), the numbers a + bω with fractions a and b |
+| x⁴ = 1 | x becomes 1, i, −1 or −i | Q(i) |
+| x⁶ = 1 | x becomes a power of r = e^(2πi/6), with r² = r − 1 | Q(ω) again, since r = −ω² |
+| x with no relation | x becomes any number other than 0 | Q(x), the quotients of polynomials in x |
 
-<img src="docs/figures/characters.svg" width="100%" alt="The three characters of x³ = 1, Frobenius at 7 and at 5, and the number of solutions of D² = −3 at each prime">
+Every number of K other than 0 has an inverse in K. In Q(ω), 1/ω = ω² and 1/(1 − ω) = (1 − ω²)/3. Where the elements of
+G do not commute, numbers cannot stand for all of them, since numbers commute. The numbers then go on the class sums,
+which are the sums of the elements of one kind and commute with every element.
 
-| Term | Definition |
-|---|---|
-| Character of G | A number c(g) for each element g, with c(gh) = c(g)c(h). The relations of G decide which numbers are possible. Matrices take their place where the elements do not commute. |
-| Extension field | The fractions together with the numbers that solve D² = v, or that factor D². |
-| Frobenius at p | The map x → xᵖ modulo p. It permutes the solutions of D² = v, for a whole number v, and it keeps those that are whole numbers modulo p. |
-| L-function | The product over the primes of one factor for each permutation. |
+## D in the Geometric Algebra
 
-In the picture d = 1 and D² = x + x⁻¹ − 2. Let χ(p) be 1 when Frobenius keeps ω, −1 when it exchanges ω and ω², and 0 at
-p = 3, where they coincide. There are 1 + χ(p) solutions, the factor is 1/((1 − p⁻ˢ)(1 − χ(p)p⁻ˢ)), and the product is
-ζ(s)L(s, χ₋₃).
+The geometric algebra of the system has one letter eᵢ for each direction, and its elements are sums of products of
+letters with coefficients in K. A letter multiplies in two halves: eᵢ∧ puts the letter into a product, and eᵢ· takes it
+out. The halves obey three rules.
 
-There are two ways to count.
+```
+(eᵢ∧)(eⱼ∧) + (eⱼ∧)(eᵢ∧) = 0        (eᵢ·)(eⱼ·) + (eⱼ·)(eᵢ·) = 0        (eᵢ∧)(eⱼ·) + (eⱼ·)(eᵢ∧) = gᵢⱼ
+```
 
-| Counted | Example |
-|---|---|
-| one value of D² | For the square crystal at energy 1, D² = −3 is the curve x + x⁻¹ + y + y⁻¹ = 1. With p + 1 − a points modulo p, the factor is 1/(1 − az + pz²), where z = p⁻ˢ. At p = 11 there are 16 points, 4 of them at infinity, and a = −4. |
-| all values, as the sum of (−D²)⁻ˢ | For the triangular drum, −D² = m² + mn + n² = (m − nω)(m − nω²) with ω = −e₁e₂. The value p occurs 1 + χ₋₃(p) times: twice for 7 and never for 5. The primes give the count at every value, because the numbers m + nω factor into primes in only one way. |
+The numbers gᵢⱼ are the metric: gᵢᵢ is the squared length of direction i, and gᵢⱼ holds the angle between directions i
+and j. Where G has turns, the condition that G leaves D² unchanged fixes them. The product I of all the letters is an
+element of area or volume, and I² is computed from the metric.
 
-### Conjecture: Frobenius and the Partition Function
-
-D is a rule at one site, and it gives the characters, which are the waves the system can have. Dividing each of the d
-directions into N sites allows N waves along it, those with xᴺ = 1. Frobenius at p sends x to xᵖ, which shuffles
-the characters and divides the waves into cycles. On seven sites, Frobenius at 2 gives the cycles x → x² → x⁴ and
-x³ → x⁶ → x⁵, and it keeps x⁰.
-
-The conjecture is that this pattern of cycles is the common source of the partition function and the L-function of a physical
-system. The partition function counts the waves on a large number of sites at every value of D². The L-function counts the
-waves on p − 1 sites, and on the extensions pᵏ − 1, at one value of D² modulo p, for every prime p. The worked case and the open questions are in
-[docs/WAVES.md](docs/WAVES.md).
-
-### Characters as Coin Flips
-
-For independent copies of a system, each character is a coin. Let v be the value of −D² on the character. Its factor in
-the partition function is 1 + qᵛ, where 1 stands for "not taken" and qᵛ for "taken", and q is a number between 0 and 1
-fixed by the temperature. Divided by its own sum, the factor is (1 − p) + p with the bias p = qᵛ/(1 + qᵛ). The partition
-function is the product of the coins. Multiplied out, it gives the probability of each total value, in the way that
-(p + (1 − p))ⁿ gives the number of heads in n tosses. With many coins in play, the totals follow a bell curve.
-
-<img src="docs/figures/coins.svg" width="100%" alt="The six coins of x⁶ = 1 with their factors, and the probability of each total for the 36 coins of x⁶ = y⁶ = 1 at q = 1 and q = 0.8, each beside the bell curve with the same centre and width">
-
-The ring x⁶ = 1 has six characters, with the values 0, 1, 3, 4, 3, 1. Two directions with x⁶ = y⁶ = 1 have 36
-characters, and each value is the sum of two of these. For the 36 coins the probability differs from the bell curve by at
-most 1.2% of its peak at q = 1 and by 6.8% at q = 0.8. Lowering q, which is cooling, tilts every coin toward "not taken" and
-moves the curve to the left. At q = ½ few coins are in play, and the difference is 21%.
-
-An expectation value is a sum over the coins: the mean total is Σ p(c) v(c). For the ring of six at q = ½ the values
-0, 1, 3, 4 have the biases 1/2, 1/3, 1/9, 1/17, and the mean total is 2 · 1/3 + 6 · 1/9 + 4 · 1/17 = 80/51. With
-q = e^(−1/T) the bias is 1/(e^(v/T) + 1), the occupation of Fermi and Dirac. A coin that can be taken any number of times
-has the factor 1/(1 − qᵛ), which gives the occupation of Bose and Einstein. Both products follow from the exchange of
-identical copies, with one definition: only what the exchange leaves unchanged is counted.
-
-Frobenius supplies the biases. A wave is a whole number k, and it is the basic character r raised to k. The primes of k
-act on r by Frobenius, and the value of wave k follows from the value of r by one rule for each prime: F₂(v) = v(4 − v),
-F₃(v) = v(3 − v)², F₅(v) = v(v² − 5v + 5)². For x⁶ = 1 the basic value is 1:
-
-| Wave k | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Primes of k | none | 2 | 3 | 2 · 2 | 5 | 2 · 3 |
-| Value | 1 | F₂(1) = 3 | F₃(1) = 4 | F₂(3) = 3 | F₅(1) = 1 | F₂(4) = 0 |
-
-The primes of k fix the bias of coin k, and the coins multiply into the partition function. This is complete for a group
-that commutes. For a group that does not commute, Frobenius still permutes the values, and it does not build the whole
-list; that case is open. Six systems are worked through in [docs/lfunction/tally.pdf](docs/lfunction/tally.pdf), and
-`experiments/mesh_lfunction/tally_systems.py` recomputes their numbers and those of the conjecture below.
-
-An L-function is a product of coins as well. The factor 1/(1 − p⁻ˢ) = 1 + p⁻ˢ + p⁻²ˢ + … is a coin that can be taken any
-number of times, and each outcome of all such coins is one whole number, by its factoring into primes. G and Frobenius
-alone supply these coins: a prime p has one coin for each cycle of Frobenius on the characters, with the factor
-1/(1 − tⁿ) for a cycle of n characters, where t = p⁻ˢ. For x⁶ = 1, Frobenius at 5 has the cycles {1}, {r³}, {r, r⁵},
-{r², r⁴} and the factor 1/((1 − t)²(1 − t²)²), and Frobenius at 7 keeps all six characters, with the factor 1/(1 − t)⁶.
-At every prime other than 2 and 3 this is the factor of ζ(s)⁴L(s, χ₋₃)².
-
-The conjecture is that the partition function of a physical system is tied to this L-function through D²: the L-function
-holds the cycles, D² places a value on each character of a cycle, and the partition function is the product of the coins
-with those values. The coefficients of D² are whole numbers or fractions, so D² commutes with Frobenius:
-v(cᵖ) = F_p(v(c)). A cycle of characters therefore carries a closed chain of values. For x⁵ = 1, Frobenius at 2 has the
-cycle t → t² → t⁴ → t³, and F₂ exchanges the values (5 − √5)/2 and (5 + √5)/2 along it. One relation between the two
-products is established. For signs on N × M places with N and M odd, the partition function at q = i is a power of 2 times
-the sign of the permutation that Frobenius at 2 makes on the NM characters: 128 for 3 × 3, 256 for 3 × 5 and −2048 for
-3 × 7. A rule that carries one product into the other is the next target.
-
-## The Existence of D and Its Gap
-
-D is a finite sum over the generators xᵢ of G, with one letter eᵢ for each, so it is defined for every G:
+D is an element of this algebra. It is a finite sum over the generators xᵢ of G, each written for its number, so it is
+defined for every G:
 
 D = Σ eᵢ ∧ (xᵢ − 1) + eᵢ · (1 − xᵢ⁻¹).
+
+For one direction of length 1, on the character that sends x to c:
+
+```
+D  = e∧ (c − 1) + e· (1 − c⁻¹)
+D² = (c − 1)(1 − c⁻¹) = −(2 − c − c⁻¹)
+```
+
+The first two rules remove the squares of the two terms, and the third leaves their product. D² is a number of K with no
+letter, and v(c) = −D² is the value of the character. Because K is a field, D has the inverse D⁻¹ = D/D² wherever D² is
+not 0.
+
+| Character c of x⁶ = 1 | 1 | r | r² | r³ | r⁴ | r⁵ |
+|---|---|---|---|---|---|---|
+| Value v(c) = −D² | 0 | 1 | 3 | 4 | 3 | 1 |
+
+On c = r, where r − 1 = r² and 1 − r⁻¹ = r, D = r² e∧ + r e·, D² = r³ = −1 and D⁻¹ = −D. On c = 1 both differences
+vanish and D = 0. Where the generators do not commute, their differences are sums of elements and not numbers, and D²
+also holds letters beside the commutators.
+
+## The Inverse of D and Its Gap
 
 The inverse D⁻¹ = D/D² needs D² to stay away from 0. The gap is the least value of −D². A number of size 1 in front of a
 generator changes no commutator, so the least value is taken over all such numbers as well.
@@ -170,6 +134,161 @@ The letters here are perpendicular and of length 1, and the generators keep leng
 proved in [CauchyCondition.lean](lean/CauchyCondition.lean), and the derivation is in
 [docs/SEARCH.md](docs/SEARCH.md#the-proof-of-the-cauchy-condition-25-december-2026).
 
+## The Partition Function: Characters as Coin Flips
+
+For independent copies of a system, each character is a coin. Let v be the value of −D² on the character. Its factor in
+the partition function is 1 + qᵛ, where 1 stands for "not taken" and qᵛ for "taken", and q is a marker between 0 and 1,
+which the temperature of a physical system sets. Divided by its own sum, the factor is (1 − b) + b with the bias b =
+qᵛ/(1 + qᵛ). The partition function is the product of the coins. Multiplied out, it gives the probability of each total
+value, in the way that (b + (1 − b))ⁿ gives the number of heads in n tosses. With many coins in play, the totals follow
+a bell curve.
+
+<img src="docs/figures/coins.svg" width="100%" alt="The six coins of x⁶ = 1 with their factors, and the probability of each total for the 36 coins of x⁶ = y⁶ = 1 at q = 1 and q = 0.8, each beside the bell curve with the same centre and width">
+
+The ring x⁶ = 1 has six characters, with the values 0, 1, 3, 4, 3, 1. Two directions with x⁶ = y⁶ = 1 have 36
+characters, and each value is the sum of two of these. For the 36 coins the probability differs from the bell curve by at
+most 1.2% of its peak at q = 1 and by 6.8% at q = 0.8. Lowering q, which is cooling, tilts every coin toward "not taken" and
+moves the curve to the left. At q = ½ few coins are in play, and the difference is 21%.
+
+An expectation value is a sum over the coins: the mean total is Σ b(c) v(c). For the ring of six at q = ½ the values
+0, 1, 3, 4 have the biases 1/2, 1/3, 1/9, 1/17, and the mean total is 2 · 1/3 + 6 · 1/9 + 4 · 1/17 = 80/51. With
+q = e^(−1/T) the bias is 1/(e^(v/T) + 1), the occupation of Fermi and Dirac. A coin that can be taken any number of times
+has the factor 1/(1 − qᵛ), which gives the occupation of Bose and Einstein. Both products follow from the exchange of
+identical copies, with one definition: only what the exchange leaves unchanged is counted.
+
+## Frobenius and the L-Function
+
+Frobenius at a prime p is the symmetry of the field K that raises every root of 1 to the power p. A character is a choice
+of numbers of K, so Frobenius carries each character to another, and it carries the value of D² along. The L-function
+records, at every prime, how the characters with a given value of D² are permuted.
+
+<img src="docs/figures/characters.svg" width="100%" alt="The three characters of x³ = 1, Frobenius at 7 and at 5, and the number of solutions of D² = −3 at each prime">
+
+| Term | Definition |
+|---|---|
+| Frobenius at p | The symmetry of K that raises every root of 1 to the power p. Modulo p it is the map x → xᵖ. It permutes the solutions of D² = v, for a whole number v, and it keeps those that are whole numbers modulo p. |
+| Extension field | The fractions together with the numbers that solve D² = v, or that factor D². For a turn in the plane it is K. Each card lists it. |
+| L-function | The product over the primes of one factor for each permutation. |
+
+In the picture d = 1, G is x³ = 1 and K = Q(ω). D² = x + x⁻¹ − 2 has the value −3 on ω and on ω². Let χ(p) be 1 when
+Frobenius keeps ω, −1 when it exchanges ω and ω², and 0 at p = 3, where they coincide. There are 1 + χ(p) solutions, the
+factor is 1/((1 − p⁻ˢ)(1 − χ(p)p⁻ˢ)), and the product is ζ(s)L(s, χ₋₃).
+
+There are two ways to count.
+
+| Counted | Example |
+|---|---|
+| one value of D² | For the square crystal at energy 1, D² = −3 is the curve x + x⁻¹ + y + y⁻¹ = 1. With p + 1 − a points modulo p, the factor is 1/(1 − az + pz²), where z = p⁻ˢ. At p = 11 there are 16 points, 4 of them at infinity, and a = −4. |
+| all values, as the sum of (−D²)⁻ˢ | For the triangular drum, −D² = m² + mn + n² = (m − nω)(m − nω²) with ω = −e₁e₂. The value p occurs 1 + χ₋₃(p) times: twice for 7 and never for 5. The primes give the count at every value, because the numbers m + nω factor into primes in only one way. |
+
+### The Group That a Prime Induces
+
+A wave is a character of a ring xᴺ = 1, and its order is the least m with cᵐ = 1. A prime p that does not divide N
+shuffles the waves: Frobenius carries c to cᵖ, and each wave returns after some repeats. Frobenius at p and its repeats
+form a group, and the waves that it carries around together form a cycle.
+
+<img src="docs/figures/prime_groups.svg" width="100%" alt="The six waves of x⁶ = 1 with their values; Frobenius at 5 exchanges two pairs of them and Frobenius at 7 keeps each one; below, the number of elements in the group of each prime, and the primes 2 and 3, which build the ring">
+
+Each cycle is a coin that can be taken any number of times. A cycle of n waves has the factor 1/(1 − tⁿ) = 1 + tⁿ + t²ⁿ
++ …, where t = p⁻ˢ, and the factor of the L-function at p is the product of the coins of its cycles. The L-function
+therefore needs G and Frobenius alone.
+
+A cycle of n waves is itself a ring of n places, with Frobenius as its generator. Its characters are the numbers c with
+cⁿ = 1, and they split its coin into one factor each, since 1 − tⁿ is the product of the factors 1 − ct.
+
+| Cycle | A ring of | Its characters | The coin splits as |
+|---|---|---|---|
+| {r, r⁵} of x⁶ = 1 at the prime 5 | 2 places | 1, −1 | 1 − t² = (1 − t)(1 + t) |
+| {c, c², c⁴, c³} of x⁵ = 1 at the prime 2 | 4 places | 1, −1, i, −i | 1 − t⁴ = (1 − t)(1 + t)(1 − it)(1 + it) |
+
+Splitting by characters is Fourier analysis, and it is applied here twice: to G, which gives the values, and to the
+groups that the primes induce, which gives the pieces of the L-function. For the pair r, r⁵, let χ(p) be 1 at the primes
+that keep it and −1 at the primes that exchange it. The coins of the pair then multiply to 1/((1 − t)(1 − χ(p)t)) at
+every prime. Over the primes the first factors collect into ζ(s) and the second into L(s, χ₋₃). The pair r², r⁴ gives
+the same two pieces and the waves 1 and r³ give ζ(s) each, so the L-function of x⁶ = 1 is ζ(s)⁴L(s, χ₋₃)².
+
+### The Two Roles of a Prime
+
+For the waves of order m, every prime has one of two roles.
+
+| The prime p | Its role | Its rule |
+|---|---|---|
+| does not divide m | It shuffles the waves, c → cᵖ. | Each cycle is one coin. |
+| divides m | It builds the waves: the ring of m places is the ring of m/p places with each place divided in p. | Each value w of the smaller ring splits into the p solutions of F_p(v) = w. |
+
+F_p is the polynomial that carries the value of c to the value of cᵖ: F₂(v) = v(4 − v) and F₃(v) = v(3 − v)². Modulo p
+it is vᵖ, because (1 − c)ᵖ is 1 − cᵖ modulo p: every middle coefficient of the binomial is divisible by p.
+
+The primes 2 and 3 build the six values of x⁶ = 1 from the one value 0 of x = 1. The values are written as a count, with
+one term qᵛ for each wave of value v:
+
+```
+1    ── prime 3 ──►    1 + 2q³    ── prime 2 ──►    (1 + q⁴) + 2(q + q³)  =  1 + 2q + 2q³ + q⁴
+```
+
+The prime 3 splits 0 into the solutions 0, 3, 3 of v(3 − v)² = 0. The prime 2 splits 0 into 0 and 4, and each 3 into the
+solutions 1 and 3 of v(4 − v) = 3. The count is built from 1 by one application for each prime, as the count of n tosses
+is built by n applications of one coin. Each term qᵛ is the "taken" side of a coin of the partition function, so the
+primes of N fix every bias.
+
+### An Expectation Value From the Primes
+
+A whole number k carries the basic wave r to rᵏ, by the Frobenius of its primes one after another, and it is said to
+land on that wave. Every whole number built from the shuffling primes lands on one wave, and the value of a wave is
+fixed by the numbers that land on it. For x⁶ = 1 the numbers that land on r or on r⁵, which have one value, are 1, 5, 7,
+11, 13, …:
+
+```
+1/v(r)  =  (9/π²) (1 + 1/5² + 1/7² + 1/11² + 1/13² + …)
+        =  (9/π²) (1 + 1/5² + 1/5⁴ + …) (1 + 1/7² + 1/7⁴ + …) (1 + 1/11² + 1/11⁴ + …) …
+        =  1
+```
+
+Each bracket is the coin of one shuffling prime, taken any number of times, and the result is the value v(r) = 1. Summed
+over the waves of one order, the inverse values are a product over the building primes:
+
+```
+sum of 1/v(c) over the waves of order m  =  (m²/12) · product of (1 − 1/p²) over the primes p of m
+```
+
+| Order m | Values | Sum of 1/v | From the primes of m |
+|---|---|---|---|
+| 2 | 4 | 1/4 | (4/12)(3/4) |
+| 3 | 3, 3 | 2/3 | (9/12)(8/9) |
+| 6 | 1, 1 | 2 | (36/12)(3/4)(8/9) |
+
+Both forms follow from the formula π²/sin²(πx) = Σ 1/(x + n)², summed over all whole numbers n, and from ζ(2) = π²/6.
+The total over the waves, 35/12, is read from the count: it is 2q + 2q³ + q⁴ with each coefficient divided by its
+exponent. The number 1/v is −D⁻², and in a ring of N masses on springs the total, (N² − 1)/12, determines the mean
+squared distance of a warm mass from its place.
+
+The second character of a cycle brings in the second piece of the L-function. On the cycle {r², r⁴}, with the sign + on
+r² and − on r⁴,
+
+```
+D⁻¹(r²) − D⁻¹(r⁴)  =  −(3i/π) · L(1, χ₋₃) · (e∧ + e·),        L(1, χ₋₃) = 1 − 1/2 + 1/4 − 1/5 + … = π/(3√3)
+```
+
+### Conjecture: The Partition Function and the L-Function
+
+The conjecture is that the cycles of Frobenius are the common source of the partition function and the L-function of a
+physical system, and that the two are tied through D²: the L-function holds the cycles, D² places a value on each
+character of a cycle, and the partition function is the product of the coins with those values. The partition function
+counts the waves on a large number of sites at every value of D². The L-function counts the waves on p − 1 sites, and on
+the extensions pᵏ − 1, at one value of D² modulo p, for every prime p.
+
+In its sharper form the conjecture concerns expectation values. An expectation value is a sum over the characters, and
+when it is split by the characters of the groups that the primes induce, each part is a value of one piece of the
+L-function. The two results above, for the inverse of D² and for the inverse of D, are cases of it on a ring. One
+relation between the two products themselves is also established: for signs on N × M places with N and M odd, the
+partition function at q = i is a power of 2 times the sign of the permutation that Frobenius at 2 makes on the NM
+characters, which is 128 for 3 × 3, 256 for 3 × 5 and −2048 for 3 × 7.
+
+The next targets are an expectation value at a general q, and a group that does not commute, where Frobenius still
+permutes the values and does not build the whole list. Worked examples, with measurements beside them, are in
+[docs/lfunction/tally.pdf](docs/lfunction/tally.pdf), and `experiments/mesh_lfunction/tally_systems.py` recomputes the
+numbers of this section. The worked case of the waves and the open questions are in [docs/WAVES.md](docs/WAVES.md).
+
 ## Example: The Triangular Grid and Q(ω)
 
 <img src="docs/figures/example_grid.svg" width="100%" alt="The three turns, the squared lengths 7 and 5, and the resistances of the triangular grid">
@@ -177,17 +296,17 @@ proved in [CauchyCondition.lean](lean/CauchyCondition.lean), and the derivation 
 | Step | Result |
 |---|---|
 | (G, d) | two translations x and y, and a third of a turn that carries x to y; d = 2 |
-| Metric | s² − st + t² |
-| Geometric algebra | The letters satisfy e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1. The product ω = e₁e₂ satisfies ω² + ω + 1 = 0, and I² = −3/4. |
+| Field K | The third of a turn has the characters 1, ω and ω², with ω² + ω + 1 = 0, and the field is Q(ω). |
+| Geometric algebra | The letters satisfy e₁² = e₂² = 1 and e₁e₂ + e₂e₁ = −1, which is the metric s² − st + t². The product e₁e₂ satisfies the equation of ω, and I² = −3/4. |
 | Derivative | D² = ½ (the sum of the six neighbours − 6) |
 | Frobenius | At 7 the equation for ω has the solution 2, since 4 + 2 + 1 = 7. At 5 it has none. |
 | L-function | 6 ζ(s)L(s, χ₋₃) counts the elements of each squared length: twelve for 7 and none for 5. |
 | Constant | On a grid of unit resistors, the resistance is 1/3 to a neighbour and 8/3 − 4/(3 L(1, χ₋₃)) to x². |
 
-The metric has no factors with fractions alone. With ω it factors as (s + tω)(s + tω²), which is why the extension field is
-Q(ω). The value 1/3 follows from the symmetry: the resistances to x, y and 1/xy add to 1, and the turn makes them equal.
-The formula for the counts is classical and holds for every squared length. The resistances agree with a direct integral to
-18 digits ([group_derivative.py](experiments/mesh_lfunction/group_derivative.py)).
+The metric has no factors with fractions alone. With ω it factors as (s + tω)(s + tω²), which is why the extension field
+is Q(ω), the field of the turn. The value 1/3 follows from the symmetry: the resistances to x, y and 1/xy add to 1, and
+the turn makes them equal. The formula for the counts is classical and holds for every squared length. The resistances
+agree with a direct integral to 18 digits ([group_derivative.py](experiments/mesh_lfunction/group_derivative.py)).
 
 ## Example: Rotations and the Spherical Harmonics
 
@@ -196,8 +315,8 @@ The formula for the counts is classical and holds for every squared length. The 
 | Step | Result |
 |---|---|
 | (G, d) | the rotations and translations of space; d = 3 |
-| Metric | s² + t² + u² |
-| Geometric algebra | The three letters are perpendicular, so e₁e₂ = −e₂e₁, and I = e₁e₂e₃ has I² = −1. |
+| Field K | Two half turns make a full turn, which the words in the letters record as −1. A half turn therefore has order 4, its characters are the powers of i, and the field is Q(i). |
+| Geometric algebra | The three letters are perpendicular, with the metric s² + t² + u², so e₁e₂ = −e₂e₁. The product I = e₁e₂e₃ has I² = −1 and stands for the number i. |
 | Cauchy formula | x/\|x\|³, up to the factor 4π. Its residues are the spherical harmonics, which come in groups of 1, 3, 5, 7, … |
 | Frobenius | The map I → Iᵖ gives I³ = −I, I⁵ = I and I⁷ = −I. |
 | L-function | 1 − 1/3ˢ + 1/5ˢ − 1/7ˢ + … = L(s, χ₋₄) |
