@@ -1,363 +1,1599 @@
 % Build with: make tally.pdf (lualatex). Working note for the round on the tally (mining/ROUND_Z.md).
 %
-% Brief (user, 2026-12-28): terse; one section for each system; in each, the generators and numbers of G, the
+% Brief (user, 2026-12-28): one section for each system; in each, the generators and numbers of G, the
 % derivation of D and its k-vectors, the characters of D, how Frobenius shuffles them for different primes, and
 % the statistical generators given by the characters.
 %
-% Every number is recomputed by experiments/mesh_lfunction/tally_systems.py (it prints one line for each section).
-% The derivations line by line are in mining/z-d, z-rings, z-field, z-primefield, z-exchange and z-ising
-% (DERIVATION.md in each), and the audit of them is mining/z-audit/AUDIT.md.
+% Revisions (user, 2026-12-29). Narrative: G; D from G gives a geometry; the geometry admits waves; Z comes from
+% counting the waves; Frobenius on the characters of G is connected to the L-function; (G, d) in, Z and the
+% expectation values out. Notation: D by its two halves only, no matrices for characters, q a marker, plain
+% letters for new objects. Simple diagrams for each concept. Pedagogical examples that ground the mathematics in
+% things that can be measured, from the textbooks, for undergraduates and early graduate students.
+% Two independent reviewers reproduced every number; each comparison says what is taken from a measurement and
+% what is then tested.
+% Latest (user, 2026-12-29): the note was bloated. Order: one direction (it always commutes), then two commuting
+% directions, then two directions that do not commute; each adds features; fewer examples up front. A third
+% reader then audited this version for wordiness, and its cuts and its ten lines of missing algebra are applied.
+% Then: every term defined at first use, with a picture of the intuition. Then: the flip of ammonia dropped, and
+% benzene worked line by line from G to D to v(c) to Z. Then: the example in pure numbers, with one unit and a
+% zero taken from the laboratory, the tests as ratios, and the conversions between instruments at the end.
+% Then (2026-12-30): sentences in which the note described its own form were cut. A correction changes the
+% text and is not quoted in it.
+% Then (2026-12-30): the coefficients of D lie in a field. The characters of G come before D and supply the
+% field K; D is built over K, so differences and division are defined; sums of group elements enter only in
+% Section 3, where the elements cannot all become numbers; Frobenius is a symmetry of K.
+% Then (user, 2026-12-31): energy and momentum are the differences of a character along time and along space,
+% inverse time and inverse length; the temperature is not an input of the paragraphs on energy and on
+% expectation values: it is read from a count, as the slope of the entropy, in Section 2. The temperature is
+% then an energy, the kelvin is one more unit of energy, and Boltzmann's constant is not written.
+% Then (user, 2026-12-31): the style of the earlier writeups (lfunction2.tex, theories.tex, the chip algebra
+% paper): Garamond, light headings on their own lines, no bold, more air between paragraphs.
+% Then (user, 2026-12-31): no italic for the mathematics or the captions. The letters of the mathematics are
+% upright, the captions are small and grey, and the labels of the benzene table use the heading font.
+% Then (user, 2026-12-31): Sections 1 to 3 each answer the same eight questions under the same eight headings:
+% the group, whether it commutes, its characters, its directions, D and D^2, the values, the count Z, and the
+% units and constants by the Pi theorem. The examples (benzene, the magnet of Ising, ammonia) are worked
+% inside these and no longer follow as a list; the numbered table of benzene is gone. The introduction and
+% Section 4 are unchanged.
+% Then (user, 2026-12-31: "Good, document that"): Section 4 gains An Expectation Value From the Primes: the sum
+% of 1/v over the characters of one order as a product over primes, its reading from Z, and the sum of the
+% inverse of D with the sign chi_{-3}, which is L(1, chi_{-3}).
+%
+% Every number is recomputed by experiments/mesh_lfunction/tally_systems.py, which also runs two_marks.py.
+% Results cut from this note for length (power sums, the polynomial of the values, the other coin and the symbol
+% of Jacobi, the recursion for copies, the four polynomials of the 2 x 2 net, the congruences of the net, the
+% letters of xy = zyx, the values of the maps modulo 5, Einstein's heat capacity of diamond) are in mining/z-d,
+% z-rings, z-field, z-primefield, z-exchange and z-ising (DERIVATION.md in each) and in the check script; the
+% audit of the round is mining/z-audit/AUDIT.md.
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage[math-style=upright]{unicode-math}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{cblue}{HTML}{257DE0}
+\definecolor{corange}{HTML}{F47230}
+\definecolor{cink}{HTML}{191919}
+\definecolor{csoft}{HTML}{666666}
+\definecolor{cfaint}{HTML}{D4D4D4}
+\tikzset{>={Stealth[length=4pt,width=4pt]}, dot/.style={circle, fill=cink, inner sep=1.5pt}}
+\newcommand{\figcap}[1]{\par\nopagebreak\smallskip{\small\color{csoft}\parbox{0.86\textwidth}{\centering #1}\par}\medskip}
+\newcommand{\sixpoints}[2]{% the six numbers c on a circle of radius #1, labels at radius #2
+  \foreach \k/\lab in {0/1, 1/r, 2/r^2, 3/{-1}, 4/r^{-2}, 5/r^{-1}} {
+    \node[dot] at (60*\k:#1) {};
+    \node at (60*\k:#2) {$\lab$};
+  }}
+\newcommand{\fivepoints}{% the five numbers c of x^5 = 1
+  \foreach \k/\lab in {0/1, 1/c, 2/c^2, 3/c^3, 4/c^4} {
+    \node[dot] at (72*\k:1.3) {};
+    \node at (72*\k:1.72) {$\lab$};
+  }}
+\newcommand{\vbar}[4][cblue]{% a bar at #2 of height #3 with the label #4; \bw is half its width
+  \fill[#1] (#2-\bw,0) rectangle (#2+\bw,#3);
+  \node[above, inner sep=2pt] at (#2,#3) {\scriptsize #4};}
+\newcommand{\sign}[3]{\node[circle, draw=csoft, line width=0.5pt, inner sep=0pt, minimum size=13pt, fill=white] at (#1,#2) {\small $#3$};}
+\newcommand{\lev}[2]{\draw[cink, line width=0.9pt] (#1-0.3,#2) -- (#1+0.3,#2);}% a wave at the height #2
+\newcommand{\eltwo}[2]{\fill[cblue] (#1-0.11,#2+0.13) circle (2.2pt); \fill[cblue] (#1+0.11,#2+0.13) circle (2.2pt);}
+\newcommand{\elone}[2]{\fill[cblue] (#1,#2+0.13) circle (2.2pt);}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From a Group to a Partition Function}, pdfauthor={Ben O'Hara}}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=./fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\renewcommand{\paragraph}[1]{\par\smallskip{\bfseries\boldmath #1}\hspace{0.6em}}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{\thesection}{0.7em}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.5em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
 \newcommand{\w}{\wedge}
 \newcommand{\half}{\tfrac12}
+\newcommand{\Zc}{\mathcal Z}
+\usepackage{array}
+\newcommand{\eV}{\,\text{eV}}
+
+\title{\headfont\fontsize{26}{30}\selectfont From a Group to a Partition Function\\[6pt]
+  \fontsize{16}{20}\selectfont Worked Examples With Measurements}
+\author{Ben O'Hara}
+\date{Working note, 28 December 2026; revised 31 December 2026}
 
 \begin{document}
-{\LARGE From $(G, d, n)$ to the Tally: Six Systems\par}
-\smallskip
-{\small Working note, 28 December 2026\par}
-\medskip
+\maketitle
 
-Each section takes one system through five parts: the group $G$ and its numbers, $D$ and its $k$-vectors, the
-characters, Frobenius, and the generators of the tally. Every number is recomputed by \texttt{tally\_systems.py} in
-\texttt{experiments/mesh\_lfunction}. The derivations, line by line, are in the folders \texttt{mining/z-*}. The audit
-of them found each one strict in the group, the letters and arithmetic once its inputs are listed; an input that
-$G$ does not fix is named below where it enters.
-
-\section{Notation}
-
-\paragraph{Inputs.} The group $G$, by generators $x_1, \dots, x_d$ and relations; the number $d$ of directions; and
-$n$, the table $g_{ij} = e_i \cdot e_j$ of the $d$ letters, with squares $n_i = g_{ii}$.
-
-\paragraph{$D$.} The grade of a product of $k$ different letters is $k$. A letter multiplies in two halves: $e_i\w$ raises the grade by one and $e_i\cdot$ lowers it by one.
-The halves obey three rules,
-\[
-(e_i\w)(e_j\w) + (e_j\w)(e_i\w) = 0, \qquad (e_i\cdot)(e_j\cdot) + (e_j\cdot)(e_i\cdot) = 0, \qquad
-(e_i\w)(e_j\cdot) + (e_j\cdot)(e_i\w) = g_{ij},
-\]
-and $D$ puts one half beside each of the two differences of a generator:
-\[
-D = \sum_i e_i\w\,(x_i - 1) + e_i\cdot\,(1 - x_i^{-1}).
-\]
-
-\paragraph{$k$-Vectors.} In $D^2$ the first two rules leave only commutators of the generators, and the third turns
-the mixed products into the numbers $g_{ij}$. So $D^2 = S + B$, where, with $a_i = x_i - 1$, $b_j = 1 - x_j^{-1}$ and
-$[g, h] = gh - hg$,
+A physical system has symmetries: moves that leave it as it was, such as the move from each atom of a ring of
+atoms to the next. The moves form a group, written $G$. The method of this note takes the group, and the number $d$
+of its moves that are directions, and builds from them the partition function of the system: the sum from which the
+averages measured in a laboratory are computed.
 \begin{align*}
-S &= \half\sum_{i,j} g_{ij}\,(a_ib_j + b_ja_i),\\
-B &= \sum_{i<j} (e_i\w)(e_j\w)\,[x_i, x_j] + (e_i\cdot)(e_j\cdot)\,[x_i^{-1}, x_j^{-1}]
-   + \half\sum_{i,j}\big((e_i\w)(e_j\cdot) - (e_j\cdot)(e_i\w)\big)\,[x_j^{-1}, x_i].
+(G, d) \longrightarrow{} &\text{characters in a field } K \longrightarrow D \longrightarrow D^2 \longrightarrow
+\text{values} \longrightarrow Z \longrightarrow \text{expectation values},\\
+&\text{characters} \xrightarrow{\ \text{Frobenius}\ } \text{cycles} \longrightarrow L .
 \end{align*}
-$S$ holds no letter, so it keeps the grade. In $B$ the first term raises the grade by two, the second lowers it by
-two and the third keeps it. Every term of $B$ holds a commutator, so $B = 0$ when $G$ commutes. The pseudoscalar is $I = e_1\w\cdots\w e_d$,
-with $I^2 = (-1)^{d(d-1)/2}\det g$. $G$ leaves $S$ unchanged exactly when $S$ commutes with every element of $G$,
-which is a linear condition on the table $g$.
-
-\paragraph{Characters.} A character $\rho$ of $G$ replaces its elements by numbers, or by matrices of dimension
-$\dim\rho$ when $G$ does not commute. The values on $\rho$ are those of $-S$, and those of $-D^2$ on $\rho$ with the
-$2^d$ products of the letters.
-
-\paragraph{Frobenius.} Frobenius at a prime $p$ is $x \to x^p$. On a character with trace $\chi$ it is
-$\chi(g) \to \chi(g^p)$. The values are the roots of a polynomial $T(v)$ with rational coefficients. Modulo $p$ this
-polynomial splits into factors, and Frobenius at $p$ carries the roots of one factor into each other in a cycle. Two
-values $a \pm \sqrt b$ are kept apart when $b$ is a square modulo $p$, and exchanged when it is not.
-
-\paragraph{Generators.} Three objects hold the statistics of the values, each character $\rho$ taken $\dim\rho$ times:
-\[
-T(v) = \prod\,(v - \text{value}), \qquad Z(q) = \sum q^{\text{value}}, \qquad
-\sum \text{value}^k = |G| \times \big(\text{the coefficient of 1 in } (-S)^k\big).
-\]
-$q$ is a marker and nothing else. The third needs no character.
-
-\paragraph{Coins.} For independent copies of the system each character is a coin. Its factor $1 + q^{v}$ is
-``not taken'' plus ``taken'', and divided by its own sum it is $(1 - p) + p$ with the bias $p = q^{v}/(1 + q^{v})$. The
-partition function is the product of the coins,
-\[
-\mathcal Z(q) = \prod_c \big(1 + q^{v(c)}\big), \qquad \text{mean total} = \sum_c p_c\,v(c),
-\]
-and multiplying it out gives the distribution of the total value, as $(p + (1 - p))^n$ gives the distribution of
-heads. Here $q$ is a number between 0 and 1, fixed by the temperature. $G$, $D^2$ and Frobenius supply the values,
-which are the biases; they do not touch $q$ or the product. Section 6 derives this product from the exchange, with
-its partner $\prod_c 1/(1 - q^{v(c)})$, where a character is taken any number of times.
-
-\section{The Ring $x^N = 1$}
-
-\paragraph{$G$.} One generator $x$ with $x^N = 1$; $N$ elements; $d = 1$; $n$: $e^2 = 1$.
-
-\paragraph{$D$ and Its $k$-Vectors.}
-$D = e\w(x - 1) + e\cdot(1 - x^{-1})$. Since $(e\w)^2 = (e\cdot)^2 = 0$ and $(e\w)(e\cdot) + (e\cdot)(e\w) = 1$,
-\[
-D^2 = (x - 1)(1 - x^{-1}) = -(2 - x - x^{-1}) = S ,
-\]
-with no letter left in it. $B = 0$. $I = e$ and $I^2 = 1$.
-
-\paragraph{Characters.} A character replaces $x$ by a number $c$ that obeys the relation of $G$, so $c^N = 1$.
-There are $N$ such numbers. With $c$ in the place of $x$, $-D^2$ becomes a number, the value of the character:
-\[
-v(c) = 2 - c - c^{-1} .
-\]
-For $N = 6$ the numbers are the roots of $x^6 - 1 = (x - 1)(x + 1)(x^2 + x + 1)(x^2 - x + 1)$. Let $r$ be a root of
-the last factor, $r^2 - r + 1 = 0$. Then $r^3 = -1$, since $r^3 + 1 = (r + 1)(r^2 - r + 1)$, and the six numbers are
-the powers of $r$. The equation divided by $r$ reads $r + 1/r = 1$, so $v(r) = 2 - 1 = 1$. Its square reads
-$r^2 + 1/r^2 = -1$, so $v(r^2) = 3$. And $v(-1) = 2 + 1 + 1 = 4$.
+The characters of the group replace its elements by numbers, and these numbers lie in a field $K$. The derivative
+$D$ is built with coefficients in $K$, where differences and division are defined, and $-D^2$ gives each character a
+value. The group gives the possible states of the system and the number of them that can share one energy. The momentum
+and the energy of a state are the differences of its character along space and along time, and the temperature is
+read from a count. The numbers that the group leaves free are taken from measurements and named where they enter.
 \begin{center}
-\begin{tabular}{lcccccc}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
-$c$ & $1$ & $r$ & $r^2$ & $-1$ & $r^{-2}$ & $r^{-1}$\\
-$v(c)$ & 0 & 1 & 3 & 4 & 3 & 1\\
+Section & Group & Introduces & Measured Beside It\\
+\midrule
+1. One direction & ring $x^N = 1$ & the field $K$, $D$, values, momentum and energy, $Z$, means & benzene; the stable rings\\
+\addlinespace[3pt]
+2. Two commuting directions & a net; two copies
+on a ring & letters and their angle; space and time; values add; entropy and temperature; identical copies
+as coins & a magnet; light, electrons, nuclei\\
+\addlinespace[3pt]
+3. Two directions that do not commute & triangle; $xy = zyx$ & numbers on class sums; levels of several states;
+the group fixes the angle; several values on one character & the vibrations of ammonia and methane\\
+\addlinespace[3pt]
+4. Frobenius & all of these & cycles, the $L$-function, one product for $Z$ and $L$ & none: arithmetic\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every number is recomputed by the script \texttt{experiments/mesh\_lfunction/tally\_systems.py}. The reader needs
+complex numbers and polynomials.
+
+\section{One Direction: The Ring}\label{sec:ring}
+
+\paragraph{The Group}
+A ring is a closed chain of $N$ places, each next to two others, like the beads of a
+necklace. Benzene, C$_6$H$_6$, is a ring of six carbon atoms at the corners of a hexagon. Each atom gives one
+electron to the ring, and an electron moves around it. The move from each place to the next is written $x$.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \k in {0,...,5} {
+  \draw[cink, line width=0.8pt] (90-60*\k:1.0) -- (30-60*\k:1.0);
+  \draw[cfaint, line width=0.8pt] (90-60*\k:1.0) -- (90-60*\k:1.48);
+  \node[circle, draw=cink, fill=white, inner sep=1.5pt] at (90-60*\k:1.55) {};
+}
+\foreach \k in {0,...,5} \node[dot] at (90-60*\k:1.0) {};
+\draw[->, cblue, line width=1pt] (80:0.7) arc (80:40:0.7);
+\node at (60:0.42) {$x$};
+\node[dot] at (3.0,0.55) {}; \node[anchor=west] at (3.2,0.55) {\small a carbon atom, a place of the ring};
+\node[circle, draw=cink, fill=white, inner sep=1.5pt] at (3.0,0.0) {}; \node[anchor=west] at (3.2,0.0) {\small a hydrogen atom};
+\draw[->, cblue, line width=1pt] (2.85,-0.55) -- (3.15,-0.55); \node[anchor=west] at (3.2,-0.55) {\small the move $x$ of an electron to the next carbon atom};
+\node[csoft] at (0,-2.0) {\small benzene: \ $x^6 = 1$};
+\end{tikzpicture}
+\end{center}
+
+Moves are multiplied by doing one after the other: $x^2$ is two places on, $x^{-1}$ is one place back, and 1 is the
+move that changes nothing. After $N$ moves everything is back where it started: $x^N = 1$. A group is a set of
+moves of this kind, in which any two can be done one after the other and each can be undone. The moves are its
+elements. Its generators are the moves from which all the others are built, here the one move $x$, and a relation
+is an equation that the generators obey, here $x^N = 1$. The ring has the $N$ elements $1, x, \dots, x^{N-1}$, and
+$x^j$ also names the place that this move reaches from the starting place. Benzene has the group $x^6 = 1$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\foreach \k/\lab in {0/1, 1/x, 2/x^2, 3/x^3, 4/x^4, 5/x^5} {
+  \node[dot] at (90-60*\k:1.15) {};
+  \node at (90-60*\k:1.55) {$\lab$};
+  \draw[->, cblue, line width=0.8pt] (90-60*\k-10:1.15) arc (90-60*\k-10:90-60*\k-50:1.15);
+}
+\node[cink] at (60:0.78) {\small $x$};
+\node[csoft] at (0,-2.2) {\small the move $x$};
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.15);
+\foreach \k in {0,...,5} \node[dot] at (90-60*\k:1.15) {};
+\node at (90:1.55) {$1$}; \node at (-30:1.6) {$x^2$}; \node at (-90:1.55) {$x^3$};
+\draw[->, corange, line width=1pt] (80:0.85) arc (80:-20:0.85);
+\draw[->, cblue, line width=1pt] (-40:0.85) arc (-40:-80:0.85);
+\node at (30:0.45) {\small $x^2$};
+\node at (-62:0.5) {\small $x$};
+\node[csoft] at (0,-2.2) {\small one after the other: $x \cdot x^2 = x^3$};
+\end{scope}
+\begin{scope}[xshift=10.6cm]
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.15);
+\foreach \k in {0,...,5} \node[dot] at (90-60*\k:1.15) {};
+\node at (90:1.55) {$1$};
+\draw[->, cblue, line width=1pt] (80:0.85) arc (80:-260:0.85);
+\node at (0,0) {\small $x^6$};
+\node[csoft] at (0,-2.2) {\small six moves return: $x^6 = 1$};
+\end{scope}
+\end{tikzpicture}
+\figcap{The group of the ring of six. Its elements are the moves $1, x, \dots, x^5$, and each also names a place.}
+\end{center}
+
+\paragraph{Does It Commute}
+Two moves commute when the order in which they are done does not matter. Every element of the ring is a power of
+the one generator, and $x^jx^k = x^kx^j$: in benzene two places on and then three is the same move as three and
+then two. One generator always commutes with itself, and two need not.
+
+In a group that commutes every element can be replaced by a number, since numbers commute as well.
+Section~\ref{sec:noncommuting} takes a group that does not.
+
+\paragraph{The Characters}
+A group has products and no sums. To take differences, and to divide, its
+elements are replaced by numbers. A character is a way to replace every element of $G$ by a number, so that a
+product of elements becomes the product of their numbers and the relations hold. For the ring, $x$ becomes a number
+$c$ with $c^N = 1$. There are $N$ such numbers, the powers of $r = e^{2\pi i/N}$, and they lie on the circle of the
+complex numbers at the distance 1 from 0. Benzene has six, $c = r^k$ with $r = \half + \tfrac{\sqrt3}{2}\,i$ and
+$k = 0, \dots, 5$.
+
+The character $c$ gives the number $c^j$ to the place $x^j$. From each
+place to the next the number turns by the same angle, and around the ring its real part rises and falls: the
+character is a wave on the ring.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.1);
+\sixpoints{1.1}{1.5}
+\end{scope}
+\begin{scope}[xshift=4.7cm, yshift=1.05cm, >={Stealth[length=3pt,width=3pt]}]
+\foreach \j/\lab in {0/1, 1/x, 2/x^2, 3/x^3, 4/x^4, 5/x^5} \node[csoft] at (0.9*\j, 0.72) {\small $\lab$};
+\foreach \k/\lab in {0/1, 1/r, 2/r^2, 3/{-1}} {
+  \node[anchor=east] at (-0.55, -0.82*\k) {$c = \lab$};
+  \foreach \j in {0,...,5} {
+    \draw[cfaint, line width=0.6pt] (0.9*\j, -0.82*\k) circle (0.3);
+    \draw[->, cblue, line width=0.9pt] (0.9*\j, -0.82*\k) -- ++(60*\k*\j:0.3);
+  }
+}
+\end{scope}
+\begin{scope}[xshift=10.7cm, yshift=1.05cm]
+\node[csoft] at (1.35, 0.72) {\small real part};
+\foreach \k in {0,...,3} {
+  \draw[cfaint, line width=0.6pt] (0, -0.82*\k) -- (2.7, -0.82*\k);
+  \draw[cblue, line width=0.9pt] plot[domain=0:6, samples=61, smooth, variable=\t] ({0.45*\t}, {-0.82*\k + 0.27*cos(60*\k*\t)});
+  \foreach \j in {0,...,6} \fill[cink] ({0.45*\j}, {-0.82*\k + 0.27*cos(60*\k*\j)}) circle (1.2pt);
+}
+\end{scope}
+\end{tikzpicture}
+\figcap{Left: the six numbers with $c^6 = 1$. Middle: four of the six waves; the hand at $x^j$ shows the number $c^j$.
+Right: the real part of each wave around the ring, with 0, 1, 2 and 3 crests.}
+\end{center}
+
+A field is a set of numbers in which sums, differences, products and quotients stay in the set, as they do among
+the fractions. The numbers of the characters generate one: everything that the four operations make from them and
+the fractions. It is the field of $G$, written $K$. For $N = 2$ it is the fractions alone. For benzene it is the
+numbers $a + b\,r$ with fractions $a$ and $b$, since $r^2 = r - 1$; for example $1/r = 1 - r$. Every number of $K$
+other than 0 has an inverse in $K$.
+
+\paragraph{The Directions}
+A direction is a generator that is given a letter $e$: an arrow along its move. Which
+generators are directions is part of the input, and their number is $d$. The ring has $d = 1$. In benzene the
+letter lies along the move from one atom to the next, and its length is 1, the length from one place to the next.
+
+The letter multiplies in two halves. The half $e\w$ puts the letter into a product of letters, and the half
+$e\cdot$ takes it out. The grade of a product is its number of letters: 1 has the grade 0 and $e$ the grade 1. So
+$e\w$ carries $1$ to $e$, and $e\cdot$ carries $e$ back to $1$. Putting the letter in twice gives 0, and so does
+taking it out twice. In and out, taken in the two orders and added, give back what they started from, times the
+squared length of the letter, which is 1:
+\[
+(e\w)(e\w) = 0, \qquad (e\cdot)(e\cdot) = 0, \qquad (e\w)(e\cdot) + (e\cdot)(e\w) = 1 .
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\node[dot] at (0,0) {}; \node[below=3pt] at (0,0) {$1$};
+\node[dot] at (1.6,0) {}; \node[below=3pt] at (1.6,0) {$x$};
+\node[dot] at (-1.6,0) {}; \node[below=3pt] at (-1.6,0) {$x^{-1}$};
+\draw[cfaint, line width=0.8pt] (-1.5,0) -- (-0.1,0);
+\draw[->, corange, line width=1pt] (0.1,0) -- (1.5,0) node[midway, above, cink] {$e$};
+\node[csoft] at (0,-1.05) {\small the letter of the direction $x$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\node[csoft] at (0,0) {$0$};
+\node at (1.5,0) {$1$};
+\node at (3.3,0) {$e$};
+\node[csoft] at (4.8,0) {$0$};
+\draw[->, cblue, line width=1pt] (1.75,0.16) -- (3.05,0.16) node[midway, above, cink] {\small $e\w$};
+\draw[->, cblue!45, line width=1pt] (3.55,0.16) -- (4.55,0.16) node[midway, above, csoft] {\small $e\w$};
+\draw[->, corange, line width=1pt] (3.05,-0.16) -- (1.75,-0.16) node[midway, below, cink] {\small $e\cdot$};
+\draw[->, corange!45, line width=1pt] (1.25,-0.16) -- (0.25,-0.16) node[midway, below, csoft] {\small $e\cdot$};
+\node[csoft] at (1.5,-1.05) {\small grade 0};
+\node[csoft] at (3.3,-1.05) {\small grade 1};
+\end{scope}
+\end{tikzpicture}
+\figcap{Left: the letter $e$, an arrow along the direction. Right: its two halves. The half $e\w$ puts the letter in and
+$e\cdot$ takes it out; twice in, or twice out, gives 0.}
+\end{center}
+
+\paragraph{$D$ and $D^2$}
+$D$ is built from the letter of the direction and the numbers of a character. A half and a number commute:
+multiplied in either order they give the same result. On the character $c$, $D$ puts
+one half beside each of the two differences of the number of $x$, forward and backward:
+\[
+D = e\w\,(c - 1) + e\cdot\,(1 - c^{-1}) .
+\]
+The difference $c - 1$ compares the wave at a place with the wave at the next, since $c^{j+1} - c^j = (c - 1)\,c^j$,
+as a derivative compares a function at two nearby points. This is why $D$ is called a derivative. With $x$ written
+for its number, the one formula $D = e\w\,(x - 1) + e\cdot\,(1 - x^{-1})$ serves every character.
+
+In $D^2$ the first two rules remove the squares of the two terms, and the third leaves the cross terms:
+\[
+D^2 = \big[(e\w)(e\cdot) + (e\cdot)(e\w)\big]\,(c - 1)(1 - c^{-1}) = -(2 - c - c^{-1}) ,
+\]
+a number of $K$ with no letter. Because $K$ is a field, $D$ can be divided by this number wherever it is not 0, and
+$D$ then has the inverse $D^{-1} = D/D^2$. On the constant wave, $c = 1$, both differences vanish and $D = 0$.
+
+On the wave $c = r$ of benzene, $r - 1 = r^2$ and $1 - r^{-1} = r$, so
+\[
+D = r^2\,e\w + r\,e\cdot , \qquad D^2 = r^3 = -1 , \qquad D^{-1} = D/D^2 = -D .
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\lab in {-2.4/c^{-1}, 0/1, 2.4/c} {
+  \node[dot] at (\x,0) {};
+  \node[below=3pt] at (\x,0) {$\lab$};
+}
+\draw[->, cblue, line width=1pt] (0.12,0.12) to[bend left=28] node[above, cink] {$e\w\,(c - 1)$} (2.28,0.12);
+\draw[->, corange, line width=1pt] (-2.28,0.12) to[bend left=28] node[above, cink] {$e\cdot\,(1 - c^{-1})$} (-0.12,0.12);
+\node[csoft, anchor=east] at (-3.3,0.45) {\small $D$};
+\node[csoft, anchor=east] at (-3.3,-0.33) {\small the wave};
+\node[csoft, anchor=east] at (-3.3,-1.05) {\small $-D^2$};
+\node at (-2.4,-1.05) {$-1$}; \node at (0,-1.05) {$2$}; \node at (2.4,-1.05) {$-1$};
+\end{tikzpicture}
+\figcap{The wave $c$ gives the numbers $c^{-1}$, $1$ and $c$ to three neighbouring places. The two terms of $D$ hold
+its differences forward and backward, and $-D^2$ weighs the middle number against its two neighbours.}
+\end{center}
+
+\paragraph{The Values}
+On the wave $c$ the number $-D^2$ is the value of the wave:
+\[
+v(c) = 2 - c - c^{-1} = (1 - c)(1 - c^{-1}) ,
+\]
+the square of the distance from the number 1 to the number $c$.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.35);
+\foreach \k/\val in {1/1, 2/3, 3/4, 4/3, 5/1}
+  \draw[corange, line width=0.9pt] (0:1.35) -- (60*\k:1.35) node[pos=0.55, fill=white, text=cink, inner sep=1.2pt] {\small $\val$};
+\sixpoints{1.35}{1.75}
+\node[anchor=west] at (2.7,0.35) {$v(c) = (1 - c)(1 - c^{-1})$};
+\node[anchor=west, csoft] at (2.7,-0.3) {\small the square of the distance from 1 to $c$};
+\end{tikzpicture}
+\end{center}
+
+For $N = 2$ the values are $0$ and $4$. For benzene $c + 1/c = 2\cos(60^\circ k)$ is $2, 1, -1, -2, -1, 1$ for
+$k = 0, \dots, 5$, and the values are $0, 1, 3, 4, 3, 1$. A wave that changes little from a
+place to the next has a small value, and the wave that changes sign at every place has the largest.
+
+The value has a physical reading. A move in time, from one moment to the next, is one more generator $t$. It
+commutes with $x$, and a character gives it a number $w$, as it gives $x$ the number $c$:
+\[
+\text{momentum} = c - 1, \ \text{the difference along space}; \qquad
+\text{energy} = w - 1, \ \text{the difference along time} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm, y=1.35cm]
+\draw[cfaint, line width=0.8pt] (-0.45,0) -- (1.45,0);
+\draw[cfaint, line width=0.8pt] (-0.45,1) -- (1.45,1);
+\draw[cfaint, line width=0.8pt] (0,-0.4) -- (0,1.4);
+\draw[cfaint, line width=0.8pt] (1,-0.4) -- (1,1.4);
+\draw[->, corange, line width=1pt] (0.07,0) -- (0.93,0);
+\draw[->, cblue, line width=1pt] (0,0.11) -- (0,0.89);
+\node[dot] at (0,0) {}; \node[dot] at (1,0) {}; \node[dot] at (0,1) {}; \node[dot] at (1,1) {};
+\node[below left] at (0,0) {$1$};
+\node[below right] at (1,0) {$c$};
+\node[above left] at (0,1) {$w$};
+\node[above right] at (1,1) {$cw$};
+\node[csoft] at (0.5,-0.62) {\small the next place};
+\node[csoft, rotate=90] at (-0.72,0.5) {\small the next moment};
+\draw[->, corange, line width=1pt] (2.0,0.78) -- (2.35,0.78);
+\node[anchor=west] at (2.45,0.78) {\small $c - 1$: the momentum};
+\draw[->, cblue, line width=1pt] (2.0,0.22) -- (2.35,0.22);
+\node[anchor=west] at (2.45,0.22) {\small $w - 1$: the energy};
+\end{tikzpicture}
+\figcap{From a place to the next the number of a character is multiplied by $c$, and from a moment to the next
+by $w$.}
+\end{center}
+
+For a wave that turns by a small angle $\theta$ at each move, $c = e^{i\theta}$ and $c - 1 \approx i\theta$. The
+momentum is therefore an angle for each length and the energy an angle for each time: an inverse length and an
+inverse time. The value $v(c)$ is the squared size of the momentum.
+
+A state is one way for the system to be, and a level is a value of the energy that one or more states have. A wave
+has one energy, since the next moment only multiplies it by $w$, so for one thing on the ring, such as one electron,
+each wave is a state. Which $w$ goes with which $c$ follows from $D^2$ with a letter for time
+(Section~\ref{sec:two}). For a thing with a mass, such as an electron,
+\[
+\text{energy} = E_0 + E_1\,v(c) ,
+\]
+with the energy counted as an angle for each unit of time. $E_0$ is the energy of the wave of value 0, and
+$E_1 > 0$ that of one unit of value. The group does not hold them, and two measurements give them. For electrons on
+a ring of carbon atoms this is H\"uckel's model: counted from the zero $E_0$ in the unit $E_1$, the energy of a
+wave of benzene is its value, $0$, $1$, $3$ or $4$.
+
+\paragraph{The Count $Z$}
+The waves are counted by their values:
+\[
+Z(q) = \sum_c q^{\,v(c)} .
+\]
+The symbol $q$ is a marker, a variable that only keeps count: its exponent is a value, and its coefficient is the
+number of waves with that value. For the ring of two, $Z = 1 + q^4$. In benzene each of the six waves gives one
+term,
+\[
+Z(q) = q^0 + q^1 + q^3 + q^4 + q^3 + q^1 = 1 + 2q + 2q^3 + q^4 ,
+\]
+and $Z(1) = 6$ is the number of waves. This count of the states is called the partition function.
+
+A number between 0 and 1 put in for the marker turns the counts into shares: a wave
+of value $v$ gets the weight $q^v$, and the share of a value is its term in $Z(q)$ divided by $Z(q)$. The shares
+add up to 1 and are probabilities, and the mean of a quantity under them is its expectation value. For the value
+itself,
+\[
+\text{mean value} = \frac{1}{Z(q)} \sum_c v(c)\,q^{\,v(c)} ,
+\]
+which for the ring of six at $q = \half$ is
+$\big(2 \cdot \half + 6 \cdot \tfrac18 + 4 \cdot \tfrac1{16}\big)\big/\big(1 + 1 + \tfrac14 + \tfrac1{16}\big) = \tfrac{32}{37}$.
+Section~\ref{sec:two} reads the number $q$ of a system from a count.
+
+\begin{center}
+\begin{tikzpicture}
+\def\bw{0.2}
+\begin{scope}[x=0.5cm, y=0.5cm]
+\draw[cfaint, line width=0.8pt] (-0.6,0) -- (4.6,0);
+\vbar{0}{1}{1} \vbar{1}{2}{2} \vbar{3}{2}{2} \vbar{4}{1}{1}
+\foreach \v in {0,...,4} \node[below, csoft] at (\v,0) {\small \v};
+\node at (2,4.9) {\small counts};
+\node[csoft] at (2,-1.5) {\small value of a wave};
+\end{scope}
+\foreach \xs/\ttl/\a/\b/\c/\d in {4.0/{$q = 0.1$}/83/17/0/0, 7.6/{$q = 0.5$}/43/43/11/3, 11.2/{$q = 0.9$}/20/37/30/13} {
+\begin{scope}[xshift=\xs cm, x=0.5cm, y=0.022cm]
+\draw[cfaint, line width=0.8pt] (-0.6,0) -- (4.6,0);
+\vbar[corange]{0}{\a}{\a} \vbar[corange]{1}{\b}{\b} \vbar[corange]{3}{\c}{\c} \vbar[corange]{4}{\d}{\d}
+\foreach \v in {0,...,4} \node[below, csoft] at (\v,0) {\small \v};
+\node at (2,111) {\small \ttl};
+\end{scope}
+}
+\end{tikzpicture}
+\figcap{The ring of six. Left: the number of waves at each value, the coefficients of $Z$. Right: the share of each
+value, in parts of a hundred, for three numbers put in for $q$. At $q = 0.1$ nearly everything sits on the value 0, and at $q = 0.9$ the shares
+approach the counts.}
+\end{center}
+
+Benzene has six electrons on its ring. An electron has a spin, a small magnet with two settings, and a wave holds
+at most two electrons, one of each setting; Section~\ref{sec:two} gives the reason. The six fill the values
+$0, 0, 1, 1, 1, 1$, with the total value 4.
+
+Since $v(c) = v(c^{-1})$, the value 0 comes once and the values above it in pairs, up to the single value 4 at the
+top of a ring with $N$ even. Filled from the bottom, a ring is closed, with no level left partly filled, at
+$2, 6, 10, \dots$ electrons. This is H\"uckel's rule $4n + 2$ for the stable rings, and no constant is fitted. The
+ring of five is closed with six electrons, and the ring of seven is open with eight. Both are reached by the loss
+of a proton, and the acid constants say how readily it is lost: $10^{-16}$ for cyclopentadiene and about $10^{-36}$
+for cycloheptatriene. The rule gives the direction of this difference and not its size.
+
+\begin{center}
+\begin{tikzpicture}
+% ring of five
+\begin{scope}
+\lev{0}{0} \lev{-0.42}{0.857} \lev{0.42}{0.857} \lev{-0.42}{2.243} \lev{0.42}{2.243}
+\eltwo{0}{0} \eltwo{-0.42}{0.857} \eltwo{0.42}{0.857}
+\foreach \y/\lab in {0/0, 0.857/1.38, 2.243/3.62} \node[csoft, anchor=east] at (-0.95,\y) {\small \lab};
+\node[csoft, align=center] at (0,-0.75) {\small ring of five,\\[-2pt]\small six electrons: closed};
+\end{scope}
+% ring of six
+\begin{scope}[xshift=4.6cm]
+\lev{0}{0} \lev{-0.42}{0.62} \lev{0.42}{0.62} \lev{-0.42}{1.86} \lev{0.42}{1.86} \lev{0}{2.48}
+\eltwo{0}{0} \eltwo{-0.42}{0.62} \eltwo{0.42}{0.62}
+\foreach \y/\lab in {0/0, 0.62/1, 1.86/3, 2.48/4} \node[csoft, anchor=east] at (-0.95,\y) {\small \lab};
+\node[csoft, align=center] at (0,-0.75) {\small ring of six, benzene,\\[-2pt]\small six electrons: closed};
+\end{scope}
+% ring of seven
+\begin{scope}[xshift=9.6cm]
+\lev{0}{0} \lev{-0.42}{0.467} \lev{0.42}{0.467} \lev{-0.42}{1.516} \lev{0.42}{1.516} \lev{-0.42}{2.357} \lev{0.42}{2.357}
+\eltwo{0}{0} \eltwo{-0.42}{0.467} \eltwo{0.42}{0.467} \elone{-0.42}{1.516} \elone{0.42}{1.516}
+\foreach \y/\lab in {0/0, 0.467/0.75, 1.516/2.45, 2.357/3.80} \node[csoft, anchor=east] at (-0.95,\y) {\small \lab};
+\node[csoft, align=center] at (0,-0.75) {\small ring of seven,\\[-2pt]\small eight electrons: open};
+\end{scope}
+\end{tikzpicture}
+\figcap{The waves of three rings at the heights of their values; a dot is an electron.}
+\end{center}
+
+\paragraph{Units and Constants}
+A law among quantities that are built from $k$ independent units is a law among
+pure numbers, $k$ fewer than the quantities. This is the $\Pi$ theorem of dimensional analysis.
+
+For a pendulum
+the period, the length, the mass and the acceleration $g$ of gravity are four quantities built from three units,
+time, length and mass, so the law is one pure number set to a constant: the square of the period times $g$,
+divided by the length, is $4\pi^2$ for small swings. The mass cannot enter, since nothing cancels its unit, and
+one measurement gives the constant.
+
+A system therefore
+needs one measurement for each unit and one for each pure number that the group leaves free, and every measurement
+beyond these is a test. The ring has one unit, the energy $E_1$, and its zero $E_0$. The distance between the atoms
+is not a second unit: a letter of length $\ell$ in place of 1 multiplies every value by $\ell^2$ and divides $E_1$
+by it, and a measurement sees only the products $E_1 v(c)$.
+
+For benzene the chain gives pure numbers: three measured energies stand in the ratio $1 : 2 : 2$.
+
+The first is the energy that removes an electron. An electron at rest outside the molecule has the energy 0, so
+removing one from the wave $c$ takes $-E_0 - E_1 v(c)$. From the value 0 it takes more than from the value 1, by
+$1 - 0 = 1$ unit.
+
+The second is the light absorbed. The smallest energy that the ring absorbs lifts an electron from the value 1 to
+the value 3: $3 - 1 = 2$ units.
+
+The third is a heat. A double bond between two carbon atoms is two places joined once. With one neighbour in place
+of two, the value is $2 - c$ with $c = \pm 1$: 1 and 3, and its two electrons sit at 1. Three double bonds hold six
+electrons at the total value 6, and benzene holds its six at 4. So benzene gives out less heat than three double
+bonds when it takes up hydrogen, by $6 - 4 = 2$ units.
+
+One measurement sets the unit $E_1$ and a second sets the zero. Every further measurement is a test. Each
+instrument reads in its own unit, and a conversion that the definitions of the units fix brings its reading to
+electron volts. The electron volt, eV, is the energy that one volt gives to an electron.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Measurement & Reading & In eV & In the Unit $E_1$ & The Chain\\
+\midrule
+Removing an electron: the value 0 less the value 1 & $12.38 - 9.24$ eV & 3.14 & 1: this sets the unit & 1\\
+\addlinespace[2pt]
+Removing an electron from the value 0 & 12.38 eV & 12.38 & 3.94: this sets the zero, $E_0 = -3.94$ & none\\
+\addlinespace[2pt]
+Light absorbed, in three bands & 253, 200 and 178 nm & 4.90, 6.20, 6.97 & 1.56, 1.97, 2.22 & 2\\
+\addlinespace[2pt]
+Heat, three double bonds less benzene & $3 \times 28.6 - 49.8 = 36.0$ kcal/mol & 1.56 & 0.50 & 2\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Frobenius.} $c \to c^p$. Since $x^p - 1 = (x - 1)(1 + x + \dots + x^{p-1})$, the value moves by a
-polynomial with whole coefficients, $v(c^p) = F_p(v(c))$, and $F_p(v) \equiv v^p$ modulo $p$:
+The conversions: an energy is an inverse time, a number of turns for each second, and Planck's constant
+$h = 4.136 \times 10^{-15}$ eV s brings it to electron volts; light of the wavelength $\lambda$ carries the energy
+$hc/\lambda$, with $hc = 1239.8$ eV nm, and a nanometre, nm, is $10^{-9}$ metre; heat is measured for a mole of
+molecules, and 1 eV for each molecule is 23.06 kcal/mol. The unit itself, as an energy, a frequency, a wavelength
+and a heat, is
 \[
-F_2 = v(4 - v), \qquad F_3 = v(3 - v)^2, \qquad F_5 = v(v^2 - 5v + 5)^2 .
+E_1 = 3.14\eV \ \leftrightarrow\ 7.59 \times 10^{14}\ \text{turns a second} \ \leftrightarrow\ 395\ \text{nm} \ \leftrightarrow\ 72.4\ \text{kcal/mol} .
 \]
-For $p$ prime to $N$ it permutes the characters. For $N = 5$ the values are $0$ and $(5 \pm \sqrt5)/2$, each of the
-last two twice; $p \equiv \pm 1$ modulo 5 keeps the two and $p \equiv \pm 2$ exchanges them. For $p$ dividing $N$ it
-sends the characters $p$ to 1 onto those of $x^{N/p} = 1$: $F_2$ sends the six values $0, 1, 1, 3, 3, 4$ to
-$0, 3, 3, 3, 3, 0$, the values of $x^3 = 1$ twice, and $F_3$ sends them to $0, 4, 4, 0, 0, 4$, the values of $x^2 = 1$
-three times. On this group every shuffle of the values is a map of $G$.
+The three bands, broad ranges of wavelength, lie on both sides of 2: the repulsion between the electrons, which the
+chain does not hold, splits the one energy into three. The heat fails, with 0.50 where the chain says 2. The
+pattern of the levels holds, and one unit does not serve every measurement.
+
+\begin{center}
+\begin{tikzpicture}[y=0.72cm]
+\lev{0}{0} \lev{-0.42}{1} \lev{0.42}{1} \lev{-0.42}{3} \lev{0.42}{3} \lev{0}{4}
+\eltwo{0}{0} \eltwo{-0.42}{1} \eltwo{0.42}{1}
+\node[csoft] at (-1.6,4.95) {\small value};
+\node[csoft, anchor=east] at (2.75,4.95) {\small energy};
+\foreach \y in {0,1,3,4} \node at (-1.6,\y) {\small \y};
+\foreach \y/\e in {0/{-12.38}, 1/{-9.24}, 3/{-2.96}, 4/{+0.18}} \node[anchor=east] at (2.75,\y) {\small $\e$ eV};
+\draw[<->, cblue, line width=1pt] (3.4,0.06) -- (3.4,0.94);
+\node[anchor=west] at (3.6,0.5) {\small 1 unit: measured, 3.14 eV};
+\draw[<->, corange, line width=1pt] (3.4,1.06) -- (3.4,2.94);
+\node[anchor=west] at (3.6,2.0) {\small 2 units: the light absorbed};
+\end{tikzpicture}
+\figcap{The levels of benzene on two scales: the value, which the group gives, and the energy in electron volts,
+which takes the unit and the zero from two measurements. A dot is an electron.}
+\end{center}
+
+\section{Two Commuting Directions}\label{sec:two}
+
+\paragraph{The Group}
+This section takes two generators, $x$ and $y$, with $x^N = 1$ and $y^M = 1$. The elements $x^jy^k$ are the places
+of a net: $M$ rows of $N$ places, in which $x$ carries each place to the next in its row and $y$ to the next in its
+column, and the last place of a row or a column is followed by the first, so the net is closed on itself.
+
+A magnet of the simplest kind, the model of Ising, has a moment, a small magnet that points up or down, at each
+place of such a net. Up and down are written as the signs $+$ and $-$. Rb$_2$CoF$_4$ holds layers of cobalt moments
+on a square net. The group of the magnet gains generators that carry no letter: an element $R$ that reverses the
+sign at one place, and the same element at each of the other places.
+
+Two more systems have a group of this kind. The ring of Section~\ref{sec:ring} with its move $t$ in time has the
+generators $x$ and $t$. Two identical things on one ring, such as two electrons, are called copies. Each copy has
+its own generator, $x_1$ and $x_2$, and the place $x_1^jx_2^k$ of their net says where the two copies stand. The
+exchange $s$, which swaps the two copies, belongs to the group, with $s^2 = 1$ and $sx_1 = x_2s$, and carries no
+letter.
+
+\paragraph{Does It Commute}
+The two generators commute, $xy = yx$: a place of the net is reached by the same moves in either order. So do $x$
+and $t$, and $x_1$ and $x_2$. The elements $R$ of the magnet commute with each other and have the square 1. Each of
+these can again be replaced by a number.
+
+The exchange $s$ does not commute with $x_1$. It enters through what it does to the characters.
+
+\paragraph{The Characters}
+A character is a pair of numbers
+$(c_1, c_2)$, for $x$ and for $y$, with $c_1^N = 1$ and $c_2^M = 1$. It gives the number $c_1^jc_2^k$ to the place
+$x^jy^k$, a wave on the net, and the field $K$ holds the roots of 1 of both orders.
+
+In the magnet a character of the elements $R$ gives $\pm 1$ to each place: it is a state of the magnet. Time has no
+relation, so the number $w$ of $t$ is any number of size 1.
+
+For two copies the exchange carries the character $(c_1, c_2)$ to $(c_2, c_1)$.
+A state is something that $s$ only multiplies by a number, and $s^2 = 1$ allows only $+1$ and $-1$. The state is
+then the sum of the two characters, which $s$ multiplies by $+1$, or their difference, which it multiplies by
+$-1$. This number is the sign of the copies, and with more copies every exchange of two has the same sign.
+
+With the sign $+$ a wave can hold any number of copies. With the sign $-$ two copies on one
+wave give the difference zero, so a wave holds one copy or none.
+
+\paragraph{The Directions}
+The two generators are directions, with the letters $e_1$ and $e_2$, and $d = 2$. A letter can now have any length. The halves
+obey the same three rules, with a number $g_{ij} = e_i \cdot e_j$ in the third: what is left when the half
+$e_i\cdot$ takes a letter out of $e_j$.
+\[
+(e_i\w)(e_j\w) + (e_j\w)(e_i\w) = 0, \qquad (e_i\cdot)(e_j\cdot) + (e_j\cdot)(e_i\cdot) = 0, \qquad
+(e_i\w)(e_j\cdot) + (e_j\cdot)(e_i\w) = g_{ij} .
+\]
+The numbers $n_1 = g_{11}$ and $n_2 = g_{22}$ are the squares of the lengths of the two
+directions, and $g_{12}/\sqrt{n_1n_2}$ is the cosine of the angle between them. A group that commutes leaves the
+three numbers free, and they are inputs. The product of the two letters is $e_1e_2 = g_{12} + e_1 \w e_2$, a number
+and a part of grade 2. The part of grade 2, $I = e_1 \w e_2$, stands for the parallelogram on the two letters, and
+$-I^2 = n_1n_2 - g_{12}^2$ is its squared area.
+
+The magnet has the lengths 1 and a right angle. For time the letter $e_0$ has a negative square, $g_{00} = -n_0$
+with $n_0 > 0$, beside $g_{11} = 1$ and $g_{01} = 0$: this sign is all that sets time apart from space. For two
+copies the exchange moves the letters with the copies, and it sends $I = e_1 \w e_2$ to $-I$, as it sends the
+difference of the two characters to its negative.
+
+\paragraph{$D$ and $D^2$}
+$D$ has one pair of halves for each generator, with $x$ and $y$ written for their numbers:
+\[
+D = e_1\w\,(x - 1) + e_1\cdot\,(1 - x^{-1}) + e_2\w\,(y - 1) + e_2\cdot\,(1 - y^{-1}) .
+\]
+Because numbers commute, the
+first two rules again remove every product of two halves of one kind, and the third leaves
+\[
+-D^2 = n_1\,(2 - x - x^{-1}) + n_2\,(2 - y - y^{-1}) - g_{12}\,\big[(x - 1)(1 - y^{-1}) + (y - 1)(1 - x^{-1})\big] .
+\]
+With the lengths 1 and a right angle, as in the magnet,
+\[
+-D^2 = (2 - x - x^{-1}) + (2 - y - y^{-1}) ,
+\]
+which weighs the number at each place against those at four neighbours: the square net. With the lengths 1 and an angle of 120 degrees,
+$g_{12} = -\half$ and
+\[
+-2D^2 = 6 - x - x^{-1} - y - y^{-1} - xy^{-1} - x^{-1}y ,
+\]
+which weighs it against those at six neighbours: $x^{\pm 1}$, $y^{\pm 1}$ and $(xy^{-1})^{\pm 1}$. Joined in this way,
+the places form a net of triangles. The squared area $-I^2$ is $1$ for the square net and $\tfrac34$ for the net of
+triangles.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\foreach \a in {-2,...,2} \foreach \b in {-2,...,2} \fill[cfaint] (0.55*\a,0.55*\b) circle (1.4pt);
+\foreach \a/\b in {1/0, -1/0, 0/1, 0/-1} {
+  \draw[cink, line width=0.8pt] (0,0) -- (0.55*\a,0.55*\b);
+  \fill[cblue] (0.55*\a,0.55*\b) circle (2.2pt);
+}
+\fill[corange] (0,0) circle (2.6pt);
+\node[above right=-2pt] at (0.55,0) {\scriptsize $x$};
+\node[above right=-2pt] at (0,0.55) {\scriptsize $y$};
+\node[csoft, align=center] at (0,-1.85) {\small a right angle:\\[-2pt]\small four neighbours};
+\end{scope}
+\begin{scope}[xshift=3.7cm]
+\foreach \a in {-2,...,2} \foreach \b in {-2,...,2} \fill[cfaint] (0.55*\a,0.55*\b) circle (1.4pt);
+\foreach \a/\b in {1/0, -1/0, 0/1, 0/-1, 1/-1, -1/1} {
+  \draw[cink, line width=0.8pt] (0,0) -- (0.55*\a,0.55*\b);
+  \fill[cblue] (0.55*\a,0.55*\b) circle (2.2pt);
+}
+\fill[corange] (0,0) circle (2.6pt);
+\node[above right=-2pt] at (0.55,0) {\scriptsize $x$};
+\node[above right=-2pt] at (0,0.55) {\scriptsize $y$};
+\node[below right=-2pt] at (0.55,-0.55) {\scriptsize $xy^{-1}$};
+\node[csoft, align=center] at (0,-1.85) {\small 120 degrees:\\[-2pt]\small six neighbours};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\foreach \k in {0,...,5} {
+  \draw[cfaint, line width=0.8pt] (60*\k:0.95) -- (60*\k+60:0.95);
+  \draw[cink, line width=0.8pt] (0,0) -- (60*\k:0.95);
+  \fill[cblue] (60*\k:0.95) circle (2.2pt);
+}
+\fill[corange] (0,0) circle (2.6pt);
+\node[csoft, align=center] at (0,-1.85) {\small the same joins, drawn\\[-2pt]\small with equal lengths};
+\end{scope}
+\begin{scope}[xshift=10.9cm, yshift=-0.55cm]
+\fill[cblue!18] (0,0) -- (0:1.3) -- ++(112:1.1) -- (112:1.1) -- cycle;
+\draw[->, corange, line width=1pt] (0,0) -- (0:1.3) node[midway, below, cink] {\small $e_1$};
+\draw[->, corange, line width=1pt] (0,0) -- (112:1.1) node[midway, left, cink] {\small $e_2$};
+\node[dot] at (0,0) {};
+\node at ($(0:0.65)+(112:0.55)$) {\small $I$};
+\node[csoft, align=center] at (0.45,-1.3) {\small grades 0, 1, 2: a place,\\[-2pt]\small two letters, a patch};
+\end{scope}
+\end{tikzpicture}
+\figcap{The places that $-D^2$ weighs against the middle one, on a net drawn in rows and columns. With a right angle
+between the letters there are four. With 120 degrees there are two more, on one diagonal, and the same joins drawn
+with equal lengths make a net of triangles. Right: with two letters the products are $1$, $e_1$, $e_2$ and
+$I = e_1 \w e_2$.}
+\end{center}
+
+For the ring in time the same formula, with the letter $e_0$ of time, becomes
+\[
+D^2 = n_0\,v(w) - v(c) ,
+\]
+the squared size of the energy, weighed by $n_0$, less that of the momentum.
+
+\paragraph{The Values}
+On the square net the value of the character $(c_1, c_2)$ is the sum $v(c_1) + v(c_2)$: values add.
+
+For the ring in time a system keeps the characters on which $D^2$ is one number $\rho$.
+For $\rho = 0$ the two sizes stand in a fixed ratio. With $n_0 = 1$, $v(w) = v(c)$ gives $w = c^{-1}$ or $w = c$:
+the wave moves on by one place at each moment, forward or backward. With a large $n_0$ the energy is a small angle
+$\varepsilon$, with $v(w) = \varepsilon^2$, so $\varepsilon = \sqrt{v(c)/n_0}$. For the ring of six these are
+$0, 1, \sqrt3, 2, \sqrt3, 1$ in the unit $1/\sqrt{n_0}$, the frequencies of six equal masses joined in a ring by
+springs. Sound and light are of this kind.
+
+For $\rho > 0$ the system has a mass, and $n_0\,v(w) = \rho + v(c)$. With $n_0$ large against $\rho$, and $\rho$
+against the values,
+\[
+\varepsilon = \sqrt{\frac{\rho + v(c)}{n_0}} \approx \sqrt{\frac{\rho}{n_0}} + \frac{v(c)}{2\sqrt{\rho\,n_0}} ,
+\]
+which is the law $E_0 + E_1\,v(c)$ of Section~\ref{sec:ring}.
+
+In the magnet the energy is not $-D^2$. Two neighbours with unequal signs cost the energy $2J$, so the
+energy is $2J$ times the number $H$ of unequal neighbours, and this is taken from physics. The values of the net
+return in its count.
+
+\paragraph{The Count $Z$}
+Values add, so counts multiply. On the square net
+\[
+Z(q) = \sum_{c_1, c_2} q^{\,v(c_1) + v(c_2)} = Z_N(q)\,Z_M(q) ,
+\]
+the product of the counts of the two rings.
+
+Counts that multiply grow large, and the temperature is read from them. A hundred things with the count $1 + q$
+each, for the values 0 and 1, have
+together the count $(1 + q)^{100}$. The coefficient of $q^n$ is the number of ways to put $n$ of them on the value
+1, $W(n) = \binom{100}{n}$, and its logarithm is the entropy, $S(n) = \ln W(n)$.
+
+A number put in for $q$ gives the total $n$ the share $W(n)\,q^n/Z(q)$. The number of ways rises with $n$, the
+weight $q^n$ falls, and the most likely total is where the two balance:
+\[
+\frac{W(n + 1)}{W(n)} = \frac1q , \qquad\text{that is}\qquad S(n + 1) - S(n) = \ln\frac1q .
+\]
+The temperature $T$ is defined by this slope: $1/T$ is the rise of the entropy for each unit of the total, so
+$q = e^{-1/T}$. From $n = 20$ to $21$ the number of ways rises by the factor
+$\binom{100}{21}\big/\binom{100}{20} = \tfrac{80}{21}$, so $q = \tfrac{21}{80}$ and
+$T = 1/\ln\tfrac{80}{21} = 0.75$ units of value. Each of the hundred is then on the value 1 with the share
+$q/(1 + q) = \tfrac{21}{101}$, and the mean total is $20.8$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.11cm, y=0.042cm]
+\draw[cfaint, line width=0.8pt] (0,0) -- (52,0);
+\draw[cfaint, line width=0.8pt] (0,0) -- (0,72);
+\foreach \x in {0, 10, 20, 30, 40, 50} \node[below, csoft] at (\x,0) {\small \x};
+\foreach \y in {20, 40, 60} {\draw[cfaint, line width=0.5pt] (0,\y) -- (-0.6,\y); \node[left, csoft] at (-0.6,\y) {\small \y};}
+\draw[cblue, line width=1.1pt] plot coordinates {(0,0.00) (2,8.51) (4,15.18) (6,20.90) (8,25.95) (10,30.48) (12,34.59) (14,38.33) (16,41.74) (18,44.87) (20,47.73) (22,50.35) (24,52.73) (26,54.90) (28,56.87) (30,58.64) (32,60.22) (34,61.63) (36,62.85) (38,63.90) (40,64.79) (42,65.51) (44,66.07) (46,66.47) (48,66.70) (50,66.78)};
+\draw[corange, line width=1pt] (9,33.02) -- (30,61.11);
+\fill[corange] (20.5,48.40) circle (2pt);
+\node[anchor=west] at (22,38) {\small slope $1/T = \ln\tfrac{80}{21}$};
+\node[csoft, anchor=west] at (53.5,66) {\small level: $q = 1$};
+\node[csoft, anchor=west] at (3.5,9) {\small steep: $q$ near 0};
+\node[csoft] at (26,-17) {\small total $n$};
+\node[csoft, anchor=east] at (-7,62) {\small $S(n)$};
+\end{tikzpicture}
+\figcap{The entropy of a hundred things against their total. The slope at a total is $1/T$.}
+\end{center}
+
+With every way equally likely, two systems that share a total are most likely found where the product of their
+numbers of ways is largest. Their slopes agree there: they have one temperature. A hundred such things and fifty
+more that share the total 30 are most likely found with 20 and 10, a fifth of each. With the energy $E_1$ for a
+unit of value the temperature is an energy, and $q = e^{-E_1/T}$. A cold system has $q$ near 0, and a hot one $q$
+near 1.
+
+The magnet is counted by the number $H$ of its unequal neighbours. The count of the states,
+$Z(q) = \sum q^H$, is the partition function at $q = e^{-2J/T}$. For $2 \times 2$ it is
+$Z = 2 + 12q^4 + 2q^8$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+% all equal
+\foreach \a/\b in {0/0, 0.8/0, 0/0.8, 0.8/0.8} {\sign{\a}{\b}{+}}
+\node[csoft] at (0.4,-0.7) {\small $H = 0$};
+% one sign changed
+\begin{scope}[xshift=2.3cm]
+\draw[corange, line width=2pt] (0,0) -- (0.8,0); \draw[corange, line width=2pt] (0,0) -- (0,0.8);
+\sign{0}{0}{-} \sign{0.8}{0}{+} \sign{0}{0.8}{+} \sign{0.8}{0.8}{+}
+\node[csoft] at (0.4,-0.7) {\small $H = 4$};
+\end{scope}
+% every neighbour unequal
+\begin{scope}[xshift=4.6cm]
+\draw[corange, line width=2pt] (0,0) rectangle (0.8,0.8);
+\sign{0}{0}{-} \sign{0.8}{0}{+} \sign{0}{0.8}{+} \sign{0.8}{0.8}{-}
+\node[csoft] at (0.4,-0.7) {\small $H = 8$};
+\end{scope}
+\end{scope}
+\begin{scope}[xshift=7.6cm, yshift=-0.35cm, x=0.2cm, y=0.1cm]
+\def\bw{0.35}
+\draw[cfaint, line width=0.8pt] (-1.2,0) -- (9.2,0);
+\vbar{0}{2}{2} \vbar{4}{12}{12} \vbar{8}{2}{2}
+\foreach \v in {0, 4, 8} \node[below, csoft] at (\v,0) {\small \v};
+\node at (4,24) {\small $2 \times 2$};
+\end{scope}
+\begin{scope}[xshift=11.0cm, yshift=-0.35cm, x=0.2cm, y=0.008cm]
+\def\bw{0.35}
+\draw[cfaint, line width=0.8pt] (-1.2,0) -- (13.2,0);
+\vbar{0}{2}{2} \vbar{4}{18}{18} \vbar{6}{48}{48} \vbar{8}{198}{198} \vbar{10}{144}{144} \vbar{12}{102}{102}
+\foreach \v in {0, 4, 8, 12} \node[below, csoft] at (\v,0) {\small \v};
+\node at (6,300) {\small $3 \times 3$};
+\end{scope}
+\end{tikzpicture}
+\figcap{Left: three states of the $2 \times 2$ net. A bar joins two unequal neighbours; on this small net closed on
+itself every pair of neighbours is met twice, so each bar counts 2. Right: the count of the states by the value of
+$H$, for $2 \times 2$ and for $3 \times 3$.}
+\end{center}
+
+For a net of any size one formula takes the place of the count state by state. It was given by Kaufman, after
+Onsager's solution of the infinite net.
+It needs only the values of the two commuting directions. With $\mu = 1 - 2q - q^2$ and $\kappa = q(1 - q^2)$,
+\[
+f(c_1, c_2) = \mu^2 + \kappa\,\big[v(c_1) + v(c_2)\big] , \qquad
+Z = \half\,\big(P_{++} + P_{+-} + P_{-+} + P_{--}\big),
+\]
+where $a$ and $b$ are signs, and $P_{ab}$ is the polynomial in $q$, with the constant term 1, whose square is the
+product of $f$ over the numbers with $c_1^N = a$ and $c_2^M = b$. The script checks the formula against the direct count up to
+$4 \times 4$. The number $f = \mu^2$ of the constant wave, $c_1 = c_2 = 1$, is the only one that can reach 0, and it does so at
+$q = \sqrt2 - 1$:
+\[
+T = \frac{2J}{\ln(1 + \sqrt2)} = 2.269\,J .
+\]
+Below this temperature the signs are ordered: most of them agree. The heat capacity, the rise of the mean energy
+with the temperature, is a pure number and has its peak there.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm, y=1.5cm]
+\draw[cfaint, line width=0.8pt] (1,0) -- (4,0);
+\draw[cfaint, line width=0.8pt] (1,0) -- (1,2.1);
+\foreach \x in {1, 2, 3, 4} \node[below, csoft] at (\x,0) {\small \x};
+\foreach \y in {1, 2} {\draw[cfaint, line width=0.5pt] (1,\y) -- (0.97,\y); \node[left, csoft] at (0.97,\y) {\small \y};}
+\draw[csoft, line width=0.6pt, dash pattern=on 2pt off 2pt] (2.269,0) -- (2.269,2.1);
+\node[above, csoft] at (2.269,2.1) {\small 2.269};
+\draw[cblue!35, line width=1.1pt] plot coordinates {(1,0.0234) (1.1,0.0417) (1.2,0.0675) (1.3,0.1019) (1.4,0.1459) (1.5,0.2003) (1.6,0.2659) (1.7,0.3421) (1.8,0.4270) (1.9,0.5169) (1.95,0.5618) (2,0.6055) (2.05,0.6472) (2.1,0.6858) (2.15,0.7205) (2.2,0.7505) (2.25,0.7753) (2.3,0.7943) (2.35,0.8075) (2.4,0.8148) (2.45,0.8163) (2.5,0.8125) (2.55,0.8038) (2.6,0.7908) (2.65,0.7740) (2.7,0.7542) (2.8,0.7079) (2.9,0.6563) (3,0.6031) (3.1,0.5509) (3.2,0.5013) (3.3,0.4554) (3.4,0.4135) (3.5,0.3758) (3.6,0.3419) (3.7,0.3118) (3.8,0.2850) (3.9,0.2612) (4,0.2401)};
+\draw[cblue!65, line width=1.1pt] plot coordinates {(1,0.0234) (1.1,0.0416) (1.2,0.0672) (1.3,0.1010) (1.4,0.1440) (1.5,0.1973) (1.6,0.2625) (1.7,0.3421) (1.8,0.4403) (1.9,0.5627) (1.95,0.6348) (2,0.7141) (2.05,0.7997) (2.1,0.8890) (2.15,0.9773) (2.2,1.0584) (2.25,1.1252) (2.3,1.1710) (2.35,1.1911) (2.4,1.1841) (2.45,1.1523) (2.5,1.1005) (2.55,1.0348) (2.6,0.9614) (2.65,0.8859) (2.7,0.8120) (2.8,0.6786) (2.9,0.5696) (3,0.4840) (3.1,0.4173) (3.2,0.3650) (3.3,0.3234) (3.4,0.2897) (3.5,0.2620) (3.6,0.2388) (3.7,0.2190) (3.8,0.2020) (3.9,0.1873) (4,0.1743)};
+\draw[cblue, line width=1.1pt] plot coordinates {(1,0.0234) (1.1,0.0416) (1.2,0.0672) (1.3,0.1010) (1.4,0.1440) (1.5,0.1973) (1.6,0.2624) (1.7,0.3417) (1.8,0.4392) (1.9,0.5622) (1.95,0.6371) (2,0.7249) (2.05,0.8304) (2.1,0.9630) (2.12,1.0272) (2.13,1.0626) (2.14,1.1005) (2.15,1.1413) (2.16,1.1854) (2.17,1.2331) (2.18,1.2848) (2.19,1.3408) (2.2,1.4011) (2.21,1.4655) (2.22,1.5333) (2.23,1.6033) (2.24,1.6732) (2.25,1.7402) (2.26,1.8006) (2.27,1.8503) (2.28,1.8855) (2.29,1.9030) (2.3,1.9008) (2.31,1.8789) (2.32,1.8389) (2.33,1.7839) (2.34,1.7177) (2.35,1.6444) (2.36,1.5681) (2.37,1.4918) (2.38,1.4180) (2.39,1.3483) (2.4,1.2836) (2.41,1.2242) (2.42,1.1703) (2.43,1.1214) (2.44,1.0772) (2.45,1.0373) (2.46,1.0012) (2.47,0.9683) (2.48,0.9384) (2.49,0.9110) (2.5,0.8858) (2.51,0.8625) (2.52,0.8409) (2.55,0.7840) (2.6,0.7081) (2.65,0.6474) (2.7,0.5967) (2.8,0.5153) (2.9,0.4521) (3,0.4014) (3.1,0.3597) (3.2,0.3248) (3.3,0.2952) (3.4,0.2698) (3.5,0.2478) (3.6,0.2285) (3.7,0.2116) (3.8,0.1965) (3.9,0.1832) (4,0.1712)};
+\node[anchor=west] at (2.34,1.84) {\small $32 \times 32$};
+\node[anchor=west] at (2.5,1.17) {\small $8 \times 8$};
+\node[anchor=west] at (2.95,0.74) {\small $4 \times 4$};
+\node[csoft] at (2.5,-0.55) {\small $T/J$};
+\node[csoft, anchor=west] at (4.15,1.2) {\small heat capacity};
+\node[csoft, anchor=west] at (4.15,0.9) {\small for each place};
+\end{tikzpicture}
+\figcap{The heat capacity computed from $Z$ for three sizes of the net. The broken line marks the temperature at
+which $\mu = 0$.}
+\end{center}
+
+Copies are counted by their total value. $Z_k^{+}$ and $Z_k^{-}$ count the states of $k$ copies, for the two signs.
+With a marker $t$ for a copy,
+\[
+\sum_k t^k Z_k^{+} = \prod_c \frac{1}{1 - t\,q^{v(c)}}, \qquad \sum_k t^k Z_k^{-} = \prod_c \big(1 + t\,q^{v(c)}\big),
+\]
+with one factor for each wave of one copy. Each wave is a coin, and it is taken when it holds a copy: $1 + q^v$ is
+``not taken'' plus ``taken'', and $1/(1 - q^v) = 1 + q^v + q^{2v} + \dots$ takes the wave any number of times. The partition function is the product
+of the coins, as $(1 + h)^n$ multiplied out counts the ways to throw each number of heads in $n$ tosses. For the
+ring of six with the sign $-$, all numbers of copies together ($t = 1$) give the count $\Zc$:
+\[
+\Zc(q) = (1 + 1)(1 + q)^2(1 + q^3)^2(1 + q^4) = 2 + 4q + 2q^2 + 4q^3 + 10q^4 + \dots + 2q^{12} .
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[x=0.62cm, y=0.5cm]
+\draw[cfaint, line width=0.8pt] (-0.6,0) -- (4.6,0);
+\foreach \v/\n in {0/1, 1/2, 3/2, 4/1} {
+  \fill[cblue] (\v-0.2,0) rectangle (\v+0.2,\n);
+  \node[above, inner sep=2pt] at (\v,\n) {\small \n};
+}
+\foreach \v in {0,...,4} \node[below, csoft] at (\v,0) {\small \v};
+\node[csoft] at (2,-1.5) {\small value of a wave};
+\node at (2,4.6) {$Z = 1 + 2q + 2q^3 + q^4$};
+\end{scope}
+\begin{scope}[xshift=5.6cm, x=0.5cm, y=0.15cm]
+\draw[cfaint, line width=0.8pt] (-0.6,0) -- (12.6,0);
+\foreach \v/\n in {0/2, 1/4, 2/2, 3/4, 4/10, 5/8, 6/4, 7/8, 8/10, 9/4, 10/2, 11/4, 12/2} {
+  \fill[cblue] (\v-0.22,0) rectangle (\v+0.22,\n);
+  \node[above, inner sep=2pt] at (\v,\n) {\scriptsize \n};
+}
+\foreach \v in {0,2,...,12} \node[below, csoft] at (\v,0) {\small \v};
+\node[csoft] at (6,-5) {\small total value of the six coins};
+\node at (6,15.3) {$\Zc = (1 + 1)(1 + q)^2(1 + q^3)^2(1 + q^4)$};
+\end{scope}
+\end{tikzpicture}
+\figcap{The ring of six. Left: the count of the waves by value, which is $Z$. Right: the six coins multiplied out;
+the bar at a total is the number of ways to reach it, and the bars are the coefficients of $\Zc$.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\foreach \c/\lab in {0/{$+$ only}, 2.5/{$+$ only}, 5/{$+$ and $-$}} {
+  \draw[cink, line width=0.9pt] (\c,0) -- (\c+0.8,0);
+  \draw[cink, line width=0.9pt] (\c+1.0,0) -- (\c+1.8,0);
+  \node[csoft] at (\c+0.4,-0.35) {\small $r$};
+  \node[csoft] at (\c+1.4,-0.35) {\small $r^{-1}$};
+  \node[csoft] at (\c+0.9,-0.95) {\small \lab};
+}
+\fill[cblue] (0.25,0.2) circle (3pt); \fill[cblue] (0.55,0.2) circle (3pt);
+\fill[cblue] (3.75,0.2) circle (3pt); \fill[cblue] (4.05,0.2) circle (3pt);
+\fill[cblue] (5.4,0.2) circle (3pt); \fill[cblue] (6.4,0.2) circle (3pt);
+\end{scope}
+\begin{scope}[xshift=8.4cm, yshift=-0.75cm, x=0.36cm, y=0.22cm]
+\def\bw{0.2}
+\draw[cfaint, line width=0.8pt] (-0.6,0) -- (8.6,0);
+\foreach \v/\n in {0/1, 1/2, 2/3, 3/2, 4/5, 5/2, 6/3, 7/2, 8/1} {\vbar{\v}{\n}{\n}}
+\foreach \v in {0, 2, 4, 6, 8} \node[below, csoft] at (\v,0) {\small \v};
+\node at (4,8.2) {\small $Z_2^{+}$};
+\end{scope}
+\begin{scope}[xshift=12.4cm, yshift=-0.75cm, x=0.36cm, y=0.22cm]
+\def\bw{0.2}
+\draw[cfaint, line width=0.8pt] (-0.6,0) -- (8.6,0);
+\foreach \v/\n in {1/2, 2/1, 3/2, 4/5, 5/2, 6/1, 7/2} {\vbar[corange]{\v}{\n}{\n}}
+\foreach \v in {0, 2, 4, 6, 8} \node[below, csoft] at (\v,0) {\small \v};
+\node at (4,8.2) {\small $Z_2^{-}$};
+\end{scope}
+\end{tikzpicture}
+\figcap{Left: the three ways to place two copies on the two waves of value 1, each with the total 2. Two copies on
+one wave are counted only with the sign $+$. Right: the counts of two copies by their total value, for the two
+signs.}
+\end{center}
+
+A coin $1 + q^v$ is taken with the probability $q^v/(1 + q^v)$, its bias, and the
+mean total value is the sum of bias times value over the coins; for the ring of six at $q = \half$ it is
+$\tfrac{80}{51}$. With $u = q^v$ the mean number of copies on one wave is
+\[
+\text{sign } +: \quad \frac{u}{1 - u}, \qquad\qquad
+\text{sign } -: \quad \frac{u}{1 + u} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=6cm, y=0.9cm]
+\draw[cfaint, line width=0.8pt] (0,0) -- (1,0);
+\draw[cfaint, line width=0.8pt] (0,0) -- (0,3);
+\foreach \x in {0, 0.5, 1} \node[below, csoft] at (\x,0) {\small \x};
+\foreach \y in {1, 2, 3} {\draw[cfaint, line width=0.5pt] (0,\y) -- (-0.012,\y); \node[left, csoft] at (-0.012,\y) {\small \y};}
+\draw[cblue, line width=1.1pt] plot[domain=0:0.75, samples=60] (\x, {\x/(1-\x)});
+\draw[corange, line width=1.1pt] plot[domain=0:1, samples=40] (\x, {\x/(1+\x)});
+\node[anchor=east] at (0.66,2.35) {\small sign $+$: light};
+\node[anchor=south west] at (0.62,0.55) {\small sign $-$: electrons};
+\node[csoft] at (0.5,-0.95) {\small $u = q^{v}$};
+\node[csoft, anchor=west] at (1.08,1.75) {\small mean number of copies};
+\node[csoft, anchor=west] at (1.08,1.25) {\small on one wave};
+\end{tikzpicture}
+\figcap{The mean number of copies on one wave. With the sign $-$ it stays below $\tfrac12$; with the sign $+$ it grows without bound as $u$ approaches 1.}
+\end{center}
+
+Electrons take the sign $-$. Electrons of the two settings of the spin count as different things, so a wave holds
+one of each. For benzene the coins of the ring of six are therefore squared, and the coefficient of $t^6$ counts
+the states of its six electrons by their total value:
+\[
+\big[(1 + t)(1 + tq)^2(1 + tq^3)^2(1 + tq^4)\big]^2 \ \longrightarrow\ Z_6(q) = q^4 + 16q^6 + 16q^7 + 40q^8 + \dots + q^{20},
+\]
+924 states in all. The lowest, of total value 4, is single, and 16 states lie 2 units above it.
+
+\paragraph{Units and Constants}
+A group that commutes leaves three numbers free in $D^2$, the two lengths and the angle: one unit and two pure
+numbers. The temperature adds no unit. It is an energy, which a thermometer reads in a unit of its own, the kelvin,
+K: one kelvin is $8.617 \times 10^{-5}$ eV.
+
+The magnet has one unit, the energy $J$, and its ordering temperature in that unit is the pure number 2.269.
+Rb$_2$CoF$_4$ orders at 103 K. Its neighbours prefer unequal
+signs, which on a net with $N$ and $M$ even gives the same count. So 103 K fixes $J = 45.4$ K, which is 0.0039 eV.
+The test is the shape of the peak: the measured magnetic heat capacity follows
+the curve of the infinite net at the ordering temperature and below it, once the temperature, the scale and a
+constant background are fitted. An independent measurement of $J$ would turn $2.269\,J$ into a test; that
+comparison is the next target.
+
+Light takes the sign $+$. At the temperature $T$ a wave of the energy $E$ has
+$u = e^{-E/T}$, and its mean number of copies is $1/(e^{E/T} - 1)$. Planck's law for the light of a hot body is this
+number times the number of waves at each frequency, which is not derived here. The light that fills the sky
+as microwaves, radio waves a few millimetres long, follows it with the one fitted constant $T = 2.725$ K, within 50 parts in a million of
+the peak over the whole measured spectrum.
+
+For electrons the mean number is $1/(e^{E/T} + 1)$, with $E$ measured from a level that the number of electrons
+fixes. This is Fermi's law for the electrons of a metal. In a room, at 300 K, $T$ is $E_1/121.5$ for benzene, so
+$q = 1.8 \times 10^{-53}$, and the share of its 16 states at 2 units is $16q^2 = 5 \times 10^{-105}$: heat leaves
+the electrons of benzene on their lowest waves.
+
+Pairs of identical nuclei test both counts with nothing fitted. A nucleus is a small magnet with $n$ settings, its possible orientations, all
+of the value 0: $n = 2$ for a proton and $n = 3$ for a nucleus of nitrogen. Two of them have $n(n + 1)/2$ states
+with the sign $+$ and $n(n - 1)/2$ with the sign $-$, the coefficients of $t^2$ in $1/(1 - t)^n$ and in
+$(1 + t)^n$: 3 and 1 for two protons, 6 and 3 for two nuclei of nitrogen.
+
+A molecule turns only at certain energies, its levels of rotation, numbered $0, 1, 2, \dots$. In the molecules
+H$_2$ and N$_2$ half a turn of the molecule exchanges the two nuclei, with the sign $+$ on the even levels and $-$
+on the odd ones. The two counts therefore go with alternate levels, and the lines of the spectrum, the sharp frequencies that the
+gas absorbs or scatters, alternate in strength. The
+lines from the odd levels of hydrogen are three times as strong, and those from the even levels of nitrogen twice
+as strong: the ratios 3 to 1 and 6 to 3 of the two counts.
+
+The whole sign of the exchange is the sign of the settings times the sign of the turning. In hydrogen the larger
+count, with the sign $+$, sits on the odd levels, so the whole exchange of two protons has the sign $-$, as for
+electrons. In nitrogen it sits on the even levels, and the whole sign is $+$.
+
+\section{Two Directions That Do Not Commute}\label{sec:noncommuting}
+
+\paragraph{The Group}
+A symmetry of a shape is a move that puts it back on itself. A triangle with equal sides has
+six. They are generated by a third of a turn, $x$, and a reflection, $y$, with $x^3 = y^2 = 1$ and
+$yxy = x^{-1}$. Ammonia, NH$_3$, is a triangle of hydrogen atoms with a nitrogen atom
+above its middle, and it has the symmetries of a triangle. Methane, CH$_4$, has the 24
+symmetries of a tetrahedron.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[cink, line width=0.8pt] (90:1.25) -- (210:1.25) -- (330:1.25) -- cycle;
+\foreach \a in {90, 210, 330} \node[dot] at (\a:1.25) {};
+\draw[->, cblue, line width=1pt] (78:1.55) arc (78:-18:1.55);
+\node[cink] at (30:1.85) {$x$};
+\draw[corange, line width=1pt, dash pattern=on 3pt off 2pt] (0,1.7) -- (0,-1.0);
+\node[cink] at (-0.25,1.62) {$y$};
+\node[csoft] at (0,-1.55) {\small $G$: a turn $x$ and a reflection $y$};
+\end{scope}
+\begin{scope}[xshift=6.6cm, yshift=-0.05cm]
+\coordinate (t1) at (0,1.3); \coordinate (t2) at (-1.2,-0.55); \coordinate (t3) at (1.1,-0.3);
+\coordinate (t4) at (0.15,-1.0);
+\draw[cink, line width=0.6pt, dash pattern=on 2pt off 2pt] (t2) -- (t3);
+\draw[cink, line width=0.8pt] (t1) -- (t2) -- (t4) -- (t3) -- cycle;
+\draw[cink, line width=0.8pt] (t1) -- (t4);
+\foreach \p in {t1, t2, t3, t4} \node[dot] at (\p) {};
+\node[csoft] at (0,-1.5) {\small the 24 symmetries of a tetrahedron};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Does It Commute}
+The two generators do not commute: done in the two orders, they leave the corners in different
+places.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \xs/\ta/\tb/\tc/\ttl in {0/1/2/3/{at the start}, 4.6/3/2/1/{the turn, then the reflection}, 9.8/2/1/3/{the reflection, then the turn}} {
+\begin{scope}[xshift=\xs cm]
+\draw[cink, line width=0.8pt] (90:0.75) -- (210:0.75) -- (330:0.75) -- cycle;
+\node at (90:1.02) {\small \ta};
+\node at (330:1.05) {\small \tb};
+\node at (210:1.05) {\small \tc};
+\node[csoft] at (0,-1.1) {\small \ttl};
+\end{scope}
+}
+\end{tikzpicture}
+\figcap{The numbered corners of a triangle after a third of a turn to the right and a reflection left to right,
+done in the two orders.}
+\end{center}
+
+The elements of this group cannot all become numbers: with $x \to c$ and
+$y \to \pm 1$ the relation $yxy = x^{-1}$ forces $c = c^{-1}$, so $c = 1$ and the turn is lost.
+
+\paragraph{The Characters}
+The numbers go on the
+class sums instead. Elements of $G$ are now added, and multiplied by numbers, as the powers of $x$ are in a
+polynomial. The class of an element $g$ is everything of the form $hgh^{-1}$: the symmetries of the same kind as $g$. The
+triangle has three classes: the element 1, the two turns, and the three reflections. A class sum is the sum of a
+class, and it commutes with every element.
+
+\begin{center}
+\begin{tikzpicture}
+\def\minitri{\draw[cink, line width=0.7pt] (90:0.45) -- (210:0.45) -- (330:0.45) -- cycle;}
+\begin{scope} \minitri \end{scope}
+\begin{scope}[xshift=3.0cm] \minitri \draw[->, cblue, line width=0.9pt] (150:0.72) arc (150:30:0.72); \end{scope}
+\begin{scope}[xshift=4.8cm] \minitri \draw[->, cblue, line width=0.9pt] (30:0.72) arc (30:150:0.72); \end{scope}
+\foreach \xs/\ang in {8.3/90, 9.9/210, 11.5/330} {
+\begin{scope}[xshift=\xs cm] \minitri \draw[corange, line width=0.9pt, dash pattern=on 3pt off 2pt] (\ang:0.75) -- (\ang+180:0.55); \end{scope}
+}
+\node[csoft] at (0,-0.95) {\small $1$};
+\node[csoft] at (3.9,-0.95) {\small the two turns: $A = x + x^{-1}$};
+\node[csoft] at (9.9,-0.95) {\small the three reflections: $K = y + xy + x^{-1}y$};
+\end{tikzpicture}
+\figcap{The three classes of the symmetries of a triangle, and their class sums.}
+\end{center}
+
+A character is one number for each class sum, such that the products of the class sums hold for the
+numbers. In a group that commutes every element is a class by itself, and this is the character of
+Section~\ref{sec:ring}. The class sums $A$ and $K$ of the triangle multiply as
+\[
+A^2 = 2 + A, \qquad AK = 2K, \qquad K^2 = 3 + 3A .
+\]
+A character is a pair of numbers $(a, k)$. From $a^2 = a + 2$, $a$ is $2$ or $-1$. With $a = 2$, $k^2 = 9$. With
+$a = -1$, $ak = 2k$ gives $k = 0$. The three characters are $(2, 3)$, $(2, -3)$ and $(-1, 0)$. Their numbers are whole, and the field of the
+triangle is the fractions.
+
+A character stands
+for several waves at once. Their number is the count of the character, the number of times its value appears in
+$Z$:
+\[
+\text{count} = |G| \Big/ \sum_{\text{classes}} \frac{|\text{number on the class sum}|^2}{\text{size of the class}} ,
+\]
+where $|G|$ is the number of elements, the bars around a number mean its distance from 0, and the class of 1 has
+the number 1 and the size 1. The counts are $6/(1 + \tfrac42 + \tfrac93) = 1$ twice and
+$6/(1 + \half) = 4$, and they add up to the six elements. The characters of the tetrahedron have the counts
+$1, 1, 4, 9, 9$.
+
+\paragraph{The Directions}
+The turn $x$ and the reflection $y$ each have a letter, $e_1$ and $e_2$, and $d = 2$. In
+Section~\ref{sec:two} the lengths and the angle were inputs. Here the group fixes the angle: the condition that
+$G$ leaves $D^2$ unchanged, $gD^2g^{-1} = D^2$ for every element $g$, allows one value of $g_{12}$, found below.
+It is $g_{12} = -\tfrac23 n_2$, and with $n_1 = n_2$ the cosine of the angle between the two letters is $-\tfrac23$.
+
+\begin{center}
+\begin{tikzpicture}
+\node[dot] at (0,0) {};
+\draw[->, corange, line width=1pt] (0:0.1) -- (0:1.5) node[midway, below, cink] {$e_1$};
+\draw[->, corange, line width=1pt] (131.8:0.1) -- (131.8:1.5) node[midway, left, cink] {$e_2$};
+\draw[csoft] (0:0.45) arc (0:131.8:0.45);
+\node[anchor=west] at (0.55,0.85) {$\cos\theta = -\tfrac23$};
+\node[csoft] at (0.2,-1.2) {\small the two letters, for $n_1 = n_2$};
+\end{tikzpicture}
+\figcap{The geometry that the group fixes. The letter of the turn and the letter of the reflection stand at an
+angle of about 132 degrees. It is an angle between the two generators of the group, and not an angle between the
+atoms of a molecule.}
+\end{center}
+
+\paragraph{$D$ and $D^2$}
+$D$ is built as before, with the
+elements $x$ and $y$ themselves in its differences, since they are not numbers. For the triangle, since
+$y = y^{-1}$, the two differences of $y$ are $y - 1$ and $-(y - 1)$, and
+\[
+D = e_1\w\,(x - 1) + e_1\cdot\,(1 - x^{-1}) + \big({e_2\w} - {e_2\cdot}\big)\,(y - 1).
+\]
+In Section~\ref{sec:two} the rules removed every product of two halves from $D^2$, because numbers commute. Now
+each rule leaves a commutator $[g, h] = gh - hg$ of two generators beside its product of halves, and
+\[
+D^2 = S + B .
+\]
+$S$ holds no letter: it is the $D^2$ of Section~\ref{sec:two} with each product $ab$ of two differences replaced by
+half the sum of its two orders, $(ab + ba)/2$. $B$ holds the commutators, each beside a product of two halves, and it is 0 when $G$
+commutes.
+
+The condition that $G$ leaves $D^2$ unchanged requires $S$ to commute with every element of $G$, which in a group
+that does not commute is a condition on the numbers $g_{ij}$.
+In $S$ the element $y$ has the coefficient $2n_2 + 2g_{12}$, and $xy$ and $x^{-1}y$ have $-g_{12}$. The three form
+one class, so $S$ commutes with every element exactly when the coefficients are equal: $g_{12} = -\tfrac23 n_2$.
+Then
+\begin{align*}
+S &= -(n_1 - \tfrac23 n_2)(2 - x - x^{-1}) - \tfrac23 n_2\,(3 - y - xy - x^{-1}y),\\
+B &= U\,(x - x^{-1})\,y, \qquad U = \big({e_1\w} + {e_1\cdot}\big)\big({e_2\w} - {e_2\cdot}\big), \qquad U^2 = n_1n_2,\\
+B^2 &= n_1n_2\,(2 - x - x^{-1}), \qquad I^2 = -n_2(9n_1 - 4n_2)/9 .
+\end{align*}
+
+\paragraph{The Values}
+On a character $S$ and $B^2$ become numbers, and $B$ does not. So
+$-D^2 = -S - B$ obeys a quadratic equation with numbers as coefficients, and its roots are the values of the
+character. On the character $(a, k)$,
+$-S = (n_1 - \tfrac23 n_2)(2 - a) + \tfrac23 n_2(3 - k)$ and $B^2 = n_1n_2(2 - a)$.\nopagebreak
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Character $(a, k)$ & Count & $-S$ & $B^2$ & Values of $-D^2$\\
+\midrule
+$(2, 3)$ & 1 & $0$ & $0$ & $0$\\
+$(2, -3)$ & 1 & $4n_2$ & $0$ & $4n_2$\\
+$(-1, 0)$ & 4 & $3n_1$ & $3n_1n_2$ & $3n_1 \pm \sqrt{3n_1n_2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The third character carries two values: $-D^2 = -S - B$ with $-S = 3n_1$ and $B^2 = 3n_1n_2$, so
+$(v - 3n_1)^2 = 3n_1n_2$. The two values lie in the field that the fractions and $\sqrt{3n_1n_2}$ generate.
+
+\paragraph{The Count $Z$}
+Without the letters, $Z(q) = 1 + q^{4n_2} + 4q^{3n_1}$ on the six elements. With the
+letters each element comes four times, beside each of the four products $1$, $e_1$, $e_2$ and $e_1 \w e_2$, and the value $3n_1$ splits in
+two:
+\[
+Z(q) = 4 + 4q^{4n_2} + 8q^{\,3n_1 - \sqrt{3n_1n_2}} + 8q^{\,3n_1 + \sqrt{3n_1n_2}} .
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[x=0.9cm, y=0.2cm]
+\def\bw{0.09}
+\draw[cfaint, line width=0.8pt] (-0.5,0) -- (5.3,0);
+\vbar{0}{1}{1} \vbar{3}{4}{4} \vbar{4}{1}{1}
+\foreach \v in {0, 3, 4} \node[below, csoft] at (\v,0) {\small \v};
+\node[csoft] at (2.4,-3.6) {\small $-S$ on the six elements};
+\end{scope}
+\begin{scope}[xshift=7.2cm, x=0.9cm, y=0.1cm]
+\def\bw{0.09}
+\draw[cfaint, line width=0.8pt] (-0.5,0) -- (5.3,0);
+\vbar{0}{4}{4} \vbar{1.268}{8}{8} \vbar{4}{4}{4} \vbar{4.732}{8}{8}
+\node[below, csoft] at (0,0) {\small 0};
+\node[below, csoft] at (1.268,0) {\small $3 - \sqrt3$};
+\node[below, csoft] at (3.85,0) {\small 4};
+\node[below, csoft] at (4.95,0) {\small $3 + \sqrt3$};
+\draw[<->, corange, line width=1pt] (1.268,-6.2) to[bend right=22] (4.732,-6.2);
+\node[csoft] at (2.4,-12.4) {\small $-D^2$ with the letters};
+\end{scope}
+\end{tikzpicture}
+\figcap{The count of the values for $n_1 = n_2 = 1$, without the letters and with them. The arrow joins the two values that some primes exchange (Section~\ref{sec:frobenius}).}
+\end{center}
+
+A character with the count $m^2$ appears in a physical system as a level of
+$m$ states: $m$ states with the same energy. This is a standard fact about a symmetry group, taken here as given. The triangle allows single levels
+and double levels, and no others. The pairs of equal values on a ring are of this kind: a ring that can be turned
+over has a reflection, which joins the waves $c$ and $c^{-1}$ into one character of count 4.
+
+So a level of ammonia is single or double, and methane has triple levels as well. The values above are not the
+energies of the vibrations of ammonia. The vibrations of a molecule are not waves on its
+symmetry group, and the group orders their levels without giving their energies.
+
+\paragraph{Units and Constants}
+The triangle leaves two numbers free in $D^2$, the lengths $n_1$ and $n_2$, since the group fixes the angle: one
+unit and one pure number. For ammonia neither is measured, because the comparison is between pure numbers that
+need no unit: the numbers of states in a level.
+
+A molecule of $n$ atoms has $3n - 6$ independent ways to vibrate,
+each with a frequency. Sorting the vibrations by the characters, which the script carries
+out, gives two single and two double levels for the six vibrations of ammonia, and one single, one double and two
+triple levels for the nine of methane. Nothing is fitted, and the spectra show these numbers.
+
+\begin{center}
+\begin{tikzpicture}[x=0.0019cm, y=0.5cm]
+\def\bw{22}
+\begin{scope}
+\draw[cfaint, line width=0.8pt] (500,0) -- (3900,0);
+\vbar{950}{1}{1} \vbar{1627}{2}{2} \vbar{3337}{1}{1} \vbar{3444}{2}{2}
+\node[below, csoft] at (950,0) {\small 950};
+\node[below, csoft] at (1627,0) {\small 1627};
+\node[below, csoft, xshift=-11pt] at (3337,0) {\small 3337};
+\node[below, csoft, xshift=11pt] at (3444,0) {\small 3444};
+\node at (2200,4.4) {\small ammonia};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\draw[cfaint, line width=0.8pt] (500,0) -- (3900,0);
+\vbar{1306}{3}{3} \vbar{1534}{2}{2} \vbar{2917}{1}{1} \vbar{3019}{3}{3}
+\node[below, csoft, xshift=-8pt] at (1306,0) {\small 1306};
+\node[below, csoft, xshift=8pt] at (1534,0) {\small 1534};
+\node[below, csoft, xshift=-11pt] at (2917,0) {\small 2917};
+\node[below, csoft, xshift=11pt] at (3019,0) {\small 3019};
+\node at (2200,4.4) {\small methane};
+\end{scope}
+\end{tikzpicture}
+\figcap{The measured frequencies of vibration of ammonia and of methane, in wavelengths of the absorbed light to
+one centimetre. The height of a bar is the number of vibrations that share the frequency.}
+\end{center}
+
+\paragraph{A Second Group: $xy = zyx$}
+Two moves $x$ and $y$ of a net do not commute: $xy$ and $yx$ differ by a
+third element $z$, with $x^3 = y^3 = z^3 = 1$, $xy = zyx$, and $z$ commuting with both. In physics this is the group of a charge that moves on a net in a magnetic field: going around one cell of the net, one of its smallest squares,
+multiplies its state by $z$. It has 27 elements.
+\begin{center}
+\begin{tikzpicture}
+\node[dot] (o) at (0,0) {}; \node[below left=1pt] at (o) {$1$};
+\node[dot] (x) at (2.2,0) {}; \node[below right=1pt] at (x) {$x$};
+\node[dot] (y) at (0,2.2) {}; \node[above left=1pt] at (y) {$y$};
+\node[dot] (yx) at (2.45,1.85) {}; \node[right=2pt] at (yx) {$yx$};
+\node[dot] (xy) at (1.85,2.45) {}; \node[above=2pt] at (xy) {$xy$};
+\draw[->, cblue, line width=1pt, shorten >=3pt, shorten <=3pt] (o) -- (x) node[midway, below, cink] {$x$};
+\draw[->, cblue, line width=1pt, shorten >=3pt, shorten <=3pt] (x) -- (yx) node[midway, right, cink] {$y$};
+\draw[->, cblue, line width=1pt, shorten >=3pt, shorten <=3pt] (o) -- (y) node[midway, left, cink] {$y$};
+\draw[->, cblue, line width=1pt, shorten >=3pt, shorten <=3pt] (y) -- (xy) node[midway, above, cink] {$x$};
+\draw[->, corange, line width=1pt, shorten >=3pt, shorten <=3pt] (yx) -- (xy) node[midway, below left=-1pt, cink] {$z$};
+\node[anchor=west] at (4.3,1.5) {$xy = z\,yx$};
+\node[anchor=west, csoft] at (4.3,0.85) {\small the two ways around a cell end $z$ apart,};
+\node[anchor=west, csoft] at (4.3,0.4) {\small and $z^3 = 1$};
+\end{tikzpicture}
+\end{center}
+Here no lengths and angle make $S$ commute with every element, since $yxy^{-1} = z^{-1}x$. The group fixes no
+geometry, and $S$ has several values on one character even without the letters. The lengths 1 and a right angle
+are inputs. On the characters that give $z$ the number 1 the group commutes: there are nine of them, with the values 0 once, 3 four
+times and 6 four times. On the characters that give $z$ a number $\omega$ with $\omega^2 + \omega + 1 = 0$, every class sum
+outside $1, z, z^2$ is 0. There are two such characters, each of count $27/(1 + 1 + 1) = 9$, and on each $-S$ has
+the three roots of $(v - 6)(v^2 - 6v + 6) = 0$, three times each:
+\[
+Z(q) = 1 + 4q^3 + 10q^6 + 6q^{3 - \sqrt3} + 6q^{3 + \sqrt3} .
+\]
+The element $z$ commutes with every element and still changes the values.
+
+\section{Frobenius and the \texorpdfstring{$L$}{L}-Function}\label{sec:frobenius}
+
+This section is arithmetic. Two whole numbers are equal modulo $p$, written
+$a \equiv b$, when $p$ divides their difference, as $14 \equiv 2$ modulo 12 on a clock. A root of 1 is a number $c$
+with $c^n = 1$ for some whole number $n$.
+
+\paragraph{Frobenius and Its Cycles}
+A field has symmetries of its own: rearrangements of its numbers that keep
+every sum and every product. Each symmetry of $K$ carries a root of 1 to one of its powers. Frobenius at a prime $p$
+that does not divide $|G|$ is the symmetry of $K$ that raises every root of 1 to the power $p$. A character is a
+choice of numbers of $K$, so Frobenius carries each character to another; on a ring it is the map $c \to c^p$ of the
+waves. It is a shuffle of the characters, a rearrangement in which each one is carried to another and comes back
+after some applications. The characters that are carried around together form a cycle.
+
+An $L$-function is a product, in a variable $s$, with one factor for each prime; the oldest is the zeta function
+of Riemann, $\zeta(s) = \prod_p 1/(1 - p^{-s})$. The $L$-function of the system records the cycles. It has one
+factor for each such prime and, in that factor, one
+term for each cycle $O$ of Frobenius at $p$, with $|O|$ the number of characters in the cycle and $s$ the variable:
+\[
+L(s) = \prod_p L_p(s), \qquad L_p(s) = \prod_O \frac{1}{1 - p^{-|O|s}} .
+\]
+Each term is a coin that can be taken any number of times, so the $L$-function is a product of coins as well: its
+coins are the cycles of Frobenius. It needs $G$ alone.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.1);
+\draw[<->, corange, line width=1pt] ($(60:1.1)+(0,-0.14)$) -- ($(300:1.1)+(0,0.14)$);
+\draw[<->, corange, line width=1pt] ($(120:1.1)+(0,-0.14)$) -- ($(240:1.1)+(0,0.14)$);
+\draw[cblue, line width=1pt] (0:1.1) circle (0.16);
+\draw[cblue, line width=1pt] (180:1.1) circle (0.16);
+\sixpoints{1.1}{1.55}
+\node at (0,-2.2) {$p = 5$: \ $c \to c^5 = c^{-1}$};
+\node at (0,-3.0) {$L_5 = \dfrac{1}{(1 - t)^2(1 - t^2)^2}$};
+\end{scope}
+\begin{scope}[xshift=6.4cm]
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.1);
+\foreach \k in {0,...,5} \draw[cblue, line width=1pt] (60*\k:1.1) circle (0.16);
+\sixpoints{1.1}{1.55}
+\node at (0,-2.2) {$p = 7$: \ $c \to c^7 = c$};
+\node at (0,-3.0) {$L_7 = \dfrac{1}{(1 - t)^6}$};
+\end{scope}
+\end{tikzpicture}
+\figcap{Frobenius on the six waves of the ring, with $t$ written for $p^{-s}$. A small circle marks a wave that stays
+in place, a cycle of length 1 with the term $1/(1 - t)$. An arrow joins two waves that are exchanged, a cycle of length 2 with the term
+$1/(1 - t^2)$.}
+\end{center}
+
+For the ring of six, with $t$ for $p^{-s}$: every prime other than 2 and 3 is of one of these two kinds, by its
+remainder 5 or 1 modulo 6.
+\begin{center}
+\begin{tikzpicture}
+\foreach \p/\col [count=\i] in {5/corange, 7/cblue, 11/corange, 13/cblue, 17/corange, 19/cblue, 23/corange, 29/corange, 31/cblue, 37/cblue} {
+  \node[circle, draw=\col, line width=1pt, inner sep=0pt, minimum size=17pt] at (0.9*\i, 0) {\small \p};
+}
+\node[circle, draw=corange, line width=1pt, inner sep=0pt, minimum size=7pt] at (10.1, 0.24) {};
+\node[csoft, anchor=west] at (10.3, 0.24) {\small acts as 5: two pairs exchanged};
+\node[circle, draw=cblue, line width=1pt, inner sep=0pt, minimum size=7pt] at (10.1, -0.24) {};
+\node[csoft, anchor=west] at (10.3, -0.24) {\small acts as 7: every wave in place};
+\end{tikzpicture}
+\end{center} With $\chi_{-3}(p) = -1$ and $+1$ for the two kinds, and $1 - t^2 = (1 - t)(1 + t)$,
+\[
+L_p(s) = \frac{1}{(1 - p^{-s})^4\,(1 - \chi_{-3}(p)\,p^{-s})^2} ,
+\]
+the factors of $\zeta(s)^4 L(s, \chi_{-3})^2$, where $L(s, \chi_{-3}) = \prod_p 1/(1 - \chi_{-3}(p)\,p^{-s})$.
+
+\paragraph{One Product for $Z$ and $L$}
+One product gives both. A whole cycle $O$ of Frobenius at $p$ is taken as
+one coin, which puts one copy on each of its characters, and $v(O)$ is the sum of the values on the
+cycle. With the marker $t$ for a copy and $q$ for the value,
+\[
+C_p(t, q) = \prod_O \frac{1}{1 - t^{|O|}\,q^{v(O)}} .
+\]
+At $t = p^{-s}$ and $q = 1$ it is the factor $L_p(s)$. At a prime that leaves every character in place it is the
+count of copies of Section~\ref{sec:two}, $\prod_c 1/(1 - t\,q^{v(c)}) = \sum_k t^k Z_k^{+}(q)$. A placing is a choice of the number of copies on each wave. So $Z$ counts all
+the placings by their value, and the factor of $L$ at $p$ counts the placings that Frobenius at $p$
+leaves unchanged, by their number of copies. For the ring of six at $p = 7$ every wave stays in place, and
+$C_7(t, 1) = 1/(1 - t)^6 = L_7$. At $p = 5$ each of the four cycles of $x^6 = 1$ is one coin:
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+Cycle $O$ & $|O|$ & $v(O)$ & Coin\\
+\midrule
+$\{1\}$ & 1 & $0$ & $1/(1 - t)$\\
+$\{-1\}$ & 1 & $4$ & $1/(1 - tq^4)$\\
+$\{r, r^{-1}\}$ & 2 & $1 + 1$ & $1/(1 - t^2q^2)$\\
+$\{r^2, r^{-2}\}$ & 2 & $3 + 3$ & $1/(1 - t^2q^6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The product of the coins is
+\begin{align*}
+C_5(t, q) &= \frac{1}{(1 - t)(1 - tq^4)(1 - t^2q^2)(1 - t^2q^6)}
+            = 1 + (1 + q^4)\,t + (1 + q^2 + q^4 + q^6 + q^8)\,t^2 + \dots,\\
+C_5(t, 1) &= \frac{1}{(1 - t)^2(1 - t^2)^2} = L_5 .
+\end{align*}
+The coefficient of $t$ is $1 + q^4$: one copy can sit only on a wave that Frobenius at 5 leaves in place, which is
+$1$ or $-1$. The coefficient of $t^2$ lists the five placings of two copies that it leaves unchanged: both on 1,
+one on each of $r$ and $r^{-1}$, one on each of $1$ and $-1$, one on each of $r^2$ and $r^{-2}$, both on $-1$.
+
+For the ring of five the values are $0$ and $v_\pm = (5 \pm \sqrt5)/2$, each of the last two twice:
+\begin{align*}
+p = 2:&\quad O = \{1\},\ \{c, c^2, c^4, c^3\}, & C_2 &= \frac{1}{(1 - t)(1 - t^4q^{10})},\\
+p = 19:&\quad O = \{1\},\ \{c, c^{-1}\},\ \{c^2, c^{-2}\}, & C_{19} &= \frac{1}{(1 - t)(1 - t^2q^{2v_-})(1 - t^2q^{2v_+})},\\
+p = 11:&\quad \text{all five in place}, & C_{11} &= \frac{1}{(1 - t)(1 - tq^{v_-})^2(1 - tq^{v_+})^2} .
+\end{align*}
+At $p = 2$ the one long cycle holds $v_-$ and $v_+$ twice each, and $2v_- + 2v_+ = 10$.
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.3);
+\foreach \k/\val in {1/v_-, 2/v_+, 3/v_+, 4/v_-}
+  \draw[corange, line width=0.9pt] (0:1.3) -- (72*\k:1.3) node[pos=0.55, fill=white, text=cink, inner sep=1.2pt] {\small $\val$};
+\fivepoints
+\node[csoft] at (0,-2.3) {\small the values};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.3);
+\draw[cblue, line width=1pt] (0:1.3) circle (0.16);
+\foreach \a/\b in {72/144, 144/288, 288/216, 216/72}
+  \draw[->, corange, line width=1pt, shorten >=4pt, shorten <=4pt] (\a:1.3) -- (\b:1.3);
+\fivepoints
+\node[csoft] at (0,-2.3) {\small $p = 2$: \ $c \to c^2$};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\draw[cfaint, line width=0.8pt] (0,0) circle (1.3);
+\draw[cblue, line width=1pt] (0:1.3) circle (0.16);
+\draw[<->, corange, line width=1pt] ($(72:1.3)+(0,-0.14)$) -- ($(288:1.3)+(0,0.14)$);
+\draw[<->, corange, line width=1pt] ($(144:1.3)+(0,-0.14)$) -- ($(216:1.3)+(0,0.14)$);
+\fivepoints
+\node[csoft] at (0,-2.3) {\small $p = 19$: \ $c \to c^{19} = c^{-1}$};
+\end{scope}
+\end{tikzpicture}
+\figcap{The ring of five. Left: the values, as squared distances from 1. Middle: Frobenius at 2 carries the four
+waves around one cycle, on which the values $v_-$ and $v_+$ alternate. Right: Frobenius at 19 exchanges two pairs,
+and each pair holds one value twice.}
+\end{center}
+
+\paragraph{The Values Follow the Waves}
+A value is a number of $K$, built from $c$ by the four operations, so
+Frobenius carries the value of $c$ to the value of $c^p$. On the values it is a polynomial with whole coefficients,
+$v(c^p) = F_p(v(c))$, and $F_p(v) \equiv v^p$ modulo $p$, coefficient by coefficient. By hand for $p = 2$: $c^2 + c^{-2} = (c + c^{-1})^2 - 2$
+and $c + c^{-1} = 2 - v$ give $F_2 = v(4 - v)$. In the same way
+\[
+F_3 = v(3 - v)^2, \qquad F_5 = v(v^2 - 5v + 5)^2 .
+\]
+For $N = 6$ the values are whole numbers and a prime other than 2 and 3 leaves each in its place: $F_5(1) = 1$ and
+$F_5(3) = 3$, although Frobenius at 5 exchanges $r$ and $r^{-1}$. For $N = 5$ a prime $p \equiv \pm 1$ modulo 5
+keeps $v_+$ and $v_-$, and $p \equiv \pm 2$ exchanges them: $F_2(v_-) = v_-(4 - v_-) = v_+$ and $F_2(v_+) = v_-$.
+A value that every prime leaves in its place is a whole number, and values that some prime exchanges are the roots
+of one polynomial with whole coefficients, here $v^2 - 5v + 5$.
+
+\paragraph{The Values From the Primes}
+For $p$ dividing $N$ the map $c \to c^p$ is no symmetry of the field and no shuffle. It sends $p$ characters
+to each character of $x^{N/p} = 1$: $F_2$ sends the six values $0, 1, 1, 3, 3, 4$ to $0, 3, 3, 3, 3, 0$, the values of
+$x^3 = 1$ twice, and $F_3$ sends them to $0, 4, 4, 0, 0, 4$, the values of $x^2 = 1$ three times.
 
 Read backwards, the rule builds the values: each value $w$ of $x^{N/p} = 1$ splits into the $p$ solutions of
 $F_p(v) = w$. From the one value 0 of $x = 1$, the equation $v(3 - v)^2 = 0$ gives $0, 3, 3$ for $x^3 = 1$. Then
 $v(4 - v) = 0$ gives $0, 4$, and $v(4 - v) = 3$ gives $1, 3$, twice: the six values of $x^6 = 1$, from the primes 2
 and 3 alone.
-
-\paragraph{Generators.} Let $F_N$ be the polynomial with $F_N(2 - x - x^{-1}) = 2 - x^N - x^{-N}$. Then
-$F_{ab} = F_a \circ F_b$ and
-\[
-T_N(v) = (-1)^{N+1} F_N(v) :
-\]
-the polynomial of the values is composed from the rules of the primes of $N$, with no character listed.
-For $N = 6$: $T_6 = -F_2(F_3(v)) = v(v-1)^2(v-3)^2(v-4)$ and $Z_6(q) = 1 + 2q + 2q^3 + q^4$.
-\[
-\sum_c v(c)^k = N\sum_j (-1)^{jN}\binom{2k}{k + jN} .
-\]
-The characters of exact order $m > 1$ have the product of values $p^2$ when $m$ is a power of a prime $p$, and 1
-otherwise, because the product is the square of the value at 1 of the polynomial of the roots of 1 of order $m$.
-
-\paragraph{Coins.} For $x^6 = 1$ the partition function is $\mathcal Z = (1 + 1)(1 + q)^2(1 + q^3)^2(1 + q^4)$. At
-$q = \half$ the coins with the values $0, 1, 3, 4$ have the biases $\tfrac12, \tfrac13, \tfrac19, \tfrac1{17}$, and
-the mean total is $2 \cdot 1 \cdot \tfrac13 + 2 \cdot 3 \cdot \tfrac19 + 4 \cdot \tfrac1{17} = \tfrac{80}{51}$.
-
-\section{The Group of Six Elements}
-
-\paragraph{$G$.} Generators $x, y$ with $x^3 = y^2 = 1$ and $yxy = x^{-1}$; 6 elements; $d = 2$, a letter on $x$ and
-a letter on $y$; $n$: the squares $n_1, n_2$. $G$ fixes the product $e_1 \cdot e_2$.
-
-\paragraph{$D$ and Its $k$-Vectors.} Since $y = y^{-1}$, the two differences of $y$ are $y - 1$ and $-(y - 1)$, and
-\[
-D = e_1\w\,(x - 1) + e_1\cdot\,(1 - x^{-1}) + \big({e_2\w} - {e_2\cdot}\big)\,(y - 1).
-\]
-$G$ leaves $S$ unchanged exactly when $e_1 \cdot e_2 = -\tfrac23 n_2$. Then
-\begin{align*}
-S &= -(n_1 - \tfrac23 n_2)(2 - x - x^{-1}) - \tfrac23 n_2\,(3 - y - xy - x^{-1}y),\\
-B &= u\,(x - x^{-1})\,y, \qquad u = \big({e_1\w} + {e_1\cdot}\big)\big({e_2\w} - {e_2\cdot}\big), \qquad u^2 = n_1n_2,\\
-B^2 &= n_1n_2\,(2 - x - x^{-1}), \qquad I^2 = -n_2(9n_1 - 4n_2)/9 .
-\end{align*}
-All four commutators in $B$ are $\pm(x - x^{-1})\,y$, which is why one product $u$ of halves stands before it.
-
-\paragraph{Characters.} There are three. $B$ is 0 on the first two, where $x = x^{-1}$, and $B^2 = 3n_1n_2$ on the
-third.\nopagebreak
 \begin{center}
-\begin{tabular}{lcccc}
+\begin{tikzpicture}[level distance=1.1cm, every node/.style={inner sep=2.5pt},
+  level 1/.style={sibling distance=3.0cm}, level 2/.style={sibling distance=1.2cm},
+  edge from parent/.style={draw, csoft, line width=0.6pt}]
+\node {$0$}
+  child {node {$0$} child {node {$0$}} child {node {$4$}}}
+  child {node {$3$} child {node {$1$}} child {node {$3$}}}
+  child {node {$3$} child {node {$1$}} child {node {$3$}}};
+\node[anchor=east] at (-4.6,0) {$x = 1$};
+\node[anchor=east] at (-4.6,-1.1) {$x^3 = 1$};
+\node[anchor=east] at (-4.6,-2.2) {$x^6 = 1$};
+\node[csoft, anchor=west] at (4.6,-0.55) {\small the prime 3: \ $v(3 - v)^2 = w$};
+\node[csoft, anchor=west] at (4.6,-1.65) {\small the prime 2: \ $v(4 - v) = w$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{An Expectation Value From the Primes}
+The order of a character $c$ of a ring is the smallest $m$ with $c^m = 1$. Frobenius at a prime that does not
+divide $m$ carries a character of order $m$ to another of order $m$, and these primes carry each of them to every
+other. The sum of $1/v(c)$ over the characters of one order is a product over the primes that divide it:
+\[
+\sum_{c \text{ of order } m} \frac{1}{v(c)} = \frac{m^2}{12} \prod_{p \,\mid\, m} \Big(1 - \frac{1}{p^2}\Big) .
+\]
+\begin{center}
+\begin{tabular}{ccccl}
 \toprule
-Character & $x$ & $y$ & $-S$ & $-D^2$\\
+Order $m$ & Characters & Values & Sum of $1/v$ & From the Primes\\
 \midrule
-unit & $1$ & $1$ & $0$ & $0$\\
-sign & $1$ & $-1$ & $4n_2$ & $4n_2$\\
-matrix, dimension 2 & $\begin{pmatrix} 0 & -1\\ 1 & -1\end{pmatrix}$ & $\begin{pmatrix} 0 & 1\\ 1 & 0\end{pmatrix}$ & $3n_1$ & $3n_1 \pm \sqrt{3n_1n_2}$\\
+2 & $-1$ & $4$ & $\tfrac14$ & $\tfrac{4}{12} \cdot \tfrac34$\\
+\addlinespace[3pt]
+3 & $r^2,\ r^{-2}$ & $3,\ 3$ & $\tfrac23$ & $\tfrac{9}{12} \cdot \tfrac89$\\
+\addlinespace[3pt]
+6 & $r,\ r^{-1}$ & $1,\ 1$ & $2$ & $\tfrac{36}{12} \cdot \tfrac34 \cdot \tfrac89$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The last row by hand: the matrix of $x$ obeys $1 + x + x^{-1} = 0$, so $2 - x - x^{-1} = 3$ and
-$y + xy + x^{-1}y = (1 + x + x^{-1})\,y = 0$. Then $-S = 3(n_1 - \tfrac23 n_2) + 2n_2 = 3n_1$. Since $-D^2 = -S - B$
-and $B^2 = 3n_1n_2$, the two values of $-D^2$ are $3n_1 \pm \sqrt{3n_1n_2}$.
 
-\paragraph{Frobenius.} Every $p$ prime to 6 leaves the three characters unchanged, since their traces are whole
-numbers. The two values $3n_1 \pm \sqrt{3n_1n_2}$ are kept modulo $p$ when $3n_1n_2$ is a square modulo $p$ and
-exchanged otherwise; for $n_1 = n_2 = 1$ they are kept at 11, 13, 23 and exchanged at 5, 7, 17, 19. This shuffle is
-not a map of $G$. At $p = 2$ the relation reads $yxy^{-1} = x^2$: the element $y$ is Frobenius at 2 on $x^3 = 1$,
-and the matrix character is its cycle $\{\omega, \omega^2\}$ joined into one character.
-
-\paragraph{Generators.} For $-S$ on the six elements, $T(v) = v\,(v - 4n_2)(v - 3n_1)^4$ and
-$Z(q) = 1 + q^{4n_2} + 4q^{3n_1}$. For $-D^2$, with the four products of the letters,
-$T(v) = v^4 (v - 4n_2)^4 \big((v - 3n_1)^2 - 3n_1n_2\big)^8$.
-
-\section{The Group $xy = zyx$ With $z^3 = 1$}
-
-\paragraph{$G$.} Generators $x, y, z$ with $x^3 = y^3 = z^3 = 1$, $xy = zyx$, and $z$ commuting with $x$ and $y$;
-27 elements; $d = 2$, letters on $x$ and $y$; $n$: $e_1^2 = e_2^2 = 1$. The product $e_1 \cdot e_2 = 0$ is an input:
-no table makes $G$ leave $S$ unchanged, since $xyx^{-1} = zy$.
-
-\paragraph{$D$ and Its $k$-Vectors.} $D$ is the general form with two letters, and
+The reason is a standard formula for the inverse of the square of a sine. The value of $c = e^{2\pi i k/m}$ is
+$4\sin^2(\pi k/m)$, and
 \[
-S = -(2 - x - x^{-1}) - (2 - y - y^{-1}), \qquad [x, y] = (z - 1)\,yx, \qquad I^2 = -1 .
+\frac{1}{v(c)} = \frac{m^2}{4\pi^2} \sum_{n} \frac{1}{(k + nm)^2} ,
 \]
-Each of the four commutators in $B$ has the factor $z - 1$ or $z^{-1} - 1$, so $B = 0$ where $z \to 1$.
+with $n$ over all whole numbers, the negative ones included. The characters of order $m$ are those in which $k$ and
+$m$ have no common factor. Their sum therefore adds $1/j^2$ over every whole number $j$, positive or negative, that
+has no common factor with $m$, and a sum over such numbers is a product over the primes that do not divide $m$:
+\[
+\sum_{c \text{ of order } m} \frac{1}{v(c)} = \frac{m^2}{2\pi^2} \prod_{p \,\nmid\, m} \frac{1}{1 - p^{-2}} .
+\]
+These are the factors of $\zeta(2) = \pi^2/6$ at the primes whose Frobenius shuffles the characters of order $m$.
+Dividing $\zeta(2)$ by the factors of the primes that divide $m$ gives the first formula.
 
-\paragraph{Characters.} With $z \to 1$: nine of dimension 1, $x \to \omega^a$, $y \to \omega^b$, and $2 - \omega^a - \omega^{-a}$ is 0 for
-$a = 0$ and 3 otherwise; the value is the sum for $a$ and for $b$, which is 0 once, 3 four times and 6 four times. With $z \to \omega$ and $z \to \omega^2$: two of dimension 3, where $x$ moves
-three columns in a cycle and $y$ multiplies them by $1, z, z^2$. There $E = x + x^{-1} + y + y^{-1}$ obeys
-$E^3 - 6E = 4$, with the roots $-2$ and $1 \pm \sqrt3$, and $-S = 4 - E$. On each of these two,
+The sum is read from $Z$. Over the waves of benzene other than the constant one it is
+$\tfrac14 + \tfrac23 + 2 = \tfrac{35}{12}$, and this is $Z - 1 = 2q + 2q^3 + q^4$ with each coefficient divided by
+its exponent: $\tfrac21 + \tfrac23 + \tfrac14$. For a ring of $N$ places the sum is $(N^2 - 1)/12$.
+
+The number $1/v$ is $-D^{-2}$. In a ring of equal masses joined by springs, the system with $\rho = 0$ of
+Section~\ref{sec:two}, at a temperature $T$ well above its frequencies, each wave of value $v$ adds $T/(Nv)$ to the
+mean squared distance of a mass from its place, in the unit of the spring; this is taken from physics. The
+total is $T/N$ times the sum, $T\,(N^2 - 1)/(12N)$.
+
+A sign on the characters brings in the other piece of the $L$-function of benzene. The inverse of $D$ on a
+character is
+\[
+D^{-1} = \frac{D}{D^2} = \frac{e\w}{1 - c^{-1}} + \frac{e\cdot}{c - 1} .
+\]
+A prime $p$ other than 3 carries the character $r^2$ to $r^2$ or to $r^{-2}$, and the character that it reaches is
+given the sign $\chi_{-3}(p)$: $+$ for $r^2$ and $-$ for $r^{-2}$. With these signs the sum over the two characters
+of order 3 is
+\[
+D^{-1}(r^2) - D^{-1}(r^{-2}) = -\frac{i}{\sqrt3}\,\big(e\w + e\cdot\big)
+  = -\frac{3i}{\pi}\,L(1, \chi_{-3})\,\big(e\w + e\cdot\big) ,
+\]
+since $L(1, \chi_{-3}) = 1 - \tfrac12 + \tfrac14 - \tfrac15 + \dots = \pi/(3\sqrt3)$. The number
+$i/\sqrt3 = (2r - 1)/3$ lies in $K$.
+
+\paragraph{Values That a Prime Exchanges}
+On a ring every shuffle of the values comes from the shuffle
+$c \to c^p$ of the waves. With the letters this fails. The two values $3n_1 \pm \sqrt{3n_1n_2}$ of the triangle
+group lie in a field with one symmetry besides the identity, the change of sign of the square root. Modulo $p$
+Frobenius on the values is $v \to v^p$. It returns each of the two values to itself exactly when $3n_1n_2$ is a
+square modulo $p$, which is $\equiv a^2$ for a whole number $a$ that then stands for the square root, and it is the
+change of sign otherwise. For
+$n_1 = n_2 = 1$ they are kept at 11, 13, 23 and exchanged at 5, 7, 17, 19. With the cycles of the values as coins,
+\[
+C_5 = \frac{1}{(1 - t)^4(1 - tq^4)^4(1 - t^2q^6)^8}, \qquad
+C_{11} = \frac{1}{(1 - t)^4(1 - tq^4)^4(1 - tq^{3 - \sqrt3})^8(1 - tq^{3 + \sqrt3})^8} .
+\]
+Every character of the group stays in its place at these primes, so this shuffle of the values does not come from
+a shuffle of the characters. The values $3 \pm \sqrt3$ of $xy = zyx$ are exchanged and kept at the same primes.
+
+\paragraph{Frobenius as an Element}
+The shuffle of a prime can be added to $G$ as an element. On the ring of five
+the doubling of the place number, $m: j \to 2j$, obeys $m^4 = 1$ and $mxm^{-1} = x^2$, and it is Frobenius at 2 on
+the waves of $x^5 = 1$. In the group of the 20 maps $j \to aj + b$ modulo 5, which $x$ and $m$ generate, the four
+waves that $m$ carries around are one character of count 16, as the reflection joined $c$ and $c^{-1}$ in
+Section~\ref{sec:noncommuting}.
+
+\section*{The Comparisons}
+
 \begin{center}
-\begin{tabular}{ll}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{7.0cm}@{}}
 \toprule
-$-S$ & $6$ and $3 \pm \sqrt3$: the roots of $(v - 6)(v^2 - 6v + 6)$\\
-$-D^2$ & $6$ four times, and the four roots of $v + 3/v = 6 \pm \sqrt3$ twice each\\
+System & Taken From a Measurement & Then Tested Against\\
+\midrule
+
+Benzene & the unit and the zero, from the removal energies 12.38 and 9.24 eV: $E_1 = 3.14$ eV, $E_0 = -12.38$ eV &
+in the unit $E_1$: the light absorbed, 2 against bands at 1.56, 1.97 and 2.22; the heat of hydrogenation, 2
+against 0.50, which fails\\
+Rings of carbon & nothing & which rings are stable: acid constants $10^{-16}$ and $10^{-36}$ (direction only)\\
+A magnet & the unit $J$, from the ordering at 103 K; the scale and a background of the heat capacity & the shape of
+the peak of the heat capacity\\
+The light of the sky & the temperature, 2.725 K & the whole spectrum, within 50 parts in a million\\
+Hydrogen and nitrogen & nothing & line strengths 3 to 1 and 2 to 1\\
+Ammonia and methane & nothing & two single and two double levels in ammonia; one single, one double and two triple
+in methane\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Frobenius.} $p \equiv 1$ modulo 3 leaves every character unchanged. $p \equiv 2$ modulo 3 exchanges
-$(a, b)$ with $(-a, -b)$ and the two matrix characters with each other. The values move differently:
-$\sqrt3 = c + 1/c$ with $c^{12} = 1$, so $p \equiv \pm 1$ modulo 12 keeps $3 \pm \sqrt3$ and $p \equiv \pm 5$
-exchanges them. At $p = 7$ every character of $G$ is unchanged and the two values are exchanged: the shuffle of the
-values is not a map of $G$. At $p = 3$, the prime of $G$, $T(v) \equiv v^{27}$.
+\section*{Sources of the Measured Numbers}
 
-\paragraph{Generators.} For $-S$ on the 27 elements,
-\[
-T(v) = v\,(v - 3)^4 (v - 6)^{10} (v^2 - 6v + 6)^6, \qquad
-Z(q) = 1 + 4q^3 + 10q^6 + 6q^{3 - \sqrt3} + 6q^{3 + \sqrt3} .
-\]
-
-\section{The Maps $x \to ax + b$ Modulo 5}
-
-\paragraph{$G$.} Generators $t$ ($x \to x + 1$) and $m$ ($x \to 2x$) with $t^5 = m^4 = 1$ and $mtm^{-1} = t^2$;
-20 elements; $d = 2$, letters on $t$ and $m$; $n$: $e_1^2 = e_2^2 = 1$. The product $e_1 \cdot e_2 = 0$ is an input, as
-in the last section.
-
-\paragraph{$D$ and Its $k$-Vectors.} $D$ is the general form with two letters, and
-\[
-S = -(2 - t - t^{-1}) - (2 - m - m^{-1}), \qquad [m, t] = t\,(t - 1)\,m, \qquad I^2 = -1 .
-\]
-Each commutator in $B$ has a factor $t^k - 1$, so $B = 0$ where $t \to 1$.
-
-\paragraph{Characters.} With $t \to 1$: four of dimension 1, $m \to i^k$, with the values $2 - i^k - i^{-k} = 0, 2, 4, 2$. One of
-dimension 4, on the four characters $\zeta, \zeta^2, \zeta^4, \zeta^3$ of $t^5 = 1$ other than 1, which $m$ permutes.
-On it,
-\begin{center}
-\begin{tabular}{ll}
-\toprule
-$-S$ & $(9 \pm \sqrt{21})/2$ and $(9 \pm \sqrt5)/2$: the roots of $P = (v^2 - 9v + 15)(v^2 - 9v + 19)$\\
-$-D^2$ & $\big(9 \pm \sqrt{23 \pm 2\sqrt{41}}\,\big)/2$, four times each: $u^2 + 29u + 200 = 0$ with $u = v^2 - 9v$\\
-\bottomrule
-\end{tabular}
-\end{center}
-$P = Q^2 - 4$ with $Q = v^2 - 9v + 17$.
-
-\paragraph{Frobenius.} The relation $mtm^{-1} = t^2$ says that $m$ is Frobenius at 2 on $t^5 = 1$, and the matrix
-character is its cycle $\zeta \to \zeta^2 \to \zeta^4 \to \zeta^3$ joined into one character. $p \equiv 3$ modulo 4
-exchanges $m \to i$ with $m \to -i$, and no prime moves the matrix character. Its values move by two squares: the
-pair with $\sqrt5$ is kept when 5 is a square modulo $p$, and the pair with $\sqrt{21}$ when 21 is. At $p = 41$ both
-pairs are kept. At $p = 61$ the pair with $\sqrt{21}$ is exchanged, although $g \to g^{61}$ fixes every element of
-$G$. At $p = 5$, the prime of $t$, $P \equiv v\,(v - 2)^2 (v - 4)$: the values of the four characters of dimension 1.
-With $m^4 = \theta$ in place of $m^4 = 1$, the values obey $Q(v)^2 = 2 + \theta + 1/\theta$; with $\theta = w^2$ and
-$y = w - 1/w$ this is the curve $y^2 = Q(v)^2 - 4$, of conductor 105 (105.a3 in the LMFDB).
-
-\paragraph{Generators.} For $-S$ on the 20 elements,
-\[
-T(v) = v\,(v - 2)^2 (v - 4)\,P(v)^4 \equiv \big(v\,(v - 2)^2 (v - 4)\big)^5 \ \text{modulo } 5, \qquad
-Z(q) = 1 + 2q^2 + q^4 + 4\!\!\sum_{P(v) = 0}\!\! q^v .
-\]
-
-\section{Identical Copies With the Exchange}
-
-\paragraph{$G$.} $k$ commuting copies $x_1, \dots, x_k$ of $x^N = 1$, and the exchanges $s_i$ with $s_i^2 = 1$ and
-$s_ix_i = x_{i+1}s_i$; $N^k\,k!$ elements; $d = k$, one letter for each copy; $n$: $e_i^2 = 1$ and
-$e_i \cdot e_j = b$. The exchange leaves $b$ free. $b = 0$ is forced when $G$ also holds the reversal of one copy,
-and $b = 0$ is taken here.
-
-\paragraph{$D$ and Its $k$-Vectors.} The copies commute, so $B = 0$ and
-\[
--D^2 = \sum_i\,(2 - x_i - x_i^{-1}), \qquad I = e_1 \cdots e_k, \qquad I^2 = (-1)^{k(k-1)/2} .
-\]
-The exchange is taken to move the letters with the copies (an input); $G$ then leaves $D$ itself unchanged, and an
-exchange of two copies sends $I$ to $-I$. An element is called kept when the exchange leaves it unchanged (a
-definition). The kept
-elements of grade 0 are sums of characters over an orbit of the exchange; those of grade $k$ are $I$ times a sum
-that changes sign.
-
-\paragraph{Characters.} Of the copies: $(c_1, \dots, c_k)$ with $c_i^N = 1$ and the value $\sum_i v(c_i)$,
-$v(c) = 2 - c - 1/c$. An orbit of the exchange is fixed by the number of copies at each $c$: any numbers that add
-to $k$ on grade 0, and only 0 or 1 on grade $k$. The two grades are the two signs of the exchange.
-
-\paragraph{Frobenius.} On $p$ copies at one character $c$, the element $x_1 \cdots x_p$, which commutes with all of
-$G$, has the value $c^p$. In the tally Frobenius is the map $q \to q^p$, with $Z_1(q^p) \equiv Z_1(q)^p$ modulo $p$,
-and the tally of $k$ copies is made from $Z_1$ by these maps alone:
-\[
-k\,Z_k^{\pm}(q) = \sum_{j=1}^{k} (\pm 1)^{j-1}\,Z_1(q^j)\,Z_{k-j}^{\pm}(q), \qquad Z_0 = 1 .
-\]
-
-\paragraph{Generators.} With a second marker $t$ for the number of copies,
-\[
-\sum_k t^k Z_k^{+} = \prod_c \frac{1}{1 - t\,q^{v(c)}}, \qquad \sum_k t^k Z_k^{-} = \prod_c \big(1 + t\,q^{v(c)}\big),
-\]
-the products over the $N$ characters of one copy. For $x^6 = 1$ the first is
-$1/\big((1 - t)(1 - tq)^2(1 - tq^3)^2(1 - tq^4)\big)$, and
-\begin{align*}
-Z_2^{+} &= 1 + 2q + 3q^2 + 2q^3 + 5q^4 + 2q^5 + 3q^6 + 2q^7 + q^8,\\
-Z_2^{-} &= 2q + q^2 + 2q^3 + 5q^4 + 2q^5 + q^6 + 2q^7 .
-\end{align*}
-By hand, from the six values $0, 1, 1, 3, 3, 4$: the coefficient 5 of $q^4$ counts $0 + 4$ once and $1 + 3$ four times,
-in both. The coefficient of $q^2$ is 3 in $Z_2^{+}$, for the three ways to take two of the two characters with value
-1, and 1 in $Z_2^{-}$, where the two must differ.
-
-\section{Signs on $N \times M$ Places}
-
-\paragraph{$G$.} Generators $x, y, R$ with $x^N = y^M = 1$, $xy = yx$, $R^2 = 1$, and the elements
-$R_g = gRg^{-1}$, for $g = x^iy^j$, commuting with each other; $2^{NM}NM$ elements; $d = 2$, letters on $x$ and $y$;
-$n$: $e_1^2 = e_2^2 = 1$, and $e_1 \cdot e_2 = 0$ as an input. The tallied element is also an input, by definition:
-\[
-H = \half\sum_g\,\big[(1 - R_gR_{xg}) + (1 - R_gR_{yg})\big], \qquad R_gR_{xg} = R_g\,x\,R_g\,x^{-1},
-\]
-which is $-D^2$ carried to the $R_g$ by conjugation. Each term is a commutator of a sign element and a translation.
-
-\paragraph{$D$ and Its $k$-Vectors.} On the translations $D^2 = -(2 - x - x^{-1}) - (2 - y - y^{-1})$, of grade 0.
-$G$ does not leave it unchanged, since $R_g\,x\,R_g \neq x$. A second set of letters appears in one row of $M$
-places: with $F_j$ the change of the sign at place $j$, the $2M$ elements
-$a_j = F_1 \cdots F_{j-1}R_j$ and $b_j = a_jF_j$ anticommute, with $a_j^2 = 1$ and $b_j^2 = -1$. Their pseudoscalar
-$I = F_1 \cdots F_M$ changes every sign of the row, and $I^2 = 1$. The element that carries one row to the next is
-a product of factors $1 + q\,a_jb_j$ and $\half(1 + q) + \half(1 - q)\,b_ja_{j+1}$, each a number plus a bivector,
-and $\half(1 \pm I)$ splits it into two pieces.
-
-\paragraph{Characters.} Of the $R_g$: a sign $\pm 1$ at each place, $2^{NM}$ characters, and the value of $H$ is the
-number of unequal neighbours. The result needs only the characters $x \to c_1$, $y \to c_2$ of the translations. With
-$\mu = 1 - 2q - q^2$ and $\kappa = q(1 - q^2)$,
-\[
-f(c_1, c_2) = \mu^2 + \kappa\,\big[(2 - c_1 - c_1^{-1}) + (2 - c_2 - c_2^{-1})\big] = (\mu + D_\kappa)(\mu - D_\kappa),
-\]
-where $D_\kappa$ is $D$ with letters of square $\kappa$. For signs $a, b = \pm 1$, $P_{ab}$ is the root with first
-coefficient 1 of the product of $f$ over $c_1^N = a$, $c_2^M = b$; it has whole coefficients.
-
-\paragraph{Frobenius.} $(c_1, c_2) \to (c_1^p, c_2^p)$. An odd $p$ prime to $NM$ permutes the characters of each of
-the four sets, which is why each product of $f$ has whole coefficients. The prime 2 does not keep the four sets apart, and
-$P_{+b}(2N, M) = P_{+b}(N, M)\,P_{-b}(N, M)$. For a length $p$ times longer the element $x^N$ has order $p$, the
-characters that it moves come in sets of $p$, and
-\[
-Z_{pN, M}(q) \equiv Z_{N, M}(q^p) \ \text{modulo } p .
-\]
-At $q = i$, for odd $N$ and $M$ with largest common divisor $g$,
-$Z(i) = \pm 2^{(NM + 2g - 1)/2}$, and the sign is the sign of the permutation that Frobenius at 2 makes on the $NM$
-characters of the translations: $+$ for $NM \equiv \pm 1$ modulo 8. It is $128$ for $3 \times 3$ and $-2048$ for
-$3 \times 7$.
-
-\paragraph{Generators.}
-\[
-Z(q) = \half\,\big(P_{++} + P_{+-} + P_{-+} + P_{--}\big).
-\]
-For $2 \times 2$ it is $2 + 12q^4 + 2q^8$: of the 16 characters, the two with all signs equal have the value 0, the
-two with every neighbour unequal have the value 8, and the other twelve have the value 4. For $3 \times 3$ it is
-$2 + 18q^4 + 48q^6 + 198q^8 + 144q^{10} + 102q^{12}$. The script compares it with the count over all the signs for
-nine sizes, from $2 \times 2$ to $4 \times 4$, $2 \times 9$ and $3 \times 7$. The same form does not carry to three directions,
-where a place with three neighbours is not a product of two letters.
+{\small
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Constants: 1 K $= 8.617\,333 \times 10^{-5}$ eV, $h = 4.135\,668 \times 10^{-15}$ eV s, $hc = 1239.842$ eV nm and 1 eV $= 23.0605$ kcal/mol, from the
+defined values of the units (SI, 2019).
+\item Benzene: the bands at 9.24 and 12.38 eV are from the photoelectron spectrum (the NIST Chemistry WebBook;
+Chrostowska and others, J.~Am.\ Chem.\ Soc.\ 134 (2012) 10279). The absorption bands at 253, 200 and 178 nm are those
+of Pantos and others (1978), in the MPI-Mainz spectral atlas. The heats of hydrogenation, 49.8 kcal/mol for benzene
+and 28.6 for cyclohexene, and the acid constant of cyclopentadiene are those of the textbooks of organic chemistry;
+the acid constant of cycloheptatriene is from Breslow and Chu, J.~Am.\ Chem.\ Soc.\ 95 (1973) 411.
+\item Rb$_2$CoF$_4$: the ordering temperature is from M.~T.~Hutchings, H.~Ikeda and E.~Janke, Phys.\ Rev.\ Lett.\ 49
+(1982) 386. The heat capacity, read from the optical birefringence, is from P.~Nordblad and others, Phys.\ Rev.\ B 28
+(1983) 278, as shown by W.~P.~Wolf, Braz.\ J.\ Phys.\ 30 (2000) 794.
+\item The light of the sky: D.~J.~Fixsen and others, Astrophys.~J.\ 473 (1996) 576, and D.~J.~Fixsen and
+J.~C.~Mather, Astrophys.~J.\ 581 (2002) 817.
+\item Hydrogen and nitrogen: G.~Herzberg, \emph{Spectra of Diatomic Molecules}.
+\item The vibrations of ammonia and methane: T.~Shimanouchi, \emph{Tables of Molecular Vibrational Frequencies},
+Consolidated Volume I (1972), in the NIST Chemistry WebBook.
+\end{itemize}
+}
 
 \end{document}
