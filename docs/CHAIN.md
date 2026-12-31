@@ -1,32 +1,38 @@
 # The Chain
 
 This document is for an agent that classifies a physical system. It states the chain that every system is taken through, and how a standard formulation is translated into it. The framing is the
-user's (24 December 2026).
+user's (24 December 2026; the field K and the three branches, 30 December 2026).
 
 **The goal** is to port standard results into the language of groups and numbers. The reasoning is group theory. Meshes, lattices and the standard methods are left behind: a standard result says what has to come out, and the
 chain says why it does.
 
 ```
-(G, d) ─► metric ─► geometric algebra, I ─► D ─► D² ─┬─► D⁻¹ ─► constant
-                                                     └─► characters ─► Frobenius ─► L-function ─► constant
+(G, d) ─► field K ─► geometric algebra over K ─► D ─► D² ─┬─► D⁻¹ ─► constant
+                                                          ├─► coins ─► Z ─► expectation value
+                                                          └─► Frobenius ─► L-function ─► constant
 ```
 
 | Step | Content |
 |---|---|
 | 1. (G, d) | G is the symmetry group of the system, given by its generators and their commutators, and d is the number of directions it acts on. They are the only inputs. |
-| 2. Metric | The squared length of the d directions that G leaves unchanged. |
-| 3. Group geometric algebra | One letter eᵢ for each direction, with the square of a vector equal to its squared length. The pseudoscalar I is the outer product of the letters. I² is computed from the metric and is not set to −1. |
-| 4. Group geometric derivative, D and D² | D f = Σ eᵢ ∧ (xᵢ − 1)f + eᵢ · (1 − xᵢ⁻¹)f, with one letter eᵢ for each translation xᵢ, and f a sum of group elements. The products eᵢeⱼ + eⱼeᵢ are fixed by the condition that G leaves D² unchanged. D² holds the neighbours of each element and the commutators of G. |
-| 5. Cauchy formula | D⁻¹ = D/D². Its boundary gives the waves, and its residues sit where D² is 0. |
-| 6. Characters and Frobenius | A character of G replaces its elements by numbers, with c(gh) = c(g)c(h), and D² takes a value on it. Matrices take the place of the numbers where the elements do not commute. At each prime p Frobenius, x → xᵖ, permutes the characters with a given value of D², or the numbers that factor D². |
-| 7. L-function | The record of those permutations over all the primes, for one value of D², or for all values as the sum of (−D²)⁻ˢ over the characters. |
-| 8. Constant | A coefficient or a value of D⁻¹, or a value of the L-function, set against a known or measured number. |
+| 2. Field K | A character of G replaces its elements by numbers, with c(gh) = c(g)c(h). These numbers and the fractions generate the field K, in which differences and division are defined. Where the elements do not commute, the numbers go on the class sums. |
+| 3. Geometric algebra over K | One letter eᵢ for each direction, with coefficients in K. The products eᵢeⱼ + eⱼeᵢ are the metric, the squared length of the d directions that G leaves unchanged. The pseudoscalar I is the outer product of the letters. I² is computed from the metric and is not set to −1. |
+| 4. Group geometric derivative, D and D² | D = Σ eᵢ ∧ (xᵢ − 1) + eᵢ · (1 − xᵢ⁻¹), an element of the algebra, with one letter eᵢ for each translation xᵢ, written for its number in K. The products eᵢeⱼ + eⱼeᵢ are fixed by the condition that G leaves D² unchanged. On a character D² is a number of K, and −D² is the value of the character. D² holds the neighbours of each element and, where G does not commute, the commutators of G. |
+| 5. Cauchy formula | D⁻¹ = D/D². The division is defined because K is a field. Its boundary gives the waves, and its residues sit where D² is 0. |
+| 6. Coins and Z | Each character is a coin with the factor 1 + qᵛ for its value v, or 1/(1 − qᵛ) when it can be taken any number of times. The partition function Z is the product of the coins, and an expectation value is a sum over them. |
+| 7. Frobenius | The symmetry of K that raises every root of 1 to the power p. Modulo p it is the map x → xᵖ. At each prime p it permutes the characters with a given value of D², or the numbers that factor D². |
+| 8. L-function | The record of those permutations over all the primes, for one value of D², or for all values as the sum of (−D²)⁻ˢ over the characters. |
+| 9. Constant | A coefficient or a value of D⁻¹, an expectation value from Z, or a value of the L-function, set against a known or measured number. |
 
-**The two branches.** Steps 1 to 4 lead to D². Step 5 goes on to a constant and needs neither characters nor Frobenius. Steps 6 and 7 go from D² to the L-function, and a constant of the first branch can be one of its values.
-The README works out steps 6 and 7 by hand for x³ = 1 ([From Characters to the L-Function](../README.md#from-characters-to-the-l-function)). The sign χ(p) in an L-function describes the permutation at p. It is not a character of G.
+**The three branches.** Steps 1 to 4 lead to D². Step 5 goes on to a constant and needs neither the coins nor Frobenius. Step 6 goes from the values of D² to the partition function. Steps 7 and 8 go from D² to the L-function, and a
+constant of the first branch can be one of its values. The README takes steps 2 to 8 by hand on x³ = 1 and x⁶ = 1, from [The Field of G](../README.md#the-field-of-g) to
+[Frobenius and the L-Function](../README.md#frobenius-and-the-l-function). The sign χ(p) in an L-function describes the permutation at p. It is not a character of G.
+
+**The two fields.** K is the field of the characters of G, and it holds the coefficients of D. The field of a count, which the cards call the extension field and the sections below call the field, is the fractions together
+with the numbers that solve D² = v or factor D². For even d it is Q(√I²). For a turn in the plane the two agree: Q(ω) for the three turns and Q(i) for the quarter turn.
 
 **The two differences.** The exterior part uses xᵢ − 1 and the interior part uses 1 − xᵢ⁻¹. For commuting translations this gives D² = −Σ (eᵢ · eⱼ)(xᵢ − 1)(xⱼ⁻¹ − 1), the metric read on the differences, with the
-sign that makes D the geometric derivative for small translations and perpendicular letters. With xᵢ − 1 in both parts, D² for two perpendicular letters is (x − 1)² + (y − 1)², which is also 0 at x = i, y = −i. When the translations do not commute, the exterior part applied twice to a scalar f gives e₁ ∧ e₂ (xy − yx)f.
+sign that makes D the geometric derivative for small translations and perpendicular letters. With xᵢ − 1 in both parts, D² for two perpendicular letters is (x − 1)² + (y − 1)², which is also 0 at x = i, y = −i. When the translations do not commute, the exterior part taken twice is e₁ ∧ e₂ (xy − yx).
 Checked by [group_derivative.py](../experiments/mesh_lfunction/group_derivative.py).
 
 **Notation.** In the sections below, written on 24 December 2026, W is the Cauchy formula, and "the denominator of W" is −D², with the energy added where there is one. On the cards of the README W is the group of words in the letters of G.
@@ -42,13 +48,15 @@ Every identity and count below marked "checked" is reproduced by [metric_of_g.py
 
 **G and d.** G is the three turns of the plane by 0, 120 and 240 degrees, and d = 2. On whole coordinates one turn is (s, t) → (−t, s − t), and the next gives (t − s, −s).
 
+**The field K.** The turn done three times is no turn, so a character sends it to 1, ω or ω², with ω² + ω + 1 = 0, and K = Q(ω).
+
 **The metric.** Any squared length, averaged over G, is left unchanged by G. Starting from s², the three turns give
 
 s² + t² + (t − s)² = 2(s² − st + t²).
 
 The metric is s² − st + t², up to scale. In terms of the two directions, e₁² = e₂² = 1 and e₁·e₂ = −1/2.
 
-**The field.** The volume element is I = e₁∧e₂, and I² = (e₁·e₂)² − e₁²e₂² = 1/4 − 1 = −3/4. The field is Q(√I²) = Q(√−3) = Q(ω).
+**I.** The volume element is I = e₁∧e₂, and I² = (e₁·e₂)² − e₁²e₂² = 1/4 − 1 = −3/4. The field Q(√I²) = Q(√−3) is K again.
 
 **W.** For v = s e₁ + t e₂ the Cauchy formula is v⁻¹ = v/v², with the denominator s² − st + t² = (s + tω)(s + tω²).
 
@@ -86,7 +94,7 @@ and the denominator is (x + y + w)(s² − st + t²) with s = x − w and t = y 
 
 ## The Whole Chain by Hand: Rotations in Three Dimensions
 
-Every step is derived from the one before it. Nothing is taken from a textbook until the last paragraph, which compares.
+Every step is derived from the one before it. Nothing is taken from a textbook until the last paragraph, which compares. Step 6, the coins and Z, is not taken in this case; the README takes it for x⁶ = 1.
 
 ### Step 1. The Group and the Dimension
 
@@ -94,9 +102,14 @@ There are three directions, with coordinates (s, t, u), so d = 3. G is all the r
 
 q: (s, t, u) → (−t, s, u), a quarter turn that keeps u, and r: (s, t, u) → (u, s, t), a third of a turn that moves the three directions in a cycle.
 
-The words in q and r are 24 motions, the turns of the cube. They are a small part of G, and they are enough for step 2, because whatever G keeps, these 24 keep as well.
+The words in q and r are 24 motions, the turns of the cube. They are a small part of G, and they are enough for the metric of step 3, because whatever G keeps, these 24 keep as well.
 
-### Step 2. The Metric
+### Step 2. The Field
+
+The turns about one axis commute, and a turn of order n among them becomes an n-th root of 1. The quarter turn q has q⁴ = 1 and becomes 1, i, −1 or −i, and the third of a turn r becomes 1, ω or ω². G has a turn of every order, so K
+holds every root of 1, and each turn below uses the part that its own characters generate. Step 3 finds that a turn written as a word in the letters has twice the order, because the closed word is −1.
+
+### Step 3. The Metric and the Letters
 
 A squared length is a sum of the six products s², t², u², st, tu, su with six numbers in front. G keeps it, so q and r keep it.
 
@@ -106,23 +119,23 @@ A squared length is a sum of the six products s², t², u², st, tu, su with six
 
 The metric is s² + t² + u², up to scale. The rotations are now all the motions that keep this metric and can be reached from the motion that does nothing.
 
-### Steps 3 to 5. The Algebra, the Derivative and the Cauchy Formula
-
 **The letters.** Each direction has a letter, and a vector is v = s e₁ + t e₂ + u e₃. The one rule is that v v is the metric. Multiplying out v v and comparing with s² + t² + u² gives
 
 - e₁² = e₂² = e₃² = 1, from s², t², u²;
 - e₁e₂ = −e₂e₁, and the same for the other pairs, because st, tu and su are absent.
 
-**The number I.** Let I = e₁e₂e₃. Moving e₁ past two other letters changes the sign twice, so I commutes with every letter. Then I² = e₁e₂e₃e₁e₂e₃ = e₁e₁ · e₂e₃e₂e₃ = −1. The metric has supplied a number whose square is −1, and it is the only
+**The number I.** Let I = e₁e₂e₃. Moving e₁ past two other letters changes the sign twice, so I commutes with every letter. Then I² = e₁e₂e₃e₁e₂e₃ = e₁e₁ · e₂e₃e₂e₃ = −1. The metric has supplied a number whose square is −1. It is the number i of K, and it is the only
 one used below.
 
 **The turns.** The word e₃ v e₃ is −s e₁ − t e₂ + u e₃, the half turn about e₃. In the same way every vector n of length 1 gives the half turn v → n v n. Two half turns in a row, about m and then n, give v → (nm) v (nm)⁻¹, a turn by twice the
 angle from m to n. For m = e₁ and n = (e₁ + e₂)/√2 this is q. So every rotation is a product of two letters.
 
-**What W knows and G does not.** The half turns about e₁ and e₂ commute as motions, since both only change signs. Their letters do not: e₁e₂e₁⁻¹e₂⁻¹ = −1. The closed word is −1.
+**What W knows and G does not.** The half turns about e₁ and e₂ commute as motions, since both only change signs. Their letters do not: e₁e₂e₁⁻¹e₂⁻¹ = −1. The closed word is −1. A half turn written as a word, such as e₁e₂, has the square −1 and the order 4, so its characters are the powers of i.
 
-**The formula.** For a vector v the inverse is v⁻¹ = v/v². This is W on the waves. In space W is the function K that G keeps, with D K = 0 away from the centre, where D = e₁∂ₛ + e₂∂ₜ + e₃∂ᵤ is v with each coordinate replaced by the rate of
-change along it. G keeps K = x f(|x|), and D(x f) = 3f + |x|f′. This is 0 for f = 1/|x|³, so W = x/|x|³. In d dimensions the 3 is d.
+### Steps 4 and 5. The Derivative and the Cauchy Formula
+
+**The formula.** For a vector v the inverse is v⁻¹ = v/v². This is W on the waves. In space W is the function F that G keeps, with D F = 0 away from the centre, where D = e₁∂ₛ + e₂∂ₜ + e₃∂ᵤ is v with each coordinate replaced by the rate of
+change along it. G keeps F = x f(|x|), and D(x f) = 3f + |x|f′. This is 0 for f = 1/|x|³, so W = x/|x|³. In d dimensions the 3 is d.
 
 **The residue side.** The residues of W sit where its denominator is 0, on s² + t² + u² = 0. Polynomials in s, t, u are read there, which means that s² + t² + u² may be replaced by 0.
 
@@ -144,16 +157,16 @@ and its term of degree 2 is the same harmonic. So the boundary and the residues 
 **No smaller pieces.** The turns that keep u multiply each of the products by a different number, so a part that G keeps is made of whole products. The replacement α → cα + kβ, β → −kα + cβ with c² + k² = 1 is a rotation: it turns s and u into each other by twice the angle and keeps t. It takes any one of the products of degree 2l to a sum that contains α^(2l), and
 α^(2l) to a sum that contains all of them. So G does not split the 2l + 1 harmonics of degree l.
 
-### Step 6. Characters and Frobenius
+### Step 7. The Characters of a Turn and Frobenius
 
 **The numbers.** The turn by an angle θ that keeps u multiplies z₊ by cos θ + I sin θ and z₋ by the inverse. It therefore multiplies α by y and β by 1/y, with y = cos(θ/2) + I sin(θ/2). The harmonics are multiplied by y^(2l), y^(2l−2), …, y^(−2l). With
 m = 2l + 1 their sum is
 
 y^(m−1) + y^(m−3) + … + y^(−(m−1)) = (yᵐ − y⁻ᵐ)/(y − y⁻¹),
 
-since multiplying the left side by y − y⁻¹ cancels every term but two. This sum is the trace of the turn on the 2l + 1 harmonics, which is the character of G for the degree l.
+since multiplying the left side by y − y⁻¹ cancels every term but two. This sum is the number of the turn on the 2l + 1 harmonics, which is the character of G for the degree l.
 
-**The map.** For a fraction of a full turn y is a root of 1, and Frobenius at p sends y to yᵖ. For m = p the numerator is the denominator after Frobenius. **The sum over the harmonics of dimension p is what Frobenius at p does to y − y⁻¹.**
+**The map.** For a fraction of a full turn y is a root of 1 in K, and Frobenius at p, the symmetry of K that raises every root of 1 to the power p, sends y to yᵖ. For m = p the numerator is the denominator after Frobenius. **The sum over the harmonics of dimension p is what Frobenius at p does to y − y⁻¹.**
 
 | Turn | y − y⁻¹ | Its Square | Field | Value at m = 3, 5, 7, 11 |
 |---|---|---|---|---|
@@ -163,7 +176,7 @@ since multiplying the left side by y − y⁻¹ cancels every term but two. This
 
 By hand for the half turn, y = I. The three harmonics of degree 1 give −1 + 1 − 1 = −1, and I³ = −I. The five of degree 2 give 1 − 1 + 1 − 1 + 1 = 1, and I⁵ = I. The value is 0 where p divides the square, as for the third of a turn at 3.
 
-### Step 7. The L-Function
+### Step 8. The L-Function
 
 **The signs multiply.** Let χ(m) be the value at m. Since yᵐⁿ is (yⁿ)ᵐ, and yⁿ is y or y⁻¹ up to a sign that cancels, χ(mn) = χ(m)χ(n). When χ(n) is 0, both sides are 0. By hand for the half turn, χ(3)χ(5) = −1 · 1 = −1, and
 χ(15) = −1.
@@ -184,7 +197,7 @@ For the half turn this is (2π)ˢ L(s, χ₋₄). The variable s is the number o
 
 **The prime 2.** G has only odd m, since 2l + 1 is odd. W also has the products of α and β of odd degree, which have even m. For the third of a turn the letter whose cube is 1 gives χ₋₃(m) for every m, even and odd, and the prime 2 is back.
 
-### Step 8. The Constant
+### Step 9. The Constant
 
 With s = 1 the same number is found directly, without harmonics. It is the sum over the sphere of 1/(2|x − x′|), with x′ the image of x under the turn. For the half turn a point at the angle a from the axis is moved by 2 sin a, and the circle at that angle has the length 2π sin a. So
 the sum is
@@ -212,7 +225,7 @@ The inputs were three directions, the rotations, and nothing else.
 
 | Part | Checked |
 |---|---|
-| the metric from q and r; the letters; I; the half turn and the quarter turn as words; D K = 0 | exact |
+| the metric from q and r; the letters; I; the half turn and the quarter turn as words; D F = 0 | exact |
 | 2l + 1 products on the residues, and one polynomial with D² = 0 in each class | l = 0 to 6 |
 | the sum over the harmonics as (yᵐ − y⁻ᵐ)/(y − y⁻¹) and as χ(2l + 1) | every degree: both sides repeat, with the period 4, 6 and 8 in m |
 | χ₋₃(m) for every m, with the letter whose cube is 1 | every m: both sides repeat after 3 |
@@ -242,10 +255,11 @@ A system usually arrives as an equation, an action or a Hamiltonian. It is used 
 | 1 | Source | The standard equation is written once, with its source, its sign and one simple limit checked. |
 | 2 | Letters of G | Everything that leaves the equation unchanged or turns its state: turns, steps, and closed words with their values. |
 | 3 | d | The directions that G moves are counted. If they split into parts that G does not mix, each part is taken alone. |
-| 4 | Metric | One squared length is averaged over G. |
-| 5 | Prediction | I² is computed and the field is stated. It is posted to the board before anything is counted. |
-| 6 | W | The denominator is written with the number E added. |
-| 7 | Translation back | The denominator is compared with the standard equation of step 1. They agree as an exact identity in the letters, or the translation has failed. |
+| 4 | Field K | The characters of the generators are written down, with the field that their numbers generate. |
+| 5 | Metric | One squared length is averaged over G. |
+| 6 | Prediction | I² is computed and the extension field is stated. It is posted to the board before anything is counted. |
+| 7 | W | The denominator is written with the number E added. |
+| 8 | Translation back | The denominator is compared with the standard equation of step 1. They agree as an exact identity in the letters, or the translation has failed. |
 
 The dictionary:
 
@@ -387,10 +401,12 @@ standard spin-wave calculation. Their derivation from (G, d), with the spin turn
 | Entry | Content |
 |---|---|
 | (G, d) | the letters, the closed words with their values, the number of directions and how they split |
+| Field K | the characters of the generators, and the field that their numbers generate |
 | Metric | the squared length and I² |
-| Prediction | the field, with the number of its board message, posted before the count |
+| Prediction | the extension field, with the number of its board message, posted before the count |
 | W | the denominator, and the identity that translates it back into the standard equation |
-| Characters | the numbers that the relations of G allow, and the value of D² on them |
+| Values | the value of D² on each character |
+| Z | the coins and an expectation value, where one is compared |
 | Frobenius | one small prime by hand, then the primes below 100 |
 | L-function | its label, or a record that it is new |
 | Constant | its digits, its closed form if one is known, and the number it is compared with |

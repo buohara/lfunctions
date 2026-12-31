@@ -8,7 +8,7 @@ part 'steps'   the equations of the square and the triangular crystal as the met
 part 'pieces'  (1, x, y) under three turns: P = |1+x+y|^2 is the d = 1 piece and 9 - P the d = 2 piece, the two factors of the magnets of mining/w-spinwaves
 part 'word'    x y = -y x: D = x + 1/x + y + 1/y has D^2 = 4 + x^2 + x^-2 + y^2 + y^-2, and the coefficient of 1 in D^4 is 20 (36 when x y = y x)
 part 'sphere'  all rotations, d = 3, derived step by step as in docs/CHAIN.md: the metric from two motions; the letters and I from v v = metric; turns as products of two letters;
-               the kernel from D K = 0; polynomials with the metric set to 0; the spinor; characters; Frobenius
+               the kernel from D F = 0; polynomials with the metric set to 0; the spinor; characters; Frobenius
 part 'constant' W on the unit sphere: the scalar part of W(y - x) y is 1/(2|y - x|), it multiplies the harmonics of degree l by 2 pi/(2l + 1), and its sum between each x and
                the image of x under a turn gives L(1, chi)
 Run:  python3 metric_of_g.py      (about 3 seconds)
@@ -94,7 +94,7 @@ def sphere(L=6):
     v=vec(X); I=e[0]*e[1]*e[2]; say('2. v v = s^2 + t^2 + u^2:',z(v*v-(s*s+t*t+u*u)*I2),' I^2 = -1:',z(I*I+I2),' I commutes with e1, e2, e3:',all(z(I*g-g*I) for g in e))
     say('3. e3 v e3 is the half turn about e3:',z(e[2]*v*e[2]-vec((-s,-t,u))),' e1 e2 = -e2 e1:',z(e[0]*e[1]+e[1]*e[0]))
     n=(e[0]+e[1])/sp.sqrt(2); R=n*e[0]; say('   n e1 with n = (e1 + e2)/sqrt 2 is the quarter turn q:',z(R*v*(e[0]*n)-vec(q*Matrix(X))))
-    rr=sp.sqrt(s*s+t*t+u*u); K=[x/rr**3 for x in X]; say('4. K = x/|x|^3: D K = 0 off the centre:',sp.simplify(sum(sp.diff(a,b) for a,b in zip(K,X)))==0 and all(sp.simplify(sp.diff(K[a],X[b])-sp.diff(K[b],X[a]))==0 for a in R3 for b in R3))
+    rr=sp.sqrt(s*s+t*t+u*u); K=[x/rr**3 for x in X]; say('4. F = x/|x|^3: D F = 0 off the centre:',sp.simplify(sum(sp.diff(a,b) for a,b in zip(K,X)))==0 and all(sp.simplify(sp.diff(K[a],X[b])-sp.diff(K[b],X[a]))==0 for a in R3 for b in R3))
     null={s:(A*A-B*B)/2,t:(A*A+B*B)/(2*i),u:A*B}; put=lambda g: sp.expand(g.subs(null,simultaneous=True)); say('5. s + It = A^2, s - It = -B^2, u = AB, metric = 0:',put(s+i*t)==A*A,put(s-i*t)==-B*B,put(s*s+t*t+u*u)==0)
     lap=lambda g: sp.expand(sum(sp.diff(g,w,2) for w in X)); ok=har=0
     for l in range(L+1):
